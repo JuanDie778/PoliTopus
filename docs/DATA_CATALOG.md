@@ -1,0 +1,251 @@
+# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.0`)
+
+> **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.0` §3.1 y §5).
+> **Cláusula ShareAlike (`CC BY-SA 4.0`):** Cualquier artefacto derivado público que integre series de **V-Dem / V-Party** o **ParlGov** debe distribuirse bajo licencia compatible `CC BY-SA 4.0` con atribución explícita.
+
+---
+
+## 1. Matriz de Fuentes, Estado de Ingesta, Clase Causal y Licencias
+
+| `source_id` | Reloj | Clase (`M4`) | `ideology_kind` | `step_hold` | Acceso | Estado Real | Bytes | SHA-256 (12c) | Licencia |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | ---: | :---: | :--- |
+| `vdem_annual` | `annual` | `B` | `dynamic` | `False` | `open_script` | **downloaded** | 33,878,255 | `39b412d39a06` | CC BY-SA 4.0 |
+| `vdem_codebook` | `metadata` | `N/A` | `none` | `False` | `open_script` | **downloaded** | 148,633 | `2840d879cb90` | CC BY-SA 4.0 |
+| `vparty_election` | `electoral` | `B` | `dynamic` | `False` | `open_script` | **downloaded** | 3,356,399 | `a4bde75e84c0` | CC BY-SA 4.0 |
+| `voteview_members` | `biennial` | `B` | `dynamic` | `False` | `open_script` | **downloaded** | 6,201,643 | `4c21a30d45c1` | Open Academic |
+| `voteview_parties` | `biennial` | `B` | `dynamic` | `False` | `open_script` | **downloaded** | 59,838 | `e480a9206910` | Open Academic |
+| `parlgov_election` | `electoral` | `A` | `none` | `False` | `open_script` | **downloaded** | 1,142,264 | `4b318c36b1cb` | CC BY-SA 4.0 / CC0 |
+| `parlgov_party` | `metadata` | `B` | `static_party` | `False` | `open_script` | **downloaded** | 257,997 | `df757e62f647` | CC BY-SA 4.0 / CC0 |
+| `parlgov_cabinet` | `electoral` | `A` | `none` | `True` | `open_script` | **downloaded** | 1,783,351 | `bd39f73335e8` | CC BY-SA 4.0 / CC0 |
+| `ches_eu_trend` | `electoral` | `A` | `dynamic` | `False` | `open_script` | **downloaded** | 634,466 | `254384ab9f54` | Open Academic |
+| `ches_eu_2024` | `electoral` | `A` | `dynamic` | `False` | `open_script` | **downloaded** | 99,668 | `1c1ec0532afa` | Open Academic |
+| `ches_eu_2024_expert` | `metadata` | `A` | `dynamic` | `False` | `open_script` | **downloaded** | 511,021 | `0780092881d2` | Open Academic |
+| `ches_la_2020` | `electoral` | `A` | `dynamic` | `False` | `open_script` | **downloaded** | 76,154 | `c2e12e0a8597` | Open Academic |
+| `ches_la_2020_expert` | `metadata` | `A` | `dynamic` | `False` | `open_script` | **downloaded** | 376,291 | `2693c95e3ddc` | Open Academic |
+| `partyfacts_core` | `metadata` | `N/A` | `none` | `False` | `open_script` | **downloaded** | 1,218,636 | `ffd4bcea0992` | CC0 1.0 |
+| `partyfacts_external` | `metadata` | `N/A` | `none` | `False` | `open_script` | **downloaded** | 6,380,932 | `d975e9840dc1` | CC0 1.0 |
+| `wdi_pop` | `annual` | `A` | `none` | `False` | `open_script` | **downloaded** | 622,997 | `4e4355d9aa8d` | CC BY 4.0 |
+| `wdi_gdp_growth` | `annual` | `A` | `none` | `False` | `open_script` | **downloaded** | 679,023 | `127556c816dd` | CC BY 4.0 |
+| `maddison_2023` | `annual` | `B` | `none` | `False` | `open_script` | **downloaded** | 4,903,804 | `ecc5916ca127` | CC BY 4.0 |
+| `marpor_mpds` | `electoral` | `A` | `dynamic` | `False` | `manual_or_api_key` | **deferred_api_key** | 0 | `—` | MARPOR Academic ToU |
+| `stimson_mood` | `annual` | `B` | `dynamic` | `False` | `manual` | **blocked_manual_required** | 0 | `—` | Open Academic |
+| `dpi_2020` | `annual` | `A` | `dynamic` | `True` | `manual` | **blocked_manual_required** | 0 | `—` | CC BY 3.0 IGO |
+
+---
+
+## 2. Fichas Documentales, Convención de Signo y Citas Canónicas
+
+### `vdem_annual` — V-Dem Country-Year Dataset v16 (1789–2025)
+- **URL / Origen:** https://github.com/vdeminstitute/vdemdata/raw/master/data/vdem.RData
+- **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–2025 con codificación experta e incertidumbre posterior nativa (_sd).
+- **Orientación de Escala y Signo:** v2clstown en R (< 0 propiedad estatal / izquierda económica; > 0 mercado privado / derecha económica); v2cacamps en R (mayor = polarización hostil); v2x_polyarchy en [0, 1].
+- **Licencia y Redistribución:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Derivados públicos heredan ShareAlike.
+- **Cita Académica Oficial:** Coppedge, Michael, John Gerring, Carl Henrik Knutsen, Staffan I. Lindberg, Jan Teorell, et al. 2026. 'V-Dem [Country-Year/Country-Date] Dataset v16.' Varieties of Democracy (V-Dem) Project.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/vdem/vdem.RData`)
+- **Cobertura Extraída en Staging:** `48` países · `21,718` filas · años `1900–2025`
+
+### `vdem_codebook` — V-Dem Official Codebook Metadata
+- **URL / Origen:** https://github.com/vdeminstitute/vdemdata/raw/master/data/codebook.RData
+- **Reloj y Brecha Máxima (`M2`):** `metadata` (`Gap_Limit = 0.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo N/A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Diccionario oficial de variables, escalas y cobertura temporal.
+- **Orientación de Escala y Signo:** Metadatos descriptivos.
+- **Licencia y Redistribución:** CC BY-SA 4.0 (V-Dem Institute, University of Gothenburg).
+- **Cita Académica Oficial:** Coppedge, Michael et al. 2026. 'V-Dem Codebook v16.' Varieties of Democracy Project.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/vdem/codebook.RData`)
+
+### `vparty_election` — V-Party Country-Party-Election Dataset v2 (1970–2019 en ideología)
+- **URL / Origen:** https://github.com/vdeminstitute/vdemdata/raw/master/data/vparty.RData
+- **Reloj y Brecha Máxima (`M2`):** `electoral` (`Gap_Limit = 8.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef) con desviación estándar posterior nativa.
+- **Orientación de Escala y Signo:** v2pariglef en R (< 0 izquierda económica; > 0 derecha económica), ponderado por v2pavote.
+- **Licencia y Redistribución:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+- **Cita Académica Oficial:** Lindberg, Staffan I., Nils Düpont, Masaaki Higashijima, Yaman Berker Kavasoglu, et al. 2022. 'Varieties of Party Identity and Organization (V-Party) Dataset V2.' V-Dem Institute.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/vparty/vparty.RData`)
+- **Cobertura Extraída en Staging:** `48` países · `1,254` filas · años `1970–2019`
+
+### `voteview_members` — Voteview HSall Members (DW-NOMINATE US Congress, 1857–2025)
+- **URL / Origen:** https://voteview.com/static/data/out/members/HSall_members.csv
+- **Reloj y Brecha Máxima (`M2`):** `biennial` (`Gap_Limit = 6.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** DW-NOMINATE estándar estima trayectorias de carrera sobre la historia completa de votaciones nominales.
+- **Orientación de Escala y Signo:** nominate_dim1 en [-1, +1] (< 0 liberal/izquierda Dem; > 0 conservador/derecha Rep).
+- **Licencia y Redistribución:** Dominio académico abierto con atribución obligatoria (Voteview.com, UCLA).
+- **Cita Académica Oficial:** Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2025. 'Voteview: Congressional Roll-Call Votes Database.' https://voteview.com/
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/voteview/HSall_members.csv`)
+- **Cobertura Extraída en Staging:** `1` países · `170` filas · años `1857–2025`
+
+### `voteview_parties` — Voteview HSall Parties Summary
+- **URL / Origen:** https://voteview.com/static/data/out/parties/HSall_parties.csv
+- **Reloj y Brecha Máxima (`M2`):** `biennial` (`Gap_Limit = 6.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Resúmenes partidistas por Congreso derivados de DW-NOMINATE.
+- **Orientación de Escala y Signo:** Escala [-1, +1] (< 0 izquierda; > 0 derecha).
+- **Licencia y Redistribución:** Dominio académico abierto con atribución obligatoria (Voteview.com).
+- **Cita Académica Oficial:** Lewis, Jeffrey B. et al. 2025. 'Voteview: Congressional Roll-Call Votes Database.'
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/voteview/HSall_parties.csv`)
+
+### `parlgov_election` — ParlGov view_election (Resultados electorales parlamentarios hasta jun-2023)
+- **URL / Origen:** https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_election.csv
+- **Reloj y Brecha Máxima (`M2`):** `electoral` (`Gap_Limit = 8.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Restringido por Regla Anti-Tony-Blair (§3.1) exclusivamente a vote_share, seats y election_date (Tipo A puro). El puntaje estático left_right queda bloqueado como canal ideológico primario.
+- **Orientación de Escala y Signo:** Cuotas de voto [0, 100]% y fragmentación efectiva ENP >= 1.
+- **Licencia y Redistribución:** CC BY-SA 4.0 en distribución web ParlGov (CC0-1.0 en archivo final Dataverse 2024).
+- **Cita Académica Oficial:** Döring, Holger, Constantin Huber, and Philip Manow. 2024. 'ParlGov 2024 Release.' Harvard Dataverse, https://doi.org/10.7910/DVN/2VZ5ZC.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/parlgov/view_election.csv`)
+- **Cobertura Extraída en Staging:** `29` países · `1,442` filas · años `1900–2023`
+
+### `parlgov_party` — ParlGov view_party (Metadatos y llaves externas CMP/CHES; left_right estático bloqueado)
+- **URL / Origen:** https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv
+- **Reloj y Brecha Máxima (`M2`):** `metadata` (`Gap_Limit = 0.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = static_party` · `step_hold_by_design = False`
+- **Justificación Causal:** Usado solo para enlaces de IDs (chess, cmp); left_right fijo por partido está prohibido como canal primario.
+- **Orientación de Escala y Signo:** Llaves relacionales party_id -> chess / cmp.
+- **Licencia y Redistribución:** CC BY-SA 4.0 / CC0-1.0 (ParlGov).
+- **Cita Académica Oficial:** Döring, Holger, Constantin Huber, and Philip Manow. 2024. 'ParlGov 2024 Release.'
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/parlgov/view_party.csv`)
+
+### `parlgov_cabinet` — ParlGov view_cabinet (Composición de gabinetes Tipo A)
+- **URL / Origen:** https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_cabinet.csv
+- **Reloj y Brecha Máxima (`M2`):** `electoral` (`Gap_Limit = 8.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = True`
+- **Justificación Causal:** Fechas de investidura y partidos integrantes del gabinete (Tipo A).
+- **Orientación de Escala y Signo:** Indicadores binarios de pertenencia a coalición de gobierno.
+- **Licencia y Redistribución:** CC BY-SA 4.0 / CC0-1.0 (ParlGov).
+- **Cita Académica Oficial:** Döring, Holger, Constantin Huber, and Philip Manow. 2024. 'ParlGov 2024 Release.'
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/parlgov/view_cabinet.csv`)
+
+### `ches_eu_trend` — Chapel Hill Expert Survey Europe Trend File 1999–2024 (v2025.2)
+- **URL / Origen:** https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_dataset_meansV2.csv
+- **Reloj y Brecha Máxima (`M2`):** `electoral` (`Gap_Limit = 8.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Encuestas transversales contemporáneas a expertos en cada ola (1999, 2002, 2006, 2010, 2014, 2019, 2024) sin suavizado retrospectivo; fechadas al cierre real de campo para F_t-medibilidad estricta.
+- **Orientación de Escala y Signo:** lrgen y lrecon en [0, 10] centrados como (x - 5.0) en [-5, +5] (< 0 izquierda, > 0 derecha).
+- **Licencia y Redistribución:** Acceso académico abierto con atribución obligatoria (chesdata.eu; artículo descriptor CC BY 4.0).
+- **Cita Académica Oficial:** Rovny, Jan, Jonathan Polk, Ryan Bakker, Liesbet Hooghe, Seth Jolly, Gary Marks, Marco Steenbergen, and Milada Anna Vachudova. 2025. 'The 2024 Chapel Hill Expert Survey on political party positioning in Europe.' Electoral Studies 97: 102981. https://doi.org/10.1016/j.electstud.2025.102981
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/ches/1999-2024_CHES_dataset_meansV2.csv`)
+- **Cobertura Extraída en Staging:** `24` países · `286` filas · años `2001–2024`
+
+### `ches_eu_2024` — CHES-Europe 2024 Wave Aggregate (incluye NOR, CHE, ISL + elecciones ESP 2023 y GBR 2024)
+- **URL / Origen:** https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv
+- **Reloj y Brecha Máxima (`M2`):** `electoral` (`Gap_Limit = 8.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Ola oct–dic 2024 con cuotas de voto nacionales post-2019 (incluyendo ESP 23-J 2023 y GBR 4-jul 2024).
+- **Orientación de Escala y Signo:** (lrgen - 5.0) en [-5, +5] (< 0 izquierda, > 0 derecha).
+- **Licencia y Redistribución:** Acceso académico abierto con atribución obligatoria (chesdata.eu).
+- **Cita Académica Oficial:** Rovny, Jan et al. 2025. Electoral Studies 97: 102981.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/ches/CHES_2024_final_v2.csv`)
+
+### `ches_eu_2024_expert` — CHES-Europe 2024 Expert-Level Dataset (desviaciones estándar por partido)
+- **URL / Origen:** https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_ALL_Stacked_Expert.csv
+- **Reloj y Brecha Máxima (`M2`):** `metadata` (`Gap_Limit = 0.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Evaluaciones individuales de 609 expertos en otoño 2024 para cálculo exacto de SE.
+- **Orientación de Escala y Signo:** Escala [0, 10] a nivel experto.
+- **Licencia y Redistribución:** Acceso académico abierto con atribución obligatoria (chesdata.eu).
+- **Cita Académica Oficial:** Rovny, Jan et al. 2025. Electoral Studies 97: 102981.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/ches/CHES_2024_ALL_Stacked_Expert.csv`)
+
+### `ches_la_2020` — CHES Latin America 2020 Aggregate Wave (12 países)
+- **URL / Origen:** https://github.com/chesdata/chesdata.github.io/releases/download/ches-la/ches_la_2020_aggregate_level_v01.csv
+- **Reloj y Brecha Máxima (`M2`):** `electoral` (`Gap_Limit = 8.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Ola transversal única en América Latina (jul–oct 2020; Perú mayo 2021); útil para validación puntual de signo.
+- **Orientación de Escala y Signo:** (lrgen - 5.0) en [-5, +5] (< 0 izquierda, > 0 derecha).
+- **Licencia y Redistribución:** Acceso académico abierto con atribución obligatoria (chesdata.eu).
+- **Cita Académica Oficial:** Martínez-Gallardo, Cecilia, Nicolás de la Cerda, Jonathan Hartlyn, Liesbet Hooghe, Gary Marks, and Ryan Bakker. 2022. 'Revisiting party system structuration in Latin America and Europe.' Party Politics 29(4): 780–792.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/ches/ches_la_2020_aggregate_level_v01.csv`)
+
+### `ches_la_2020_expert` — CHES Latin America 2020 Expert-Level Evaluations
+- **URL / Origen:** https://github.com/chesdata/chesdata.github.io/releases/download/ches-la/ches_la_2020_expert_level_v01.csv
+- **Reloj y Brecha Máxima (`M2`):** `metadata` (`Gap_Limit = 0.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** 1.607 evaluaciones de 160 expertos en América Latina para cálculo de incertidumbre.
+- **Orientación de Escala y Signo:** Escala [0, 10] a nivel experto.
+- **Licencia y Redistribución:** Acceso académico abierto con atribución obligatoria (chesdata.eu).
+- **Cita Académica Oficial:** Martínez-Gallardo, Cecilia et al. 2022. Party Politics 29(4): 780–792.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/ches/ches_la_2020_expert_level_v01.csv`)
+
+### `partyfacts_core` — Party Facts Core Parties Database
+- **URL / Origen:** https://partyfacts.herokuapp.com/download/core-parties-csv/
+- **Reloj y Brecha Máxima (`M2`):** `metadata` (`Gap_Limit = 0.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo N/A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Tabla maestra de identidades partidistas trans-base.
+- **Orientación de Escala y Signo:** Identificador relacional partyfacts_id.
+- **Licencia y Redistribución:** Creative Commons CC0 1.0 Universal Public Domain Dedication (código bajo MIT).
+- **Cita Académica Oficial:** Döring, Holger, and Sven Regel. 2019. 'Party Facts: A Database of Political Parties Worldwide.' Party Politics 25(2): 97–109. https://doi.org/10.1177/1354068818820671
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/partyfacts/partyfacts-core-parties.csv`)
+
+### `partyfacts_external` — Party Facts External Parties Crosswalk
+- **URL / Origen:** https://partyfacts.herokuapp.com/download/external-parties-csv/
+- **Reloj y Brecha Máxima (`M2`):** `metadata` (`Gap_Limit = 0.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo N/A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Tabla de correspondencia exacta entre ParlGov, CHES, Manifesto/MARPOR y V-Party.
+- **Orientación de Escala y Signo:** Mapeo dataset_party_id <-> partyfacts_id.
+- **Licencia y Redistribución:** CC0 1.0 Universal Public Domain Dedication.
+- **Cita Académica Oficial:** Bederke, Paul, Holger Döring, and Sven Regel. 2023. 'Party Facts Dataverse.' Harvard Dataverse, doi:10.7910/DVN/TJINLQ.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/partyfacts/partyfacts-external-parties.csv`)
+
+### `wdi_pop` — World Bank WDI Total Population (SP.POP.TOTL, 1960–2025)
+- **URL / Origen:** https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json
+- **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Estadísticas demográficas oficiales anuales para pesos POPW desde 1960.
+- **Orientación de Escala y Signo:** Habitantes individuales a mitad de año (> 0).
+- **Licencia y Redistribución:** Creative Commons Attribution 4.0 International (CC BY 4.0) — World Bank Open Data Terms of Use.
+- **Cita Académica Oficial:** World Bank. 2026. 'World Development Indicators (SP.POP.TOTL).' Washington, DC: The World Bank Group.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/wdi/wdi_sp_pop_totl_48.json`)
+
+### `wdi_gdp_growth` — World Bank WDI Real GDP Annual Growth % (NY.GDP.MKTP.KD.ZG, 1961–2025)
+- **URL / Origen:** https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json
+- **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Tasa anual de crecimiento del PIB real en moneda constante para bit 1 de exog_shock_flag (< -2.0%).
+- **Orientación de Escala y Signo:** Porcentaje anual (puntos porcentuales).
+- **Licencia y Redistribución:** Creative Commons Attribution 4.0 International (CC BY 4.0) — World Bank Open Data.
+- **Cita Académica Oficial:** World Bank. 2026. 'World Development Indicators (NY.GDP.MKTP.KD.ZG).' Washington, DC: The World Bank Group.
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/wdi/wdi_ny_gdp_mktp_kd_zg_48.json`)
+
+### `maddison_2023` — Maddison Project Database 2023 (1789–2022, GGDC)
+- **URL / Origen:** https://dataverse.nl/api/access/datafile/421302
+- **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Reconstrucción histórica pre-1960 para pesos demográficos POPW (pop * 1000) y recesiones nacionales (bit 1).
+- **Orientación de Escala y Signo:** pop en miles de personas (convertido a personas * 1000.0); gdppc en dólares internacionales constantes 2011.
+- **Licencia y Redistribución:** Creative Commons Attribution 4.0 International (CC BY 4.0) — GGDC / DataverseNL.
+- **Cita Académica Oficial:** Bolt, Jutta, and Jan Luiten van Zanden. 2024. 'Maddison style estimates of the evolution of the world economy: A new 2023 update.' Journal of Economic Surveys 39(2): 631–671. https://doi.org/10.34894/INZBF2
+- **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/maddison/mpd2023_web.xlsx`)
+
+### `marpor_mpds` — Manifesto Project Dataset / MARPOR (MPDS, Europa + América Latina)
+- **URL / Origen:** https://manifesto-project.wzb.eu/api/v1/list_core_versions
+- **Reloj y Brecha Máxima (`M2`):** `electoral` (`Gap_Limit = 8.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Codificación de cuasi-oraciones en programas electorales publicados en cada elección (Tipo A puro).
+- **Orientación de Escala y Signo:** rile en [-100, +100] (< 0 izquierda, > 0 derecha) con SE analítico de Benoit-Laver-Mikhaylov.
+- **Licencia y Redistribución:** Términos de Uso del Manifesto Project (WZB / IfDem): gratuito para investigación y docencia; prohibido redistribuir el archivo crudo MPDS en repositorios públicos (mantener en .gitignore).
+- **Cita Académica Oficial:** Lehmann, Pola, Simon Franzmann, et al. 2025/2026. 'The Manifesto Data Collection. Manifesto Project (MRG/CMP/MARPOR).' Berlin: WZB / Göttingen: IfDem. https://doi.org/10.25522/manifesto.mpds.2025a
+- **Estado en Disco (`data/raw/`):** `deferred_api_key` (`sin archivo local`)
+
+### `stimson_mood` — Stimson Public Policy Mood (USA, depósito manual)
+- **URL / Origen:** https://stimson.web.unc.edu/data/
+- **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Algoritmo dyad-ratios con suavizado hacia adelante y atrás; servidor UNC devuelve HTTP 403 a scripts.
+- **Orientación de Escala y Signo:** Originalmente mayor = liberalismo; al ingerir se invierte y centra para < 0 izquierda / > 0 derecha.
+- **Licencia y Redistribución:** Datos académicos públicos de James A. Stimson (UNC Chapel Hill); descarga manual requerida.
+- **Cita Académica Oficial:** Stimson, James A. 1999. 'Public Opinion in America: Moods, Cycles, and Swings.' Boulder: Westview Press.
+- **Estado en Disco (`data/raw/`):** `blocked_manual_required` (`sin archivo local`)
+
+### `dpi_2020` — Database of Political Institutions 2020 (IDB, depósito manual)
+- **URL / Origen:** https://publications.iadb.org/en/database-political-institutions-2020-dpi2020
+- **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = True`
+- **Justificación Causal:** Codificación anual de orientación económica del ejecutivo con escalón LOCF entre elecciones (step_hold_by_design=True).
+- **Orientación de Escala y Signo:** execrlc discreto (Left / Center / Right); requiere colapso conjunto M3.
+- **Licencia y Redistribución:** IDB Open Data (CC BY 3.0 IGO); WAF devuelve HTTP 403 a clientes no interactivos.
+- **Cita Académica Oficial:** Cruz, Cesi, Philip Keefer, and Carlos Scartascini. 2021. 'Database of Political Institutions 2020 (DPI2020).' Inter-American Development Bank.
+- **Estado en Disco (`data/raw/`):** `blocked_manual_required` (`sin archivo local`)

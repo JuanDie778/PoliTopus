@@ -89,3 +89,72 @@ def test_latam_cross_clock_bridge_and_single_electoral_source_label() -> None:
     )
     assert res_single["convergence_status"] == "SINGLE_ELECTORAL_SOURCE"
     assert res_single["primary_allowed"] is True
+
+
+def test_vdem_ideol_prioritizes_economic_peers_and_avoids_cross_axis_failure() -> None:
+    yrs_ann = np.arange(1999, 2025, dtype=np.int32)
+    t_ann = yrs_ann.astype(np.float64) + 0.5
+    v_econ = np.linspace(-0.6, 0.8, len(yrs_ann))
+
+    yrs_el = np.array([1999, 2002, 2006, 2010, 2014, 2018, 2020, 2023, 2024], dtype=np.int32)
+    t_el = yrs_el.astype(np.float64) + 0.4
+    v_lrecon = np.interp(yrs_el.astype(np.float64), yrs_ann.astype(np.float64), v_econ)
+    # Eje general/cultural diverge negativamente (ej. derecha TAN intervencionista)
+    v_lrgen_cultural = -v_lrecon
+
+    res_prio = evaluate_series_convergence(
+        country_iso3="SWE",
+        target_source_id="vdem_annual",
+        target_clock="annual",
+        target_t_years=t_ann,
+        target_year_ref=yrs_ann,
+        target_values=v_econ,
+        target_ideology_kind="dynamic",
+        target_ideology_axis="economic_lr",
+        electoral_peers=[
+            {
+                "source_id": "ches_eu_trend",
+                "ideology_kind": "dynamic",
+                "ideology_axis": "general_lr",
+                "t_years": t_el,
+                "year_ref": yrs_el,
+                "values": v_lrgen_cultural,
+            },
+            {
+                "source_id": "ches_lrecon",
+                "ideology_kind": "dynamic",
+                "ideology_axis": "economic_lr",
+                "t_years": t_el,
+                "year_ref": yrs_el,
+                "values": v_lrecon,
+            },
+        ],
+    )
+    assert res_prio["convergence_status"] == "CONVERGENT_VALIDATED"
+    assert res_prio["matched_peer_id"] == "ches_lrecon"
+    assert res_prio["primary_allowed"] is True
+
+    # Si solo existe un par cultural general_lr divergente, NO debe marcarse CONSTRUCT_FAILED
+    res_cross_only = evaluate_series_convergence(
+        country_iso3="HUN",
+        target_source_id="vdem_annual",
+        target_clock="annual",
+        target_t_years=t_ann,
+        target_year_ref=yrs_ann,
+        target_values=v_econ,
+        target_ideology_kind="dynamic",
+        target_ideology_axis="economic_lr",
+        electoral_peers=[
+            {
+                "source_id": "ches_eu_trend",
+                "ideology_kind": "dynamic",
+                "ideology_axis": "general_lr",
+                "t_years": t_el,
+                "year_ref": yrs_el,
+                "values": v_lrgen_cultural,
+            }
+        ],
+    )
+    assert res_cross_only["convergence_status"] == "SINGLE_ELECTORAL_SOURCE"
+    assert res_cross_only["validation_mode"] == "CROSS_AXIS_NOT_COMPARABLE"
+    assert res_cross_only["primary_allowed"] is True

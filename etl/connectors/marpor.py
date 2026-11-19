@@ -336,3 +336,56 @@ def extract_marpor_long(
         .reset_index(drop=True)
     )
     return out
+
+
+def extract_marpor_economic_peers(
+    project_root: Path,
+    countries: Sequence[str],
+    *,
+    explicit_file: Optional[Path] = None,
+) -> Dict[str, List[tuple[float, int, float]]]:
+    """
+    Extrae el sub-eje económico puro `markeco - planeco` (`< 0` planificación/izquierda, `> 0` mercado/derecha)
+    por país-elección para validación convergente prioritaria frente a `VDEM_IDEOL`.
+    """
+    mpds_path = explicit_file if explicit_file is not None else _discover_local_mpds_file(project_root)
+    if mpds_path is None or not mpds_path.exists():
+        return {}
+    df = load_mpds_dataframe(mpds_path)
+    if "markeco" not in df.columns or "planeco" not in df.columns:
+        return {}
+    df["iso3"] = df["country"].map(MARPOR_COUNTRY_TO_ISO3)
+    sub = df[df["iso3"].isin(set(countries)) & df["markeco"].notna() & df["planeco"].notna()].copy()
+    if sub.empty:
+        return {}
+
+    peers_by_iso: Dict[str, List[tuple[float, int, float]]] = {}
+    for (iso, edate_val), grp in sub.groupby(["iso3", "edate"]):
+        weights: List[float] = []
+        econ_vals: List[float] = []
+        for r in grp.itertuples(index=False):
+            pv = getattr(r, "pervote", math.nan)
+            prv = getattr(r, "presvote", math.nan)
+            ab_s = getattr(r, "absseat", math.nan)
+            tot_s = getattr(r, "totseats", math.nan)
+            w_val = 0.0
+            if pd.notna(pv) and 0.0 < float(pv) <= 100.0:
+                w_val = float(pv)
+            elif pd.notna(prv) and 0.0 < float(prv) < 990.0:
+                w_val = float(prv)
+            elif pd.notna(ab_s) and pd.notna(tot_s) and float(tot_s) > 0.0 and float(ab_s) > 0.0:
+                w_val = 100.0 * float(ab_s) / float(tot_s)
+            if w_val <= 0.0:
+                continue
+            weights.append(w_val)
+            econ_vals.append(float(r.markeco) - float(r.planeco))
+        if len(econ_vals) < 2:
+            continue
+        w_arr = np.asarray(weights, dtype=np.float64)
+        wn = w_arr / float(np.sum(w_arr))
+        ev = float(np.sum(wn * np.asarray(econ_vals, dtype=np.float64)))
+        date_int = getattr(grp.iloc[0], "date", None)
+        fb_yr = int(int(date_int) // 100) if pd.notna(date_int) and int(date_int) > 100000 else None
+        t_yr, yr_ref, _ = parse_date_to_timeaxis(str(edate_val), fallback_year=fb_yr)
+        peers_by_iso.setdefault(str(iso), []).append((float(t_yr), int(yr_ref), ev))
+    return peers_by_iso

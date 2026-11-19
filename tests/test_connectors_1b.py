@@ -26,6 +26,12 @@ def test_ches_election_connector_includes_esp_2023_and_gbr_2024() -> None:
     gbr_years = sorted(df[df["country_iso3"] == "GBR"]["year_ref"].unique())
     assert 2023 in esp_years
     assert 2024 in gbr_years
+    # Ninguna elección previa al cierre real de campo de la 1.ª ola CHES (2000-06-30) recibe olas futuras
+    assert int(df["year_ref"].min()) >= 2000
+    # Tanto ESP (2023-07-23) como GBR (2024-07-04) ocurrieron antes del cierre de campo de CHES 2024 (2024-12-15),
+    # por lo que ambos se reclasifican honestamente a Tipo B contra fugas sub-anuales
+    assert "ESP" in meta["countries_reclassified_tipo_b"]
+    assert "GBR" in meta["countries_reclassified_tipo_b"]
 
 
 def test_wdi_and_maddison_unit_alignment_1960() -> None:

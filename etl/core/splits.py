@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Dict, Sequence, Tuple
 
 import numpy as np
+import pandas as pd
 
 WEST_22: Tuple[str, ...] = (
     "AUS", "AUT", "BEL", "CAN", "CHE", "DEU", "DNK", "ESP", "FIN", "FRA", "GBR",
@@ -29,6 +30,8 @@ CORE_40: Tuple[str, ...] = WEST_22 + LATAM_18
 S1_DEV_COUNTRIES: Tuple[str, ...] = ("USA", "GBR", "CRI", "SWE", "NLD", "DEU")
 S1_DEV_YEAR_MIN: int = 1945
 S1_DEV_YEAR_MAX: int = 1995
+
+DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 class QuarantineViolationError(PermissionError):
@@ -68,12 +71,13 @@ def evaluate_tensor_quarantine(
     *,
     is_aggregate: bool = False,
     is_full_panel: bool = False,
+    allow_gate2_slice: bool = False,
 ) -> Dict[str, Any]:
     """
     Evalúa herencia estricta de cuarentena sobre un tensor:
       - Solo recibe `split_visibility = "S1_DEV"` y `allowed_in_gate2 = True` cuando
-        no es agregado regional, no es panel mixto, `country_iso3 in S1_DEV_COUNTRIES`
-        y el `100%` de sus observaciones vive en `1945..1995`.
+        `allow_gate2_slice = True` (exclusivo de `panels/s1_dev/`), no es agregado regional,
+        `country_iso3 in S1_DEV_COUNTRIES` y el `100%` de sus observaciones vive en `1945..1995`.
     """
     y_arr = np.asarray(year_ref, dtype=np.int32)
     counts = {"S1_DEV": 0, "S2_OOS": 0, "S3_ERA": 0}
@@ -96,7 +100,8 @@ def evaluate_tensor_quarantine(
         counts[sp] += 1
 
     pure_s1 = (
-        str(country_iso3) in S1_DEV_COUNTRIES
+        bool(allow_gate2_slice)
+        and str(country_iso3) in S1_DEV_COUNTRIES
         and len(y_arr) > 0
         and counts["S2_OOS"] == 0
         and counts["S3_ERA"] == 0
@@ -107,6 +112,9 @@ def evaluate_tensor_quarantine(
         gates = ["G1", "G2", "G3"]
     elif str(country_iso3) not in S1_DEV_COUNTRIES:
         vis = "S2_OOS" if counts["S3_ERA"] == 0 else "S2_OOS_AND_S3_ERA"
+        gates = ["G1", "G3"]
+    elif not allow_gate2_slice and counts["S2_OOS"] == 0 and counts["S3_ERA"] == 0:
+        vis = "BY_COUNTRY_QUARANTINED_USE_S1_PANEL"
         gates = ["G1", "G3"]
     else:
         vis = "S3_ERA" if counts["S1_DEV"] == 0 else "MIXED_S1_AND_S3_QUARANTINED"
@@ -122,12 +130,16 @@ def evaluate_tensor_quarantine(
 
 def write_splits_manifest_with_seal(
     manifest_path: Path,
-    tensor_entries: Sequence[Dict[str, Any]],
+    artifact_entries: Sequence[Dict[str, Any]],
 ) -> Tuple[Path, str]:
     """Escribe `splits_manifest.json` en LF determinista y su sello `splits_manifest.sha256`."""
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    quarantined = [e["relpath"] for e in tensor_entries if not e.get("allowed_in_gate2", False)]
-    s1_allowed = [e["relpath"] for e in tensor_entries if e.get("allowed_in_gate2", False)]
+    quarantined = [e["relpath"] for e in artifact_entries if not e.get("allowed_in_gate2", False)]
+    s1_allowed = [e["relpath"] for e in artifact_entries if e.get("allowed_in_gate2", False)]
+
+    npz_entries = [e for e in artifact_entries if str(e["relpath"]).endswith(".npz")]
+    s1_npz_count = sum(1 for e in npz_entries if e.get("allowed_in_gate2", False))
+    quar_npz_count = sum(1 for e in npz_entries if not e.get("allowed_in_gate2", False))
 
     payload = {
         "manifest_version": "gate1_splits_v1.0",
@@ -139,11 +151,11 @@ def write_splits_manifest_with_seal(
             "CEE_8": len(CEE_8),
             "total": len(UNIVERSE_48),
         },
-        "s1_dev_tensor_count": len(s1_allowed),
-        "quarantined_tensor_count": len(quarantined),
+        "s1_dev_tensor_count": s1_npz_count,
+        "quarantined_tensor_count": quar_npz_count,
         "s1_dev_relpaths": sorted(s1_allowed),
         "quarantined_relpaths": sorted(quarantined),
-        "tensors": sorted(tensor_entries, key=lambda d: str(d["relpath"])),
+        "tensors": sorted(artifact_entries, key=lambda d: str(d["relpath"])),
     }
 
     raw_bytes = (json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
@@ -159,7 +171,7 @@ def write_splits_manifest_with_seal(
 def verify_splits_manifest_seal(manifest_path: Path) -> Dict[str, Any]:
     """Verifica el hash SHA-256 de `splits_manifest.json` antes de autorizar lecturas."""
     if not manifest_path.exists():
-        raise FileNotFoundError(f"No existe splits_manifest.json en {manifest_path}")
+        raise QuarantineViolationError(f"No existe splits_manifest.json requerido en {manifest_path}")
     sha_path = manifest_path.with_suffix(".sha256")
     if not sha_path.exists():
         raise QuarantineViolationError(f"Falta el sello criptográfico {sha_path}")
@@ -175,56 +187,87 @@ def verify_splits_manifest_seal(manifest_path: Path) -> Dict[str, Any]:
 
 def load_for_gate(
     gate: str,
-    npz_path: Path,
+    artifact_path: Path,
     *,
     manifest_path: Path | None = None,
     project_root: Path | None = None,
 ) -> Dict[str, Any]:
     """
-    Cargador oficial con bloqueo activo de cuarentena (Spec v1.0 §5):
-      - `gate in {"G1", "G2", "G3"}`.
-      - En `G2`, verifica simultáneamente:
-          1. Integridad del sello `splits_manifest.sha256` (si se provee o existe en `data/canonical/`).
-          2. Que la ruta esté autorizada en `s1_dev_relpaths` cuando hay manifiesto.
-          3. Inspección física interna del `.npz`: `country_iso3 in S1_DEV_COUNTRIES`,
-             `not is_aggregate`, `allowed_in_gate2 == True` y `1945 <= year_ref <= 1995` en toda fila.
+    Cargador oficial endurecido con bloqueo obligatorio por manifiesto sellado + inspección física:
+      - Soporta tanto tensores `.npz` como tablas de panel `.parquet`.
+      - En `G2`, `manifest_path` es **siempre obligatorio** (resolviendo automáticamente
+        `<repo>/data/canonical/splits_manifest.json` si no se pasa), cerrando cualquier bypass con `manifest_path=None`.
+      - Verifica `splits_manifest.sha256`, pertenencia por hash y por ruta canónica `panels/s1_dev*`,
+        `verdict != 'RECHAZADO'` e inspección física de cada fila (`ISO3 in S1_DEV_COUNTRIES` y `1945 <= year_ref <= 1995`).
     """
     gate_norm = str(gate).strip().upper()
     if gate_norm not in {"G1", "G2", "G3"}:
         raise ValueError(f"Compuerta desconocida '{gate}'. Use 'G1', 'G2' o 'G3'.")
 
-    resolved_npz = npz_path.resolve()
-    if not resolved_npz.exists():
-        raise FileNotFoundError(f"No existe el tensor {resolved_npz}")
+    resolved_file = artifact_path.resolve()
+    if not resolved_file.exists():
+        raise FileNotFoundError(f"No existe el artefacto {resolved_file}")
 
-    if gate_norm == "G2" and manifest_path is not None:
-        manifest_data = verify_splits_manifest_seal(manifest_path)
-        by_sha = {e["sha256"]: e for e in manifest_data.get("tensors", [])}
-        npz_sha = hashlib.sha256(resolved_npz.read_bytes()).hexdigest()
-        if npz_sha not in by_sha:
-            raise QuarantineViolationError(
-                f"Bloqueo G2: el archivo {resolved_npz.name} (sha256={npz_sha[:12]}) no figura en splits_manifest.json."
-            )
-        entry = by_sha[npz_sha]
-        if not entry.get("allowed_in_gate2", False):
-            raise QuarantineViolationError(
-                f"Bloqueo G2 por manifiesto: '{entry['relpath']}' tiene visibilidad '{entry['split_visibility']}'."
-            )
-        if project_root is not None:
-            try:
-                rel = resolved_npz.relative_to(project_root.resolve()).as_posix()
-                if rel not in set(manifest_data.get("s1_dev_relpaths", [])):
-                    raise QuarantineViolationError(f"Bloqueo G2: ruta '{rel}' fuera de s1_dev_relpaths.")
-            except ValueError as exc:
-                raise QuarantineViolationError("Bloqueo G2: tensor fuera de project_root.") from exc
+    eff_manifest = manifest_path
+    if gate_norm == "G2" and eff_manifest is None:
+        eff_manifest = DEFAULT_REPO_ROOT / "data" / "canonical" / "splits_manifest.json"
 
-    with np.load(resolved_npz, allow_pickle=False) as raw_npz:
+    if gate_norm == "G2":
+        assert eff_manifest is not None
+        eff_manifest_res = eff_manifest.resolve()
+        manifest_data = verify_splits_manifest_seal(eff_manifest_res)
+
+        eff_root = project_root.resolve() if project_root is not None else eff_manifest_res.parents[2]
+        try:
+            rel = resolved_file.relative_to(eff_root).as_posix()
+        except ValueError as exc:
+            raise QuarantineViolationError(
+                f"Bloqueo G2: '{resolved_file}' está fuera de la raíz controlada '{eff_root}'."
+            ) from exc
+
+        if rel not in set(manifest_data.get("s1_dev_relpaths", [])):
+            raise QuarantineViolationError(
+                f"Bloqueo G2: ruta '{rel}' no autorizada en s1_dev_relpaths."
+            )
+        if "/panels/s1_dev" not in f"/{rel}":
+            raise QuarantineViolationError(
+                f"Bloqueo G2: solo se permiten artefactos dentro de panels/s1_dev ('{rel}')."
+            )
+
+        by_rel = {e["relpath"]: e for e in manifest_data.get("tensors", [])}
+        entry = by_rel.get(rel)
+        file_sha = hashlib.sha256(resolved_file.read_bytes()).hexdigest()
+        if entry is None or entry.get("sha256") != file_sha or not entry.get("allowed_in_gate2", False):
+            raise QuarantineViolationError(
+                f"Bloqueo G2: hash SHA-256 o permiso inválido para '{rel}'."
+            )
+
+    # Soporte de tablas .parquet estratificadas
+    if resolved_file.suffix.lower() == ".parquet":
+        df_p = pd.read_parquet(resolved_file)
+        if gate_norm == "G2":
+            if df_p.empty:
+                raise QuarantineViolationError("Bloqueo G2: panel parquet vacío.")
+            bad_isos = set(df_p["country_iso3"].unique()) - set(S1_DEV_COUNTRIES)
+            if bad_isos:
+                raise QuarantineViolationError(f"Bloqueo G2 en parquet: países prohibidos {sorted(bad_isos)}.")
+            if bool(((df_p["year_ref"] < S1_DEV_YEAR_MIN) | (df_p["year_ref"] > S1_DEV_YEAR_MAX)).any()):
+                raise QuarantineViolationError("Bloqueo G2 en parquet: contiene años fuera de 1945..1995.")
+        return {"metadata": {"artifact_kind": "parquet", "rows": len(df_p)}, "dataframe": df_p}
+
+    with np.load(resolved_file, allow_pickle=False) as raw_npz:
         arrays = {k: raw_npz[k] for k in raw_npz.files}
 
     if "metadata_json" not in arrays or "year_ref" not in arrays:
-        raise QuarantineViolationError(f"Tensor {resolved_npz.name} incumple el contrato PoliStateTensor v1.0.")
+        raise QuarantineViolationError(f"Tensor {resolved_file.name} incumple el contrato PoliStateTensor v1.0.")
 
     meta = json.loads(str(arrays["metadata_json"].item()))
+    verdict = meta.get("quality", {}).get("verdict")
+    if verdict == "RECHAZADO" and gate_norm in {"G2", "G3"}:
+        raise QuarantineViolationError(
+            f"Bloqueo {gate_norm}: '{resolved_file.name}' tiene veredicto RECHAZADO y está excluido del modelado."
+        )
+
     year_ref = np.asarray(arrays["year_ref"], dtype=np.int32)
     iso = str(meta.get("country_iso3", ""))
     is_agg = bool(meta.get("is_aggregate", False))
@@ -233,7 +276,7 @@ def load_for_gate(
     if gate_norm == "G2":
         if is_agg or is_pan:
             raise QuarantineViolationError(
-                f"Bloqueo G2: los agregados regionales y paneles completos están en cuarentena ({resolved_npz.name})."
+                f"Bloqueo G2: los agregados regionales y paneles completos están en cuarentena ({resolved_file.name})."
             )
         if iso not in S1_DEV_COUNTRIES:
             raise QuarantineViolationError(
@@ -242,7 +285,7 @@ def load_for_gate(
         if len(year_ref) == 0 or bool(np.any((year_ref < S1_DEV_YEAR_MIN) | (year_ref > S1_DEV_YEAR_MAX))):
             bad_years = sorted({int(y) for y in year_ref if int(y) < S1_DEV_YEAR_MIN or int(y) > S1_DEV_YEAR_MAX})
             raise QuarantineViolationError(
-                f"Bloqueo G2: '{resolved_npz.name}' contiene años S3_ERA en cuarentena ({bad_years[:6]})."
+                f"Bloqueo G2: '{resolved_file.name}' contiene años S3_ERA en cuarentena ({bad_years[:6]})."
             )
         if not bool(meta.get("allowed_in_gate2", False)) or meta.get("split_visibility") != "S1_DEV":
             raise QuarantineViolationError(

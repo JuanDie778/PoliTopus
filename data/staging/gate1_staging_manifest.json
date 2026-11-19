@@ -1,10 +1,10 @@
 {
   "by_family": {
     "CHES_ELECTION": {
-      "countries_n": 26,
-      "rows_n": 344,
+      "countries_n": 24,
+      "rows_n": 286,
       "year_max": 2024,
-      "year_min": 1997
+      "year_min": 2001
     },
     "PARLGOV_COMPETITION": {
       "countries_n": 29,
@@ -39,10 +39,10 @@
   },
   "by_source": {
     "ches_eu_trend": {
-      "countries_n": 26,
-      "rows_n": 344,
+      "countries_n": 24,
+      "rows_n": 286,
       "year_max": 2024,
-      "year_min": 1997
+      "year_min": 2001
     },
     "parlgov_election": {
       "countries_n": 29,
@@ -72,87 +72,113 @@
   "ches_la_2020_parties_n": 112,
   "ches_post_parlgov": {
     "AUT": {
+      "causal_reclassified_to_B": true,
       "election_date": "2024-09-29",
       "n_parties": 5,
       "vote_covered_pct": 93.5,
       "year_ref": 2024
     },
     "BEL": {
+      "causal_reclassified_to_B": true,
       "election_date": "2024-06-09",
       "n_parties": 12,
       "vote_covered_pct": 95.73,
       "year_ref": 2024
     },
     "CHE": {
+      "causal_reclassified_to_B": true,
       "election_date": "2023-10-22",
       "n_parties": 10,
       "vote_covered_pct": 96.08,
       "year_ref": 2023
     },
     "ESP": {
+      "causal_reclassified_to_B": true,
       "election_date": "2023-07-23",
       "n_parties": 13,
       "vote_covered_pct": 96.72,
       "year_ref": 2023
     },
     "FRA": {
+      "causal_reclassified_to_B": true,
       "election_date": "2024-06-30",
       "n_parties": 10,
       "vote_covered_pct": 98.45,
       "year_ref": 2024
     },
     "GBR": {
+      "causal_reclassified_to_B": true,
       "election_date": "2024-07-04",
       "n_parties": 7,
       "vote_covered_pct": 93.5,
       "year_ref": 2024
     },
     "IRL": {
+      "causal_reclassified_to_B": true,
       "election_date": "2024-11-29",
       "n_parties": 8,
       "vote_covered_pct": 80.9,
       "year_ref": 2024
     },
     "LTU": {
+      "causal_reclassified_to_B": true,
       "election_date": "2024-10-13",
       "n_parties": 10,
       "vote_covered_pct": 88.37,
       "year_ref": 2024
     },
     "NLD": {
+      "causal_reclassified_to_B": true,
       "election_date": "2023-11-22",
       "n_parties": 15,
       "vote_covered_pct": 97.45,
       "year_ref": 2023
     },
     "POL": {
+      "causal_reclassified_to_B": true,
       "election_date": "2023-10-15",
       "n_parties": 7,
       "vote_covered_pct": 95.35,
       "year_ref": 2023
     },
     "PRT": {
+      "causal_reclassified_to_B": true,
       "election_date": "2024-03-10",
       "n_parties": 9,
       "vote_covered_pct": 95.1,
       "year_ref": 2024
     },
     "SVK": {
+      "causal_reclassified_to_B": true,
       "election_date": "2023-09-30",
       "n_parties": 9,
       "vote_covered_pct": 92.44,
       "year_ref": 2023
     }
   },
+  "ches_reclassified_tipo_b": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IRL",
+    "LTU",
+    "NLD",
+    "POL",
+    "PRT",
+    "SVK"
+  ],
   "macro_coverage": {
     "gdp_growth_country_years": 7287,
     "pop_country_years": 7327
   },
   "manifest_version": "gate1_staging_v1.0",
-  "parquet_bytes": 168353,
+  "parquet_bytes": 170120,
   "parquet_relpath": "data/staging/gate1_long.parquet",
-  "parquet_sha256": "8e2876c143dc52e60be24e54bbc58427e83280abcedf83817bbd17159a04d484",
+  "parquet_sha256": "d72525f842300e8fa018d929b01baa7da7f3113885e58188a88521f58c4df1e8",
   "raw_manifest_sha256": "66e9c153431841b24b95ebaf563c58633a21ed3adc3c6d081ccc6a2cf364b575",
-  "total_rows": 24928,
+  "total_rows": 24870,
   "vdem_release": "1-16. Release 1-5 used a different, preliminary aggregation formula."
 }

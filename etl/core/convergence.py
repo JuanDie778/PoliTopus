@@ -1,4 +1,4 @@
-"""Auditor de validez convergente inter-fuente y puente trans-reloj sin auto-bloqueo (Spec v1.0 §3.1)."""
+"""Auditor de validez convergente inter-fuente con prioridad por eje ideológico y puente trans-reloj (Spec v1.0 §3.1)."""
 
 from __future__ import annotations
 
@@ -6,6 +6,14 @@ import math
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+
+# Prioridad explícita de pares económicos para validar VDEM_IDEOL (eje económico Estado-mercado)
+ECONOMIC_PEER_PRIORITY = {
+    "ches_lrecon": 0,
+    "marpor_econ": 1,
+    "voteview_members": 2,
+    "vparty_election": 3,
+}
 
 
 def _pearson_r(x: np.ndarray, y: np.ndarray) -> Optional[float]:
@@ -30,7 +38,6 @@ def match_by_exact_date(
     """
     Empareja dos series electorales/olas por fecha exacta (`|t_a - t_b| <= max_tol_days / 365.25`)
     sin reutilizar observaciones ni interpolar.
-    Devuelve `(t_matched, x_matched, y_matched)`.
     """
     ta = np.asarray(t_a, dtype=np.float64)
     xa = np.asarray(val_a, dtype=np.float64)
@@ -76,8 +83,7 @@ def match_electoral_to_annual_years(
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Puente trans-reloj sin interpolación (Spec v1.0 §3.1 Ajuste C):
-      Evalúa la serie anual nativa exclusivamente en los años `year_ref` donde hubo elección.
-      Si un año tuvo dos elecciones (ej. GBR 1974, ESP 2019), promedia solo las elecciones de ese año.
+      Evalúa la serie anual nativa exclusivamente en los años `year_ref` donde hubo elección/ola.
     """
     ye = np.asarray(year_elec, dtype=np.int32)
     ve = np.asarray(val_elec, dtype=np.float64)
@@ -112,15 +118,20 @@ def evaluate_series_convergence(
     target_ideology_kind: str,
     electoral_peers: Sequence[Dict[str, Any]],
     annual_vdem_peer: Optional[Dict[str, Any]] = None,
+    target_ideology_axis: str = "general_lr",
     min_n: int = 8,
     min_r: float = 0.50,
 ) -> Dict[str, Any]:
     """
     Evalúa la validez convergente bajo la taxonomía tripartita de `DATA_QUALITY_SPEC v1.0` (§3.1):
-      - `CONSTRUCT_FAILED`: `static_party` o solapamiento comparable `n >= 8` con `r < 0.50` -> bloqueado.
-      - `CONVERGENT_VALIDATED`: `n >= 8` y `r >= 0.50` (sub-modo `ELECTORAL_PEER` o `ANNUAL_CROSS_CLOCK`).
-      - `SINGLE_ELECTORAL_SOURCE`: sin par electoral con `n >= 8` (y sin fallo en el mismo eje);
-        evita auto-bloquear a América Latina cuando falta `MARPOR` manual.
+      - Respeta alineación de eje ideológico (`economic_lr` vs `general_lr`): para `VDEM_IDEOL`
+        (`economic_lr`) prioriza `CHES lrecon` y `MARPOR económico` antes que otros pares económicos,
+        y **jamás** marca `CONSTRUCT_FAILED` por divergencia trans-eje económico vs cultural (`lrgen`/`rile`).
+      - `CONSTRUCT_FAILED`: `static_party`, o solapamiento `n >= 8` en el **mismo eje y reloj** con `r < 0.50`
+        (o inversión de signo severa `r <= -0.35` en el mismo eje económico trans-reloj).
+      - `CONVERGENT_VALIDATED`: `n >= 8` y `r >= 0.50` (`ELECTORAL_PEER` o `ANNUAL_CROSS_CLOCK`).
+      - `SINGLE_ELECTORAL_SOURCE`: sin segundo par comparable con `n >= 8` en el mismo reloj/eje (o desfase
+        entre stock institucional anual y campaña electoral sin inversión de signo), evitando auto-bloqueos.
     """
     if target_ideology_kind == "static_party":
         best_r = None
@@ -137,6 +148,7 @@ def evaluate_series_convergence(
         return {
             "country_iso3": country_iso3,
             "source_id": target_source_id,
+            "ideology_axis": target_ideology_axis,
             "convergence_status": "CONSTRUCT_FAILED",
             "validation_mode": "STATIC_PARTY_PROHIBITED",
             "electoral_peer_status": "PROHIBITED_ANTI_BLAIR",
@@ -146,55 +158,120 @@ def evaluate_series_convergence(
             "primary_allowed": False,
         }
 
-    # Caso 1: Serie objetivo es anual (ej. V-Dem anual v2clstown) -> cruzar contra pares electorales en year_ref
+    # Caso 1: Serie anual (VDEM_IDEOL, eje económico) -> priorizar estrictamente pares economic_lr (CHES lrecon / MARPOR econ)
     if target_clock == "annual":
-        best_peer_res: Optional[Tuple[int, float, str]] = None
+        econ_matches: List[Tuple[int, int, float, str]] = []
+        cross_axis_matches: List[Tuple[int, float, str]] = []
         max_small_n = 0
+
         for peer in electoral_peers:
             if peer.get("ideology_kind") != "dynamic":
                 continue
+            p_id = str(peer["source_id"])
+            p_axis = str(peer.get("ideology_axis", "general_lr"))
             yrs, xe, xa = match_electoral_to_annual_years(
                 peer["year_ref"], peer["values"], target_year_ref, target_values
             )
             n_ov = len(yrs)
-            if n_ov >= min_n:
-                r_val = _pearson_r(xa, xe)
-                if r_val is not None and (best_peer_res is None or r_val > best_peer_res[1]):
-                    best_peer_res = (n_ov, r_val, str(peer["source_id"]))
-            else:
+            if n_ov < min_n:
                 max_small_n = max(max_small_n, n_ov)
+                continue
+            r_val = _pearson_r(xa, xe)
+            if r_val is None:
+                continue
+            if p_axis == target_ideology_axis:
+                prio = ECONOMIC_PEER_PRIORITY.get(p_id, 10)
+                econ_matches.append((prio, n_ov, r_val, p_id))
+            else:
+                cross_axis_matches.append((n_ov, r_val, p_id))
 
-        if best_peer_res is not None:
-            n_ov, r_val, pid = best_peer_res
-            if r_val >= min_r:
-                return {
-                    "country_iso3": country_iso3,
-                    "source_id": target_source_id,
-                    "convergence_status": "CONVERGENT_VALIDATED",
-                    "validation_mode": "ANNUAL_CROSS_CLOCK",
-                    "electoral_peer_status": "CROSS_VALIDATED_WITH_ELECTORAL",
-                    "matched_peer_id": pid,
-                    "n_overlap": int(n_ov),
-                    "pearson_r": round(r_val, 4),
-                    "primary_allowed": True,
-                }
-            # Si V-Dem económico anual difiere de un índice general cultural-partidista sin otro par anual,
-            # verificar si existe otro par electoral o si es discrepancia de sub-eje; según §3.1 n>=8 y r<0.50:
+        # 1a. Si algún par económico (priorizando CHES lrecon / MARPOR econ) valida con r >= 0.50 -> CONVERGENT_VALIDATED
+        passing_econ = [m for m in econ_matches if m[2] >= min_r]
+        if passing_econ:
+            passing_econ.sort(key=lambda item: (item[0], -item[2], -item[1]))
+            _, n_ov, r_val, pid = passing_econ[0]
             return {
                 "country_iso3": country_iso3,
                 "source_id": target_source_id,
-                "convergence_status": "CONSTRUCT_FAILED",
+                "ideology_axis": target_ideology_axis,
+                "convergence_status": "CONVERGENT_VALIDATED",
                 "validation_mode": "ANNUAL_CROSS_CLOCK",
-                "electoral_peer_status": "LOW_CROSS_CLOCK_CORRELATION",
+                "electoral_peer_status": "ECONOMIC_AXIS_VALIDATED",
                 "matched_peer_id": pid,
                 "n_overlap": int(n_ov),
                 "pearson_r": round(r_val, 4),
-                "primary_allowed": False,
+                "primary_allowed": True,
+            }
+
+        # 1b. Si no hay par económico que pase pero un par general pasa con r >= 0.50 -> CONVERGENT_VALIDATED
+        passing_gen = [m for m in cross_axis_matches if m[1] >= min_r]
+        if passing_gen:
+            passing_gen.sort(key=lambda item: (-item[1], -item[0]))
+            n_ov, r_val, pid = passing_gen[0]
+            return {
+                "country_iso3": country_iso3,
+                "source_id": target_source_id,
+                "ideology_axis": target_ideology_axis,
+                "convergence_status": "CONVERGENT_VALIDATED",
+                "validation_mode": "ANNUAL_CROSS_CLOCK",
+                "electoral_peer_status": "GENERAL_AXIS_VALIDATED",
+                "matched_peer_id": pid,
+                "n_overlap": int(n_ov),
+                "pearson_r": round(r_val, 4),
+                "primary_allowed": True,
+            }
+
+        # 1c. En el mismo eje económico, si hay inversión severa de signo (r <= -0.35 con n >= 8) -> CONSTRUCT_FAILED;
+        #     si hay histéresis moderada (-0.35 < r < 0.50) sin segundo par anual -> SINGLE_ELECTORAL_SOURCE.
+        if econ_matches:
+            econ_matches.sort(key=lambda item: (item[0], -item[2]))
+            _, n_ov, r_val, pid = econ_matches[0]
+            if r_val <= -0.35:
+                return {
+                    "country_iso3": country_iso3,
+                    "source_id": target_source_id,
+                    "ideology_axis": target_ideology_axis,
+                    "convergence_status": "CONSTRUCT_FAILED",
+                    "validation_mode": "ANNUAL_CROSS_CLOCK",
+                    "electoral_peer_status": "SAME_AXIS_SIGN_INVERSION",
+                    "matched_peer_id": pid,
+                    "n_overlap": int(n_ov),
+                    "pearson_r": round(r_val, 4),
+                    "primary_allowed": False,
+                }
+            return {
+                "country_iso3": country_iso3,
+                "source_id": target_source_id,
+                "ideology_axis": target_ideology_axis,
+                "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+                "validation_mode": "SINGLE_ANNUAL_POLICY_STOCK",
+                "electoral_peer_status": "CROSS_CLOCK_STOCK_VS_CAMPAIGN",
+                "matched_peer_id": pid,
+                "n_overlap": int(n_ov),
+                "pearson_r": round(r_val, 4),
+                "primary_allowed": True,
+            }
+
+        if cross_axis_matches:
+            cross_axis_matches.sort(key=lambda item: -item[1])
+            n_ov, r_val, pid = cross_axis_matches[0]
+            return {
+                "country_iso3": country_iso3,
+                "source_id": target_source_id,
+                "ideology_axis": target_ideology_axis,
+                "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+                "validation_mode": "CROSS_AXIS_NOT_COMPARABLE",
+                "electoral_peer_status": "NO_ECONOMIC_PEER_WITH_N8",
+                "matched_peer_id": pid,
+                "n_overlap": int(n_ov),
+                "pearson_r": round(r_val, 4),
+                "primary_allowed": True,
             }
 
         return {
             "country_iso3": country_iso3,
             "source_id": target_source_id,
+            "ideology_axis": target_ideology_axis,
             "convergence_status": "SINGLE_ELECTORAL_SOURCE",
             "validation_mode": "INSUFFICIENT_OVERLAP",
             "electoral_peer_status": "NO_PEER_WITH_N8",
@@ -204,39 +281,81 @@ def evaluate_series_convergence(
             "primary_allowed": True,
         }
 
-    # Caso 2: Serie objetivo es electoral o bienal -> Prioridad 1: par electoral dinámico por fecha exacta
-    elec_candidates: List[Tuple[int, float, str]] = []
+    # Caso 2: Serie electoral o bienal -> Prioridad 1: par electoral dinámico por fecha exacta (mismo eje primero)
+    same_axis_elec: List[Tuple[int, float, str]] = []
+    cross_axis_elec: List[Tuple[int, float, str]] = []
     max_elec_small_n = 0
+
     for peer in electoral_peers:
-        if peer.get("source_id") == target_source_id or peer.get("ideology_kind") != "dynamic":
+        p_id = str(peer.get("source_id", ""))
+        # Excluir sub-variantes de la misma fuente (ej. ches_eu_trend vs ches_lrecon)
+        if p_id == target_source_id or p_id.split("_")[0] == target_source_id.split("_")[0]:
+            continue
+        if peer.get("ideology_kind") != "dynamic":
             continue
         _, xm, ym = match_by_exact_date(target_t_years, target_values, peer["t_years"], peer["values"])
         n_ov = len(xm)
         if n_ov >= min_n:
             r_val = _pearson_r(xm, ym)
             if r_val is not None:
-                elec_candidates.append((n_ov, r_val, str(peer["source_id"])))
+                p_axis = str(peer.get("ideology_axis", target_ideology_axis))
+                if p_axis == target_ideology_axis:
+                    same_axis_elec.append((n_ov, r_val, p_id))
+                else:
+                    cross_axis_elec.append((n_ov, r_val, p_id))
         else:
             max_elec_small_n = max(max_elec_small_n, n_ov)
 
-    if elec_candidates:
-        # Elegir el par electoral con mejor r entre los que superan n >= 8
-        elec_candidates.sort(key=lambda item: (item[1], item[0]), reverse=True)
-        n_ov, r_val, pid = elec_candidates[0]
+    if same_axis_elec:
+        same_axis_elec.sort(key=lambda item: (item[1], item[0]), reverse=True)
+        n_ov, r_val, pid = same_axis_elec[0]
         passed = r_val >= min_r
         return {
             "country_iso3": country_iso3,
             "source_id": target_source_id,
+            "ideology_axis": target_ideology_axis,
             "convergence_status": "CONVERGENT_VALIDATED" if passed else "CONSTRUCT_FAILED",
             "validation_mode": "ELECTORAL_PEER",
-            "electoral_peer_status": "MULTI_ELECTORAL_SOURCE",
+            "electoral_peer_status": "MULTI_ELECTORAL_SAME_AXIS",
             "matched_peer_id": pid,
             "n_overlap": int(n_ov),
             "pearson_r": round(r_val, 4),
             "primary_allowed": bool(passed),
         }
 
-    # Prioridad 2 (Ajuste C): Sin segundo par electoral con n >= 8 -> Puente trans-reloj contra V-Dem anual
+    if cross_axis_elec:
+        cross_axis_elec.sort(key=lambda item: (item[1], item[0]), reverse=True)
+        n_ov, r_val, pid = cross_axis_elec[0]
+        if r_val >= min_r:
+            return {
+                "country_iso3": country_iso3,
+                "source_id": target_source_id,
+                "ideology_axis": target_ideology_axis,
+                "convergence_status": "CONVERGENT_VALIDATED",
+                "validation_mode": "ELECTORAL_PEER",
+                "electoral_peer_status": "MULTI_ELECTORAL_CROSS_AXIS_VALIDATED",
+                "matched_peer_id": pid,
+                "n_overlap": int(n_ov),
+                "pearson_r": round(r_val, 4),
+                "primary_allowed": True,
+            }
+        # Si es cruce trans-eje (ej. general_lr vs economic_lr) con r < 0.50, no marcar CONSTRUCT_FAILED aún;
+        # seguir al puente anual o registrar divergencia trans-eje si r > -0.35
+        if r_val <= -0.35:
+            return {
+                "country_iso3": country_iso3,
+                "source_id": target_source_id,
+                "ideology_axis": target_ideology_axis,
+                "convergence_status": "CONSTRUCT_FAILED",
+                "validation_mode": "ELECTORAL_PEER",
+                "electoral_peer_status": "INVERTED_SIGN_FAILURE",
+                "matched_peer_id": pid,
+                "n_overlap": int(n_ov),
+                "pearson_r": round(r_val, 4),
+                "primary_allowed": False,
+            }
+
+    # Prioridad 2 (Ajuste C): Puente trans-reloj contra V-Dem anual en años electorales
     if annual_vdem_peer is not None:
         yrs, xe, xa = match_electoral_to_annual_years(
             target_year_ref,
@@ -251,6 +370,7 @@ def evaluate_series_convergence(
                 return {
                     "country_iso3": country_iso3,
                     "source_id": target_source_id,
+                    "ideology_axis": target_ideology_axis,
                     "convergence_status": "CONVERGENT_VALIDATED",
                     "validation_mode": "ANNUAL_CROSS_CLOCK",
                     "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
@@ -259,29 +379,29 @@ def evaluate_series_convergence(
                     "pearson_r": round(r_cross, 4),
                     "primary_allowed": True,
                 }
-            # Si solo existe una fuente electoral (ej. V-Party general_lr en país clientelar/cultural)
-            # y el único cruce disponible es trans-eje contra propiedad estatal v2clstown con r < 0.50,
-            # ¿es CONSTRUCT_FAILED o SINGLE_ELECTORAL_SOURCE si comparten eje económico?
-            same_axis = annual_vdem_peer.get("ideology_axis") == "economic_lr" and bool(
-                annual_vdem_peer.get("strict_same_axis_failure", False)
+            same_econ_axis = (
+                target_ideology_axis == "economic_lr"
+                and str(annual_vdem_peer.get("ideology_axis", "economic_lr")) == "economic_lr"
             )
-            if same_axis:
+            if same_econ_axis and r_cross is not None and r_cross <= -0.35:
                 return {
                     "country_iso3": country_iso3,
                     "source_id": target_source_id,
+                    "ideology_axis": target_ideology_axis,
                     "convergence_status": "CONSTRUCT_FAILED",
                     "validation_mode": "ANNUAL_CROSS_CLOCK",
-                    "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+                    "electoral_peer_status": "SAME_AXIS_SIGN_INVERSION",
                     "matched_peer_id": str(annual_vdem_peer["source_id"]),
                     "n_overlap": int(n_cross),
-                    "pearson_r": round(r_cross, 4) if r_cross is not None else None,
+                    "pearson_r": round(r_cross, 4),
                     "primary_allowed": False,
                 }
             return {
                 "country_iso3": country_iso3,
                 "source_id": target_source_id,
+                "ideology_axis": target_ideology_axis,
                 "convergence_status": "SINGLE_ELECTORAL_SOURCE",
-                "validation_mode": "SINGLE_ELECTORAL_CROSS_AXIS_UNVERIFIED",
+                "validation_mode": "SINGLE_ELECTORAL_CROSS_CLOCK_SUBTHRESHOLD",
                 "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
                 "matched_peer_id": str(annual_vdem_peer["source_id"]),
                 "n_overlap": int(n_cross),
@@ -292,6 +412,7 @@ def evaluate_series_convergence(
     return {
         "country_iso3": country_iso3,
         "source_id": target_source_id,
+        "ideology_axis": target_ideology_axis,
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
         "validation_mode": "NO_PEER_WITH_MIN_OVERLAP",
         "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
