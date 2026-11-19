@@ -43,3 +43,14 @@ Para que este ensayo tenga peso intelectual real, nuestra intuición no será tr
 - **Datos reales e históricos**: Fundamentar cada afirmación en series temporales empíricas (resultados electorales, posicionamiento programático de partidos, índices históricos de polarización, producción legislativa y lenguaje público).
 - **Modelado matemático y geométrico**: Explorar técnicas de series de tiempo, análisis espectral/frecuencial, reversión a la media y trayectorias en espacio de fases para medir si el fenómeno es estrictamente periódico, cuasi-periódico o espiral.
 - **Honestidad intelectual y falsabilidad**: Estar dispuestos a matizar, corregir o refutar partes de nuestra intuición allí donde la evidencia empírica muestre matices más ricos que la idea original.
+
+---
+
+## 6. Preguntas Empíricas Clave
+Estas cinco preguntas guiarán el estudio y serán contrastadas —no confirmadas por decreto— bajo el protocolo de las 3 Compuertas:
+
+1. **El giro actual de Occidente hacia la derecha:** ¿es una ruptura inédita o una fase predecible de restauración tras el desgaste del ciclo previo?
+2. **Sincronización global de Occidente:** ¿oscilan las democracias por separado o han entrado en acoplamiento de fase —un megapéndulo sincronizado— en la era digital?
+3. **Espejo y desfase transatlántico entre España y Colombia:** ¿recorren la misma geometría de polarización y desgaste con un desfase temporal en el atractor?
+4. **Aceleración histórica:** ¿se ha acortado en el siglo XXI el período T de desgaste en el poder?
+5. **Convergencia geométrica de los extremos:** ¿ambos polos ideológicos disparan simétricamente la misma curvatura de polarización hostil y erosión institucional?
