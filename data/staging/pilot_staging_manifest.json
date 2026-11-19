@@ -1,0 +1,103 @@
+{
+  "manifest_version": "pilot_staging_v0.1",
+  "parquet_relpath": "data/staging/pilot_long.parquet",
+  "parquet_bytes": 29633,
+  "parquet_sha256": "0b51877c2356f87bf8bfb55c1ebc612dc1ed4bbf40b6e886b305f693375012ef",
+  "total_rows": 1396,
+  "vdem_release": "1-16. Release 1-5 used a different, preliminary aggregation formula.",
+  "coverage": {
+    "VDEM_ANNUAL": {
+      "USA": {
+        "total_rows": 237,
+        "polyarchy_years": "1789–2025",
+        "polyarchy_n": 237,
+        "joint_cacamps_polyarchy_years": "1900–2025",
+        "joint_cacamps_polyarchy_n": 126
+      },
+      "GBR": {
+        "total_rows": 237,
+        "polyarchy_years": "1789–2025",
+        "polyarchy_n": 237,
+        "joint_cacamps_polyarchy_years": "1900–2025",
+        "joint_cacamps_polyarchy_n": 126
+      },
+      "ESP": {
+        "total_rows": 237,
+        "polyarchy_years": "1789–2025",
+        "polyarchy_n": 237,
+        "joint_cacamps_polyarchy_years": "1900–2025",
+        "joint_cacamps_polyarchy_n": 126
+      },
+      "COL": {
+        "total_rows": 237,
+        "polyarchy_years": "1810–2025",
+        "polyarchy_n": 216,
+        "joint_cacamps_polyarchy_years": "1900–2025",
+        "joint_cacamps_polyarchy_n": 126
+      }
+    },
+    "VPARTY_ELECTION": {
+      "USA": {
+        "party_rows": 123,
+        "competitive_elections": 25,
+        "skipped_non_multiparty_events": 35,
+        "years": "1970–2018"
+      },
+      "GBR": {
+        "party_rows": 98,
+        "competitive_elections": 13,
+        "skipped_non_multiparty_events": 17,
+        "years": "1970–2019"
+      },
+      "ESP": {
+        "party_rows": 166,
+        "competitive_elections": 14,
+        "skipped_non_multiparty_events": 16,
+        "years": "1977–2019"
+      },
+      "COL": {
+        "party_rows": 81,
+        "competitive_elections": 14,
+        "skipped_non_multiparty_events": 18,
+        "years": "1970–2018"
+      }
+    },
+    "PARLGOV_ELECTION": {
+      "USA": {
+        "party_rows": 0,
+        "parliament_elections": 0,
+        "years": "N/A"
+      },
+      "GBR": {
+        "party_rows": 273,
+        "parliament_elections": 28,
+        "years": "1918–2019"
+      },
+      "ESP": {
+        "party_rows": 199,
+        "parliament_elections": 15,
+        "years": "1977–2019"
+      },
+      "COL": {
+        "party_rows": 0,
+        "parliament_elections": 0,
+        "years": "N/A"
+      }
+    },
+    "VOTEVIEW_HOUSE": {
+      "USA": {
+        "all_house_congresses": "1–119 (1789–2025)",
+        "dem_rep_bipartisan_congresses": "35–119 (n=85, 1857–2025)"
+      },
+      "GBR": {
+        "dem_rep_bipartisan_congresses": "N/A (fuente exclusiva EE. UU.)"
+      },
+      "ESP": {
+        "dem_rep_bipartisan_congresses": "N/A (fuente exclusiva EE. UU.)"
+      },
+      "COL": {
+        "dem_rep_bipartisan_congresses": "N/A (fuente exclusiva EE. UU.)"
+      }
+    }
+  }
+}

@@ -5,6 +5,10 @@ data/raw/*
 !data/raw/.gitkeep
 !data/raw/*manifest*.json
 !data/raw/*.sha256
+!data/raw/manual/
+data/raw/manual/*
+!data/raw/manual/.gitkeep
+!data/raw/manual/README.md
 
 data/staging/*
 !data/staging/.gitkeep

@@ -1,0 +1,2833 @@
+{
+  "study": "PoliTopus ETL Pilot (Vertical Slice: USA, GBR, ESP, COL)",
+  "spec_version": "DATA_QUALITY_SPEC v0.1",
+  "source_specs": [
+    {
+      "source_id": "voteview_members",
+      "group_id": "voteview",
+      "title": "Voteview HSall Members (DW-NOMINATE Congress 1–present)",
+      "url": "https://voteview.com/static/data/out/members/HSall_members.csv",
+      "filename": "HSall_members.csv",
+      "clock": "biennial",
+      "gap_limit_yr": 6.0,
+      "causal_class": "B",
+      "causal_note": "DW-NOMINATE estándar estima trayectorias lineales de carrera usando todas las votaciones históricas hasta el presente (F_T-medible).",
+      "access_mode": "open_script",
+      "license_note": "Dominio académico abierto (Lewis, Poole, Rosenthal et al., Voteview.com).",
+      "manual_glob": ""
+    },
+    {
+      "source_id": "voteview_parties",
+      "group_id": "voteview",
+      "title": "Voteview HSall Parties Summary",
+      "url": "https://voteview.com/static/data/out/parties/HSall_parties.csv",
+      "filename": "HSall_parties.csv",
+      "clock": "biennial",
+      "gap_limit_yr": 6.0,
+      "causal_class": "B",
+      "causal_note": "Agregados por partido derivados de DW-NOMINATE global (F_T-medible).",
+      "access_mode": "open_script",
+      "license_note": "Dominio académico abierto (Voteview.com).",
+      "manual_glob": ""
+    },
+    {
+      "source_id": "parlgov_election",
+      "group_id": "parlgov",
+      "title": "ParlGov view_election (Resultados electorales parlamentarios)",
+      "url": "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_election.csv",
+      "filename": "view_election.csv",
+      "clock": "electoral",
+      "gap_limit_yr": 10.0,
+      "causal_class": "A/B",
+      "causal_note": "Cuotas de voto/escaños y fechas son estrictamente Tipo A; el puntaje ideológico left_right del partido es estático multi-década (Tipo B/invariante).",
+      "access_mode": "open_script",
+      "license_note": "CC BY-SA 4.0 (Döring, Huber & Manow, ParlGov).",
+      "manual_glob": ""
+    },
+    {
+      "source_id": "parlgov_party",
+      "group_id": "parlgov",
+      "title": "ParlGov view_party (Posiciones estáticas de expertos por partido)",
+      "url": "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv",
+      "filename": "view_party.csv",
+      "clock": "electoral",
+      "gap_limit_yr": 10.0,
+      "causal_class": "B",
+      "causal_note": "Promedios fijos de encuestas de expertos a lo largo de la vida del partido.",
+      "access_mode": "open_script",
+      "license_note": "CC BY-SA 4.0 (ParlGov).",
+      "manual_glob": ""
+    },
+    {
+      "source_id": "parlgov_cabinet",
+      "group_id": "parlgov",
+      "title": "ParlGov view_cabinet (Composición de gabinetes)",
+      "url": "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_cabinet.csv",
+      "filename": "view_cabinet.csv",
+      "clock": "electoral",
+      "gap_limit_yr": 10.0,
+      "causal_class": "A/B",
+      "causal_note": "Fechas y partidos en gabinete son Tipo A; ideología left_right asociada es fija por partido.",
+      "access_mode": "open_script",
+      "license_note": "CC BY-SA 4.0 (ParlGov).",
+      "manual_glob": ""
+    },
+    {
+      "source_id": "vdem_annual",
+      "group_id": "vdem",
+      "title": "V-Dem Country-Year Dataset (vdeminstitute/vdemdata oficial)",
+      "url": "https://github.com/vdeminstitute/vdemdata/raw/master/data/vdem.RData",
+      "filename": "vdem.RData",
+      "clock": "annual",
+      "gap_limit_yr": 3.0,
+      "causal_class": "B",
+      "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh).",
+      "access_mode": "open_script",
+      "license_note": "CC BY-SA 4.0 (V-Dem Institute, University of Gothenburg).",
+      "manual_glob": ""
+    },
+    {
+      "source_id": "vparty_election",
+      "group_id": "vparty",
+      "title": "V-Party Country-Party-Election Dataset (vdeminstitute/vdemdata oficial)",
+      "url": "https://github.com/vdeminstitute/vdemdata/raw/master/data/vparty.RData",
+      "filename": "vparty.RData",
+      "clock": "electoral",
+      "gap_limit_yr": 10.0,
+      "causal_class": "B",
+      "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos.",
+      "access_mode": "open_script",
+      "license_note": "CC BY-SA 4.0 (V-Dem Institute — Varieties of Party Identity and Organization).",
+      "manual_glob": ""
+    },
+    {
+      "source_id": "vdem_codebook",
+      "group_id": "vdem",
+      "title": "V-Dem Official Codebook Metadata (vdemdata)",
+      "url": "https://github.com/vdeminstitute/vdemdata/raw/master/data/codebook.RData",
+      "filename": "codebook.RData",
+      "clock": "metadata",
+      "gap_limit_yr": 0.0,
+      "causal_class": "N/A",
+      "causal_note": "Diccionario oficial de variables y convenciones temporales.",
+      "access_mode": "open_script",
+      "license_note": "CC BY-SA 4.0 (V-Dem Institute).",
+      "manual_glob": ""
+    },
+    {
+      "source_id": "stimson_mood",
+      "group_id": "stimson",
+      "title": "Stimson Public Policy Mood (USA, 1952–presente)",
+      "url": "https://stimson.web.unc.edu/data/",
+      "filename": "Mood_manual.xlsx",
+      "clock": "annual",
+      "gap_limit_yr": 3.0,
+      "causal_class": "B",
+      "causal_note": "Algoritmo dyad-ratios de Stimson aplica suavizado exponencial hacia adelante y atrás (forward/backward); requiere re-estimación causal para uso Tipo A estricto.",
+      "access_mode": "manual",
+      "license_note": "Uso académico público; servidor UNC devuelve HTTP 403 a clientes automatizados.",
+      "manual_glob": "*[Mm]ood*.*"
+    },
+    {
+      "source_id": "dpi_2020",
+      "group_id": "dpi",
+      "title": "Database of Political Institutions 2020 (IDB, 1975–2020)",
+      "url": "https://publications.iadb.org/en/database-political-institutions-2020-dpi2020",
+      "filename": "DPI2020_manual.csv",
+      "clock": "annual",
+      "gap_limit_yr": 3.0,
+      "causal_class": "A",
+      "causal_note": "Codificación institucional objetiva anual (ejecutivo/legislativo), pero escalón LOCF entre elecciones.",
+      "access_mode": "manual",
+      "license_note": "IDB Open Data; WAF devuelve HTTP 403 a descargas por script.",
+      "manual_glob": "*DPI*.*"
+    },
+    {
+      "source_id": "marpor_api",
+      "group_id": "marpor",
+      "title": "Manifesto Project Dataset / MARPOR (WZB Berlin)",
+      "url": "https://manifesto-project.wzb.eu/api/v1/list_core_versions",
+      "filename": "MPDataset_api_key_required.csv",
+      "clock": "electoral",
+      "gap_limit_yr": 10.0,
+      "causal_class": "A",
+      "causal_note": "Conteos cuasi-oraciones de programas publicados en la elección (Tipo A puro); incluye expansión Sudamérica con cobertura de Colombia.",
+      "access_mode": "api_key",
+      "license_note": "Requiere cuenta registrada y API key personal en manifesto-project.wzb.eu.",
+      "manual_glob": ""
+    }
+  ],
+  "raw_manifest": {
+    "manifest_version": "pilot_raw_v0.1",
+    "pilot_countries": [
+      "USA",
+      "GBR",
+      "ESP",
+      "COL"
+    ],
+    "sources": [
+      {
+        "source_id": "voteview_members",
+        "group_id": "voteview",
+        "title": "Voteview HSall Members (DW-NOMINATE Congress 1–present)",
+        "access_mode": "open_script",
+        "status": "downloaded",
+        "http_status": 200,
+        "url": "https://voteview.com/static/data/out/members/HSall_members.csv",
+        "local_relpath": "data/raw/voteview/HSall_members.csv",
+        "bytes": 6201643,
+        "sha256": "4c21a30d45c1d8c6253a89141c86a2ea92c0c304261f5823d315fd9392d6a342",
+        "checked_at_utc": "2026-11-19T18:25:38Z",
+        "cache_reused": true,
+        "note": "Descarga reproducible completada y sellada con SHA-256."
+      },
+      {
+        "source_id": "voteview_parties",
+        "group_id": "voteview",
+        "title": "Voteview HSall Parties Summary",
+        "access_mode": "open_script",
+        "status": "downloaded",
+        "http_status": 200,
+        "url": "https://voteview.com/static/data/out/parties/HSall_parties.csv",
+        "local_relpath": "data/raw/voteview/HSall_parties.csv",
+        "bytes": 59838,
+        "sha256": "e480a92069107992faf7120d97aebae8b43859a57cadc2f7476d45cd42d4862c",
+        "checked_at_utc": "2026-11-19T18:25:41Z",
+        "cache_reused": true,
+        "note": "Descarga reproducible completada y sellada con SHA-256."
+      },
+      {
+        "source_id": "parlgov_election",
+        "group_id": "parlgov",
+        "title": "ParlGov view_election (Resultados electorales parlamentarios)",
+        "access_mode": "open_script",
+        "status": "downloaded",
+        "http_status": 200,
+        "url": "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_election.csv",
+        "local_relpath": "data/raw/parlgov/view_election.csv",
+        "bytes": 1142264,
+        "sha256": "4b318c36b1cbe8de74af4a3ca77295f86dd420bbba74b5d24099923fee99ac64",
+        "checked_at_utc": "2026-11-19T18:25:42Z",
+        "cache_reused": true,
+        "note": "Descarga reproducible completada y sellada con SHA-256."
+      },
+      {
+        "source_id": "parlgov_party",
+        "group_id": "parlgov",
+        "title": "ParlGov view_party (Posiciones estáticas de expertos por partido)",
+        "access_mode": "open_script",
+        "status": "downloaded",
+        "http_status": 200,
+        "url": "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv",
+        "local_relpath": "data/raw/parlgov/view_party.csv",
+        "bytes": 257997,
+        "sha256": "df757e62f647a1b0a9366236dfe835a1e607888229f7e0a58d919093e4cd520d",
+        "checked_at_utc": "2026-11-19T18:25:42Z",
+        "cache_reused": true,
+        "note": "Descarga reproducible completada y sellada con SHA-256."
+      },
+      {
+        "source_id": "parlgov_cabinet",
+        "group_id": "parlgov",
+        "title": "ParlGov view_cabinet (Composición de gabinetes)",
+        "access_mode": "open_script",
+        "status": "downloaded",
+        "http_status": 200,
+        "url": "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_cabinet.csv",
+        "local_relpath": "data/raw/parlgov/view_cabinet.csv",
+        "bytes": 1783351,
+        "sha256": "bd39f73335e8bc49c00d5000ab5a68e7a8c41ca0eb17d8c89ff6d05ba93e6063",
+        "checked_at_utc": "2026-11-19T18:25:43Z",
+        "cache_reused": true,
+        "note": "Descarga reproducible completada y sellada con SHA-256."
+      },
+      {
+        "source_id": "vdem_annual",
+        "group_id": "vdem",
+        "title": "V-Dem Country-Year Dataset (vdeminstitute/vdemdata oficial)",
+        "access_mode": "open_script",
+        "status": "downloaded",
+        "http_status": 200,
+        "url": "https://github.com/vdeminstitute/vdemdata/raw/master/data/vdem.RData",
+        "local_relpath": "data/raw/vdem/vdem.RData",
+        "bytes": 33878255,
+        "sha256": "39b412d39a061c18f20c98e4ad4d6355b05a0441df31be4ee9aec420dc3d95ea",
+        "checked_at_utc": "2026-11-19T18:25:44Z",
+        "cache_reused": true,
+        "note": "Descarga reproducible completada y sellada con SHA-256."
+      },
+      {
+        "source_id": "vparty_election",
+        "group_id": "vparty",
+        "title": "V-Party Country-Party-Election Dataset (vdeminstitute/vdemdata oficial)",
+        "access_mode": "open_script",
+        "status": "downloaded",
+        "http_status": 200,
+        "url": "https://github.com/vdeminstitute/vdemdata/raw/master/data/vparty.RData",
+        "local_relpath": "data/raw/vparty/vparty.RData",
+        "bytes": 3356399,
+        "sha256": "a4bde75e84c01ddfe5fc1fe8b32a87df2c13158eb658769f8a4ceb8f3ca5b964",
+        "checked_at_utc": "2026-11-19T18:25:50Z",
+        "cache_reused": true,
+        "note": "Descarga reproducible completada y sellada con SHA-256."
+      },
+      {
+        "source_id": "vdem_codebook",
+        "group_id": "vdem",
+        "title": "V-Dem Official Codebook Metadata (vdemdata)",
+        "access_mode": "open_script",
+        "status": "downloaded",
+        "http_status": 200,
+        "url": "https://github.com/vdeminstitute/vdemdata/raw/master/data/codebook.RData",
+        "local_relpath": "data/raw/vdem/codebook.RData",
+        "bytes": 148633,
+        "sha256": "2840d879cb9071b1f742f5f18c5373518a586ac90454b58dbf5f4309077f0700",
+        "checked_at_utc": "2026-11-19T18:25:51Z",
+        "cache_reused": true,
+        "note": "Descarga reproducible completada y sellada con SHA-256."
+      },
+      {
+        "source_id": "stimson_mood",
+        "group_id": "stimson",
+        "title": "Stimson Public Policy Mood (USA, 1952–presente)",
+        "access_mode": "manual",
+        "status": "blocked_manual_required",
+        "http_status": 200,
+        "url": "https://stimson.web.unc.edu/data/",
+        "local_relpath": null,
+        "bytes": 0,
+        "sha256": null,
+        "checked_at_utc": "2026-11-19T18:25:52Z",
+        "note": "Requiere descarga manual en navegador y depósito en data/raw/manual/."
+      },
+      {
+        "source_id": "dpi_2020",
+        "group_id": "dpi",
+        "title": "Database of Political Institutions 2020 (IDB, 1975–2020)",
+        "access_mode": "manual",
+        "status": "blocked_manual_required",
+        "http_status": 403,
+        "url": "https://publications.iadb.org/en/database-political-institutions-2020-dpi2020",
+        "local_relpath": null,
+        "bytes": 0,
+        "sha256": null,
+        "checked_at_utc": "2026-11-19T18:25:53Z",
+        "note": "HTTP 403 devuelto por el servidor oficial; registrado como descarga manual sin evasión."
+      },
+      {
+        "source_id": "marpor_api",
+        "group_id": "marpor",
+        "title": "Manifesto Project Dataset / MARPOR (WZB Berlin)",
+        "access_mode": "api_key",
+        "status": "deferred_api_key",
+        "http_status": null,
+        "url": "https://manifesto-project.wzb.eu/api/v1/list_core_versions",
+        "local_relpath": null,
+        "bytes": 0,
+        "sha256": null,
+        "checked_at_utc": "2026-11-19T18:38:28Z",
+        "note": "Omitido en piloto por diseño: requiere registro y API key en manifesto-project.wzb.eu."
+      }
+    ]
+  },
+  "staging_manifest": {
+    "manifest_version": "pilot_staging_v0.1",
+    "parquet_relpath": "data/staging/pilot_long.parquet",
+    "parquet_bytes": 29633,
+    "parquet_sha256": "0b51877c2356f87bf8bfb55c1ebc612dc1ed4bbf40b6e886b305f693375012ef",
+    "total_rows": 1396,
+    "vdem_release": "1-16. Release 1-5 used a different, preliminary aggregation formula.",
+    "coverage": {
+      "VDEM_ANNUAL": {
+        "USA": {
+          "total_rows": 237,
+          "polyarchy_years": "1789–2025",
+          "polyarchy_n": 237,
+          "joint_cacamps_polyarchy_years": "1900–2025",
+          "joint_cacamps_polyarchy_n": 126
+        },
+        "GBR": {
+          "total_rows": 237,
+          "polyarchy_years": "1789–2025",
+          "polyarchy_n": 237,
+          "joint_cacamps_polyarchy_years": "1900–2025",
+          "joint_cacamps_polyarchy_n": 126
+        },
+        "ESP": {
+          "total_rows": 237,
+          "polyarchy_years": "1789–2025",
+          "polyarchy_n": 237,
+          "joint_cacamps_polyarchy_years": "1900–2025",
+          "joint_cacamps_polyarchy_n": 126
+        },
+        "COL": {
+          "total_rows": 237,
+          "polyarchy_years": "1810–2025",
+          "polyarchy_n": 216,
+          "joint_cacamps_polyarchy_years": "1900–2025",
+          "joint_cacamps_polyarchy_n": 126
+        }
+      },
+      "VPARTY_ELECTION": {
+        "USA": {
+          "party_rows": 123,
+          "competitive_elections": 25,
+          "skipped_non_multiparty_events": 35,
+          "years": "1970–2018"
+        },
+        "GBR": {
+          "party_rows": 98,
+          "competitive_elections": 13,
+          "skipped_non_multiparty_events": 17,
+          "years": "1970–2019"
+        },
+        "ESP": {
+          "party_rows": 166,
+          "competitive_elections": 14,
+          "skipped_non_multiparty_events": 16,
+          "years": "1977–2019"
+        },
+        "COL": {
+          "party_rows": 81,
+          "competitive_elections": 14,
+          "skipped_non_multiparty_events": 18,
+          "years": "1970–2018"
+        }
+      },
+      "PARLGOV_ELECTION": {
+        "USA": {
+          "party_rows": 0,
+          "parliament_elections": 0,
+          "years": "N/A"
+        },
+        "GBR": {
+          "party_rows": 273,
+          "parliament_elections": 28,
+          "years": "1918–2019"
+        },
+        "ESP": {
+          "party_rows": 199,
+          "parliament_elections": 15,
+          "years": "1977–2019"
+        },
+        "COL": {
+          "party_rows": 0,
+          "parliament_elections": 0,
+          "years": "N/A"
+        }
+      },
+      "VOTEVIEW_HOUSE": {
+        "USA": {
+          "all_house_congresses": "1–119 (1789–2025)",
+          "dem_rep_bipartisan_congresses": "35–119 (n=85, 1857–2025)"
+        },
+        "GBR": {
+          "dem_rep_bipartisan_congresses": "N/A (fuente exclusiva EE. UU.)"
+        },
+        "ESP": {
+          "dem_rep_bipartisan_congresses": "N/A (fuente exclusiva EE. UU.)"
+        },
+        "COL": {
+          "dem_rep_bipartisan_congresses": "N/A (fuente exclusiva EE. UU.)"
+        }
+      }
+    }
+  },
+  "canonical_tensor_count": 24,
+  "spells": [
+    {
+      "spell_id": "USA_VDEM_ANNUAL_R1_S1",
+      "country_iso3": "USA",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R1",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1900.9986,
+      "t_end": 2025.9986,
+      "npz_relpath": "data/canonical/pilot/USA_VDEM_ANNUAL_R1_S1.npz",
+      "npz_sha256": "2cf47162d76955bf585e46ed5b56bd97822493bcc926bccf55ca4fbf07c7c7b8",
+      "quality": {
+        "m1": {
+          "n_obs": 114,
+          "span_yr": 125.0,
+          "r_cycles_25yr": 5.0,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.1062,
+          "std_dt_yr": 0.3847,
+          "cv_dt": 0.3478,
+          "max_gap_yr": 3.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 126,
+          "n_obs_post_m3": 114,
+          "collapsed_count": 12,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.568,
+            0.144
+          ],
+          "joint_flatline_ratio_raw": 0.096,
+          "flatline_ratio_post_by_ch": [
+            0.5221,
+            0.0531
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.008065
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 19.16,
+              "rho1": 0.9806,
+              "n_eff": 1.15,
+              "var_total": 0.726543,
+              "var_noise": 0.008711
+            },
+            "v2x_polyarchy": {
+              "snr_db": 25.359,
+              "rho1": 0.9939,
+              "n_eff": 1.15,
+              "var_total": 0.027823,
+              "var_noise": 8.1e-05
+            }
+          },
+          "min_snr_db": 19.16,
+          "min_n_eff": 1.15
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "USA_VDEM_ANNUAL_R2_S1",
+      "country_iso3": "USA",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R2",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1920.9986,
+      "t_end": 2025.9986,
+      "npz_relpath": "data/canonical/pilot/USA_VDEM_ANNUAL_R2_S1.npz",
+      "npz_sha256": "506be5cd1cf2b2fc37681382af5bdd782b782e04a36cb9952363355ea54deb88",
+      "quality": {
+        "m1": {
+          "n_obs": 98,
+          "span_yr": 105.0,
+          "r_cycles_25yr": 4.2,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.0825,
+          "std_dt_yr": 0.3419,
+          "cv_dt": 0.3159,
+          "max_gap_yr": 3.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 106,
+          "n_obs_post_m3": 98,
+          "collapsed_count": 8,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.5619,
+            0.1238
+          ],
+          "joint_flatline_ratio_raw": 0.0762,
+          "flatline_ratio_post_by_ch": [
+            0.5258,
+            0.0515
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.009615
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 19.356,
+              "rho1": 0.9809,
+              "n_eff": 0.99,
+              "var_total": 0.804627,
+              "var_noise": 0.009225
+            },
+            "v2x_polyarchy": {
+              "snr_db": 24.497,
+              "rho1": 0.9919,
+              "n_eff": 0.99,
+              "var_total": 0.018561,
+              "var_noise": 6.6e-05
+            }
+          },
+          "min_snr_db": 19.356,
+          "min_n_eff": 0.99
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "GBR_VDEM_ANNUAL_R1_S1",
+      "country_iso3": "GBR",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R1",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1900.9986,
+      "t_end": 2025.9986,
+      "npz_relpath": "data/canonical/pilot/GBR_VDEM_ANNUAL_R1_S1.npz",
+      "npz_sha256": "8925fb04d0f6c24e174187f2c3d24c0ca26cd69f8a91cd000d33307565388b4c",
+      "quality": {
+        "m1": {
+          "n_obs": 68,
+          "span_yr": 125.0,
+          "r_cycles_25yr": 5.0,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.8657,
+          "std_dt_yr": 1.86,
+          "cv_dt": 0.997,
+          "max_gap_yr": 13.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 126,
+          "n_obs_post_m3": 68,
+          "collapsed_count": 58,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.968,
+            0.464
+          ],
+          "joint_flatline_ratio_raw": 0.464,
+          "flatline_ratio_post_by_ch": [
+            0.9403,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 12.512,
+              "rho1": 0.9196,
+              "n_eff": 2.85,
+              "var_total": 0.053854,
+              "var_noise": 0.00286
+            },
+            "v2x_polyarchy": {
+              "snr_db": 19.23,
+              "rho1": 0.9437,
+              "n_eff": 1.97,
+              "var_total": 0.00906,
+              "var_noise": 0.000107
+            }
+          },
+          "min_snr_db": 12.512,
+          "min_n_eff": 1.97
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "GBR_VDEM_ANNUAL_R2_S1",
+      "country_iso3": "GBR",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R2",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1919.9986,
+      "t_end": 2025.9986,
+      "npz_relpath": "data/canonical/pilot/GBR_VDEM_ANNUAL_R2_S1.npz",
+      "npz_sha256": "43f5ebe1029f8e41cdb684253dee0ff7b85fcfa502e67203cee80ae3870655f1",
+      "quality": {
+        "m1": {
+          "n_obs": 64,
+          "span_yr": 106.0,
+          "r_cycles_25yr": 4.24,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.6825,
+          "std_dt_yr": 1.2577,
+          "cv_dt": 0.7475,
+          "max_gap_yr": 7.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 107,
+          "n_obs_post_m3": 64,
+          "collapsed_count": 43,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.9623,
+            0.4057
+          ],
+          "joint_flatline_ratio_raw": 0.4057,
+          "flatline_ratio_post_by_ch": [
+            0.9365,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 12.465,
+              "rho1": 0.9189,
+              "n_eff": 2.7,
+              "var_total": 0.05674,
+              "var_noise": 0.003044
+            },
+            "v2x_polyarchy": {
+              "snr_db": 15.669,
+              "rho1": 0.96,
+              "n_eff": 1.31,
+              "var_total": 0.002895,
+              "var_noise": 7.6e-05
+            }
+          },
+          "min_snr_db": 12.465,
+          "min_n_eff": 1.31
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "ESP_VDEM_ANNUAL_R1_S1",
+      "country_iso3": "ESP",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R1",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1931.9986,
+      "t_end": 1938.9986,
+      "npz_relpath": "data/canonical/pilot/ESP_VDEM_ANNUAL_R1_S1.npz",
+      "npz_sha256": "8503b3f6c2e9528e498fa197d7c9b37bb93f33414b6429a6eb87775f3b8bbedd",
+      "quality": {
+        "m1": {
+          "n_obs": 7,
+          "span_yr": 7.0,
+          "r_cycles_25yr": 0.28,
+          "m1_tier": "RECHAZADO"
+        },
+        "m2": {
+          "mean_dt_yr": 1.1667,
+          "std_dt_yr": 0.3727,
+          "cv_dt": 0.3194,
+          "max_gap_yr": 2.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 8,
+          "n_obs_post_m3": 7,
+          "collapsed_count": 1,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.7143,
+            0.1429
+          ],
+          "joint_flatline_ratio_raw": 0.1429,
+          "flatline_ratio_post_by_ch": [
+            0.6667,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 13.639,
+              "rho1": 0.8229,
+              "n_eff": 0.68,
+              "var_total": 1.000329,
+              "var_noise": 0.041481
+            },
+            "v2x_polyarchy": {
+              "snr_db": 4.21,
+              "rho1": 0.1801,
+              "n_eff": 4.86,
+              "var_total": 0.014472,
+              "var_noise": 0.00398
+            }
+          },
+          "min_snr_db": 4.21,
+          "min_n_eff": 0.68
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "RECHAZADO"
+      }
+    },
+    {
+      "spell_id": "ESP_VDEM_ANNUAL_R1_S2",
+      "country_iso3": "ESP",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R1",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1975.9986,
+      "t_end": 2025.9986,
+      "npz_relpath": "data/canonical/pilot/ESP_VDEM_ANNUAL_R1_S2.npz",
+      "npz_sha256": "634ac14c0470e5bc74d3a55b5050d8d1b4080238be62bf9be7fc1c9ab9179b5e",
+      "quality": {
+        "m1": {
+          "n_obs": 36,
+          "span_yr": 50.0,
+          "r_cycles_25yr": 2.0,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.4286,
+          "std_dt_yr": 0.8031,
+          "cv_dt": 0.5621,
+          "max_gap_yr": 4.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 51,
+          "n_obs_post_m3": 36,
+          "collapsed_count": 15,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.72,
+            0.32
+          ],
+          "joint_flatline_ratio_raw": 0.3,
+          "flatline_ratio_post_by_ch": [
+            0.6,
+            0.0286
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.020408
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 11.746,
+              "rho1": 0.9118,
+              "n_eff": 1.66,
+              "var_total": 0.686154,
+              "var_noise": 0.043027
+            },
+            "v2x_polyarchy": {
+              "snr_db": 16.648,
+              "rho1": 0.9298,
+              "n_eff": 1.31,
+              "var_total": 0.035002,
+              "var_noise": 0.000741
+            }
+          },
+          "min_snr_db": 11.746,
+          "min_n_eff": 1.31
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "ESP_VDEM_ANNUAL_R2_S1",
+      "country_iso3": "ESP",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R2",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1932.9986,
+      "t_end": 1934.9986,
+      "npz_relpath": "data/canonical/pilot/ESP_VDEM_ANNUAL_R2_S1.npz",
+      "npz_sha256": "da88bde40e2e1dd8c5e9bf7fa3e6c69bb1b8753856b5d1ea440125afc1a82c4e",
+      "quality": {
+        "m1": {
+          "n_obs": 3,
+          "span_yr": 2.0,
+          "r_cycles_25yr": 0.08,
+          "m1_tier": "RECHAZADO"
+        },
+        "m2": {
+          "mean_dt_yr": 1.0,
+          "std_dt_yr": 0.0,
+          "cv_dt": 0.0,
+          "max_gap_yr": 1.0,
+          "grid_class": "uniform"
+        },
+        "m3": {
+          "n_raw": 4,
+          "n_obs_post_m3": 3,
+          "collapsed_count": 1,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.6667,
+            0.3333
+          ],
+          "joint_flatline_ratio_raw": 0.3333,
+          "flatline_ratio_post_by_ch": [
+            0.5,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 0.0,
+              "rho1": 0.0,
+              "n_eff": 3.0,
+              "var_total": 0.0,
+              "var_noise": 0.0
+            },
+            "v2x_polyarchy": {
+              "snr_db": 0.0,
+              "rho1": 0.0,
+              "n_eff": 3.0,
+              "var_total": 0.0,
+              "var_noise": 0.0
+            }
+          },
+          "min_snr_db": 0.0,
+          "min_n_eff": 3.0
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "RECHAZADO"
+      }
+    },
+    {
+      "spell_id": "ESP_VDEM_ANNUAL_R2_S2",
+      "country_iso3": "ESP",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R2",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1978.9986,
+      "t_end": 2025.9986,
+      "npz_relpath": "data/canonical/pilot/ESP_VDEM_ANNUAL_R2_S2.npz",
+      "npz_sha256": "f584bc885a73efea7be1ed97341b6599391e849051a8cb09a4342439c681b9ef",
+      "quality": {
+        "m1": {
+          "n_obs": 33,
+          "span_yr": 47.0,
+          "r_cycles_25yr": 1.88,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.4688,
+          "std_dt_yr": 0.8286,
+          "cv_dt": 0.5641,
+          "max_gap_yr": 4.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 48,
+          "n_obs_post_m3": 33,
+          "collapsed_count": 15,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.7447,
+            0.3404
+          ],
+          "joint_flatline_ratio_raw": 0.3191,
+          "flatline_ratio_post_by_ch": [
+            0.625,
+            0.0312
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.021739
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 10.533,
+              "rho1": 0.899,
+              "n_eff": 1.76,
+              "var_total": 0.568323,
+              "var_noise": 0.046185
+            },
+            "v2x_polyarchy": {
+              "snr_db": 9.642,
+              "rho1": 0.6733,
+              "n_eff": 6.44,
+              "var_total": 0.000766,
+              "var_noise": 7.5e-05
+            }
+          },
+          "min_snr_db": 9.642,
+          "min_n_eff": 1.76
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "PANEL"
+      }
+    },
+    {
+      "spell_id": "COL_VDEM_ANNUAL_R1_S1",
+      "country_iso3": "COL",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R1",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1914.9986,
+      "t_end": 2025.9986,
+      "npz_relpath": "data/canonical/pilot/COL_VDEM_ANNUAL_R1_S1.npz",
+      "npz_sha256": "ec673a6e165327f3f9d7cb6489276b8372d164b85a72d672630d7249a286722f",
+      "quality": {
+        "m1": {
+          "n_obs": 91,
+          "span_yr": 111.0,
+          "r_cycles_25yr": 4.44,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.2333,
+          "std_dt_yr": 0.5385,
+          "cv_dt": 0.4366,
+          "max_gap_yr": 3.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 112,
+          "n_obs_post_m3": 91,
+          "collapsed_count": 21,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.7748,
+            0.1982
+          ],
+          "joint_flatline_ratio_raw": 0.1892,
+          "flatline_ratio_post_by_ch": [
+            0.7222,
+            0.0111
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.009091
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 10.887,
+              "rho1": 0.8903,
+              "n_eff": 5.28,
+              "var_total": 0.545633,
+              "var_noise": 0.041127
+            },
+            "v2x_polyarchy": {
+              "snr_db": 24.017,
+              "rho1": 0.9905,
+              "n_eff": 0.92,
+              "var_total": 0.032418,
+              "var_noise": 0.000128
+            }
+          },
+          "min_snr_db": 10.887,
+          "min_n_eff": 0.92
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "COL_VDEM_ANNUAL_R2_S1",
+      "country_iso3": "COL",
+      "tensor_family": "VDEM_ANNUAL",
+      "regime_rule": "R2",
+      "channels": [
+        "v2cacamps",
+        "v2x_polyarchy"
+      ],
+      "t_start": 1991.9986,
+      "t_end": 2025.9986,
+      "npz_relpath": "data/canonical/pilot/COL_VDEM_ANNUAL_R2_S1.npz",
+      "npz_sha256": "cb34d6c96c43fa4e75cb547b997d1661dc8107aa106a5ab2863baca7630845d3",
+      "quality": {
+        "m1": {
+          "n_obs": 32,
+          "span_yr": 34.0,
+          "r_cycles_25yr": 1.36,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.0968,
+          "std_dt_yr": 0.3898,
+          "cv_dt": 0.3554,
+          "max_gap_yr": 3.0,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 35,
+          "n_obs_post_m3": 32,
+          "collapsed_count": 3,
+          "collapse_applied": true,
+          "flatline_ratio_raw_by_ch": [
+            0.5882,
+            0.0882
+          ],
+          "joint_flatline_ratio_raw": 0.0882,
+          "flatline_ratio_post_by_ch": [
+            0.5484,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.030303
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–presente con codificación experta retrospectiva e incertidumbre posterior (_sd, _codelow, _codehigh)."
+        },
+        "m5": {
+          "by_channel": {
+            "v2cacamps": {
+              "snr_db": 5.95,
+              "rho1": 0.6424,
+              "n_eff": 6.97,
+              "var_total": 0.24631,
+              "var_noise": 0.049908
+            },
+            "v2x_polyarchy": {
+              "snr_db": 18.101,
+              "rho1": 0.9652,
+              "n_eff": 0.57,
+              "var_total": 0.004055,
+              "var_noise": 6.2e-05
+            }
+          },
+          "min_snr_db": 5.95,
+          "min_n_eff": 0.57
+        },
+        "m6": {
+          "by_channel": {
+            "v2cacamps": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "v2x_polyarchy": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_sd",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "PANEL"
+      }
+    },
+    {
+      "spell_id": "USA_VPARTY_ELECTION_R1_S1",
+      "country_iso3": "USA",
+      "tensor_family": "VPARTY_ELECTION",
+      "regime_rule": "R1",
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "t_start": 1970.8397,
+      "t_end": 2018.8479,
+      "npz_relpath": "data/canonical/pilot/USA_VPARTY_ELECTION_R1_S1.npz",
+      "npz_sha256": "6f710173118a88a97560233a5f876531ee3d5436f8b8e81279a727d96c2f6a13",
+      "quality": {
+        "m1": {
+          "n_obs": 25,
+          "span_yr": 48.0082,
+          "r_cycles_25yr": 1.9203,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 2.0003,
+          "std_dt_yr": 0.0109,
+          "cv_dt": 0.0055,
+          "max_gap_yr": 2.0196,
+          "grid_class": "uniform"
+        },
+        "m3": {
+          "n_raw": 25,
+          "n_obs_post_m3": 25,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos."
+        },
+        "m5": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "snr_db": 7.436,
+              "rho1": 0.8047,
+              "n_eff": 2.7,
+              "var_total": 0.051207,
+              "var_noise": 0.007829
+            },
+            "vparty_lr_dispersion": {
+              "snr_db": 8.476,
+              "rho1": 0.8185,
+              "n_eff": 2.5,
+              "var_total": 0.017808,
+              "var_noise": 0.002215
+            }
+          },
+          "min_snr_db": 7.436,
+          "min_n_eff": 2.5
+        },
+        "m6": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "vparty_lr_dispersion": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_propagated",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "PANEL"
+      }
+    },
+    {
+      "spell_id": "USA_VPARTY_ELECTION_R2_S1",
+      "country_iso3": "USA",
+      "tensor_family": "VPARTY_ELECTION",
+      "regime_rule": "R2",
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "t_start": 1970.8397,
+      "t_end": 2018.8479,
+      "npz_relpath": "data/canonical/pilot/USA_VPARTY_ELECTION_R2_S1.npz",
+      "npz_sha256": "20b77545017fc78da06e549516035b93befe1041038b6cab510851f10d30eb7f",
+      "quality": {
+        "m1": {
+          "n_obs": 25,
+          "span_yr": 48.0082,
+          "r_cycles_25yr": 1.9203,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 2.0003,
+          "std_dt_yr": 0.0109,
+          "cv_dt": 0.0055,
+          "max_gap_yr": 2.0196,
+          "grid_class": "uniform"
+        },
+        "m3": {
+          "n_raw": 25,
+          "n_obs_post_m3": 25,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos."
+        },
+        "m5": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "snr_db": 7.436,
+              "rho1": 0.8047,
+              "n_eff": 2.7,
+              "var_total": 0.051207,
+              "var_noise": 0.007829
+            },
+            "vparty_lr_dispersion": {
+              "snr_db": 8.476,
+              "rho1": 0.8185,
+              "n_eff": 2.5,
+              "var_total": 0.017808,
+              "var_noise": 0.002215
+            }
+          },
+          "min_snr_db": 7.436,
+          "min_n_eff": 2.5
+        },
+        "m6": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "vparty_lr_dispersion": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_propagated",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "PANEL"
+      }
+    },
+    {
+      "spell_id": "GBR_VPARTY_ELECTION_R1_S1",
+      "country_iso3": "GBR",
+      "tensor_family": "VPARTY_ELECTION",
+      "regime_rule": "R1",
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "t_start": 1970.4616,
+      "t_end": 2019.9466,
+      "npz_relpath": "data/canonical/pilot/GBR_VPARTY_ELECTION_R1_S1.npz",
+      "npz_sha256": "95110c55e6a3dbf347305d684daa1963bacaebebbfe3ac920f9632a6a648b21d",
+      "quality": {
+        "m1": {
+          "n_obs": 13,
+          "span_yr": 49.4849,
+          "r_cycles_25yr": 1.9794,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 4.1237,
+          "std_dt_yr": 0.9104,
+          "cv_dt": 0.2208,
+          "max_gap_yr": 5.0583,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 13,
+          "n_obs_post_m3": 13,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos."
+        },
+        "m5": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "snr_db": -2.537,
+              "rho1": 0.3991,
+              "n_eff": 5.58,
+              "var_total": 0.06863,
+              "var_noise": 0.044061
+            },
+            "vparty_lr_dispersion": {
+              "snr_db": 9.333,
+              "rho1": 0.7331,
+              "n_eff": 2.0,
+              "var_total": 0.23546,
+              "var_noise": 0.024588
+            }
+          },
+          "min_snr_db": -2.537,
+          "min_n_eff": 2.0
+        },
+        "m6": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "vparty_lr_dispersion": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_propagated",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "RECHAZADO"
+      }
+    },
+    {
+      "spell_id": "GBR_VPARTY_ELECTION_R2_S1",
+      "country_iso3": "GBR",
+      "tensor_family": "VPARTY_ELECTION",
+      "regime_rule": "R2",
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "t_start": 1970.4616,
+      "t_end": 2019.9466,
+      "npz_relpath": "data/canonical/pilot/GBR_VPARTY_ELECTION_R2_S1.npz",
+      "npz_sha256": "d036fcf1f4e1c821138266ea169edcae960fcd78098e8c614c20231d105890c9",
+      "quality": {
+        "m1": {
+          "n_obs": 13,
+          "span_yr": 49.4849,
+          "r_cycles_25yr": 1.9794,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 4.1237,
+          "std_dt_yr": 0.9104,
+          "cv_dt": 0.2208,
+          "max_gap_yr": 5.0583,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 13,
+          "n_obs_post_m3": 13,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos."
+        },
+        "m5": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "snr_db": -2.537,
+              "rho1": 0.3991,
+              "n_eff": 5.58,
+              "var_total": 0.06863,
+              "var_noise": 0.044061
+            },
+            "vparty_lr_dispersion": {
+              "snr_db": 9.333,
+              "rho1": 0.7331,
+              "n_eff": 2.0,
+              "var_total": 0.23546,
+              "var_noise": 0.024588
+            }
+          },
+          "min_snr_db": -2.537,
+          "min_n_eff": 2.0
+        },
+        "m6": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "vparty_lr_dispersion": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_propagated",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "RECHAZADO"
+      }
+    },
+    {
+      "spell_id": "ESP_VPARTY_ELECTION_R1_S1",
+      "country_iso3": "ESP",
+      "tensor_family": "VPARTY_ELECTION",
+      "regime_rule": "R1",
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "t_start": 1977.4534,
+      "t_end": 2019.8589,
+      "npz_relpath": "data/canonical/pilot/ESP_VPARTY_ELECTION_R1_S1.npz",
+      "npz_sha256": "3acdce144edcca9320b163acf2e9d2e5e0a1bb08f1662aa0792f5208525ab699",
+      "quality": {
+        "m1": {
+          "n_obs": 14,
+          "span_yr": 42.4055,
+          "r_cycles_25yr": 1.6962,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 3.262,
+          "std_dt_yr": 1.0072,
+          "cv_dt": 0.3088,
+          "max_gap_yr": 4.0822,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 14,
+          "n_obs_post_m3": 14,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos."
+        },
+        "m5": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "snr_db": 0.196,
+              "rho1": 0.034,
+              "n_eff": 13.08,
+              "var_total": 0.057412,
+              "var_noise": 0.028059
+            },
+            "vparty_lr_dispersion": {
+              "snr_db": 13.614,
+              "rho1": 0.6257,
+              "n_eff": 3.22,
+              "var_total": 0.041574,
+              "var_noise": 0.001733
+            }
+          },
+          "min_snr_db": 0.196,
+          "min_n_eff": 3.22
+        },
+        "m6": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "vparty_lr_dispersion": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_propagated",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "PANEL"
+      }
+    },
+    {
+      "spell_id": "ESP_VPARTY_ELECTION_R2_S1",
+      "country_iso3": "ESP",
+      "tensor_family": "VPARTY_ELECTION",
+      "regime_rule": "R2",
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "t_start": 1979.163,
+      "t_end": 2019.8589,
+      "npz_relpath": "data/canonical/pilot/ESP_VPARTY_ELECTION_R2_S1.npz",
+      "npz_sha256": "780a9aa45fe2bb77b0e68f80a31d4a1212d3c9a27b4b079f27a45be9bfc405ba",
+      "quality": {
+        "m1": {
+          "n_obs": 13,
+          "span_yr": 40.6959,
+          "r_cycles_25yr": 1.6278,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 3.3913,
+          "std_dt_yr": 0.9388,
+          "cv_dt": 0.2768,
+          "max_gap_yr": 4.0822,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 13,
+          "n_obs_post_m3": 13,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos."
+        },
+        "m5": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "snr_db": 0.153,
+              "rho1": -0.0814,
+              "n_eff": 13.0,
+              "var_total": 0.058307,
+              "var_noise": 0.02864
+            },
+            "vparty_lr_dispersion": {
+              "snr_db": 13.643,
+              "rho1": 0.6337,
+              "n_eff": 2.91,
+              "var_total": 0.045018,
+              "var_noise": 0.001865
+            }
+          },
+          "min_snr_db": 0.153,
+          "min_n_eff": 2.91
+        },
+        "m6": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "vparty_lr_dispersion": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_propagated",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "PANEL"
+      }
+    },
+    {
+      "spell_id": "COL_VPARTY_ELECTION_R1_S1",
+      "country_iso3": "COL",
+      "tensor_family": "VPARTY_ELECTION",
+      "regime_rule": "R1",
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "t_start": 1970.2973,
+      "t_end": 2018.1904,
+      "npz_relpath": "data/canonical/pilot/COL_VPARTY_ELECTION_R1_S1.npz",
+      "npz_sha256": "394211166dce3a109aa48c12da1e8faddc6980a0d61a87613b5faacd523b933e",
+      "quality": {
+        "m1": {
+          "n_obs": 14,
+          "span_yr": 47.8932,
+          "r_cycles_25yr": 1.9157,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 3.6841,
+          "std_dt_yr": 0.7329,
+          "cv_dt": 0.1989,
+          "max_gap_yr": 4.0438,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 14,
+          "n_obs_post_m3": 14,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos."
+        },
+        "m5": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "snr_db": 2.542,
+              "rho1": 0.5006,
+              "n_eff": 4.66,
+              "var_total": 0.100565,
+              "var_noise": 0.035972
+            },
+            "vparty_lr_dispersion": {
+              "snr_db": -106.032,
+              "rho1": -0.0692,
+              "n_eff": 14.0,
+              "var_total": 0.038746,
+              "var_noise": 0.040102
+            }
+          },
+          "min_snr_db": -106.032,
+          "min_n_eff": 4.66
+        },
+        "m6": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "vparty_lr_dispersion": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_propagated",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "RECHAZADO"
+      }
+    },
+    {
+      "spell_id": "COL_VPARTY_ELECTION_R2_S1",
+      "country_iso3": "COL",
+      "tensor_family": "VPARTY_ELECTION",
+      "regime_rule": "R2",
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "t_start": 1991.8205,
+      "t_end": 2018.1904,
+      "npz_relpath": "data/canonical/pilot/COL_VPARTY_ELECTION_R2_S1.npz",
+      "npz_sha256": "afca1ef51356239da231070b02f88ba6acda23d265b6b6376dc075626631bc30",
+      "quality": {
+        "m1": {
+          "n_obs": 8,
+          "span_yr": 26.3699,
+          "r_cycles_25yr": 1.0548,
+          "m1_tier": "RECHAZADO"
+        },
+        "m2": {
+          "mean_dt_yr": 3.7671,
+          "std_dt_yr": 0.5683,
+          "cv_dt": 0.1508,
+          "max_gap_yr": 4.0055,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 8,
+          "n_obs_post_m3": 8,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": " Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem (v2pariglef, v2xpa_popul) con errores estándar posteriores nativos."
+        },
+        "m5": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "snr_db": 7.646,
+              "rho1": 0.7899,
+              "n_eff": 0.94,
+              "var_total": 0.156676,
+              "var_noise": 0.022986
+            },
+            "vparty_lr_dispersion": {
+              "snr_db": -1.127,
+              "rho1": 0.1381,
+              "n_eff": 6.06,
+              "var_total": 0.039209,
+              "var_noise": 0.022133
+            }
+          },
+          "min_snr_db": -1.127,
+          "min_n_eff": 0.94
+        },
+        "m6": {
+          "by_channel": {
+            "vparty_lr_center": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            },
+            "vparty_lr_dispersion": {
+              "is_bounded": false,
+              "bounds": null,
+              "boundary_mass": null,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "posterior_propagated",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "RECHAZADO"
+      }
+    },
+    {
+      "spell_id": "GBR_PARLGOV_ELECTION_R1_S1",
+      "country_iso3": "GBR",
+      "tensor_family": "PARLGOV_ELECTION",
+      "regime_rule": "R1",
+      "channels": [
+        "parlgov_lr_center",
+        "parlgov_dalton_pol"
+      ],
+      "t_start": 1918.9521,
+      "t_end": 2019.9466,
+      "npz_relpath": "data/canonical/pilot/GBR_PARLGOV_ELECTION_R1_S1.npz",
+      "npz_sha256": "a2d3273f21583e556df83433f737b2667de929bd89d3fbd3efe2a3aa490e7d84",
+      "quality": {
+        "m1": {
+          "n_obs": 28,
+          "span_yr": 100.9945,
+          "r_cycles_25yr": 4.0398,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 3.7405,
+          "std_dt_yr": 1.7892,
+          "cv_dt": 0.4783,
+          "max_gap_yr": 9.6384,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 28,
+          "n_obs_post_m3": 28,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "A/B",
+          "causal_note": "Cuotas de voto/escaños y fechas son estrictamente Tipo A; el puntaje ideológico left_right del partido es estático multi-década (Tipo B/invariante)."
+        },
+        "m5": {
+          "by_channel": {
+            "parlgov_lr_center": {
+              "snr_db": 4.898,
+              "rho1": 0.7008,
+              "n_eff": 4.93,
+              "var_total": 0.126787,
+              "var_noise": 0.031009
+            },
+            "parlgov_dalton_pol": {
+              "snr_db": 4.28,
+              "rho1": 0.2407,
+              "n_eff": 17.14,
+              "var_total": 0.000234,
+              "var_noise": 6.3e-05
+            }
+          },
+          "min_snr_db": 4.28,
+          "min_n_eff": 4.93
+        },
+        "m6": {
+          "by_channel": {
+            "parlgov_lr_center": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                10.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            },
+            "parlgov_dalton_pol": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "none",
+          "se_finite_pct_by_ch": [
+            0.0,
+            0.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "GBR_PARLGOV_ELECTION_R2_S1",
+      "country_iso3": "GBR",
+      "tensor_family": "PARLGOV_ELECTION",
+      "regime_rule": "R2",
+      "channels": [
+        "parlgov_lr_center",
+        "parlgov_dalton_pol"
+      ],
+      "t_start": 1922.8726,
+      "t_end": 2019.9466,
+      "npz_relpath": "data/canonical/pilot/GBR_PARLGOV_ELECTION_R2_S1.npz",
+      "npz_sha256": "cb49a26981a99176e7e31dd4d8cb9c6647fd9a17404b7fa6f20b29a516a21d7e",
+      "quality": {
+        "m1": {
+          "n_obs": 27,
+          "span_yr": 97.074,
+          "r_cycles_25yr": 3.883,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 3.7336,
+          "std_dt_yr": 1.823,
+          "cv_dt": 0.4883,
+          "max_gap_yr": 9.6384,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 27,
+          "n_obs_post_m3": 27,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "A/B",
+          "causal_note": "Cuotas de voto/escaños y fechas son estrictamente Tipo A; el puntaje ideológico left_right del partido es estático multi-década (Tipo B/invariante)."
+        },
+        "m5": {
+          "by_channel": {
+            "parlgov_lr_center": {
+              "snr_db": 4.996,
+              "rho1": 0.7002,
+              "n_eff": 4.76,
+              "var_total": 0.131459,
+              "var_noise": 0.031606
+            },
+            "parlgov_dalton_pol": {
+              "snr_db": 3.576,
+              "rho1": 0.5833,
+              "n_eff": 7.11,
+              "var_total": 0.000174,
+              "var_noise": 5.3e-05
+            }
+          },
+          "min_snr_db": 3.576,
+          "min_n_eff": 4.76
+        },
+        "m6": {
+          "by_channel": {
+            "parlgov_lr_center": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                10.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            },
+            "parlgov_dalton_pol": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "none",
+          "se_finite_pct_by_ch": [
+            0.0,
+            0.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "ESP_PARLGOV_ELECTION_R1_S1",
+      "country_iso3": "ESP",
+      "tensor_family": "PARLGOV_ELECTION",
+      "regime_rule": "R1",
+      "channels": [
+        "parlgov_lr_center",
+        "parlgov_dalton_pol"
+      ],
+      "t_start": 1977.4534,
+      "t_end": 2019.8589,
+      "npz_relpath": "data/canonical/pilot/ESP_PARLGOV_ELECTION_R1_S1.npz",
+      "npz_sha256": "10b8c949dee5e915bf6d2310c0e7ec52c2189ed94ebbb795123cb6cca2a230ff",
+      "quality": {
+        "m1": {
+          "n_obs": 15,
+          "span_yr": 42.4055,
+          "r_cycles_25yr": 1.6962,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 3.029,
+          "std_dt_yr": 1.1958,
+          "cv_dt": 0.3948,
+          "max_gap_yr": 4.0822,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 15,
+          "n_obs_post_m3": 15,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "A/B",
+          "causal_note": "Cuotas de voto/escaños y fechas son estrictamente Tipo A; el puntaje ideológico left_right del partido es estático multi-década (Tipo B/invariante)."
+        },
+        "m5": {
+          "by_channel": {
+            "parlgov_lr_center": {
+              "snr_db": -0.309,
+              "rho1": 0.2053,
+              "n_eff": 9.89,
+              "var_total": 0.052976,
+              "var_noise": 0.027431
+            },
+            "parlgov_dalton_pol": {
+              "snr_db": 8.764,
+              "rho1": 0.7473,
+              "n_eff": 2.17,
+              "var_total": 0.002078,
+              "var_noise": 0.000244
+            }
+          },
+          "min_snr_db": -0.309,
+          "min_n_eff": 2.17
+        },
+        "m6": {
+          "by_channel": {
+            "parlgov_lr_center": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                10.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            },
+            "parlgov_dalton_pol": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "none",
+          "se_finite_pct_by_ch": [
+            0.0,
+            0.0
+          ]
+        },
+        "verdict": "RECHAZADO"
+      }
+    },
+    {
+      "spell_id": "ESP_PARLGOV_ELECTION_R2_S1",
+      "country_iso3": "ESP",
+      "tensor_family": "PARLGOV_ELECTION",
+      "regime_rule": "R2",
+      "channels": [
+        "parlgov_lr_center",
+        "parlgov_dalton_pol"
+      ],
+      "t_start": 1979.163,
+      "t_end": 2019.8589,
+      "npz_relpath": "data/canonical/pilot/ESP_PARLGOV_ELECTION_R2_S1.npz",
+      "npz_sha256": "23d98eb33d6ffccf832950853b74cb521e58d557893314bf93d72ce6910f3642",
+      "quality": {
+        "m1": {
+          "n_obs": 14,
+          "span_yr": 40.6959,
+          "r_cycles_25yr": 1.6278,
+          "m1_tier": "PANEL"
+        },
+        "m2": {
+          "mean_dt_yr": 3.1305,
+          "std_dt_yr": 1.1814,
+          "cv_dt": 0.3774,
+          "max_gap_yr": 4.0822,
+          "grid_class": "irregular"
+        },
+        "m3": {
+          "n_raw": 14,
+          "n_obs_post_m3": 14,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0,
+            0.0
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0,
+            0.0
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.0,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "A/B",
+          "causal_note": "Cuotas de voto/escaños y fechas son estrictamente Tipo A; el puntaje ideológico left_right del partido es estático multi-década (Tipo B/invariante)."
+        },
+        "m5": {
+          "by_channel": {
+            "parlgov_lr_center": {
+              "snr_db": -0.537,
+              "rho1": 0.2012,
+              "n_eff": 9.31,
+              "var_total": 0.055898,
+              "var_noise": 0.029673
+            },
+            "parlgov_dalton_pol": {
+              "snr_db": 10.615,
+              "rho1": 0.7707,
+              "n_eff": 1.81,
+              "var_total": 0.00208,
+              "var_noise": 0.000166
+            }
+          },
+          "min_snr_db": -0.537,
+          "min_n_eff": 1.81
+        },
+        "m6": {
+          "by_channel": {
+            "parlgov_lr_center": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                10.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            },
+            "parlgov_dalton_pol": {
+              "is_bounded": true,
+              "bounds": [
+                0.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "none",
+          "se_finite_pct_by_ch": [
+            0.0,
+            0.0
+          ]
+        },
+        "verdict": "RECHAZADO"
+      }
+    },
+    {
+      "spell_id": "USA_VOTEVIEW_HOUSE_R1_S1",
+      "country_iso3": "USA",
+      "tensor_family": "VOTEVIEW_HOUSE",
+      "regime_rule": "R1",
+      "channels": [
+        "dem_median_dim1",
+        "rep_median_dim1"
+      ],
+      "t_start": 1857.1712,
+      "t_end": 2025.0068,
+      "npz_relpath": "data/canonical/pilot/USA_VOTEVIEW_HOUSE_R1_S1.npz",
+      "npz_sha256": "b074f8f623b71d74120d0a40f268197cadd9aef75ffe0bcf9fff088d12ffa1b6",
+      "quality": {
+        "m1": {
+          "n_obs": 85,
+          "span_yr": 167.8356,
+          "r_cycles_25yr": 6.7134,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.998,
+          "std_dt_yr": 0.0178,
+          "cv_dt": 0.0089,
+          "max_gap_yr": 2.0,
+          "grid_class": "uniform"
+        },
+        "m3": {
+          "n_raw": 85,
+          "n_obs_post_m3": 85,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0357,
+            0.0357
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0357,
+            0.0357
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.024096,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "DW-NOMINATE estándar estima trayectorias lineales de carrera usando todas las votaciones históricas hasta el presente (F_T-medible)."
+        },
+        "m5": {
+          "by_channel": {
+            "dem_median_dim1": {
+              "snr_db": 7.089,
+              "rho1": 0.8096,
+              "n_eff": 8.94,
+              "var_total": 0.002536,
+              "var_noise": 0.000415
+            },
+            "rep_median_dim1": {
+              "snr_db": 20.836,
+              "rho1": 0.9826,
+              "n_eff": 0.86,
+              "var_total": 0.005654,
+              "var_noise": 4.6e-05
+            }
+          },
+          "min_snr_db": 7.089,
+          "min_n_eff": 0.86
+        },
+        "m6": {
+          "by_channel": {
+            "dem_median_dim1": {
+              "is_bounded": true,
+              "bounds": [
+                -1.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            },
+            "rep_median_dim1": {
+              "is_bounded": true,
+              "bounds": [
+                -1.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "derived_mad_se",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    },
+    {
+      "spell_id": "USA_VOTEVIEW_HOUSE_R2_S1",
+      "country_iso3": "USA",
+      "tensor_family": "VOTEVIEW_HOUSE",
+      "regime_rule": "R2",
+      "channels": [
+        "dem_median_dim1",
+        "rep_median_dim1"
+      ],
+      "t_start": 1921.1712,
+      "t_end": 2025.0068,
+      "npz_relpath": "data/canonical/pilot/USA_VOTEVIEW_HOUSE_R2_S1.npz",
+      "npz_sha256": "e075fecaf4038097cc9a77d364c4066dc02101ceb981d7baf197a727b371a1f5",
+      "quality": {
+        "m1": {
+          "n_obs": 53,
+          "span_yr": 103.8356,
+          "r_cycles_25yr": 4.1534,
+          "m1_tier": "ESPECTRAL"
+        },
+        "m2": {
+          "mean_dt_yr": 1.9968,
+          "std_dt_yr": 0.0226,
+          "cv_dt": 0.0113,
+          "max_gap_yr": 2.0,
+          "grid_class": "uniform"
+        },
+        "m3": {
+          "n_raw": 53,
+          "n_obs_post_m3": 53,
+          "collapsed_count": 0,
+          "collapse_applied": false,
+          "flatline_ratio_raw_by_ch": [
+            0.0577,
+            0.0577
+          ],
+          "joint_flatline_ratio_raw": 0.0,
+          "flatline_ratio_post_by_ch": [
+            0.0577,
+            0.0577
+          ],
+          "linear_artifact_ratio_by_ch": [
+            0.039216,
+            0.0
+          ],
+          "m3_pass": true
+        },
+        "m4": {
+          "causal_class": "B",
+          "causal_note": "DW-NOMINATE estándar estima trayectorias lineales de carrera usando todas las votaciones históricas hasta el presente (F_T-medible)."
+        },
+        "m5": {
+          "by_channel": {
+            "dem_median_dim1": {
+              "snr_db": 12.012,
+              "rho1": 0.9318,
+              "n_eff": 1.87,
+              "var_total": 0.002872,
+              "var_noise": 0.00017
+            },
+            "rep_median_dim1": {
+              "snr_db": 24.02,
+              "rho1": 0.9885,
+              "n_eff": 0.54,
+              "var_total": 0.00723,
+              "var_noise": 2.9e-05
+            }
+          },
+          "min_snr_db": 12.012,
+          "min_n_eff": 0.54
+        },
+        "m6": {
+          "by_channel": {
+            "dem_median_dim1": {
+              "is_bounded": true,
+              "bounds": [
+                -1.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            },
+            "rep_median_dim1": {
+              "is_bounded": true,
+              "bounds": [
+                -1.0,
+                1.0
+              ],
+              "boundary_mass": 0.0,
+              "logit_applied": false
+            }
+          }
+        },
+        "uncertainty": {
+          "se_kind": "derived_mad_se",
+          "se_finite_pct_by_ch": [
+            100.0,
+            100.0
+          ]
+        },
+        "verdict": "ESPECTRAL"
+      }
+    }
+  ]
+}

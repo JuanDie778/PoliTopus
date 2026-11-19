@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "politopus"
+version = "0.0.1"
+description = "ETL y auditoría de calidad de series históricas políticas e ideológicas (PoliTopus)"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=15.0",
+    "pyreadr>=0.5.9",
+    "openpyxl>=3.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["etl", "politopus", "oracles"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
