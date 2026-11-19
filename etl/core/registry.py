@@ -1,0 +1,542 @@
+"""Registro declarativo oficial de fuentes, familias de tensores y licencias (Spec v1.0)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Dict, Optional, Tuple
+
+
+@dataclass(frozen=True)
+class SourceSpecV1:
+    source_id: str
+    group_id: str
+    title: str
+    url: str
+    clock: str  # "annual" | "biennial" | "electoral" | "metadata"
+    gap_limit_yr: float
+    causal_class: str  # "A" | "B" | "N/A"
+    step_hold_by_design: bool
+    ideology_kind: str  # "dynamic" | "static_party" | "none"
+    access_mode: str  # "open_script" | "manual_or_api_key" | "manual"
+    causal_note: str
+    scale_and_sign_note: str
+    license_short: str
+    license_full: str
+    citation: str
+
+
+@dataclass(frozen=True)
+class TensorFamilySpec:
+    family_id: str
+    source_id: str
+    clock: str
+    channel_names: Tuple[str, str]
+    channel_bounds: Tuple[Optional[Tuple[float, float]], Optional[Tuple[float, float]]]
+    causal_class: str
+    step_hold_by_design: bool
+    ideology_kind: str
+    is_ideology_primary: bool
+    se_kind: str
+    ideology_sign_convention: str
+
+
+GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
+    SourceSpecV1(
+        source_id="vdem_annual",
+        group_id="vdem",
+        title="V-Dem Country-Year Dataset v16 (1789–2025)",
+        url="https://github.com/vdeminstitute/vdemdata/raw/master/data/vdem.RData",
+        clock="annual",
+        gap_limit_yr=3.0,
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note=(
+            "Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–2025 "
+            "con codificación experta e incertidumbre posterior nativa (_sd)."
+        ),
+        scale_and_sign_note=(
+            "v2clstown en R (< 0 propiedad estatal / izquierda económica; > 0 mercado privado / derecha económica); "
+            "v2cacamps en R (mayor = polarización hostil); v2x_polyarchy en [0, 1]."
+        ),
+        license_short="CC BY-SA 4.0",
+        license_full="Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Derivados públicos heredan ShareAlike.",
+        citation=(
+            "Coppedge, Michael, John Gerring, Carl Henrik Knutsen, Staffan I. Lindberg, Jan Teorell, et al. "
+            "2026. 'V-Dem [Country-Year/Country-Date] Dataset v16.' Varieties of Democracy (V-Dem) Project."
+        ),
+    ),
+    SourceSpecV1(
+        source_id="vdem_codebook",
+        group_id="vdem",
+        title="V-Dem Official Codebook Metadata",
+        url="https://github.com/vdeminstitute/vdemdata/raw/master/data/codebook.RData",
+        clock="metadata",
+        gap_limit_yr=0.0,
+        causal_class="N/A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note="Diccionario oficial de variables, escalas y cobertura temporal.",
+        scale_and_sign_note="Metadatos descriptivos.",
+        license_short="CC BY-SA 4.0",
+        license_full="CC BY-SA 4.0 (V-Dem Institute, University of Gothenburg).",
+        citation="Coppedge, Michael et al. 2026. 'V-Dem Codebook v16.' Varieties of Democracy Project.",
+    ),
+    SourceSpecV1(
+        source_id="vparty_election",
+        group_id="vparty",
+        title="V-Party Country-Party-Election Dataset v2 (1970–2019 en ideología)",
+        url="https://github.com/vdeminstitute/vdemdata/raw/master/data/vparty.RData",
+        clock="electoral",
+        gap_limit_yr=8.0,
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note=(
+            "Posiciones dinámicas partido-elección estimadas vía IRT bayesiano V-Dem "
+            "(v2pariglef) con desviación estándar posterior nativa."
+        ),
+        scale_and_sign_note="v2pariglef en R (< 0 izquierda económica; > 0 derecha económica), ponderado por v2pavote.",
+        license_short="CC BY-SA 4.0",
+        license_full="Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).",
+        citation=(
+            "Lindberg, Staffan I., Nils Düpont, Masaaki Higashijima, Yaman Berker Kavasoglu, et al. 2022. "
+            "'Varieties of Party Identity and Organization (V-Party) Dataset V2.' V-Dem Institute."
+        ),
+    ),
+    SourceSpecV1(
+        source_id="voteview_members",
+        group_id="voteview",
+        title="Voteview HSall Members (DW-NOMINATE US Congress, 1857–2025)",
+        url="https://voteview.com/static/data/out/members/HSall_members.csv",
+        clock="biennial",
+        gap_limit_yr=6.0,
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note="DW-NOMINATE estándar estima trayectorias de carrera sobre la historia completa de votaciones nominales.",
+        scale_and_sign_note="nominate_dim1 en [-1, +1] (< 0 liberal/izquierda Dem; > 0 conservador/derecha Rep).",
+        license_short="Open Academic",
+        license_full="Dominio académico abierto con atribución obligatoria (Voteview.com, UCLA).",
+        citation=(
+            "Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. "
+            "2025. 'Voteview: Congressional Roll-Call Votes Database.' https://voteview.com/"
+        ),
+    ),
+    SourceSpecV1(
+        source_id="voteview_parties",
+        group_id="voteview",
+        title="Voteview HSall Parties Summary",
+        url="https://voteview.com/static/data/out/parties/HSall_parties.csv",
+        clock="biennial",
+        gap_limit_yr=6.0,
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note="Resúmenes partidistas por Congreso derivados de DW-NOMINATE.",
+        scale_and_sign_note="Escala [-1, +1] (< 0 izquierda; > 0 derecha).",
+        license_short="Open Academic",
+        license_full="Dominio académico abierto con atribución obligatoria (Voteview.com).",
+        citation="Lewis, Jeffrey B. et al. 2025. 'Voteview: Congressional Roll-Call Votes Database.'",
+    ),
+    SourceSpecV1(
+        source_id="parlgov_election",
+        group_id="parlgov",
+        title="ParlGov view_election (Resultados electorales parlamentarios hasta jun-2023)",
+        url="https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_election.csv",
+        clock="electoral",
+        gap_limit_yr=8.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note=(
+            "Restringido por Regla Anti-Tony-Blair (§3.1) exclusivamente a vote_share, seats y election_date (Tipo A puro). "
+            "El puntaje estático left_right queda bloqueado como canal ideológico primario."
+        ),
+        scale_and_sign_note="Cuotas de voto [0, 100]% y fragmentación efectiva ENP >= 1.",
+        license_short="CC BY-SA 4.0 / CC0",
+        license_full="CC BY-SA 4.0 en distribución web ParlGov (CC0-1.0 en archivo final Dataverse 2024).",
+        citation=(
+            "Döring, Holger, Constantin Huber, and Philip Manow. 2024. 'ParlGov 2024 Release.' "
+            "Harvard Dataverse, https://doi.org/10.7910/DVN/2VZ5ZC."
+        ),
+    ),
+    SourceSpecV1(
+        source_id="parlgov_party",
+        group_id="parlgov",
+        title="ParlGov view_party (Metadatos y llaves externas CMP/CHES; left_right estático bloqueado)",
+        url="https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv",
+        clock="metadata",
+        gap_limit_yr=0.0,
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="static_party",
+        access_mode="open_script",
+        causal_note="Usado solo para enlaces de IDs (chess, cmp); left_right fijo por partido está prohibido como canal primario.",
+        scale_and_sign_note="Llaves relacionales party_id -> chess / cmp.",
+        license_short="CC BY-SA 4.0 / CC0",
+        license_full="CC BY-SA 4.0 / CC0-1.0 (ParlGov).",
+        citation="Döring, Holger, Constantin Huber, and Philip Manow. 2024. 'ParlGov 2024 Release.'",
+    ),
+    SourceSpecV1(
+        source_id="parlgov_cabinet",
+        group_id="parlgov",
+        title="ParlGov view_cabinet (Composición de gabinetes Tipo A)",
+        url="https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_cabinet.csv",
+        clock="electoral",
+        gap_limit_yr=8.0,
+        causal_class="A",
+        step_hold_by_design=True,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note="Fechas de investidura y partidos integrantes del gabinete (Tipo A).",
+        scale_and_sign_note="Indicadores binarios de pertenencia a coalición de gobierno.",
+        license_short="CC BY-SA 4.0 / CC0",
+        license_full="CC BY-SA 4.0 / CC0-1.0 (ParlGov).",
+        citation="Döring, Holger, Constantin Huber, and Philip Manow. 2024. 'ParlGov 2024 Release.'",
+    ),
+    SourceSpecV1(
+        source_id="ches_eu_trend",
+        group_id="ches",
+        title="Chapel Hill Expert Survey Europe Trend File 1999–2024 (v2025.2)",
+        url="https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_dataset_meansV2.csv",
+        clock="electoral",
+        gap_limit_yr=8.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note=(
+            "Encuestas transversales contemporáneas a expertos en cada ola (1999, 2002, 2006, 2010, 2014, 2019, 2024) "
+            "sin suavizado retrospectivo; fechadas al cierre real de campo para F_t-medibilidad estricta."
+        ),
+        scale_and_sign_note="lrgen y lrecon en [0, 10] centrados como (x - 5.0) en [-5, +5] (< 0 izquierda, > 0 derecha).",
+        license_short="Open Academic",
+        license_full="Acceso académico abierto con atribución obligatoria (chesdata.eu; artículo descriptor CC BY 4.0).",
+        citation=(
+            "Rovny, Jan, Jonathan Polk, Ryan Bakker, Liesbet Hooghe, Seth Jolly, Gary Marks, Marco Steenbergen, "
+            "and Milada Anna Vachudova. 2025. 'The 2024 Chapel Hill Expert Survey on political party positioning in Europe.' "
+            "Electoral Studies 97: 102981. https://doi.org/10.1016/j.electstud.2025.102981"
+        ),
+    ),
+    SourceSpecV1(
+        source_id="ches_eu_2024",
+        group_id="ches",
+        title="CHES-Europe 2024 Wave Aggregate (incluye NOR, CHE, ISL + elecciones ESP 2023 y GBR 2024)",
+        url="https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+        clock="electoral",
+        gap_limit_yr=8.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note="Ola oct–dic 2024 con cuotas de voto nacionales post-2019 (incluyendo ESP 23-J 2023 y GBR 4-jul 2024).",
+        scale_and_sign_note="(lrgen - 5.0) en [-5, +5] (< 0 izquierda, > 0 derecha).",
+        license_short="Open Academic",
+        license_full="Acceso académico abierto con atribución obligatoria (chesdata.eu).",
+        citation="Rovny, Jan et al. 2025. Electoral Studies 97: 102981.",
+    ),
+    SourceSpecV1(
+        source_id="ches_eu_2024_expert",
+        group_id="ches",
+        title="CHES-Europe 2024 Expert-Level Dataset (desviaciones estándar por partido)",
+        url="https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_ALL_Stacked_Expert.csv",
+        clock="metadata",
+        gap_limit_yr=0.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note="Evaluaciones individuales de 609 expertos en otoño 2024 para cálculo exacto de SE.",
+        scale_and_sign_note="Escala [0, 10] a nivel experto.",
+        license_short="Open Academic",
+        license_full="Acceso académico abierto con atribución obligatoria (chesdata.eu).",
+        citation="Rovny, Jan et al. 2025. Electoral Studies 97: 102981.",
+    ),
+    SourceSpecV1(
+        source_id="ches_la_2020",
+        group_id="ches",
+        title="CHES Latin America 2020 Aggregate Wave (12 países)",
+        url="https://github.com/chesdata/chesdata.github.io/releases/download/ches-la/ches_la_2020_aggregate_level_v01.csv",
+        clock="electoral",
+        gap_limit_yr=8.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note="Ola transversal única en América Latina (jul–oct 2020; Perú mayo 2021); útil para validación puntual de signo.",
+        scale_and_sign_note="(lrgen - 5.0) en [-5, +5] (< 0 izquierda, > 0 derecha).",
+        license_short="Open Academic",
+        license_full="Acceso académico abierto con atribución obligatoria (chesdata.eu).",
+        citation=(
+            "Martínez-Gallardo, Cecilia, Nicolás de la Cerda, Jonathan Hartlyn, Liesbet Hooghe, Gary Marks, "
+            "and Ryan Bakker. 2022. 'Revisiting party system structuration in Latin America and Europe.' "
+            "Party Politics 29(4): 780–792."
+        ),
+    ),
+    SourceSpecV1(
+        source_id="ches_la_2020_expert",
+        group_id="ches",
+        title="CHES Latin America 2020 Expert-Level Evaluations",
+        url="https://github.com/chesdata/chesdata.github.io/releases/download/ches-la/ches_la_2020_expert_level_v01.csv",
+        clock="metadata",
+        gap_limit_yr=0.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="open_script",
+        causal_note="1.607 evaluaciones de 160 expertos en América Latina para cálculo de incertidumbre.",
+        scale_and_sign_note="Escala [0, 10] a nivel experto.",
+        license_short="Open Academic",
+        license_full="Acceso académico abierto con atribución obligatoria (chesdata.eu).",
+        citation="Martínez-Gallardo, Cecilia et al. 2022. Party Politics 29(4): 780–792.",
+    ),
+    SourceSpecV1(
+        source_id="partyfacts_core",
+        group_id="partyfacts",
+        title="Party Facts Core Parties Database",
+        url="https://partyfacts.herokuapp.com/download/core-parties-csv/",
+        clock="metadata",
+        gap_limit_yr=0.0,
+        causal_class="N/A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note="Tabla maestra de identidades partidistas trans-base.",
+        scale_and_sign_note="Identificador relacional partyfacts_id.",
+        license_short="CC0 1.0",
+        license_full="Creative Commons CC0 1.0 Universal Public Domain Dedication (código bajo MIT).",
+        citation=(
+            "Döring, Holger, and Sven Regel. 2019. 'Party Facts: A Database of Political Parties Worldwide.' "
+            "Party Politics 25(2): 97–109. https://doi.org/10.1177/1354068818820671"
+        ),
+    ),
+    SourceSpecV1(
+        source_id="partyfacts_external",
+        group_id="partyfacts",
+        title="Party Facts External Parties Crosswalk",
+        url="https://partyfacts.herokuapp.com/download/external-parties-csv/",
+        clock="metadata",
+        gap_limit_yr=0.0,
+        causal_class="N/A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note="Tabla de correspondencia exacta entre ParlGov, CHES, Manifesto/MARPOR y V-Party.",
+        scale_and_sign_note="Mapeo dataset_party_id <-> partyfacts_id.",
+        license_short="CC0 1.0",
+        license_full="CC0 1.0 Universal Public Domain Dedication.",
+        citation="Bederke, Paul, Holger Döring, and Sven Regel. 2023. 'Party Facts Dataverse.' Harvard Dataverse, doi:10.7910/DVN/TJINLQ.",
+    ),
+    SourceSpecV1(
+        source_id="wdi_pop",
+        group_id="wdi",
+        title="World Bank WDI Total Population (SP.POP.TOTL, 1960–2025)",
+        url="https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json",
+        clock="annual",
+        gap_limit_yr=3.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note="Estadísticas demográficas oficiales anuales para pesos POPW desde 1960.",
+        scale_and_sign_note="Habitantes individuales a mitad de año (> 0).",
+        license_short="CC BY 4.0",
+        license_full="Creative Commons Attribution 4.0 International (CC BY 4.0) — World Bank Open Data Terms of Use.",
+        citation="World Bank. 2026. 'World Development Indicators (SP.POP.TOTL).' Washington, DC: The World Bank Group.",
+    ),
+    SourceSpecV1(
+        source_id="wdi_gdp_growth",
+        group_id="wdi",
+        title="World Bank WDI Real GDP Annual Growth % (NY.GDP.MKTP.KD.ZG, 1961–2025)",
+        url="https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json",
+        clock="annual",
+        gap_limit_yr=3.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note="Tasa anual de crecimiento del PIB real en moneda constante para bit 1 de exog_shock_flag (< -2.0%).",
+        scale_and_sign_note="Porcentaje anual (puntos porcentuales).",
+        license_short="CC BY 4.0",
+        license_full="Creative Commons Attribution 4.0 International (CC BY 4.0) — World Bank Open Data.",
+        citation="World Bank. 2026. 'World Development Indicators (NY.GDP.MKTP.KD.ZG).' Washington, DC: The World Bank Group.",
+    ),
+    SourceSpecV1(
+        source_id="maddison_2023",
+        group_id="maddison",
+        title="Maddison Project Database 2023 (1789–2022, GGDC)",
+        url="https://dataverse.nl/api/access/datafile/421302",
+        clock="annual",
+        gap_limit_yr=3.0,
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note="Reconstrucción histórica pre-1960 para pesos demográficos POPW (pop * 1000) y recesiones nacionales (bit 1).",
+        scale_and_sign_note="pop en miles de personas (convertido a personas * 1000.0); gdppc en dólares internacionales constantes 2011.",
+        license_short="CC BY 4.0",
+        license_full="Creative Commons Attribution 4.0 International (CC BY 4.0) — GGDC / DataverseNL.",
+        citation=(
+            "Bolt, Jutta, and Jan Luiten van Zanden. 2024. 'Maddison style estimates of the evolution of the world economy: "
+            "A new 2023 update.' Journal of Economic Surveys 39(2): 631–671. https://doi.org/10.34894/INZBF2"
+        ),
+    ),
+    SourceSpecV1(
+        source_id="marpor_mpds",
+        group_id="marpor",
+        title="Manifesto Project Dataset / MARPOR (MPDS, Europa + América Latina)",
+        url="https://manifesto-project.wzb.eu/api/v1/list_core_versions",
+        clock="electoral",
+        gap_limit_yr=8.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="manual_or_api_key",
+        causal_note="Codificación de cuasi-oraciones en programas electorales publicados en cada elección (Tipo A puro).",
+        scale_and_sign_note="rile en [-100, +100] (< 0 izquierda, > 0 derecha) con SE analítico de Benoit-Laver-Mikhaylov.",
+        license_short="MARPOR Academic ToU",
+        license_full=(
+            "Términos de Uso del Manifesto Project (WZB / IfDem): gratuito para investigación y docencia; "
+            "prohibido redistribuir el archivo crudo MPDS en repositorios públicos (mantener en .gitignore)."
+        ),
+        citation=(
+            "Lehmann, Pola, Simon Franzmann, et al. 2025/2026. 'The Manifesto Data Collection. Manifesto Project "
+            "(MRG/CMP/MARPOR).' Berlin: WZB / Göttingen: IfDem. https://doi.org/10.25522/manifesto.mpds.2025a"
+        ),
+    ),
+    SourceSpecV1(
+        source_id="stimson_mood",
+        group_id="stimson",
+        title="Stimson Public Policy Mood (USA, depósito manual)",
+        url="https://stimson.web.unc.edu/data/",
+        clock="annual",
+        gap_limit_yr=3.0,
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="manual",
+        causal_note="Algoritmo dyad-ratios con suavizado hacia adelante y atrás; servidor UNC devuelve HTTP 403 a scripts.",
+        scale_and_sign_note="Originalmente mayor = liberalismo; al ingerir se invierte y centra para < 0 izquierda / > 0 derecha.",
+        license_short="Open Academic",
+        license_full="Datos académicos públicos de James A. Stimson (UNC Chapel Hill); descarga manual requerida.",
+        citation="Stimson, James A. 1999. 'Public Opinion in America: Moods, Cycles, and Swings.' Boulder: Westview Press.",
+    ),
+    SourceSpecV1(
+        source_id="dpi_2020",
+        group_id="dpi",
+        title="Database of Political Institutions 2020 (IDB, depósito manual)",
+        url="https://publications.iadb.org/en/database-political-institutions-2020-dpi2020",
+        clock="annual",
+        gap_limit_yr=3.0,
+        causal_class="A",
+        step_hold_by_design=True,
+        ideology_kind="dynamic",
+        access_mode="manual",
+        causal_note="Codificación anual de orientación económica del ejecutivo con escalón LOCF entre elecciones (step_hold_by_design=True).",
+        scale_and_sign_note="execrlc discreto (Left / Center / Right); requiere colapso conjunto M3.",
+        license_short="CC BY 3.0 IGO",
+        license_full="IDB Open Data (CC BY 3.0 IGO); WAF devuelve HTTP 403 a clientes no interactivos.",
+        citation="Cruz, Cesi, Philip Keefer, and Carlos Scartascini. 2021. 'Database of Political Institutions 2020 (DPI2020).' Inter-American Development Bank.",
+    ),
+)
+
+TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
+    "VDEM_IDEOL": TensorFamilySpec(
+        family_id="VDEM_IDEOL",
+        source_id="vdem_annual",
+        clock="annual",
+        channel_names=("vdem_econ_lr", "v2cacamps"),
+        channel_bounds=(None, None),
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        is_ideology_primary=True,
+        se_kind="posterior_sd",
+        ideology_sign_convention="negative_left_statist_universal__positive_right_market_means_tested",
+    ),
+    "VDEM_INST": TensorFamilySpec(
+        family_id="VDEM_INST",
+        source_id="vdem_annual",
+        clock="annual",
+        channel_names=("v2x_polyarchy", "v2cacamps"),
+        channel_bounds=((0.0, 1.0), None),
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        is_ideology_primary=False,
+        se_kind="posterior_sd",
+        ideology_sign_convention="not_applicable_institutional_pair",
+    ),
+    "VPARTY_ELECTION": TensorFamilySpec(
+        family_id="VPARTY_ELECTION",
+        source_id="vparty_election",
+        clock="electoral",
+        channel_names=("vparty_lr_center", "vparty_lr_dispersion"),
+        channel_bounds=(None, None),
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        is_ideology_primary=True,
+        se_kind="posterior_propagated",
+        ideology_sign_convention="negative_left__positive_right",
+    ),
+    "VOTEVIEW_HOUSE": TensorFamilySpec(
+        family_id="VOTEVIEW_HOUSE",
+        source_id="voteview_members",
+        clock="biennial",
+        channel_names=("house_lr_center", "house_polarization"),
+        channel_bounds=((-1.0, 1.0), (0.0, 2.0)),
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        is_ideology_primary=True,
+        se_kind="derived_mad_se",
+        ideology_sign_convention="negative_left_dem__positive_right_rep",
+    ),
+    "CHES_ELECTION": TensorFamilySpec(
+        family_id="CHES_ELECTION",
+        source_id="ches_eu_trend",
+        clock="electoral",
+        channel_names=("ches_lr_center", "ches_lr_dispersion"),
+        channel_bounds=((-5.0, 5.0), (0.0, 5.0)),
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        is_ideology_primary=True,
+        se_kind="expert_se_2024_propagated",
+        ideology_sign_convention="negative_left__positive_right_centered_at_5",
+    ),
+    "MARPOR_ELECTION": TensorFamilySpec(
+        family_id="MARPOR_ELECTION",
+        source_id="marpor_mpds",
+        clock="electoral",
+        channel_names=("marpor_rile_center", "marpor_rile_dispersion"),
+        channel_bounds=((-100.0, 100.0), (0.0, 100.0)),
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        is_ideology_primary=True,
+        se_kind="benoit_laver_mikhaylov_se",
+        ideology_sign_convention="negative_left__positive_right",
+    ),
+    "PARLGOV_COMPETITION": TensorFamilySpec(
+        family_id="PARLGOV_COMPETITION",
+        source_id="parlgov_election",
+        clock="electoral",
+        channel_names=("enp_votes", "top2_concentration"),
+        channel_bounds=(None, (0.0, 1.0)),
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        is_ideology_primary=False,
+        se_kind="none",
+        ideology_sign_convention="not_applicable_electoral_structure",
+    ),
+}
