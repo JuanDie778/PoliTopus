@@ -1,0 +1,41 @@
+# =============================================================================
+# Datos crudos, staging y tensores pesados (solo versionar manifiestos y keep)
+# =============================================================================
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/*manifest*.json
+!data/raw/*.sha256
+
+data/staging/*
+!data/staging/.gitkeep
+!data/staging/*manifest*.json
+
+data/canonical/*
+!data/canonical/.gitkeep
+!data/canonical/*manifest*.json
+!data/canonical/*.sha256
+
+# =============================================================================
+# Python, caché y entornos locales
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# =============================================================================
+# Secretos, variables de entorno y artefactos temporales del SO
+# =============================================================================
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+.DS_Store
