@@ -9,6 +9,7 @@ description = "ETL y auditoría de calidad de series históricas políticas e id
 requires-python = ">=3.11,<3.14"
 dependencies = [
     "numpy>=2.0",
+    "scipy>=1.15",
     "pandas>=2.2",
     "pyarrow>=15.0",
     "pyreadr>=0.5.9",
