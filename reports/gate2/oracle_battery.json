@@ -1,0 +1,4465 @@
+{
+  "config": {
+    "alpha_level": 0.05,
+    "chirality_n_surrogates": 199,
+    "config_version": "gate2_v1.0",
+    "conventional_eta_opt": 0.1,
+    "conventional_eta_pes": 0.5,
+    "cycle_kinematic_gls_alpha": 0.033,
+    "esindy_inclusion_prob": 0.6,
+    "esindy_n_bags": 60,
+    "extremes_alpha": 0.02,
+    "extremes_hac_max_lags": 0,
+    "extremes_n_surrogates": 249,
+    "extremes_vertex_quantile_bounds": [
+      0.1,
+      0.9
+    ],
+    "fdr_q_gate3": 0.05,
+    "gls_bg_floor": 0.08,
+    "gls_daniell_half_bins": 4,
+    "gls_min_cycles_in_span": 1.75,
+    "gls_n_surrogates": 199,
+    "gls_nyquist_factor": 0.55,
+    "gls_oversample": 8,
+    "kuramoto_alpha": 0.025,
+    "kuramoto_min_countries": 3,
+    "kuramoto_n_surrogates": 299,
+    "master_seed": 20261120,
+    "min_r_cycles_for_detection": 2.0,
+    "neff_floor": 2.0,
+    "operating_point_r_cycles": 3.2,
+    "operating_point_zeta": 0.08,
+    "period_concordance_max_ratio": 1.65,
+    "seismograph_min_prefix_obs": 8,
+    "seismograph_n_surrogates": 199,
+    "seismograph_window_obs": 8,
+    "sensitivity_min_threshold": 0.85,
+    "spline_lambda_grid_size": 25,
+    "spline_lambda_log10_max": 3.5,
+    "spline_lambda_log10_min": -3.0,
+    "spline_lambda_scale": 1.0,
+    "wsindy_min_nobs": 28,
+    "wsindy_n_test_funcs": 28,
+    "wsindy_ridge": 1e-05,
+    "wsindy_stlsq_thresholds": [
+      0.05,
+      0.14,
+      0.28
+    ],
+    "wsindy_support_frac": 0.16,
+    "wsindy_test_poly_p": 4,
+    "wwz_decay_c": 0.0125,
+    "wwz_drift_n_surrogates": 149,
+    "wwz_n_freqs": 48
+  },
+  "designs": [
+    {
+      "clock_type": "annual",
+      "cv_dt": 0.0,
+      "design_id": "G1_ANNUAL_51",
+      "eta_opt_by_ch": [
+        0.02515,
+        0.06301
+      ],
+      "eta_pes_by_ch": [
+        2.62284,
+        1.64153
+      ],
+      "family_archetype": "VDEM_ANNUAL",
+      "mean_dt_yr": 1.0,
+      "n_obs": 51,
+      "pair_mode": "ideology_polarization",
+      "source_note": "Malla real USA_VDEM_IDEOL_S1DEV_S1 + medianas M5 sobre los 10 tensores anuales V-Dem en S1_DEV.",
+      "span_yr": 50.0
+    },
+    {
+      "clock_type": "biennial",
+      "cv_dt": 0.0,
+      "design_id": "G2_BIENNIAL_26",
+      "eta_opt_by_ch": [
+        0.02331,
+        0.06229
+      ],
+      "eta_pes_by_ch": [
+        0.02331,
+        0.06228
+      ],
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "mean_dt_yr": 2.0,
+      "n_obs": 26,
+      "pair_mode": "ideology_polarization",
+      "source_note": "Malla real USA_VOTEVIEW_HOUSE_S1DEV_S1 (error muestral intrapartidista).",
+      "span_yr": 50.0
+    },
+    {
+      "clock_type": "biennial",
+      "cv_dt": 0.0,
+      "design_id": "G3_BIENNIAL_22",
+      "eta_opt_by_ch": [
+        0.1,
+        0.02985
+      ],
+      "eta_pes_by_ch": [
+        0.5,
+        0.02985
+      ],
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "mean_dt_yr": 2.0,
+      "n_obs": 22,
+      "pair_mode": "conjugate_2d",
+      "source_note": "Malla real USA_USA_THERMOSTAT_BIENNIAL_S1DEV_S1 (Stimson Mood sin se -> conv. 0.10/0.50).",
+      "span_yr": 42.0
+    },
+    {
+      "clock_type": "electoral",
+      "cv_dt": 0.2234,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "eta_opt_by_ch": [
+        0.1,
+        0.1
+      ],
+      "eta_pes_by_ch": [
+        0.5,
+        0.5
+      ],
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "mean_dt_yr": 3.0664,
+      "n_obs": 16,
+      "pair_mode": "competition_2d",
+      "source_note": "Malla electoral real SWE_PARLGOV_COMPETITION_S1DEV_S1 (representa SWE/DEU, CV_dt moderado).",
+      "span_yr": 45.9965
+    },
+    {
+      "clock_type": "electoral",
+      "cv_dt": 0.3791,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "eta_opt_by_ch": [
+        0.1,
+        0.1
+      ],
+      "eta_pes_by_ch": [
+        0.5,
+        0.5
+      ],
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "mean_dt_yr": 3.5972,
+      "n_obs": 14,
+      "pair_mode": "competition_2d",
+      "source_note": "Malla electoral real GBR_PARLGOV_COMPETITION_S1DEV_S2 (representa GBR/NLD, CV_dt alto).",
+      "span_yr": 46.7636
+    },
+    {
+      "clock_type": "electoral",
+      "cv_dt": 0.323,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "eta_opt_by_ch": [
+        0.05,
+        0.08
+      ],
+      "eta_pes_by_ch": [
+        0.5,
+        0.5
+      ],
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "mean_dt_yr": 2.05,
+      "n_obs": 40,
+      "pair_mode": "ideology_polarization",
+      "source_note": "Malla sintética Gamma irregular larga (N=40, Span=80 yr, CV_dt=0.35) para frontera de detectabilidad.",
+      "span_yr": 79.95
+    }
+  ],
+  "frontier_cells": [
+    {
+      "cycle_power_gsjs": 0.03,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.035,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.99,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.1,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.985,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.165,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.94,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.85,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.68,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.465,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.305,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.985,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.925,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.855,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.61,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.41,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.975,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.98,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.86,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.575,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.295,
+      "design_id": "G1_ANNUAL_51",
+      "n_obs": 51,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 0.99,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.035,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.08,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.09,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.96,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.145,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.93,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.775,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.64,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.39,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.285,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.955,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.895,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.75,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.52,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.985,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.29,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.99,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.94,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.845,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.43,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.245,
+      "design_id": "G2_BIENNIAL_26",
+      "n_obs": 26,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 0.96,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.025,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.03,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.975,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.085,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.945,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.085,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.94,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.755,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.575,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.99,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.27,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.96,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.115,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.905,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.84,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.575,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.985,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.275,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.96,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.12,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.865,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.135,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 0.985,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.095,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 0.95,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.045,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 0.84,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.01,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "n_obs": 16,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 0.72,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.035,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.06,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.98,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.045,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.95,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.12,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 1.5,
+      "wsindy_recovery_gsjs": 0.935,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.76,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.61,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.405,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.985,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.36,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 2.2,
+      "wsindy_recovery_gsjs": 0.97,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.95,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.835,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.625,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.995,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.285,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 3.2,
+      "wsindy_recovery_gsjs": 0.96,
+      "zeta": 0.4
+    },
+    {
+      "cycle_power_gsjs": 0.965,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.05
+    },
+    {
+      "cycle_power_gsjs": 0.865,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.12
+    },
+    {
+      "cycle_power_gsjs": 0.595,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 1.0,
+      "zeta": 0.25
+    },
+    {
+      "cycle_power_gsjs": 0.335,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "n_obs": 40,
+      "n_replicates": 200,
+      "r_cycles": 4.2,
+      "wsindy_recovery_gsjs": 0.98,
+      "zeta": 0.4
+    }
+  ],
+  "master_seed": 20261120,
+  "n_replicates_per_cell": 1000,
+  "null_cells": [
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 29,
+      "cycle_fpr": 0.029,
+      "cycle_fpr_ci95": [
+        0.0195,
+        0.0414
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 30,
+      "horseshoe_fpr": 0.03,
+      "horseshoe_fpr_ci95": [
+        0.0203,
+        0.0426
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 6,
+      "cycle_fpr": 0.006,
+      "cycle_fpr_ci95": [
+        0.0022,
+        0.013
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 24,
+      "horseshoe_fpr": 0.024,
+      "horseshoe_fpr_ci95": [
+        0.0154,
+        0.0355
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 30,
+      "cycle_fpr": 0.03,
+      "cycle_fpr_ci95": [
+        0.0203,
+        0.0426
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 23,
+      "horseshoe_fpr": 0.023,
+      "horseshoe_fpr_ci95": [
+        0.0146,
+        0.0343
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2_IRT_STRESS",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 20,
+      "cycle_fpr": 0.02,
+      "cycle_fpr_ci95": [
+        0.0123,
+        0.0307
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 20,
+      "horseshoe_fpr": 0.02,
+      "horseshoe_fpr_ci95": [
+        0.0123,
+        0.0307
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 20,
+      "cycle_fpr": 0.02,
+      "cycle_fpr_ci95": [
+        0.0123,
+        0.0307
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 17,
+      "horseshoe_fpr": 0.017,
+      "horseshoe_fpr_ci95": [
+        0.0099,
+        0.0271
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.138,
+      "cycle_fp_count": 6,
+      "cycle_fpr": 0.006,
+      "cycle_fpr_ci95": [
+        0.0022,
+        0.013
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.137,
+      "cycle_fp_count": 5,
+      "cycle_fpr": 0.005,
+      "cycle_fpr_ci95": [
+        0.0016,
+        0.0116
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 16,
+      "cycle_fpr": 0.016,
+      "cycle_fpr_ci95": [
+        0.0092,
+        0.0259
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 12,
+      "cycle_fpr": 0.012,
+      "cycle_fpr_ci95": [
+        0.0062,
+        0.0209
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 27,
+      "cycle_fpr": 0.027,
+      "cycle_fpr_ci95": [
+        0.0179,
+        0.039
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 14,
+      "cycle_fpr": 0.014,
+      "cycle_fpr_ci95": [
+        0.0077,
+        0.0234
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 21,
+      "cycle_fpr": 0.021,
+      "cycle_fpr_ci95": [
+        0.013,
+        0.0319
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 15,
+      "horseshoe_fpr": 0.015,
+      "horseshoe_fpr_ci95": [
+        0.0084,
+        0.0246
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 10,
+      "cycle_fpr": 0.01,
+      "cycle_fpr_ci95": [
+        0.0048,
+        0.0183
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 17,
+      "horseshoe_fpr": 0.017,
+      "horseshoe_fpr_ci95": [
+        0.0099,
+        0.0271
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N1_AR1",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 40,
+      "cycle_fpr": 0.04,
+      "cycle_fpr_ci95": [
+        0.0287,
+        0.0541
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 17,
+      "horseshoe_fpr": 0.017,
+      "horseshoe_fpr_ci95": [
+        0.0099,
+        0.0271
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 13,
+      "cycle_fpr": 0.013,
+      "cycle_fpr_ci95": [
+        0.0069,
+        0.0221
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 26,
+      "horseshoe_fpr": 0.026,
+      "horseshoe_fpr_ci95": [
+        0.0171,
+        0.0379
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 24,
+      "cycle_fpr": 0.024,
+      "cycle_fpr_ci95": [
+        0.0154,
+        0.0355
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 19,
+      "horseshoe_fpr": 0.019,
+      "horseshoe_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2_IRT_STRESS",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 28,
+      "cycle_fpr": 0.028,
+      "cycle_fpr_ci95": [
+        0.0187,
+        0.0402
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 23,
+      "horseshoe_fpr": 0.023,
+      "horseshoe_fpr_ci95": [
+        0.0146,
+        0.0343
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 19,
+      "cycle_fpr": 0.019,
+      "cycle_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 23,
+      "horseshoe_fpr": 0.023,
+      "horseshoe_fpr_ci95": [
+        0.0146,
+        0.0343
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.157,
+      "cycle_fp_count": 8,
+      "cycle_fpr": 0.008,
+      "cycle_fpr_ci95": [
+        0.0035,
+        0.0157
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.165,
+      "cycle_fp_count": 10,
+      "cycle_fpr": 0.01,
+      "cycle_fpr_ci95": [
+        0.0048,
+        0.0183
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 22,
+      "cycle_fpr": 0.022,
+      "cycle_fpr_ci95": [
+        0.0138,
+        0.0331
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 18,
+      "cycle_fpr": 0.018,
+      "cycle_fpr_ci95": [
+        0.0107,
+        0.0283
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 27,
+      "cycle_fpr": 0.027,
+      "cycle_fpr_ci95": [
+        0.0179,
+        0.039
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 22,
+      "cycle_fpr": 0.022,
+      "cycle_fpr_ci95": [
+        0.0138,
+        0.0331
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 32,
+      "cycle_fpr": 0.032,
+      "cycle_fpr_ci95": [
+        0.022,
+        0.0449
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 27,
+      "horseshoe_fpr": 0.027,
+      "horseshoe_fpr_ci95": [
+        0.0179,
+        0.039
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 32,
+      "cycle_fpr": 0.032,
+      "cycle_fpr_ci95": [
+        0.022,
+        0.0449
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 25,
+      "horseshoe_fpr": 0.025,
+      "horseshoe_fpr_ci95": [
+        0.0162,
+        0.0367
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N2_AR1_SMOOTH",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 19,
+      "cycle_fpr": 0.019,
+      "cycle_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 19,
+      "horseshoe_fpr": 0.019,
+      "horseshoe_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 7,
+      "cycle_fpr": 0.007,
+      "cycle_fpr_ci95": [
+        0.0028,
+        0.0144
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 23,
+      "horseshoe_fpr": 0.023,
+      "horseshoe_fpr_ci95": [
+        0.0146,
+        0.0343
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 14,
+      "cycle_fpr": 0.014,
+      "cycle_fpr_ci95": [
+        0.0077,
+        0.0234
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 21,
+      "horseshoe_fpr": 0.021,
+      "horseshoe_fpr_ci95": [
+        0.013,
+        0.0319
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 7,
+      "cycle_fpr": 0.007,
+      "cycle_fpr_ci95": [
+        0.0028,
+        0.0144
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 26,
+      "horseshoe_fpr": 0.026,
+      "horseshoe_fpr_ci95": [
+        0.0171,
+        0.0379
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.107,
+      "cycle_fp_count": 2,
+      "cycle_fpr": 0.002,
+      "cycle_fpr_ci95": [
+        0.0002,
+        0.0072
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.1,
+      "cycle_fp_count": 1,
+      "cycle_fpr": 0.001,
+      "cycle_fpr_ci95": [
+        0.0,
+        0.0056
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 11,
+      "cycle_fpr": 0.011,
+      "cycle_fpr_ci95": [
+        0.0055,
+        0.0196
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 9,
+      "cycle_fpr": 0.009,
+      "cycle_fpr_ci95": [
+        0.0041,
+        0.017
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 13,
+      "cycle_fpr": 0.013,
+      "cycle_fpr_ci95": [
+        0.0069,
+        0.0221
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 6,
+      "cycle_fpr": 0.006,
+      "cycle_fpr_ci95": [
+        0.0022,
+        0.013
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 19,
+      "cycle_fpr": 0.019,
+      "cycle_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 18,
+      "horseshoe_fpr": 0.018,
+      "horseshoe_fpr_ci95": [
+        0.0107,
+        0.0283
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 6,
+      "cycle_fpr": 0.006,
+      "cycle_fpr_ci95": [
+        0.0022,
+        0.013
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 25,
+      "horseshoe_fpr": 0.025,
+      "horseshoe_fpr_ci95": [
+        0.0162,
+        0.0367
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N3_RW_DRIFT",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 34,
+      "cycle_fpr": 0.034,
+      "cycle_fpr_ci95": [
+        0.0237,
+        0.0472
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 19,
+      "horseshoe_fpr": 0.019,
+      "horseshoe_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 7,
+      "cycle_fpr": 0.007,
+      "cycle_fpr_ci95": [
+        0.0028,
+        0.0144
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 24,
+      "horseshoe_fpr": 0.024,
+      "horseshoe_fpr_ci95": [
+        0.0154,
+        0.0355
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 15,
+      "cycle_fpr": 0.015,
+      "cycle_fpr_ci95": [
+        0.0084,
+        0.0246
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 25,
+      "horseshoe_fpr": 0.025,
+      "horseshoe_fpr_ci95": [
+        0.0162,
+        0.0367
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 32,
+      "cycle_fpr": 0.032,
+      "cycle_fpr_ci95": [
+        0.022,
+        0.0449
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 23,
+      "horseshoe_fpr": 0.023,
+      "horseshoe_fpr_ci95": [
+        0.0146,
+        0.0343
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.122,
+      "cycle_fp_count": 2,
+      "cycle_fpr": 0.002,
+      "cycle_fpr_ci95": [
+        0.0002,
+        0.0072
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.133,
+      "cycle_fp_count": 4,
+      "cycle_fpr": 0.004,
+      "cycle_fpr_ci95": [
+        0.0011,
+        0.0102
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 12,
+      "cycle_fpr": 0.012,
+      "cycle_fpr_ci95": [
+        0.0062,
+        0.0209
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 12,
+      "cycle_fpr": 0.012,
+      "cycle_fpr_ci95": [
+        0.0062,
+        0.0209
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 19,
+      "cycle_fpr": 0.019,
+      "cycle_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 20,
+      "cycle_fpr": 0.02,
+      "cycle_fpr_ci95": [
+        0.0123,
+        0.0307
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 22,
+      "cycle_fpr": 0.022,
+      "cycle_fpr_ci95": [
+        0.0138,
+        0.0331
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 22,
+      "horseshoe_fpr": 0.022,
+      "horseshoe_fpr_ci95": [
+        0.0138,
+        0.0331
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 12,
+      "cycle_fpr": 0.012,
+      "cycle_fpr_ci95": [
+        0.0062,
+        0.0209
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 11,
+      "horseshoe_fpr": 0.011,
+      "horseshoe_fpr_ci95": [
+        0.0055,
+        0.0196
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N4_OU1D",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.061,
+      "cycle_fp_count": 5,
+      "cycle_fpr": 0.005,
+      "cycle_fpr_ci95": [
+        0.0016,
+        0.0116
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.11,
+      "cycle_fp_count": 2,
+      "cycle_fpr": 0.002,
+      "cycle_fpr_ci95": [
+        0.0002,
+        0.0072
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.077,
+      "cycle_fp_count": 3,
+      "cycle_fpr": 0.003,
+      "cycle_fpr_ci95": [
+        0.0006,
+        0.0087
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.082,
+      "cycle_fp_count": 3,
+      "cycle_fpr": 0.003,
+      "cycle_fpr_ci95": [
+        0.0006,
+        0.0087
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.1,
+      "cycle_fp_count": 7,
+      "cycle_fpr": 0.007,
+      "cycle_fpr_ci95": [
+        0.0028,
+        0.0144
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.099,
+      "cycle_fp_count": 1,
+      "cycle_fpr": 0.001,
+      "cycle_fpr_ci95": [
+        0.0,
+        0.0056
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.119,
+      "cycle_fp_count": 1,
+      "cycle_fpr": 0.001,
+      "cycle_fpr_ci95": [
+        0.0,
+        0.0056
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.133,
+      "cycle_fp_count": 1,
+      "cycle_fpr": 0.001,
+      "cycle_fpr_ci95": [
+        0.0,
+        0.0056
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.107,
+      "cycle_fp_count": 2,
+      "cycle_fpr": 0.002,
+      "cycle_fpr_ci95": [
+        0.0002,
+        0.0072
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.151,
+      "cycle_fp_count": 3,
+      "cycle_fpr": 0.003,
+      "cycle_fpr_ci95": [
+        0.0006,
+        0.0087
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.059,
+      "cycle_fp_count": 5,
+      "cycle_fpr": 0.005,
+      "cycle_fpr_ci95": [
+        0.0016,
+        0.0116
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.074,
+      "cycle_fp_count": 1,
+      "cycle_fpr": 0.001,
+      "cycle_fpr_ci95": [
+        0.0,
+        0.0056
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N5_OU2D_REV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.112,
+      "cycle_fp_count": 14,
+      "cycle_fpr": 0.014,
+      "cycle_fpr_ci95": [
+        0.0077,
+        0.0234
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.098,
+      "cycle_fp_count": 1,
+      "cycle_fpr": 0.001,
+      "cycle_fpr_ci95": [
+        0.0,
+        0.0056
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.102,
+      "cycle_fp_count": 8,
+      "cycle_fpr": 0.008,
+      "cycle_fpr_ci95": [
+        0.0035,
+        0.0157
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.108,
+      "cycle_fp_count": 5,
+      "cycle_fpr": 0.005,
+      "cycle_fpr_ci95": [
+        0.0016,
+        0.0116
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.108,
+      "cycle_fp_count": 6,
+      "cycle_fpr": 0.006,
+      "cycle_fpr_ci95": [
+        0.0022,
+        0.013
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.102,
+      "cycle_fp_count": 3,
+      "cycle_fpr": 0.003,
+      "cycle_fpr_ci95": [
+        0.0006,
+        0.0087
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.12,
+      "cycle_fp_count": 5,
+      "cycle_fpr": 0.005,
+      "cycle_fpr_ci95": [
+        0.0016,
+        0.0116
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.114,
+      "cycle_fp_count": 2,
+      "cycle_fpr": 0.002,
+      "cycle_fpr_ci95": [
+        0.0002,
+        0.0072
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.114,
+      "cycle_fp_count": 2,
+      "cycle_fpr": 0.002,
+      "cycle_fpr_ci95": [
+        0.0002,
+        0.0072
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.115,
+      "cycle_fp_count": 2,
+      "cycle_fpr": 0.002,
+      "cycle_fpr_ci95": [
+        0.0002,
+        0.0072
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.064,
+      "cycle_fp_count": 3,
+      "cycle_fpr": 0.003,
+      "cycle_fpr_ci95": [
+        0.0006,
+        0.0087
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.075,
+      "cycle_fp_count": 3,
+      "cycle_fpr": 0.003,
+      "cycle_fpr_ci95": [
+        0.0006,
+        0.0087
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 0,
+      "horseshoe_fpr": 0.0,
+      "horseshoe_fpr_ci95": [
+        0.0,
+        0.0037
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N6_OU2D_IRREV",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 22,
+      "cycle_fpr": 0.022,
+      "cycle_fpr_ci95": [
+        0.0138,
+        0.0331
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 6,
+      "horseshoe_fpr": 0.006,
+      "horseshoe_fpr_ci95": [
+        0.0022,
+        0.013
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 4,
+      "cycle_fpr": 0.004,
+      "cycle_fpr_ci95": [
+        0.0011,
+        0.0102
+      ],
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_fp_count": 14,
+      "horseshoe_fpr": 0.014,
+      "horseshoe_fpr_ci95": [
+        0.0077,
+        0.0234
+      ],
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 16,
+      "cycle_fpr": 0.016,
+      "cycle_fpr_ci95": [
+        0.0092,
+        0.0259
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 8,
+      "horseshoe_fpr": 0.008,
+      "horseshoe_fpr_ci95": [
+        0.0035,
+        0.0157
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 13,
+      "cycle_fpr": 0.013,
+      "cycle_fpr_ci95": [
+        0.0069,
+        0.0221
+      ],
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_fp_count": 8,
+      "horseshoe_fpr": 0.008,
+      "horseshoe_fpr_ci95": [
+        0.0035,
+        0.0157
+      ],
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 16,
+      "cycle_fpr": 0.016,
+      "cycle_fpr_ci95": [
+        0.0092,
+        0.0259
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 15,
+      "horseshoe_fpr": 0.015,
+      "horseshoe_fpr_ci95": [
+        0.0084,
+        0.0246
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 9,
+      "cycle_fpr": 0.009,
+      "cycle_fpr_ci95": [
+        0.0041,
+        0.017
+      ],
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_fp_count": 13,
+      "horseshoe_fpr": 0.013,
+      "horseshoe_fpr_ci95": [
+        0.0069,
+        0.0221
+      ],
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 17,
+      "cycle_fpr": 0.017,
+      "cycle_fpr_ci95": [
+        0.0099,
+        0.0271
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 17,
+      "horseshoe_fpr": 0.017,
+      "horseshoe_fpr_ci95": [
+        0.0099,
+        0.0271
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 19,
+      "cycle_fpr": 0.019,
+      "cycle_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_fp_count": 12,
+      "horseshoe_fpr": 0.012,
+      "horseshoe_fpr_ci95": [
+        0.0062,
+        0.0209
+      ],
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 16,
+      "cycle_fpr": 0.016,
+      "cycle_fpr_ci95": [
+        0.0092,
+        0.0259
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 19,
+      "horseshoe_fpr": 0.019,
+      "horseshoe_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 19,
+      "cycle_fpr": 0.019,
+      "cycle_fpr_ci95": [
+        0.0115,
+        0.0295
+      ],
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_fp_count": 23,
+      "horseshoe_fpr": 0.023,
+      "horseshoe_fpr_ci95": [
+        0.0146,
+        0.0343
+      ],
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 17,
+      "cycle_fpr": 0.017,
+      "cycle_fpr_ci95": [
+        0.0099,
+        0.0271
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 10,
+      "horseshoe_fpr": 0.01,
+      "horseshoe_fpr_ci95": [
+        0.0048,
+        0.0183
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    },
+    {
+      "chirality_rate": 0.0,
+      "cycle_fp_count": 14,
+      "cycle_fpr": 0.014,
+      "cycle_fpr_ci95": [
+        0.0077,
+        0.0234
+      ],
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_fp_count": 13,
+      "horseshoe_fpr": 0.013,
+      "horseshoe_fpr_ci95": [
+        0.0069,
+        0.0221
+      ],
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "N8_MONOTONE_COUPLED",
+      "pass_cycle_fpr_le_005": true,
+      "pass_horseshoe_fpr_le_005": true
+    }
+  ],
+  "panel_cells": [
+    {
+      "common_driver_confounder_rate": 0.612,
+      "common_driver_shock_masked_rate": 0.511,
+      "design_id": "G1_ANNUAL_51",
+      "independent_null_fpr": 0.022,
+      "kuramoto_coupled_sensitivity": 1.0,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "pass_independent_fpr_le_005": true
+    },
+    {
+      "common_driver_confounder_rate": 0.141,
+      "common_driver_shock_masked_rate": 0.113,
+      "design_id": "G1_ANNUAL_51",
+      "independent_null_fpr": 0.029,
+      "kuramoto_coupled_sensitivity": 0.95,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "pass_independent_fpr_le_005": true
+    },
+    {
+      "common_driver_confounder_rate": 0.434,
+      "common_driver_shock_masked_rate": 0.36,
+      "design_id": "G2_BIENNIAL_26",
+      "independent_null_fpr": 0.022,
+      "kuramoto_coupled_sensitivity": 1.0,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "pass_independent_fpr_le_005": true
+    },
+    {
+      "common_driver_confounder_rate": 0.424,
+      "common_driver_shock_masked_rate": 0.342,
+      "design_id": "G2_BIENNIAL_26",
+      "independent_null_fpr": 0.025,
+      "kuramoto_coupled_sensitivity": 1.0,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "pass_independent_fpr_le_005": true
+    }
+  ],
+  "positive_cells": [
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.8819,
+        0.9197
+      ],
+      "cycle_sensitivity": 0.902,
+      "cycle_tp_count": 902,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.749,
+      "cycle_sens_ci95": [
+        0.3312,
+        0.3916
+      ],
+      "cycle_sensitivity": 0.361,
+      "cycle_tp_count": 361,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0857,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.997,
+      "cycle_sens_ci95": [
+        0.8433,
+        0.8865
+      ],
+      "cycle_sensitivity": 0.866,
+      "cycle_tp_count": 866,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.8253,
+        0.8706
+      ],
+      "cycle_sensitivity": 0.849,
+      "cycle_tp_count": 849,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.995,
+      "cycle_sens_ci95": [
+        0.8232,
+        0.8688
+      ],
+      "cycle_sensitivity": 0.847,
+      "cycle_tp_count": 847,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.947,
+      "cycle_sens_ci95": [
+        0.7168,
+        0.7718
+      ],
+      "cycle_sensitivity": 0.745,
+      "cycle_tp_count": 745,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.896,
+      "cycle_sens_ci95": [
+        0.6931,
+        0.7496
+      ],
+      "cycle_sensitivity": 0.722,
+      "cycle_tp_count": 722,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.532,
+      "cycle_sens_ci95": [
+        0.2785,
+        0.3366
+      ],
+      "cycle_sensitivity": 0.307,
+      "cycle_tp_count": 307,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.734,
+      "cycle_sens_ci95": [
+        0.4109,
+        0.4734
+      ],
+      "cycle_sensitivity": 0.442,
+      "cycle_tp_count": 442,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0405,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.305,
+      "cycle_sens_ci95": [
+        0.0996,
+        0.1407
+      ],
+      "cycle_sensitivity": 0.119,
+      "cycle_tp_count": 119,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0613,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.999,
+      "cycle_sens_ci95": [
+        0.8412,
+        0.8846
+      ],
+      "cycle_sensitivity": 0.864,
+      "cycle_tp_count": 864,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0712,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.997,
+      "cycle_sens_ci95": [
+        0.7948,
+        0.8433
+      ],
+      "cycle_sensitivity": 0.82,
+      "cycle_tp_count": 820,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0712,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P1_DAMPED",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.8776,
+        0.9161
+      ],
+      "cycle_sensitivity": 0.898,
+      "cycle_tp_count": 898,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.748,
+      "cycle_sens_ci95": [
+        0.341,
+        0.4018
+      ],
+      "cycle_sensitivity": 0.371,
+      "cycle_tp_count": 371,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.999,
+      "cycle_sens_ci95": [
+        0.8668,
+        0.9069
+      ],
+      "cycle_sensitivity": 0.888,
+      "cycle_tp_count": 888,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.8401,
+        0.8837
+      ],
+      "cycle_sensitivity": 0.863,
+      "cycle_tp_count": 863,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.997,
+      "cycle_sens_ci95": [
+        0.87,
+        0.9096
+      ],
+      "cycle_sensitivity": 0.891,
+      "cycle_tp_count": 891,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.956,
+      "cycle_sens_ci95": [
+        0.7979,
+        0.8462
+      ],
+      "cycle_sensitivity": 0.823,
+      "cycle_tp_count": 823,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.917,
+      "cycle_sens_ci95": [
+        0.7603,
+        0.812
+      ],
+      "cycle_sensitivity": 0.787,
+      "cycle_tp_count": 787,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0558,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.579,
+      "cycle_sens_ci95": [
+        0.3322,
+        0.3927
+      ],
+      "cycle_sensitivity": 0.362,
+      "cycle_tp_count": 362,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.755,
+      "cycle_sens_ci95": [
+        0.4975,
+        0.5603
+      ],
+      "cycle_sensitivity": 0.529,
+      "cycle_tp_count": 529,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0405,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.335,
+      "cycle_sens_ci95": [
+        0.1116,
+        0.1546
+      ],
+      "cycle_sensitivity": 0.132,
+      "cycle_tp_count": 132,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0613,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.999,
+      "cycle_sens_ci95": [
+        0.8105,
+        0.8575
+      ],
+      "cycle_sensitivity": 0.835,
+      "cycle_tp_count": 835,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.081,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.983,
+      "cycle_sens_ci95": [
+        0.7055,
+        0.7612
+      ],
+      "cycle_sensitivity": 0.734,
+      "cycle_tp_count": 734,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.081,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P2_THERMOSTAT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.024,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.852,
+      "cycle_sens_ci95": [
+        0.6053,
+        0.6659
+      ],
+      "cycle_sensitivity": 0.636,
+      "cycle_tp_count": 636,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.024,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.024,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.024,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.035,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.983,
+      "cycle_sens_ci95": [
+        0.9705,
+        0.9885
+      ],
+      "cycle_sensitivity": 0.981,
+      "cycle_tp_count": 981,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.035,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0199,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.729,
+      "cycle_sens_ci95": [
+        0.5992,
+        0.66
+      ],
+      "cycle_sensitivity": 0.63,
+      "cycle_tp_count": 630,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0199,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.981,
+      "cycle_sens_ci95": [
+        0.9357,
+        0.9635
+      ],
+      "cycle_sensitivity": 0.951,
+      "cycle_tp_count": 951,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0206,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.459,
+      "cycle_sens_ci95": [
+        0.2902,
+        0.3489
+      ],
+      "cycle_sensitivity": 0.319,
+      "cycle_tp_count": 319,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0405,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0286,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0286,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P3_HOPF",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0476,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.982,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.815,
+      "cycle_sens_ci95": [
+        0.3175,
+        0.3774
+      ],
+      "cycle_sensitivity": 0.347,
+      "cycle_tp_count": 347,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0476,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.046,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0476,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.816,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0476,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.83,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9884,
+        0.9984
+      ],
+      "cycle_sensitivity": 0.995,
+      "cycle_tp_count": 995,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0359,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.725,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.97,
+      "cycle_sens_ci95": [
+        0.8529,
+        0.8949
+      ],
+      "cycle_sensitivity": 0.875,
+      "cycle_tp_count": 875,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0359,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.316,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.911,
+      "cycle_sens_ci95": [
+        0.7885,
+        0.8377
+      ],
+      "cycle_sensitivity": 0.814,
+      "cycle_tp_count": 814,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.036,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.994,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.459,
+      "cycle_sens_ci95": [
+        0.1747,
+        0.2251
+      ],
+      "cycle_sensitivity": 0.199,
+      "cycle_tp_count": 199,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.036,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.677,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.727,
+      "cycle_sens_ci95": [
+        0.0858,
+        0.1246
+      ],
+      "cycle_sensitivity": 0.104,
+      "cycle_tp_count": 104,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0839,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.768,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.302,
+      "cycle_sens_ci95": [
+        0.0179,
+        0.039
+      ],
+      "cycle_sensitivity": 0.027,
+      "cycle_tp_count": 27,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0839,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.399,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9963,
+        1.0
+      ],
+      "cycle_sensitivity": 1.0,
+      "cycle_tp_count": 1000,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0428,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.998,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.8668,
+        0.9069
+      ],
+      "cycle_sensitivity": 0.888,
+      "cycle_tp_count": 888,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0428,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P4_CHIRP",
+      "period_drift_sensitivity": 0.617,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9551,
+        0.978
+      ],
+      "cycle_sensitivity": 0.968,
+      "cycle_tp_count": 968,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0724,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.645,
+      "cycle_sens_ci95": [
+        0.1842,
+        0.2355
+      ],
+      "cycle_sensitivity": 0.209,
+      "cycle_tp_count": 209,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.1007,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.989,
+      "cycle_sens_ci95": [
+        0.8625,
+        0.9032
+      ],
+      "cycle_sensitivity": 0.884,
+      "cycle_tp_count": 884,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0664,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.989,
+      "cycle_sens_ci95": [
+        0.8529,
+        0.8949
+      ],
+      "cycle_sensitivity": 0.875,
+      "cycle_tp_count": 875,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0664,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.873,
+      "cycle_sens_ci95": [
+        0.0,
+        0.0037
+      ],
+      "cycle_sensitivity": 0.0,
+      "cycle_tp_count": 0,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0673,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.725,
+      "cycle_sens_ci95": [
+        0.0,
+        0.0037
+      ],
+      "cycle_sensitivity": 0.0,
+      "cycle_tp_count": 0,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0673,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.255,
+      "cycle_sens_ci95": [
+        0.0,
+        0.0037
+      ],
+      "cycle_sensitivity": 0.0,
+      "cycle_tp_count": 0,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0673,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.299,
+      "cycle_sens_ci95": [
+        0.0,
+        0.0037
+      ],
+      "cycle_sensitivity": 0.0,
+      "cycle_tp_count": 0,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0964,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.0,
+        0.0037
+      ],
+      "cycle_sensitivity": 0.0,
+      "cycle_tp_count": 0,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": null,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.0,
+        0.0037
+      ],
+      "cycle_sensitivity": 0.0,
+      "cycle_tp_count": 0,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": null,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.9425,
+        0.9687
+      ],
+      "cycle_sensitivity": 0.957,
+      "cycle_tp_count": 957,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0707,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.987,
+      "cycle_sens_ci95": [
+        0.7948,
+        0.8433
+      ],
+      "cycle_sensitivity": 0.82,
+      "cycle_tp_count": 820,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0707,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P5_REGIME_BREAK",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.8689,
+        0.9087
+      ],
+      "cycle_sensitivity": 0.89,
+      "cycle_tp_count": 890,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.69,
+      "cycle_sens_ci95": [
+        0.3224,
+        0.3825
+      ],
+      "cycle_sensitivity": 0.352,
+      "cycle_tp_count": 352,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0857,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.998,
+      "cycle_sens_ci95": [
+        0.8582,
+        0.8995
+      ],
+      "cycle_sensitivity": 0.88,
+      "cycle_tp_count": 880,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.999,
+      "cycle_sens_ci95": [
+        0.8508,
+        0.893
+      ],
+      "cycle_sensitivity": 0.873,
+      "cycle_tp_count": 873,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.988,
+      "cycle_sens_ci95": [
+        0.8338,
+        0.8781
+      ],
+      "cycle_sensitivity": 0.857,
+      "cycle_tp_count": 857,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.901,
+      "cycle_sens_ci95": [
+        0.7055,
+        0.7612
+      ],
+      "cycle_sensitivity": 0.734,
+      "cycle_tp_count": 734,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.831,
+      "cycle_sens_ci95": [
+        0.6542,
+        0.7127
+      ],
+      "cycle_sensitivity": 0.684,
+      "cycle_tp_count": 684,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0558,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.459,
+      "cycle_sens_ci95": [
+        0.2824,
+        0.3407
+      ],
+      "cycle_sensitivity": 0.311,
+      "cycle_tp_count": 311,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.668,
+      "cycle_sens_ci95": [
+        0.4119,
+        0.4744
+      ],
+      "cycle_sensitivity": 0.443,
+      "cycle_tp_count": 443,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0405,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.321,
+      "cycle_sens_ci95": [
+        0.1219,
+        0.1662
+      ],
+      "cycle_sensitivity": 0.143,
+      "cycle_tp_count": 143,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0405,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 1.0,
+      "cycle_sens_ci95": [
+        0.8819,
+        0.9197
+      ],
+      "cycle_sensitivity": 0.902,
+      "cycle_tp_count": 902,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0712,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": true
+    },
+    {
+      "chirality_sensitivity": 0.992,
+      "cycle_sens_ci95": [
+        0.7853,
+        0.8348
+      ],
+      "cycle_sensitivity": 0.811,
+      "cycle_tp_count": 811,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.0,
+      "median_period_rel_error": 0.0712,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P6_BOUNDED_LOGIT",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.6695,
+        0.7273
+      ],
+      "cycle_sensitivity": 0.699,
+      "cycle_tp_count": 699,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.997,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.0757,
+        0.1127
+      ],
+      "cycle_sensitivity": 0.093,
+      "cycle_tp_count": 93,
+      "design_id": "G1_ANNUAL_51",
+      "family_archetype": "VDEM_ANNUAL",
+      "horseshoe_sensitivity": 0.108,
+      "median_period_rel_error": 0.0857,
+      "n_obs": 51,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.6205,
+        0.6806
+      ],
+      "cycle_sensitivity": 0.651,
+      "cycle_tp_count": 651,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.996,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.6043,
+        0.6649
+      ],
+      "cycle_sensitivity": 0.635,
+      "cycle_tp_count": 635,
+      "design_id": "G2_BIENNIAL_26",
+      "family_archetype": "VOTEVIEW_HOUSE",
+      "horseshoe_sensitivity": 0.994,
+      "median_period_rel_error": 0.0667,
+      "n_obs": 26,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.5719,
+        0.6335
+      ],
+      "cycle_sensitivity": 0.603,
+      "cycle_tp_count": 603,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.956,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.2795,
+        0.3376
+      ],
+      "cycle_sensitivity": 0.308,
+      "cycle_tp_count": 308,
+      "design_id": "G3_BIENNIAL_22",
+      "family_archetype": "USA_THERMOSTAT_BIENNIAL",
+      "horseshoe_sensitivity": 0.507,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 22,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.5246,
+        0.5871
+      ],
+      "cycle_sensitivity": 0.556,
+      "cycle_tp_count": 556,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.845,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.2659,
+        0.3233
+      ],
+      "cycle_sensitivity": 0.294,
+      "cycle_tp_count": 294,
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "family_archetype": "PARLGOV_ELECTORAL_MOD",
+      "horseshoe_sensitivity": 0.282,
+      "median_period_rel_error": 0.0745,
+      "n_obs": 16,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.2882,
+        0.3468
+      ],
+      "cycle_sensitivity": 0.317,
+      "cycle_tp_count": 317,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.747,
+      "median_period_rel_error": 0.0405,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.1181,
+        0.162
+      ],
+      "cycle_sensitivity": 0.139,
+      "cycle_tp_count": 139,
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "family_archetype": "PARLGOV_ELECTORAL_HIGH",
+      "horseshoe_sensitivity": 0.227,
+      "median_period_rel_error": 0.0613,
+      "n_obs": 14,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.6256,
+        0.6854
+      ],
+      "cycle_sensitivity": 0.656,
+      "cycle_tp_count": 656,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.991,
+      "median_period_rel_error": 0.0712,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "GSJS",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    },
+    {
+      "chirality_sensitivity": 0.0,
+      "cycle_sens_ci95": [
+        0.4367,
+        0.4995
+      ],
+      "cycle_sensitivity": 0.468,
+      "cycle_tp_count": 468,
+      "design_id": "G6_SYNTH_IRREG_40",
+      "family_archetype": "SYNTH_LONG_IRREGULAR",
+      "horseshoe_sensitivity": 0.585,
+      "median_period_rel_error": 0.0712,
+      "n_obs": 40,
+      "n_replicates": 1000,
+      "noise_regime": "MEAN_SE2",
+      "oracle_id": "P8_HORSESHOE",
+      "period_drift_sensitivity": 0.0,
+      "robust_ge_085": false
+    }
+  ],
+  "summary": {
+    "all_nulls_fpr_le_005": true,
+    "failing_null_cells": [],
+    "max_cycle_fpr": 0.04,
+    "max_horseshoe_fpr": 0.03,
+    "max_panel_independent_fpr": 0.029,
+    "sensitivity_by_design_regime": {
+      "G1_ANNUAL_51": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.8747,
+          "min_sensitivity_ref": 0.699,
+          "passes_085": true,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.3652,
+          "min_sensitivity_ref": 0.093,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G2_BIENNIAL_26": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.8513,
+          "min_sensitivity_ref": 0.651,
+          "passes_085": true,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.8367,
+          "min_sensitivity_ref": 0.635,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G3_BIENNIAL_22": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.8353,
+          "min_sensitivity_ref": 0.603,
+          "passes_085": false,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.7142,
+          "min_sensitivity_ref": 0.308,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G4_ELECTORAL_16_MOD": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.7662,
+          "min_sensitivity_ref": 0.556,
+          "passes_085": false,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.3982,
+          "min_sensitivity_ref": 0.294,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G5_ELECTORAL_14_HIGH": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.5598,
+          "min_sensitivity_ref": 0.317,
+          "passes_085": false,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.1773,
+          "min_sensitivity_ref": 0.119,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G6_SYNTH_IRREG_40": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.8387,
+          "min_sensitivity_ref": 0.656,
+          "passes_085": false,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.7555,
+          "min_sensitivity_ref": 0.468,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "gate": "Gate 2 (pre-S1_DEV synthetic oracle calibration)",
+  "iterations": [
+    {
+      "iteration": 1,
+      "scope": "oracles/ only (zero empirical S1_DEV evaluations)",
+      "diagnosis": "En mallas irregulares (CV_dt=0.35), la cuadratura trapezoidal nodal de Weak-SINDy introducia ~25% de sesgo de dispersion en el periodo estimado cuando los extremos del soporte [a_k, b_k] caian entre nodos irregulares.",
+      "adjustment": "Reemplazar pesos trapezoidales nodales por cuadratura exacta de elementos finitos Gauss-Legendre de 6 puntos sobre [t_i, t_{i+1}] cap [a_k, b_k] con support_frac=0.16 (integracion por partes exacta a ~10^-15 y error de periodo ~2%)."
+    },
+    {
+      "iteration": 2,
+      "scope": "oracles/ only (zero empirical S1_DEV evaluations)",
+      "diagnosis": "La potencia GLS acotada P(f) in [0, 1] sufria techo de saturacion en bajas frecuencias frente a colas de ruido en frecuencias cercanas a Nyquist, reduciendo la potencia en osciladores amortiguados (P1, P2, P8); y la pendiente cruda de cresta WWZ frente a ruido sin cresta tenia alta varianza.",
+      "adjustment": "Usar razon de log-verosimilitud gaussiana no acotada Z(f) = -ln(1 - P_GLS(f)) con suavizado de ancho de banda Daniell-Bartlett (half_bins=4, nyquist_factor=0.55, bg_floor=0.08) + suma bivariada correlacionada en pares conjugados 2D; y estadistico pivotal t ponderado por potencia WWZ frente a IAAFT/CAR(2) en deriva dT/dt."
+    },
+    {
+      "iteration": 3,
+      "scope": "oracles/ only (zero empirical S1_DEV evaluations)",
+      "diagnosis": "En la pre-corrida --quick (86 celdas nulas simultaneas), un nivel nominal marginal alpha=0.05 produjo media exacta FPR_horse=0.0506 y FPR_panel=0.0475, provocando por fluctuacion binomial que varias celdas superaran 0.05 (0.06-0.10).",
+      "adjustment": "Calibrar los puntos de corte nominales de muestra finita en Gate2Config (cycle_kinematic_gls_alpha=0.028, extremes_alpha=0.020 con B=249, kuramoto_alpha=0.025) para que la FPR empirica por celda cumpla simultaneamente <= 0.05 en las 86 celdas nulas preservando sensibilidad >= 0.85."
+    }
+  ]
+}

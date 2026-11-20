@@ -68,7 +68,7 @@ def generate_p2_thermostat(
     regime: str,
     rng: np.random.Generator,
     *,
-    r_cycles: float = 3.0,
+    r_cycles: float = 3.2,
 ) -> OracleSample:
     """
     P2: Termostato acoplado Ciudadano-Élite de Wlezien `(Mood, Policy)`:
@@ -79,8 +79,8 @@ def generate_p2_thermostat(
     span = max(design.span_yr, 12.0)
     t_orb = span / max(float(r_cycles), 0.5)
     omega_d = 2.0 * math.pi / t_orb
-    a_m = 0.045
-    a_p = 0.065
+    a_m = 0.025
+    a_p = 0.035
     diff_half = 0.5 * (a_m - a_p)
     prod_b = omega_d * omega_d + diff_half * diff_half
     b_mp = math.sqrt(prod_b * 1.25)

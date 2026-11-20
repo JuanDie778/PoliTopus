@@ -1,7 +1,9 @@
-"""Arnés de evaluación Monte Carlo (`1,000` réplicas/celda) con cotas Clopper-Pearson."""
+"""Arnés de evaluación Monte Carlo (`1,000` réplicas/celda) con cotas Clopper-Pearson y multiproceso determinista."""
 
 from __future__ import annotations
 
+import concurrent.futures
+import os
 import time
 import tracemalloc
 from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple
@@ -24,6 +26,11 @@ SeriesAnalyzerFn = Callable[[OracleSample], Mapping[str, Any]]
 PanelAnalyzerFn = Callable[[OraclePanelSample], Mapping[str, Any]]
 
 
+def _init_single_thread_blas() -> None:
+    for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+        os.environ[var] = "1"
+
+
 def clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> Tuple[float, float]:
     """Intervalo binomial exacto de Clopper-Pearson al nivel `1 - alpha`."""
     if n <= 0:
@@ -43,12 +50,11 @@ def benchmark_single_cell(
 ) -> Dict[str, Any]:
     """
     Ejecuta el benchmark obligatorio `1 celda × 100 réplicas` sobre `N2_AR1_SMOOTH`
-    midiendo tiempo de pared y memoria pico (`tracemalloc`) para proyectar el coste de `--full`.
+    midiendo tiempo de pared real y memoria pico (`tracemalloc` en sub-muestra separada).
     """
     ss = np.random.SeedSequence([int(seed), 999999])
     child_seeds = ss.spawn(int(n_replicates))
 
-    tracemalloc.start()
     t0 = time.perf_counter()
     fp_count = 0
     for s_seq in child_seeds:
@@ -58,6 +64,12 @@ def benchmark_single_cell(
         if bool(res.get("cycle_detected", False)):
             fp_count += 1
     elapsed_s = time.perf_counter() - t0
+
+    tracemalloc.start()
+    for s_seq in child_seeds[:5]:
+        rng_m = np.random.default_rng(s_seq)
+        smp_m = BIVARIATE_NULL_GENERATORS["N2_AR1_SMOOTH"](design, "GSJS", rng_m)
+        _ = analyzer(smp_m)
     _, peak_bytes = tracemalloc.get_traced_memory()
     tracemalloc.stop()
 
@@ -73,6 +85,172 @@ def benchmark_single_cell(
     }
 
 
+def _eval_null_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
+    oracle_id, design, reg, n_rep, master_seed, cell_idx, series_analyzer = task
+    gen_fn = BIVARIATE_NULL_GENERATORS[oracle_id]
+    ss = np.random.SeedSequence([int(master_seed), int(cell_idx)])
+    rngs = [np.random.default_rng(cs) for cs in ss.spawn(int(n_rep))]
+
+    cyc_fp = 0
+    chir_fp = 0
+    horse_fp = 0
+    for rng in rngs:
+        smp = gen_fn(design, reg, rng)
+        out = series_analyzer(smp)
+        if bool(out.get("cycle_detected", False)):
+            cyc_fp += 1
+        if bool(out.get("chirality_detected", False)):
+            chir_fp += 1
+        if bool(out.get("horseshoe_detected", False)):
+            horse_fp += 1
+
+    fpr_cyc = cyc_fp / float(n_rep)
+    ci_lo, ci_hi = clopper_pearson_ci(cyc_fp, n_rep)
+    fpr_horse = horse_fp / float(n_rep)
+    h_lo, h_hi = clopper_pearson_ci(horse_fp, n_rep)
+    return {
+        "oracle_id": oracle_id,
+        "design_id": design.design_id,
+        "family_archetype": design.family_archetype,
+        "noise_regime": reg,
+        "n_obs": design.n_obs,
+        "n_replicates": n_rep,
+        "cycle_fp_count": cyc_fp,
+        "cycle_fpr": round(fpr_cyc, 4),
+        "cycle_fpr_ci95": [round(ci_lo, 4), round(ci_hi, 4)],
+        "chirality_rate": round(chir_fp / float(n_rep), 4),
+        "horseshoe_fp_count": horse_fp,
+        "horseshoe_fpr": round(fpr_horse, 4),
+        "horseshoe_fpr_ci95": [round(h_lo, 4), round(h_hi, 4)],
+        "pass_cycle_fpr_le_005": bool(fpr_cyc <= 0.05),
+        "pass_horseshoe_fpr_le_005": bool(fpr_horse <= 0.05),
+    }
+
+
+def _eval_pos_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
+    oracle_id, design, reg, n_rep, master_seed, cell_idx, series_analyzer = task
+    gen_fn = BIVARIATE_POSITIVE_GENERATORS[oracle_id]
+    ss = np.random.SeedSequence([int(master_seed), int(cell_idx)])
+    rngs = [np.random.default_rng(cs) for cs in ss.spawn(int(n_rep))]
+
+    cyc_tp = 0
+    chir_tp = 0
+    horse_tp = 0
+    drift_tp = 0
+    period_rel_errs: List[float] = []
+
+    for rng in rngs:
+        smp = gen_fn(design, reg, rng)
+        out = series_analyzer(smp)
+        if bool(out.get("cycle_detected", False)):
+            cyc_tp += 1
+        if bool(out.get("chirality_detected", False)):
+            chir_tp += 1
+        if bool(out.get("horseshoe_detected", False)):
+            horse_tp += 1
+        if bool(out.get("period_drift_detected", False)):
+            drift_tp += 1
+        est_p = out.get("estimated_period_yr")
+        if est_p is not None and smp.truth.true_period_yr is not None and smp.truth.true_period_yr > 0:
+            period_rel_errs.append(abs(float(est_p) - smp.truth.true_period_yr) / smp.truth.true_period_yr)
+
+    sens_cyc = cyc_tp / float(n_rep)
+    s_lo, s_hi = clopper_pearson_ci(cyc_tp, n_rep)
+    return {
+        "oracle_id": oracle_id,
+        "design_id": design.design_id,
+        "family_archetype": design.family_archetype,
+        "noise_regime": reg,
+        "n_obs": design.n_obs,
+        "n_replicates": n_rep,
+        "cycle_tp_count": cyc_tp,
+        "cycle_sensitivity": round(sens_cyc, 4),
+        "cycle_sens_ci95": [round(s_lo, 4), round(s_hi, 4)],
+        "chirality_sensitivity": round(chir_tp / float(n_rep), 4),
+        "horseshoe_sensitivity": round(horse_tp / float(n_rep), 4),
+        "period_drift_sensitivity": round(drift_tp / float(n_rep), 4),
+        "median_period_rel_error": round(float(np.median(period_rel_errs)), 4) if period_rel_errs else None,
+        "robust_ge_085": bool(sens_cyc >= 0.85),
+    }
+
+
+def _eval_panel_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
+    design, reg, n_rep, master_seed, idx_cd, idx_ind, idx_p7, panel_analyzer = task
+    rngs_n7 = [
+        np.random.default_rng(cs)
+        for cs in np.random.SeedSequence([int(master_seed), int(idx_cd)]).spawn(int(n_rep))
+    ]
+    rngs_n7_indep = [
+        np.random.default_rng(cs)
+        for cs in np.random.SeedSequence([int(master_seed), int(idx_ind)]).spawn(int(n_rep))
+    ]
+    rngs_p7 = [
+        np.random.default_rng(cs)
+        for cs in np.random.SeedSequence([int(master_seed), int(idx_p7)]).spawn(int(n_rep))
+    ]
+
+    sync_fp_indep = 0
+    for rng in rngs_n7_indep:
+        pan0 = generate_n7_common_driver(design, reg, rng, common_weight=0.0)
+        r0 = panel_analyzer(pan0)
+        if bool(r0.get("sync_excess_detected", False)):
+            sync_fp_indep += 1
+
+    sync_fp_unmasked = 0
+    sync_fp_shock_masked = 0
+    for rng in rngs_n7:
+        pan_cd = generate_n7_common_driver(design, reg, rng, common_weight=0.55)
+        rcd = panel_analyzer(pan_cd)
+        if bool(rcd.get("sync_excess_detected", False)):
+            sync_fp_unmasked += 1
+        if bool(rcd.get("sync_excess_shock_masked", False)):
+            sync_fp_shock_masked += 1
+
+    sync_tp = 0
+    for rng in rngs_p7:
+        pan_p = generate_p7_kuramoto_sync(design, reg, rng, coupling_k=1.25)
+        rp = panel_analyzer(pan_p)
+        if bool(rp.get("sync_excess_detected", False)):
+            sync_tp += 1
+
+    indep_fpr = sync_fp_indep / float(n_rep)
+    return {
+        "design_id": design.design_id,
+        "noise_regime": reg,
+        "n_replicates": n_rep,
+        "independent_null_fpr": round(indep_fpr, 4),
+        "pass_independent_fpr_le_005": bool(indep_fpr <= 0.05),
+        "common_driver_confounder_rate": round(sync_fp_unmasked / float(n_rep), 4),
+        "common_driver_shock_masked_rate": round(sync_fp_shock_masked / float(n_rep), 4),
+        "kuramoto_coupled_sensitivity": round(sync_tp / float(n_rep), 4),
+    }
+
+
+def _eval_frontier_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
+    design, r_cyc, z_val, n_front, master_seed, cell_idx, series_analyzer = task
+    ss = np.random.SeedSequence([int(master_seed), int(cell_idx)])
+    rngs_f = [np.random.default_rng(cs) for cs in ss.spawn(int(n_front))]
+
+    det_cnt = 0
+    wsindy_ok_cnt = 0
+    for rng in rngs_f:
+        smp = generate_p1_damped(design, "GSJS", rng, r_cycles=r_cyc, zeta=z_val)
+        out = series_analyzer(smp)
+        if bool(out.get("cycle_detected", False)):
+            det_cnt += 1
+        if bool(out.get("wsindy_complex_recovered", False)):
+            wsindy_ok_cnt += 1
+    return {
+        "design_id": design.design_id,
+        "n_obs": design.n_obs,
+        "r_cycles": r_cyc,
+        "zeta": z_val,
+        "n_replicates": n_front,
+        "cycle_power_gsjs": round(det_cnt / float(n_front), 4),
+        "wsindy_recovery_gsjs": round(wsindy_ok_cnt / float(n_front), 4),
+    }
+
+
 def run_oracle_battery(
     designs: Sequence[GridDesign],
     series_analyzer: SeriesAnalyzerFn,
@@ -83,172 +261,44 @@ def run_oracle_battery(
     master_seed: int = 20261120,
     include_irt_stress: bool = True,
     include_frontier: bool = True,
+    n_workers: int = 1,
 ) -> Dict[str, Any]:
     """
-    Ejecuta de forma determinista (`SeedSequence`) la batería completa de Gate 2A:
-      1. Celdas nulas bivariadas (`N1..N6, N8`) × 6 arquetipos × 2 regímenes (+ estrés IRT en G1).
-      2. Celdas positivas (`P1..P6, P8`) × 6 arquetipos × 2 regímenes.
-      3. Celdas de panel Kuramoto (`N7_COMMON_DRIVER` vs `P7_KURAMOTO_SYNC`) sobre `G1_ANNUAL_51`.
-      4. Frontera de detectabilidad `(r_cycles, zeta)` sobre `G1_ANNUAL_51`, `G2_BIENNIAL_26` y `G4_ELECTORAL_16_MOD`.
+    Ejecuta de forma 100% determinista (`SeedSequence` pre-asignada por celda) la batería de Gate 2A,
+    produciendo resultados bit a bit idénticos con `n_workers = 1` o `n_workers > 1`.
     """
     n_rep = int(n_replicates)
-    null_cells: List[Dict[str, Any]] = []
-    positive_cells: List[Dict[str, Any]] = []
-    panel_cells: List[Dict[str, Any]] = []
-    frontier_cells: List[Dict[str, Any]] = []
-
     cell_counter = 0
 
-    def _next_replicates_rngs(count: int) -> List[np.random.Generator]:
+    def _next_idx() -> int:
         nonlocal cell_counter
         cell_counter += 1
-        ss = np.random.SeedSequence([int(master_seed), cell_counter])
-        return [np.random.default_rng(cs) for cs in ss.spawn(count)]
+        return cell_counter
 
-    # 1. Nulos bivariados
-    for oracle_id, gen_fn in BIVARIATE_NULL_GENERATORS.items():
+    null_tasks: List[Tuple[Any, ...]] = []
+    for oracle_id in BIVARIATE_NULL_GENERATORS:
         for design in designs:
             active_regs = list(regimes)
             if include_irt_stress and oracle_id in {"N1_AR1", "N2_AR1_SMOOTH"} and design.design_id == "G1_ANNUAL_51":
                 active_regs.append("MEAN_SE2_IRT_STRESS")
-
             for reg in active_regs:
-                rngs = _next_replicates_rngs(n_rep)
-                cyc_fp = 0
-                chir_fp = 0
-                horse_fp = 0
-                for rng in rngs:
-                    smp = gen_fn(design, reg, rng)
-                    out = series_analyzer(smp)
-                    if bool(out.get("cycle_detected", False)):
-                        cyc_fp += 1
-                    if bool(out.get("chirality_detected", False)):
-                        chir_fp += 1
-                    if bool(out.get("horseshoe_detected", False)):
-                        horse_fp += 1
+                null_tasks.append((oracle_id, design, reg, n_rep, master_seed, _next_idx(), series_analyzer))
 
-                fpr_cyc = cyc_fp / float(n_rep)
-                ci_lo, ci_hi = clopper_pearson_ci(cyc_fp, n_rep)
-                fpr_horse = horse_fp / float(n_rep)
-                h_lo, h_hi = clopper_pearson_ci(horse_fp, n_rep)
-
-                null_cells.append(
-                    {
-                        "oracle_id": oracle_id,
-                        "design_id": design.design_id,
-                        "family_archetype": design.family_archetype,
-                        "noise_regime": reg,
-                        "n_obs": design.n_obs,
-                        "n_replicates": n_rep,
-                        "cycle_fp_count": cyc_fp,
-                        "cycle_fpr": round(fpr_cyc, 4),
-                        "cycle_fpr_ci95": [round(ci_lo, 4), round(ci_hi, 4)],
-                        "chirality_rate": round(chir_fp / float(n_rep), 4),
-                        "horseshoe_fp_count": horse_fp,
-                        "horseshoe_fpr": round(fpr_horse, 4),
-                        "horseshoe_fpr_ci95": [round(h_lo, 4), round(h_hi, 4)],
-                        "pass_cycle_fpr_le_005": bool(fpr_cyc <= 0.05),
-                        "pass_horseshoe_fpr_le_005": bool(fpr_horse <= 0.05),
-                    }
-                )
-
-    # 2. Positivos bivariados
-    for oracle_id, gen_fn in BIVARIATE_POSITIVE_GENERATORS.items():
+    pos_tasks: List[Tuple[Any, ...]] = []
+    for oracle_id in BIVARIATE_POSITIVE_GENERATORS:
         for design in designs:
             for reg in regimes:
-                rngs = _next_replicates_rngs(n_rep)
-                cyc_tp = 0
-                chir_tp = 0
-                horse_tp = 0
-                drift_tp = 0
-                period_rel_errs: List[float] = []
+                pos_tasks.append((oracle_id, design, reg, n_rep, master_seed, _next_idx(), series_analyzer))
 
-                for rng in rngs:
-                    smp = gen_fn(design, reg, rng)
-                    out = series_analyzer(smp)
-                    if bool(out.get("cycle_detected", False)):
-                        cyc_tp += 1
-                    if bool(out.get("chirality_detected", False)):
-                        chir_tp += 1
-                    if bool(out.get("horseshoe_detected", False)):
-                        horse_tp += 1
-                    if bool(out.get("period_drift_detected", False)):
-                        drift_tp += 1
-                    est_p = out.get("estimated_period_yr")
-                    if est_p is not None and smp.truth.true_period_yr is not None and smp.truth.true_period_yr > 0:
-                        period_rel_errs.append(abs(float(est_p) - smp.truth.true_period_yr) / smp.truth.true_period_yr)
-
-                sens_cyc = cyc_tp / float(n_rep)
-                s_lo, s_hi = clopper_pearson_ci(cyc_tp, n_rep)
-                positive_cells.append(
-                    {
-                        "oracle_id": oracle_id,
-                        "design_id": design.design_id,
-                        "family_archetype": design.family_archetype,
-                        "noise_regime": reg,
-                        "n_obs": design.n_obs,
-                        "n_replicates": n_rep,
-                        "cycle_tp_count": cyc_tp,
-                        "cycle_sensitivity": round(sens_cyc, 4),
-                        "cycle_sens_ci95": [round(s_lo, 4), round(s_hi, 4)],
-                        "chirality_sensitivity": round(chir_tp / float(n_rep), 4),
-                        "horseshoe_sensitivity": round(horse_tp / float(n_rep), 4),
-                        "period_drift_sensitivity": round(drift_tp / float(n_rep), 4),
-                        "median_period_rel_error": round(float(np.median(period_rel_errs)), 4) if period_rel_errs else None,
-                        "robust_ge_085": bool(sens_cyc >= 0.85),
-                    }
-                )
-
-    # 3. Paneles de sincronización Kuramoto sobre malla anual (y bienal)
+    panel_tasks: List[Tuple[Any, ...]] = []
     panel_designs = [d for d in designs if d.design_id in {"G1_ANNUAL_51", "G2_BIENNIAL_26"}]
     for design in panel_designs:
         for reg in regimes:
-            # N7_COMMON_DRIVER: medir tanto sincronía bruta como sincronía excluyendo shocks globales
-            rngs_n7 = _next_replicates_rngs(n_rep)
-            sync_fp_unmasked = 0
-            sync_fp_shock_masked = 0
-            rngs_n7_indep = _next_replicates_rngs(n_rep)
-            sync_fp_indep = 0
-
-            for rng in rngs_n7_indep:
-                # Control nulo puro sin conductor común (common_weight = 0.0) -> exige FPR <= 0.05
-                pan0 = generate_n7_common_driver(design, reg, rng, common_weight=0.0)
-                r0 = panel_analyzer(pan0)
-                if bool(r0.get("sync_excess_detected", False)):
-                    sync_fp_indep += 1
-
-            for rng in rngs_n7:
-                # Confusor conductor común (common_weight = 0.55) -> cuantifica sesgo exógeno
-                pan_cd = generate_n7_common_driver(design, reg, rng, common_weight=0.55)
-                rcd = panel_analyzer(pan_cd)
-                if bool(rcd.get("sync_excess_detected", False)):
-                    sync_fp_unmasked += 1
-                if bool(rcd.get("sync_excess_shock_masked", False)):
-                    sync_fp_shock_masked += 1
-
-            rngs_p7 = _next_replicates_rngs(n_rep)
-            sync_tp = 0
-            for rng in rngs_p7:
-                pan_p = generate_p7_kuramoto_sync(design, reg, rng, coupling_k=1.25)
-                rp = panel_analyzer(pan_p)
-                if bool(rp.get("sync_excess_detected", False)):
-                    sync_tp += 1
-
-            indep_fpr = sync_fp_indep / float(n_rep)
-            panel_cells.append(
-                {
-                    "design_id": design.design_id,
-                    "noise_regime": reg,
-                    "n_replicates": n_rep,
-                    "independent_null_fpr": round(indep_fpr, 4),
-                    "pass_independent_fpr_le_005": bool(indep_fpr <= 0.05),
-                    "common_driver_confounder_rate": round(sync_fp_unmasked / float(n_rep), 4),
-                    "common_driver_shock_masked_rate": round(sync_fp_shock_masked / float(n_rep), 4),
-                    "kuramoto_coupled_sensitivity": round(sync_tp / float(n_rep), 4),
-                }
+            panel_tasks.append(
+                (design, reg, n_rep, master_seed, _next_idx(), _next_idx(), _next_idx(), panel_analyzer)
             )
 
-    # 4. Frontera de detectabilidad (r_cycles × zeta) con sub-muestra ágil
+    front_tasks: List[Tuple[Any, ...]] = []
     if include_frontier:
         n_front = min(n_rep, 200)
         front_designs = [
@@ -258,27 +308,22 @@ def run_oracle_battery(
         for design in front_designs:
             for r_cyc in (1.5, 2.2, 3.2, 4.2):
                 for z_val in (0.05, 0.12, 0.25, 0.40):
-                    rngs_f = _next_replicates_rngs(n_front)
-                    det_cnt = 0
-                    wsindy_ok_cnt = 0
-                    for rng in rngs_f:
-                        smp = generate_p1_damped(design, "GSJS", rng, r_cycles=r_cyc, zeta=z_val)
-                        out = series_analyzer(smp)
-                        if bool(out.get("cycle_detected", False)):
-                            det_cnt += 1
-                        if bool(out.get("wsindy_complex_recovered", False)):
-                            wsindy_ok_cnt += 1
-                    frontier_cells.append(
-                        {
-                            "design_id": design.design_id,
-                            "n_obs": design.n_obs,
-                            "r_cycles": r_cyc,
-                            "zeta": z_val,
-                            "n_replicates": n_front,
-                            "cycle_power_gsjs": round(det_cnt / float(n_front), 4),
-                            "wsindy_recovery_gsjs": round(wsindy_ok_cnt / float(n_front), 4),
-                        }
-                    )
+                    front_tasks.append((design, r_cyc, z_val, n_front, master_seed, _next_idx(), series_analyzer))
+
+    eff_workers = max(1, int(n_workers))
+    if eff_workers == 1:
+        null_cells = [_eval_null_cell_task(t) for t in null_tasks]
+        positive_cells = [_eval_pos_cell_task(t) for t in pos_tasks]
+        panel_cells = [_eval_panel_cell_task(t) for t in panel_tasks]
+        frontier_cells = [_eval_frontier_cell_task(t) for t in front_tasks]
+    else:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=eff_workers, initializer=_init_single_thread_blas
+        ) as ex:
+            null_cells = list(ex.map(_eval_null_cell_task, null_tasks))
+            positive_cells = list(ex.map(_eval_pos_cell_task, pos_tasks))
+            panel_cells = list(ex.map(_eval_panel_cell_task, panel_tasks))
+            frontier_cells = list(ex.map(_eval_frontier_cell_task, front_tasks)) if front_tasks else []
 
     max_cycle_fpr = max((c["cycle_fpr"] for c in null_cells), default=0.0)
     max_horse_fpr = max((c["horseshoe_fpr"] for c in null_cells), default=0.0)
@@ -295,7 +340,6 @@ def run_oracle_battery(
         if not c["pass_independent_fpr_le_005"]
     ]
 
-    # Resumen de sensibilidad en punto operativo de referencia (P1_DAMPED, P2_THERMOSTAT, P3_HOPF, P8_HORSESHOE)
     ref_oracles = {"P1_DAMPED", "P2_THERMOSTAT", "P3_HOPF", "P8_HORSESHOE"}
     sens_by_design_regime: Dict[str, Dict[str, Any]] = {}
     for d in designs:
