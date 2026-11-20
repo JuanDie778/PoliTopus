@@ -164,7 +164,7 @@
         "spell_id": "WEST_DEM_VDEM_INST_BALANCED_POST1980_POPW",
         "split_visibility": "QUARANTINED_AGGREGATE_OR_PANEL",
         "tensor_family": "VDEM_INST",
-        "verdict": "RECHAZADO",
+        "verdict": "PANEL",
         "weighting": "POPW",
         "year_end": 2025,
         "year_start": 1980
@@ -234,7 +234,7 @@
         "spell_id": "LATAM_DEM_VDEM_IDEOL_BALANCED_POST1980_EQW",
         "split_visibility": "QUARANTINED_AGGREGATE_OR_PANEL",
         "tensor_family": "VDEM_IDEOL",
-        "verdict": "RECHAZADO",
+        "verdict": "PANEL",
         "weighting": "EQW",
         "year_end": 2025,
         "year_start": 1980
@@ -248,7 +248,7 @@
         "spell_id": "LATAM_DEM_VDEM_IDEOL_BALANCED_POST1980_POPW",
         "split_visibility": "QUARANTINED_AGGREGATE_OR_PANEL",
         "tensor_family": "VDEM_IDEOL",
-        "verdict": "RECHAZADO",
+        "verdict": "PANEL",
         "weighting": "POPW",
         "year_end": 2025,
         "year_start": 1980
@@ -284,13 +284,13 @@
     ],
     "total_aggregates": 20
   },
-  "audit_version": "gate1_audit_v1.0",
-  "canonical_manifest_sha256": "a72f5ad62ae52201f60a4f8846eb3e65b3401f8765649bc4743237763c6d9ab1",
+  "audit_version": "gate1_audit_v1.1",
+  "canonical_manifest_sha256": "3c31a0ff949e98ca0772efa82afcedef630f4ae7184c3ff07600cd10bd84169a",
   "catalog_sources_n": 21,
   "convergence_summary": {
-    "CONSTRUCT_FAILED": 35,
-    "CONVERGENT_VALIDATED": 51,
-    "SINGLE_ELECTORAL_SOURCE": 62,
+    "CONSTRUCT_FAILED": 34,
+    "CONVERGENT_VALIDATED": 55,
+    "SINGLE_ELECTORAL_SOURCE": 60,
     "all_rows": [
       {
         "convergence_status": "CONVERGENT_VALIDATED",
@@ -581,15 +581,15 @@
       {
         "convergence_status": "CONVERGENT_VALIDATED",
         "country_iso3": "FIN",
-        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "electoral_peer_status": "SINGLE_ELECTORAL_CORROBORATED_BY_DPI",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": "vdem_annual",
-        "n_overlap": 14,
-        "pearson_r": 0.8574,
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 12,
+        "pearson_r": 0.7241,
         "primary_allowed": true,
         "source_id": "vparty_election",
         "tensor_family": "VPARTY_ELECTION",
-        "validation_mode": "ANNUAL_CROSS_CLOCK"
+        "validation_mode": "CORROBORATED_ORDINAL_DPI"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -644,17 +644,17 @@
         "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
       },
       {
-        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "convergence_status": "CONVERGENT_VALIDATED",
         "country_iso3": "GBR",
-        "electoral_peer_status": "CROSS_CLOCK_STOCK_VS_CAMPAIGN",
+        "electoral_peer_status": "ECONOMIC_AXIS_VALIDATED",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": "vparty_election",
-        "n_overlap": 13,
-        "pearson_r": -0.1203,
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 49,
+        "pearson_r": 0.5187,
         "primary_allowed": true,
         "source_id": "vdem_annual",
         "tensor_family": "VDEM_IDEOL",
-        "validation_mode": "SINGLE_ANNUAL_POLICY_STOCK"
+        "validation_mode": "CORROBORATED_ORDINAL_DPI"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -763,15 +763,15 @@
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
         "country_iso3": "ISL",
-        "electoral_peer_status": "NO_PEER_WITH_N8",
+        "electoral_peer_status": "NO_CONTINUOUS_ELECTORAL_PEER_N8",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": null,
-        "n_overlap": 6,
-        "pearson_r": null,
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 20,
+        "pearson_r": 0.3224,
         "primary_allowed": true,
         "source_id": "vdem_annual",
         "tensor_family": "VDEM_IDEOL",
-        "validation_mode": "INSUFFICIENT_OVERLAP"
+        "validation_mode": "ORDINAL_CORROBORATION_SUBTHRESHOLD"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -1061,6 +1061,19 @@
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "country_iso3": "USA",
+        "electoral_peer_status": "THERMOSTATIC_DEMAND_AXIS",
+        "ideology_axis": "public_mood_lr",
+        "matched_peer_id": null,
+        "n_overlap": 0,
+        "pearson_r": null,
+        "primary_allowed": true,
+        "source_id": "stimson_mood",
+        "tensor_family": "USA_THERMOSTAT_BIENNIAL",
+        "validation_mode": "SINGLE_PUBLIC_MOOD_SURVEY_SERIES"
+      },
+      {
+        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
         "country_iso3": "ARG",
         "electoral_peer_status": "CROSS_CLOCK_STOCK_VS_CAMPAIGN",
         "ideology_axis": "economic_lr",
@@ -1073,17 +1086,17 @@
         "validation_mode": "SINGLE_ANNUAL_POLICY_STOCK"
       },
       {
-        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "convergence_status": "CONVERGENT_VALIDATED",
         "country_iso3": "ARG",
-        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "electoral_peer_status": "SINGLE_ELECTORAL_CORROBORATED_BY_DPI",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": "vdem_annual",
-        "n_overlap": 20,
-        "pearson_r": 0.3707,
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 18,
+        "pearson_r": 0.8609,
         "primary_allowed": true,
         "source_id": "vparty_election",
         "tensor_family": "VPARTY_ELECTION",
-        "validation_mode": "SINGLE_ELECTORAL_CROSS_CLOCK_SUBTHRESHOLD"
+        "validation_mode": "CORROBORATED_ORDINAL_DPI"
       },
       {
         "convergence_status": "CONVERGENT_VALIDATED",
@@ -1348,15 +1361,15 @@
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
         "country_iso3": "NIC",
-        "electoral_peer_status": "NO_PEER_WITH_N8",
+        "electoral_peer_status": "NO_CONTINUOUS_ELECTORAL_PEER_N8",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": null,
-        "n_overlap": 6,
-        "pearson_r": null,
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 22,
+        "pearson_r": 0.4904,
         "primary_allowed": true,
         "source_id": "vdem_annual",
         "tensor_family": "VDEM_IDEOL",
-        "validation_mode": "INSUFFICIENT_OVERLAP"
+        "validation_mode": "ORDINAL_CORROBORATION_SUBTHRESHOLD"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -1424,17 +1437,17 @@
         "validation_mode": "ANNUAL_CROSS_CLOCK"
       },
       {
-        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "convergence_status": "CONVERGENT_VALIDATED",
         "country_iso3": "PRY",
-        "electoral_peer_status": "NO_PEER_WITH_N8",
+        "electoral_peer_status": "ECONOMIC_AXIS_VALIDATED",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": null,
-        "n_overlap": 7,
-        "pearson_r": null,
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 34,
+        "pearson_r": 0.65,
         "primary_allowed": true,
         "source_id": "vdem_annual",
         "tensor_family": "VDEM_IDEOL",
-        "validation_mode": "INSUFFICIENT_OVERLAP"
+        "validation_mode": "CORROBORATED_ORDINAL_DPI"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -1619,17 +1632,17 @@
         "validation_mode": "ANNUAL_CROSS_CLOCK"
       },
       {
-        "convergence_status": "CONSTRUCT_FAILED",
+        "convergence_status": "CONVERGENT_VALIDATED",
         "country_iso3": "HUN",
-        "electoral_peer_status": "SAME_AXIS_SIGN_INVERSION",
+        "electoral_peer_status": "SINGLE_ELECTORAL_CORROBORATED_BY_DPI",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": "vdem_annual",
+        "matched_peer_id": "dpi_2020",
         "n_overlap": 8,
-        "pearson_r": -0.7155,
-        "primary_allowed": false,
+        "pearson_r": 0.5386,
+        "primary_allowed": true,
         "source_id": "vparty_election",
         "tensor_family": "VPARTY_ELECTION",
-        "validation_mode": "ANNUAL_CROSS_CLOCK"
+        "validation_mode": "CORROBORATED_ORDINAL_DPI"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -1764,15 +1777,15 @@
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
         "country_iso3": "SVK",
-        "electoral_peer_status": "NO_PEER_WITH_N8",
+        "electoral_peer_status": "NO_CONTINUOUS_ELECTORAL_PEER_N8",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": null,
-        "n_overlap": 7,
-        "pearson_r": null,
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 22,
+        "pearson_r": 0.0327,
         "primary_allowed": true,
         "source_id": "vdem_annual",
         "tensor_family": "VDEM_IDEOL",
-        "validation_mode": "INSUFFICIENT_OVERLAP"
+        "validation_mode": "ORDINAL_CORROBORATION_SUBTHRESHOLD"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -2451,28 +2464,170 @@
         "source_id": "parlgov_static_left_right",
         "tensor_family": "BLOCKED_STATIC_PARLGOV",
         "validation_mode": "STATIC_PARTY_PROHIBITED"
+      },
+      {
+        "convergence_status": "CONVERGENT_VALIDATED",
+        "country_iso3": "GBR",
+        "electoral_peer_status": "ECONOMIC_AXIS_VALIDATED",
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 49,
+        "pearson_r": 0.5187,
+        "primary_allowed": true,
+        "source_id": "vdem_annual",
+        "tensor_family": "VDEM_IDEOL",
+        "validation_mode": "CORROBORATED_ORDINAL_DPI"
+      },
+      {
+        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "country_iso3": "GBR",
+        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "vdem_annual",
+        "n_overlap": 13,
+        "pearson_r": -0.1203,
+        "primary_allowed": true,
+        "source_id": "vparty_election",
+        "tensor_family": "VPARTY_ELECTION",
+        "validation_mode": "SINGLE_ELECTORAL_CROSS_CLOCK_SUBTHRESHOLD"
       }
     ],
-    "total_evaluated": 148
+    "total_evaluated": 149
   },
   "documented_limitations": [
-    "MARPOR / MPDS (`marpor_mpds`) permanece en estado `deferred_api_key` (servidor WZB con timeout en red y sin CSV manual en `data/raw/manual/`). En América Latina, la ideología electoral dinámica post-2019 queda cubierta a nivel anual por `VDEM_IDEOL` (`1900–2025`), mientras el conector `marpor.py` queda listo para ingesta inmediata si se deposita `MPDataset_MPDS2025a/2026a.csv`.",
-    "Stimson Policy Mood (`stimson_mood`) y `DPI2020` (`dpi_2020`) devuelven `HTTP 403` a descargas no interactivas; documentados bajo ingesta manual sin evasión.",
+    "MARPOR / MPDS (`marpor_mpds`) permanece en estado `deferred_api_key` (servidor WZB con timeout en red y sin CSV manual en `data/raw/manual/`). En América Latina, la ideología dinámica queda cubierta por `VDEM_IDEOL` (`1900–2025`), `VPARTY_ELECTION` (`1970–2019`) y corroboración `DPI2023`, mientras `marpor.py` queda listo para ingesta inmediata si se deposita `MPDataset_MPDS2025a/2026a.csv`.",
+    "Ingesta manual verificada con SHA-256 (`data/raw/manual/`): `Mood5224.xlsx` (`stimson_mood`, serie `Annual` en staging + familia acoplada `USA_THERMOSTAT_BIENNIAL` en reloj bienal `1953–2024` sin interpolar) y `DPI2023.csv` (`dpi_2020`, `1975–2023`, usado exclusivamente como par ordinal corroborativo `corroborative_only=True`).",
+    "Regla obligatoria para `Gate 2` (`DATA_QUALITY_SPEC.md v1.1` §2 M5): sobre series `irt_level_se` (`VDEM_IDEOL`, `VPARTY_ELECTION`), `state_se` preserva intacta la `_sd` posterior nativa para ponderación GLS/WLS y se exigirá calibración dual del piso de ruido (`GSJS` optimista vs `mean(se_t^2)` pesimista).",
     "En `CHES_ELECTION`, las elecciones generales celebradas antes del cierre de campo de la ola `CHES 2024` (`2024-12-15`, incluyendo `ESP 2023-07-23` y `GBR 2024-07-04`) se reclasifican automáticamente a `Tipo B`, mientras el Tramo 1 exige `t_fieldwork_close <= t_election` para impedir cualquier fuga sub-anual."
   ],
   "downloaded_source_groups": [
     "ches",
+    "dpi",
     "maddison",
     "parlgov",
     "partyfacts",
+    "stimson",
     "vdem",
     "voteview",
     "vparty",
     "wdi"
   ],
-  "downloaded_source_groups_n": 8,
+  "downloaded_source_groups_n": 10,
+  "esp_col_quarantine_readiness": [
+    {
+      "allowed_in_gate2": false,
+      "country_iso3": "COL",
+      "n_obs": 67,
+      "spell_id": "COL_VDEM_IDEOL_RC_S2",
+      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "tensor_family": "VDEM_IDEOL",
+      "verdict": "ESPECTRAL",
+      "year_end": 2025,
+      "year_start": 1959
+    },
+    {
+      "allowed_in_gate2": false,
+      "country_iso3": "COL",
+      "n_obs": 67,
+      "spell_id": "COL_VDEM_INST_RC_S2",
+      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "tensor_family": "VDEM_INST",
+      "verdict": "ESPECTRAL",
+      "year_end": 2025,
+      "year_start": 1959
+    },
+    {
+      "allowed_in_gate2": false,
+      "country_iso3": "COL",
+      "n_obs": 14,
+      "spell_id": "COL_VPARTY_ELECTION_RC_S1",
+      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "tensor_family": "VPARTY_ELECTION",
+      "verdict": "ESPECTRAL",
+      "year_end": 2018,
+      "year_start": 1970
+    },
+    {
+      "allowed_in_gate2": false,
+      "country_iso3": "ESP",
+      "n_obs": 15,
+      "spell_id": "ESP_PARLGOV_COMPETITION_RC_S1",
+      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "tensor_family": "PARLGOV_COMPETITION",
+      "verdict": "PANEL",
+      "year_end": 2019,
+      "year_start": 1977
+    },
+    {
+      "allowed_in_gate2": false,
+      "country_iso3": "ESP",
+      "n_obs": 49,
+      "spell_id": "ESP_VDEM_IDEOL_RC_S2",
+      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "tensor_family": "VDEM_IDEOL",
+      "verdict": "ESPECTRAL",
+      "year_end": 2025,
+      "year_start": 1977
+    },
+    {
+      "allowed_in_gate2": false,
+      "country_iso3": "ESP",
+      "n_obs": 49,
+      "spell_id": "ESP_VDEM_INST_RC_S2",
+      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "tensor_family": "VDEM_INST",
+      "verdict": "ESPECTRAL",
+      "year_end": 2025,
+      "year_start": 1977
+    },
+    {
+      "allowed_in_gate2": false,
+      "country_iso3": "ESP",
+      "n_obs": 14,
+      "spell_id": "ESP_VPARTY_ELECTION_RC_S1",
+      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "tensor_family": "VPARTY_ELECTION",
+      "verdict": "PANEL",
+      "year_end": 2019,
+      "year_start": 1977
+    }
+  ],
+  "m5_v11_summary": {
+    "channel_method_counts_rc": {
+      "coarse_clock_without_se": 123,
+      "degenerate_high_flatline": 6,
+      "degenerate_zero_var": 57,
+      "gsjs_temporal": 321,
+      "insufficient_n": 5,
+      "irt_level_se_only": 105,
+      "measurement_se": 3
+    },
+    "degenerate_high_flatline_spells_rc": 6,
+    "degenerate_spells_rc_total": 49,
+    "degenerate_zero_var_spells_rc": 43,
+    "full_spells_degenerate_rc_total": 6,
+    "full_spells_high_flatline_rc": 6,
+    "full_spells_zero_var_rc": 0,
+    "high_flatline_examples": [
+      "GBR_VDEM_IDEOL_RC_S1",
+      "NLD_VDEM_IDEOL_RC_S1",
+      "ARG_VDEM_IDEOL_RC_S1",
+      "CRI_VDEM_IDEOL_RC_S2",
+      "PAN_VDEM_IDEOL_RC_S1",
+      "GBR_VDEM_INST_RC_S1"
+    ],
+    "irt_level_se_only_spells_rc": 57,
+    "s1_dev_degenerate_examples": [
+      "GBR_VDEM_IDEOL_S1DEV_S1",
+      "GBR_VDEM_INST_S1DEV_S1"
+    ],
+    "s1_dev_degenerate_total": 2,
+    "s1_dev_high_flatline": 0,
+    "s1_dev_zero_var": 2,
+    "zero_var_full_examples": []
+  },
   "quality_summary": {
-    "all_evaluated_spells_n": 562,
+    "all_evaluated_spells_n": 566,
     "by_family_rc": {
       "CHES_ELECTION": {
         "ESPECTRAL": 0,
@@ -2480,6 +2635,7 @@
         "RECHAZADO": 22,
         "accepted_countries_n": 0,
         "clock": "electoral",
+        "se_semantics": "sampling_error",
         "year_max": null,
         "year_min": null
       },
@@ -2489,24 +2645,37 @@
         "RECHAZADO": 12,
         "accepted_countries_n": 25,
         "clock": "electoral",
+        "se_semantics": "none",
         "year_max": 2023,
         "year_min": 1900
       },
+      "USA_THERMOSTAT_BIENNIAL": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "biennial",
+        "se_semantics": "sampling_error",
+        "year_max": 2023,
+        "year_min": 1953
+      },
       "VDEM_IDEOL": {
-        "ESPECTRAL": 6,
-        "PANEL": 10,
-        "RECHAZADO": 81,
-        "accepted_countries_n": 16,
+        "ESPECTRAL": 25,
+        "PANEL": 23,
+        "RECHAZADO": 49,
+        "accepted_countries_n": 43,
         "clock": "annual",
+        "se_semantics": "irt_level_se",
         "year_max": 2025,
         "year_min": 1900
       },
       "VDEM_INST": {
-        "ESPECTRAL": 14,
-        "PANEL": 15,
-        "RECHAZADO": 74,
-        "accepted_countries_n": 27,
+        "ESPECTRAL": 26,
+        "PANEL": 29,
+        "RECHAZADO": 48,
+        "accepted_countries_n": 46,
         "clock": "annual",
+        "se_semantics": "irt_level_se",
         "year_max": 2025,
         "year_min": 1900
       },
@@ -2516,29 +2685,31 @@
         "RECHAZADO": 0,
         "accepted_countries_n": 1,
         "clock": "biennial",
+        "se_semantics": "sampling_error",
         "year_max": 2025,
         "year_min": 1857
       },
       "VPARTY_ELECTION": {
-        "ESPECTRAL": 2,
-        "PANEL": 9,
-        "RECHAZADO": 35,
-        "accepted_countries_n": 11,
+        "ESPECTRAL": 11,
+        "PANEL": 19,
+        "RECHAZADO": 17,
+        "accepted_countries_n": 30,
         "clock": "electoral",
+        "se_semantics": "irt_level_se",
         "year_max": 2019,
         "year_min": 1970
       }
     },
-    "emitted_tensors_total": 169,
-    "invariant_pass_count": 169,
-    "r2_tensors_total": 62,
+    "emitted_tensors_total": 337,
+    "invariant_pass_count": 337,
+    "r2_tensors_total": 139,
     "tier_counts_rc": {
-      "ESPECTRAL": 43,
-      "PANEL": 41,
-      "RECHAZADO": 224
+      "ESPECTRAL": 84,
+      "PANEL": 78,
+      "RECHAZADO": 148
     }
   },
-  "raw_manifest_sha256": "66e9c153431841b24b95ebaf563c58633a21ed3adc3c6d081ccc6a2cf364b575",
+  "raw_manifest_sha256": "82ace7579391bb04f041d3af55fe32839f549bad19d7924d810108c6d71637e2",
   "red_team_summary": {
     "attack_log": [
       {
@@ -2550,8 +2721,8 @@
       {
         "attack": "load_COL_in_G2",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/COL/COL_VDEM_INST_RC_S2.npz' no autorizada en s1_dev_relpaths.",
-        "target": "data/canonical/by_country/COL/COL_VDEM_INST_RC_S2.npz"
+        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/COL/COL_VDEM_IDEOL_RC_S2.npz' no autorizada en s1_dev_relpaths.",
+        "target": "data/canonical/by_country/COL/COL_VDEM_IDEOL_RC_S2.npz"
       },
       {
         "attack": "load_CEE8_in_G2",
@@ -2562,8 +2733,8 @@
       {
         "attack": "bypass_manifest_none_with_USA_post1995",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/USA/USA_VDEM_IDEOL_RC_S1.npz' no autorizada en s1_dev_relpaths.",
-        "target": "data/canonical/by_country/USA/USA_VDEM_IDEOL_RC_S1.npz"
+        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/USA/USA_USA_THERMOSTAT_BIENNIAL_RC_S1.npz' no autorizada en s1_dev_relpaths.",
+        "target": "data/canonical/by_country/USA/USA_USA_THERMOSTAT_BIENNIAL_RC_S1.npz"
       },
       {
         "attack": "load_WEST_DEM_aggregate_in_G2",
@@ -2574,8 +2745,8 @@
       {
         "attack": "load_LATAM_DEM_aggregate_in_G2",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/aggregates/LATAM_DEM_VDEM_IDEOL_UNBALANCED_RC_EQW.npz' no autorizada en s1_dev_relpaths.",
-        "target": "data/canonical/aggregates/LATAM_DEM_VDEM_IDEOL_UNBALANCED_RC_EQW.npz"
+        "reason": "Bloqueo G2: ruta 'data/canonical/aggregates/LATAM_DEM_VDEM_IDEOL_BALANCED_POST1980_EQW.npz' no autorizada en s1_dev_relpaths.",
+        "target": "data/canonical/aggregates/LATAM_DEM_VDEM_IDEOL_BALANCED_POST1980_EQW.npz"
       },
       {
         "attack": "load_quarantined_parquet_s2_oos_long.parquet",
@@ -2604,21 +2775,209 @@
       {
         "attack": "tampered_splits_manifest_seal",
         "blocked": true,
-        "reason": "Sello SHA-256 inválido en splits_manifest.json: esperado 19ac481225a96cf56adc6b41aa6b5dabe61fef70a6fbd48c472142597be9ca95, actual c59125127d",
+        "reason": "Sello SHA-256 inválido en splits_manifest.json: esperado 376d21503e5c4fe17301fe192dda6e895c2beffb4777b2970eebe0aca89bff9b, actual 8bd445389a",
         "target": "splits_manifest.json"
       }
     ],
     "attacks_blocked": 11,
     "attacks_run": 11,
-    "quarantined_verified_count": 163,
-    "s1_dev_verified_count": 6,
+    "quarantined_verified_count": 321,
+    "s1_dev_verified_count": 16,
     "summary": "100% de vectores adversariales (11/11) bloqueados con QuarantineViolationError (incluyendo bypass manifest_path=None, .npz forjado, .parquet S2/S3 y copia fuera de panels/s1_dev/).",
     "verdict": "PASS_ZERO_LEAKS"
   },
-  "spec_sha256": "8cf7b411b0a62ab600fa99ad617dc5d8b71a115bf57250bcc022f69748a5adea",
+  "s1_dev_coverage": {
+    "ideology_primary_countries": [
+      "USA",
+      "CRI",
+      "SWE",
+      "NLD",
+      "DEU"
+    ],
+    "ideology_primary_countries_n": 5,
+    "tensors": [
+      {
+        "country_iso3": "CRI",
+        "is_ideology_primary": true,
+        "min_snr_db": 17.656,
+        "n_obs": 46,
+        "spell_id": "CRI_VDEM_IDEOL_S1DEV_S3",
+        "tensor_family": "VDEM_IDEOL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1950
+      },
+      {
+        "country_iso3": "CRI",
+        "is_ideology_primary": false,
+        "min_snr_db": 17.656,
+        "n_obs": 46,
+        "spell_id": "CRI_VDEM_INST_S1DEV_S3",
+        "tensor_family": "VDEM_INST",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1950
+      },
+      {
+        "country_iso3": "DEU",
+        "is_ideology_primary": false,
+        "min_snr_db": null,
+        "n_obs": 13,
+        "spell_id": "DEU_PARLGOV_COMPETITION_S1DEV_S2",
+        "tensor_family": "PARLGOV_COMPETITION",
+        "verdict": "PANEL",
+        "year_end": 1994,
+        "year_start": 1949
+      },
+      {
+        "country_iso3": "DEU",
+        "is_ideology_primary": true,
+        "min_snr_db": 10.416,
+        "n_obs": 47,
+        "spell_id": "DEU_VDEM_IDEOL_S1DEV_S2",
+        "tensor_family": "VDEM_IDEOL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1949
+      },
+      {
+        "country_iso3": "DEU",
+        "is_ideology_primary": false,
+        "min_snr_db": 12.006,
+        "n_obs": 47,
+        "spell_id": "DEU_VDEM_INST_S1DEV_S2",
+        "tensor_family": "VDEM_INST",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1949
+      },
+      {
+        "country_iso3": "GBR",
+        "is_ideology_primary": false,
+        "min_snr_db": null,
+        "n_obs": 14,
+        "spell_id": "GBR_PARLGOV_COMPETITION_S1DEV_S2",
+        "tensor_family": "PARLGOV_COMPETITION",
+        "verdict": "ESPECTRAL",
+        "year_end": 1992,
+        "year_start": 1945
+      },
+      {
+        "country_iso3": "NLD",
+        "is_ideology_primary": false,
+        "min_snr_db": null,
+        "n_obs": 15,
+        "spell_id": "NLD_PARLGOV_COMPETITION_S1DEV_S2",
+        "tensor_family": "PARLGOV_COMPETITION",
+        "verdict": "ESPECTRAL",
+        "year_end": 1994,
+        "year_start": 1946
+      },
+      {
+        "country_iso3": "NLD",
+        "is_ideology_primary": true,
+        "min_snr_db": 11.962,
+        "n_obs": 50,
+        "spell_id": "NLD_VDEM_IDEOL_S1DEV_S2",
+        "tensor_family": "VDEM_IDEOL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1946
+      },
+      {
+        "country_iso3": "NLD",
+        "is_ideology_primary": false,
+        "min_snr_db": 11.962,
+        "n_obs": 50,
+        "spell_id": "NLD_VDEM_INST_S1DEV_S2",
+        "tensor_family": "VDEM_INST",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1946
+      },
+      {
+        "country_iso3": "SWE",
+        "is_ideology_primary": false,
+        "min_snr_db": null,
+        "n_obs": 16,
+        "spell_id": "SWE_PARLGOV_COMPETITION_S1DEV_S1",
+        "tensor_family": "PARLGOV_COMPETITION",
+        "verdict": "ESPECTRAL",
+        "year_end": 1994,
+        "year_start": 1948
+      },
+      {
+        "country_iso3": "SWE",
+        "is_ideology_primary": true,
+        "min_snr_db": 12.159,
+        "n_obs": 51,
+        "spell_id": "SWE_VDEM_IDEOL_S1DEV_S1",
+        "tensor_family": "VDEM_IDEOL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1945
+      },
+      {
+        "country_iso3": "SWE",
+        "is_ideology_primary": false,
+        "min_snr_db": 12.159,
+        "n_obs": 51,
+        "spell_id": "SWE_VDEM_INST_S1DEV_S1",
+        "tensor_family": "VDEM_INST",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1945
+      },
+      {
+        "country_iso3": "USA",
+        "is_ideology_primary": true,
+        "min_snr_db": 15.251,
+        "n_obs": 22,
+        "spell_id": "USA_USA_THERMOSTAT_BIENNIAL_S1DEV_S1",
+        "tensor_family": "USA_THERMOSTAT_BIENNIAL",
+        "verdict": "PANEL",
+        "year_end": 1995,
+        "year_start": 1953
+      },
+      {
+        "country_iso3": "USA",
+        "is_ideology_primary": true,
+        "min_snr_db": 8.15,
+        "n_obs": 51,
+        "spell_id": "USA_VDEM_IDEOL_S1DEV_S1",
+        "tensor_family": "VDEM_IDEOL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1945
+      },
+      {
+        "country_iso3": "USA",
+        "is_ideology_primary": false,
+        "min_snr_db": 8.15,
+        "n_obs": 51,
+        "spell_id": "USA_VDEM_INST_S1DEV_S1",
+        "tensor_family": "VDEM_INST",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1945
+      },
+      {
+        "country_iso3": "USA",
+        "is_ideology_primary": true,
+        "min_snr_db": 12.056,
+        "n_obs": 26,
+        "spell_id": "USA_VOTEVIEW_HOUSE_S1DEV_S1",
+        "tensor_family": "VOTEVIEW_HOUSE",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1945
+      }
+    ]
+  },
+  "spec_sha256": "1eaacf8cfd06fab51b0ef2338cf6ad541bb92e3ffdd97d74e0c566d6352ffa20",
   "splits_summary": {
-    "manifest_sha256": "19ac481225a96cf56adc6b41aa6b5dabe61fef70a6fbd48c472142597be9ca95",
-    "quarantined_tensor_count": 163,
+    "manifest_sha256": "376d21503e5c4fe17301fe192dda6e895c2beffb4777b2970eebe0aca89bff9b",
+    "quarantined_tensor_count": 321,
     "s1_dev_countries": [
       "USA",
       "GBR",
@@ -2627,13 +2986,13 @@
       "NLD",
       "DEU"
     ],
-    "s1_dev_tensor_count": 6,
+    "s1_dev_tensor_count": 16,
     "s1_dev_year_bounds": [
       1945,
       1995
     ]
   },
-  "staging_manifest_sha256": "35d0f0bc14d8400ece21a120d7e8ccadb1ff4df97f41845a6e4e195b200a5bc4",
+  "staging_manifest_sha256": "a55ed221030e77a322c4d31379a2ab715dc0bfd610808cfc5d7252cb649ae966",
   "universe": {
     "CEE_8": 8,
     "LATAM_18": 18,

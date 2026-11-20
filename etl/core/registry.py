@@ -1,4 +1,4 @@
-"""Registro declarativo oficial de fuentes, familias de tensores y licencias (Spec v1.0)."""
+"""Registro declarativo oficial de fuentes, familias de tensores y licencias (Spec v1.1)."""
 
 from __future__ import annotations
 
@@ -38,6 +38,8 @@ class TensorFamilySpec:
     is_ideology_primary: bool
     se_kind: str
     ideology_sign_convention: str
+    se_semantics: str = "sampling_error"  # "sampling_error" | "irt_level_se" | "none"
+    channel_se_semantics: Optional[Tuple[str, str]] = None
 
 
 GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
@@ -57,8 +59,8 @@ GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
             "con codificación experta e incertidumbre posterior nativa (_sd)."
         ),
         scale_and_sign_note=(
-            "v2clstown en R (< 0 propiedad estatal / izquierda económica; > 0 mercado privado / derecha económica); "
-            "v2cacamps en R (mayor = polarización hostil); v2x_polyarchy en [0, 1]."
+            "vdem_econ_lr = 0.5 * (v2clstown - v2dlunivl) en R (< 0 estatista/universalista / izquierda económica; "
+            "> 0 mercado privado/focalizado / derecha económica); v2cacamps en R (mayor = polarización hostil); v2x_polyarchy en [0, 1]."
         ),
         license_short="CC BY-SA 4.0",
         license_full="Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Derivados públicos heredan ShareAlike.",
@@ -414,24 +416,24 @@ GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
     SourceSpecV1(
         source_id="stimson_mood",
         group_id="stimson",
-        title="Stimson Public Policy Mood (USA, depósito manual)",
+        title="Stimson Public Policy Mood (Mood5224.xlsx, USA 1952–2024)",
         url="https://stimson.web.unc.edu/data/",
-        clock="annual",
-        gap_limit_yr=3.0,
+        clock="biennial",
+        gap_limit_yr=6.0,
         causal_class="B",
         step_hold_by_design=False,
         ideology_kind="dynamic",
         access_mode="manual",
-        causal_note="Algoritmo dyad-ratios con suavizado hacia adelante y atrás; servidor UNC devuelve HTTP 403 a scripts.",
-        scale_and_sign_note="Originalmente mayor = liberalismo; al ingerir se invierte y centra para < 0 izquierda / > 0 derecha.",
+        causal_note="Algoritmo dyad-ratios con suavizado hacia adelante y atrás; depositado manualmente en data/raw/manual/Mood5224.xlsx.",
+        scale_and_sign_note="Centrado e invertido como (50.0 - Mood) en [-50, +50] (< 0 liberal/izquierda; > 0 conservador/derecha).",
         license_short="Open Academic",
-        license_full="Datos académicos públicos de James A. Stimson (UNC Chapel Hill); descarga manual requerida.",
-        citation="Stimson, James A. 1999. 'Public Opinion in America: Moods, Cycles, and Swings.' Boulder: Westview Press.",
+        license_full="Datos académicos públicos de James A. Stimson (UNC Chapel Hill); atribución obligatoria.",
+        citation="Stimson, James A. 1999 (updated 2024). 'Public Opinion in America: Moods, Cycles, and Swings (Mood 1952–2024).' UNC Chapel Hill.",
     ),
     SourceSpecV1(
         source_id="dpi_2020",
         group_id="dpi",
-        title="Database of Political Institutions 2020 (IDB, depósito manual)",
+        title="Database of Political Institutions (DPI2023.csv, IDB 1975–2023)",
         url="https://publications.iadb.org/en/database-political-institutions-2020-dpi2020",
         clock="annual",
         gap_limit_yr=3.0,
@@ -439,11 +441,11 @@ GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
         step_hold_by_design=True,
         ideology_kind="dynamic",
         access_mode="manual",
-        causal_note="Codificación anual de orientación económica del ejecutivo con escalón LOCF entre elecciones (step_hold_by_design=True).",
-        scale_and_sign_note="execrlc discreto (Left / Center / Right); requiere colapso conjunto M3.",
+        causal_note="Codificación institucional ejecutiva anual con escalón LOCF entre elecciones (step_hold_by_design=True); usado como corroboración diagnóstica.",
+        scale_and_sign_note="execrlc mapeado a {-1.0 Left, 0.0 Center, +1.0 Right} ('0' y '-999' -> NaN).",
         license_short="CC BY 3.0 IGO",
-        license_full="IDB Open Data (CC BY 3.0 IGO); WAF devuelve HTTP 403 a clientes no interactivos.",
-        citation="Cruz, Cesi, Philip Keefer, and Carlos Scartascini. 2021. 'Database of Political Institutions 2020 (DPI2020).' Inter-American Development Bank.",
+        license_full="IDB Open Data (CC BY 3.0 IGO); depositado manualmente en data/raw/manual/DPI2023.csv.",
+        citation="Cruz, Cesi, Philip Keefer, and Carlos Scartascini. 2023. 'Database of Political Institutions 2023 (DPI2023).' Inter-American Development Bank.",
     ),
 )
 
@@ -460,6 +462,7 @@ TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
         is_ideology_primary=True,
         se_kind="posterior_sd",
         ideology_sign_convention="negative_left_statist_universal__positive_right_market_means_tested",
+        se_semantics="irt_level_se",
     ),
     "VDEM_INST": TensorFamilySpec(
         family_id="VDEM_INST",
@@ -473,6 +476,7 @@ TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
         is_ideology_primary=False,
         se_kind="posterior_sd",
         ideology_sign_convention="not_applicable_institutional_pair",
+        se_semantics="irt_level_se",
     ),
     "VPARTY_ELECTION": TensorFamilySpec(
         family_id="VPARTY_ELECTION",
@@ -486,6 +490,7 @@ TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
         is_ideology_primary=True,
         se_kind="posterior_propagated",
         ideology_sign_convention="negative_left__positive_right",
+        se_semantics="irt_level_se",
     ),
     "VOTEVIEW_HOUSE": TensorFamilySpec(
         family_id="VOTEVIEW_HOUSE",
@@ -499,6 +504,22 @@ TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
         is_ideology_primary=True,
         se_kind="derived_mad_se",
         ideology_sign_convention="negative_left_dem__positive_right_rep",
+        se_semantics="sampling_error",
+    ),
+    "USA_THERMOSTAT_BIENNIAL": TensorFamilySpec(
+        family_id="USA_THERMOSTAT_BIENNIAL",
+        source_id="stimson_mood",
+        clock="biennial",
+        channel_names=("stimson_mood_lr", "house_lr_center"),
+        channel_bounds=((-50.0, 50.0), (-1.0, 1.0)),
+        causal_class="B",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        is_ideology_primary=True,
+        se_kind="hybrid_none_and_mad_se",
+        ideology_sign_convention="negative_left_liberal__positive_right_conservative",
+        se_semantics="sampling_error",
+        channel_se_semantics=("none", "sampling_error"),
     ),
     "CHES_ELECTION": TensorFamilySpec(
         family_id="CHES_ELECTION",
@@ -512,6 +533,7 @@ TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
         is_ideology_primary=True,
         se_kind="expert_se_2024_propagated",
         ideology_sign_convention="negative_left__positive_right_centered_at_5",
+        se_semantics="sampling_error",
     ),
     "MARPOR_ELECTION": TensorFamilySpec(
         family_id="MARPOR_ELECTION",
@@ -525,6 +547,7 @@ TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
         is_ideology_primary=True,
         se_kind="benoit_laver_mikhaylov_se",
         ideology_sign_convention="negative_left__positive_right",
+        se_semantics="sampling_error",
     ),
     "PARLGOV_COMPETITION": TensorFamilySpec(
         family_id="PARLGOV_COMPETITION",
@@ -538,5 +561,6 @@ TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
         is_ideology_primary=False,
         se_kind="none",
         ideology_sign_convention="not_applicable_electoral_structure",
+        se_semantics="none",
     ),
 }

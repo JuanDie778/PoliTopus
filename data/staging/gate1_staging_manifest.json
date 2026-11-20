@@ -6,11 +6,29 @@
       "year_max": 2024,
       "year_min": 2001
     },
+    "DPI_EXEC_1D": {
+      "countries_n": 47,
+      "rows_n": 284,
+      "year_max": 2023,
+      "year_min": 1975
+    },
     "PARLGOV_COMPETITION": {
       "countries_n": 29,
       "rows_n": 1442,
       "year_max": 2023,
       "year_min": 1900
+    },
+    "STIMSON_ANNUAL_1D": {
+      "countries_n": 1,
+      "rows_n": 73,
+      "year_max": 2024,
+      "year_min": 1952
+    },
+    "USA_THERMOSTAT_BIENNIAL": {
+      "countries_n": 1,
+      "rows_n": 72,
+      "year_max": 2023,
+      "year_min": 1953
     },
     "VDEM_IDEOL": {
       "countries_n": 48,
@@ -44,11 +62,23 @@
       "year_max": 2024,
       "year_min": 2001
     },
+    "dpi_2020": {
+      "countries_n": 47,
+      "rows_n": 284,
+      "year_max": 2023,
+      "year_min": 1975
+    },
     "parlgov_election": {
       "countries_n": 29,
       "rows_n": 1442,
       "year_max": 2023,
       "year_min": 1900
+    },
+    "stimson_mood": {
+      "countries_n": 1,
+      "rows_n": 109,
+      "year_max": 2024,
+      "year_min": 1952
     },
     "vdem_annual": {
       "countries_n": 48,
@@ -58,7 +88,7 @@
     },
     "voteview_members": {
       "countries_n": 1,
-      "rows_n": 170,
+      "rows_n": 206,
       "year_max": 2025,
       "year_min": 1857
     },
@@ -170,15 +200,30 @@
     "PRT",
     "SVK"
   ],
+  "dpi_summary": {
+    "collapsed_step_events": 284,
+    "countries_covered": 47,
+    "filename": "DPI2023.csv",
+    "present": true,
+    "raw_valid_country_years": 1914
+  },
   "macro_coverage": {
     "gdp_growth_country_years": 7287,
     "pop_country_years": 7327
   },
-  "manifest_version": "gate1_staging_v1.0",
-  "parquet_bytes": 170120,
+  "manifest_version": "gate1_staging_v1.1",
+  "parquet_bytes": 168561,
   "parquet_relpath": "data/staging/gate1_long.parquet",
-  "parquet_sha256": "d72525f842300e8fa018d929b01baa7da7f3113885e58188a88521f58c4df1e8",
-  "raw_manifest_sha256": "66e9c153431841b24b95ebaf563c58633a21ed3adc3c6d081ccc6a2cf364b575",
-  "total_rows": 24870,
+  "parquet_sha256": "07687724bfef70bc38d66ceb423acccbafe04198513c004f1cb35dcd5607c117",
+  "raw_manifest_sha256": "82ace7579391bb04f041d3af55fe32839f549bad19d7924d810108c6d71637e2",
+  "stimson_summary": {
+    "annual_rows": 73,
+    "annual_years": "1952–2024",
+    "biennial_congresses_matched": 36,
+    "biennial_first_year_span": "1953–2023",
+    "filename": "Mood5224.xlsx",
+    "present": true
+  },
+  "total_rows": 25299,
   "vdem_release": "1-16. Release 1-5 used a different, preliminary aggregation formula."
 }

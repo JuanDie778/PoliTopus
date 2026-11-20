@@ -30,11 +30,11 @@ def test_m5_snr_hierarchy_and_neff_detrended_floor() -> None:
     assert r_coarse["snr_status"] == "NO_EVALUABLE"
     assert r_coarse["snr_db"] is None
 
-    # 3. Sin se_t y mean(dt) <= 1.0 -> GSJS
+    # 3. Sin se_t y mean(dt) <= 1.0 -> GSJS temporal
     t_ann = np.arange(1950.0, 2000.0, 1.0, dtype=np.float64)
     x_ann = np.sin(2.0 * np.pi * (t_ann - 1950.0) / 20.0)
     r_ann = m5_snr_neff_1d_v1(t_ann, x_ann, None)
-    assert r_ann["snr_method"] == "gsjs_2nd_diff"
+    assert r_ann["snr_method"] == "gsjs_temporal"
     assert r_ann["snr_db"] is not None and r_ann["snr_db"] > 15.0
 
     # 4. Tendencia lineal fuerte + AR(1) alto -> detrending OLS y piso N_eff >= 2.0 con bandera

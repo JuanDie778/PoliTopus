@@ -1,4 +1,4 @@
-"""Generador determinista de docs/DATA_CATALOG.md desde metadatos JSON y SourceSpec v1.0."""
+"""Generador determinista de docs/DATA_CATALOG.md desde metadatos JSON y SourceSpec v1.1."""
 
 from __future__ import annotations
 
@@ -19,9 +19,9 @@ def render_data_catalog_md(
     raw_by_id = {e["source_id"]: e for e in raw_manifest.get("sources", [])}
 
     lines = [
-        "# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.0`)",
+        "# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.1`)",
         "",
-        "> **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.0` §3.1 y §5).",
+        "> **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.1` §3.1 y §5).",
         "> **Cláusula ShareAlike (`CC BY-SA 4.0`):** Cualquier artefacto derivado público que integre series de **V-Dem / V-Party** o **ParlGov** debe distribuirse bajo licencia compatible `CC BY-SA 4.0` con atribución explícita.",
         "",
         "---",

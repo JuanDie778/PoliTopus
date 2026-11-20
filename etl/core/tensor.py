@@ -1,4 +1,4 @@
-"""Contrato PoliStateTensor v1.0 (.npz float64 C_CONTIGUOUS, un reloj por archivo, máscara de 4 bits)."""
+"""Contrato PoliStateTensor v1.1 (.npz float64 C_CONTIGUOUS, un reloj por archivo, máscara de 4 bits)."""
 
 from __future__ import annotations
 
@@ -135,7 +135,7 @@ def save_poli_state_tensor_v1(
     meta_complete = dict(metadata)
     meta_complete["year_start"] = int(y[0])
     meta_complete["year_end"] = int(y[-1])
-    meta_complete["spec_version"] = "v1.0"
+    meta_complete["spec_version"] = "v1.1"
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     meta_str = json.dumps(meta_complete, ensure_ascii=False, sort_keys=True)

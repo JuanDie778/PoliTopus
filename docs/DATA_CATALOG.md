@@ -1,6 +1,6 @@
-# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.0`)
+# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.1`)
 
-> **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.0` §3.1 y §5).
+> **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.1` §3.1 y §5).
 > **Cláusula ShareAlike (`CC BY-SA 4.0`):** Cualquier artefacto derivado público que integre series de **V-Dem / V-Party** o **ParlGov** debe distribuirse bajo licencia compatible `CC BY-SA 4.0` con atribución explícita.
 
 ---
@@ -28,8 +28,8 @@
 | `wdi_gdp_growth` | `annual` | `A` | `none` | `False` | `open_script` | **downloaded** | 679,023 | `127556c816dd` | CC BY 4.0 |
 | `maddison_2023` | `annual` | `B` | `none` | `False` | `open_script` | **downloaded** | 4,903,804 | `ecc5916ca127` | CC BY 4.0 |
 | `marpor_mpds` | `electoral` | `A` | `dynamic` | `False` | `manual_or_api_key` | **deferred_api_key** | 0 | `—` | MARPOR Academic ToU |
-| `stimson_mood` | `annual` | `B` | `dynamic` | `False` | `manual` | **blocked_manual_required** | 0 | `—` | Open Academic |
-| `dpi_2020` | `annual` | `A` | `dynamic` | `True` | `manual` | **blocked_manual_required** | 0 | `—` | CC BY 3.0 IGO |
+| `stimson_mood` | `biennial` | `B` | `dynamic` | `False` | `manual` | **ingested_manual** | 24,843 | `0f3aa304346f` | Open Academic |
+| `dpi_2020` | `annual` | `A` | `dynamic` | `True` | `manual` | **ingested_manual** | 5,626,170 | `5b5b047b88bd` | CC BY 3.0 IGO |
 
 ---
 
@@ -40,7 +40,7 @@
 - **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
 - **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = dynamic` · `step_hold_by_design = False`
 - **Justificación Causal:** Modelo de medición IRT bayesiano ajustado sobre la matriz completa 1789–2025 con codificación experta e incertidumbre posterior nativa (_sd).
-- **Orientación de Escala y Signo:** v2clstown en R (< 0 propiedad estatal / izquierda económica; > 0 mercado privado / derecha económica); v2cacamps en R (mayor = polarización hostil); v2x_polyarchy en [0, 1].
+- **Orientación de Escala y Signo:** vdem_econ_lr = 0.5 * (v2clstown - v2dlunivl) en R (< 0 estatista/universalista / izquierda económica; > 0 mercado privado/focalizado / derecha económica); v2cacamps en R (mayor = polarización hostil); v2x_polyarchy en [0, 1].
 - **Licencia y Redistribución:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Derivados públicos heredan ShareAlike.
 - **Cita Académica Oficial:** Coppedge, Michael, John Gerring, Carl Henrik Knutsen, Staffan I. Lindberg, Jan Teorell, et al. 2026. 'V-Dem [Country-Year/Country-Date] Dataset v16.' Varieties of Democracy (V-Dem) Project.
 - **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/vdem/vdem.RData`)
@@ -76,7 +76,7 @@
 - **Licencia y Redistribución:** Dominio académico abierto con atribución obligatoria (Voteview.com, UCLA).
 - **Cita Académica Oficial:** Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2025. 'Voteview: Congressional Roll-Call Votes Database.' https://voteview.com/
 - **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/voteview/HSall_members.csv`)
-- **Cobertura Extraída en Staging:** `1` países · `170` filas · años `1857–2025`
+- **Cobertura Extraída en Staging:** `1` países · `206` filas · años `1857–2025`
 
 ### `voteview_parties` — Voteview HSall Parties Summary
 - **URL / Origen:** https://voteview.com/static/data/out/parties/HSall_parties.csv
@@ -230,22 +230,24 @@
 - **Cita Académica Oficial:** Lehmann, Pola, Simon Franzmann, et al. 2025/2026. 'The Manifesto Data Collection. Manifesto Project (MRG/CMP/MARPOR).' Berlin: WZB / Göttingen: IfDem. https://doi.org/10.25522/manifesto.mpds.2025a
 - **Estado en Disco (`data/raw/`):** `deferred_api_key` (`sin archivo local`)
 
-### `stimson_mood` — Stimson Public Policy Mood (USA, depósito manual)
+### `stimson_mood` — Stimson Public Policy Mood (Mood5224.xlsx, USA 1952–2024)
 - **URL / Origen:** https://stimson.web.unc.edu/data/
-- **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
+- **Reloj y Brecha Máxima (`M2`):** `biennial` (`Gap_Limit = 6.0` años)
 - **Clasificación Causal (`M4`) e Ideología:** `Tipo B` · `ideology_kind = dynamic` · `step_hold_by_design = False`
-- **Justificación Causal:** Algoritmo dyad-ratios con suavizado hacia adelante y atrás; servidor UNC devuelve HTTP 403 a scripts.
-- **Orientación de Escala y Signo:** Originalmente mayor = liberalismo; al ingerir se invierte y centra para < 0 izquierda / > 0 derecha.
-- **Licencia y Redistribución:** Datos académicos públicos de James A. Stimson (UNC Chapel Hill); descarga manual requerida.
-- **Cita Académica Oficial:** Stimson, James A. 1999. 'Public Opinion in America: Moods, Cycles, and Swings.' Boulder: Westview Press.
-- **Estado en Disco (`data/raw/`):** `blocked_manual_required` (`sin archivo local`)
+- **Justificación Causal:** Algoritmo dyad-ratios con suavizado hacia adelante y atrás; depositado manualmente en data/raw/manual/Mood5224.xlsx.
+- **Orientación de Escala y Signo:** Centrado e invertido como (50.0 - Mood) en [-50, +50] (< 0 liberal/izquierda; > 0 conservador/derecha).
+- **Licencia y Redistribución:** Datos académicos públicos de James A. Stimson (UNC Chapel Hill); atribución obligatoria.
+- **Cita Académica Oficial:** Stimson, James A. 1999 (updated 2024). 'Public Opinion in America: Moods, Cycles, and Swings (Mood 1952–2024).' UNC Chapel Hill.
+- **Estado en Disco (`data/raw/`):** `ingested_manual` (`data/raw/manual/Mood5224.xlsx`)
+- **Cobertura Extraída en Staging:** `1` países · `109` filas · años `1952–2024`
 
-### `dpi_2020` — Database of Political Institutions 2020 (IDB, depósito manual)
+### `dpi_2020` — Database of Political Institutions (DPI2023.csv, IDB 1975–2023)
 - **URL / Origen:** https://publications.iadb.org/en/database-political-institutions-2020-dpi2020
 - **Reloj y Brecha Máxima (`M2`):** `annual` (`Gap_Limit = 3.0` años)
 - **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = True`
-- **Justificación Causal:** Codificación anual de orientación económica del ejecutivo con escalón LOCF entre elecciones (step_hold_by_design=True).
-- **Orientación de Escala y Signo:** execrlc discreto (Left / Center / Right); requiere colapso conjunto M3.
-- **Licencia y Redistribución:** IDB Open Data (CC BY 3.0 IGO); WAF devuelve HTTP 403 a clientes no interactivos.
-- **Cita Académica Oficial:** Cruz, Cesi, Philip Keefer, and Carlos Scartascini. 2021. 'Database of Political Institutions 2020 (DPI2020).' Inter-American Development Bank.
-- **Estado en Disco (`data/raw/`):** `blocked_manual_required` (`sin archivo local`)
+- **Justificación Causal:** Codificación institucional ejecutiva anual con escalón LOCF entre elecciones (step_hold_by_design=True); usado como corroboración diagnóstica.
+- **Orientación de Escala y Signo:** execrlc mapeado a {-1.0 Left, 0.0 Center, +1.0 Right} ('0' y '-999' -> NaN).
+- **Licencia y Redistribución:** IDB Open Data (CC BY 3.0 IGO); depositado manualmente en data/raw/manual/DPI2023.csv.
+- **Cita Académica Oficial:** Cruz, Cesi, Philip Keefer, and Carlos Scartascini. 2023. 'Database of Political Institutions 2023 (DPI2023).' Inter-American Development Bank.
+- **Estado en Disco (`data/raw/`):** `ingested_manual` (`data/raw/manual/DPI2023.csv`)
+- **Cobertura Extraída en Staging:** `47` países · `284` filas · años `1975–2023`

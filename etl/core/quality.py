@@ -1,4 +1,4 @@
-"""Auditoría automática de las métricas de calidad M1–M6 (DATA_QUALITY_SPEC v1.0)."""
+"""Auditoría automática de las métricas de calidad M1–M6 (DATA_QUALITY_SPEC v1.1)."""
 
 from __future__ import annotations
 
@@ -218,27 +218,32 @@ def m5_snr_neff_1d_v1(
     values: np.ndarray,
     se_values: Optional[np.ndarray] = None,
     *,
+    se_semantics: str = "sampling_error",
     neff_floor: float = 2.0,
 ) -> Dict[str, Any]:
     """
-    M5 v1.0:
-      (a) Jerarquía SNR_dB:
-          1. Si existe `se_t` finito (`>= 50%` de las observaciones con `se > 0`):
-             `SNR_dB = 10 * log10(Var(x) / mean(se_t^2))`.
-          2. Si no hay `se_t` y `mean(dt) <= 1.0`: estimador GSJS de 2.ª diferencia.
-          3. Si no hay `se_t` y `mean(dt) > 1.0`: `SNR_status = "NO_EVALUABLE"`, `snr_db = None`.
-      (b) `N_eff` de Bretherton sobre `x_detrended = x - OLS_lineal(t_years)` con piso `>= 2.0`
-          y bandera `neff_floor_applied` (sin rechazar el tramo).
+    M5 v1.1 (DATA_QUALITY_SPEC v1.1 §2):
+      (0) Filtro previo `DEGENERATE_CHANNEL`: rechaza si `Var(x) <= 1e-12` o `Flatline_Ratio >= 0.95`.
+      (a) Jerarquía `SNR_dB` por `se_semantics ∈ {"sampling_error", "irt_level_se", "none"}`:
+          1. `sampling_error` con `se_t` finito (`>= 50%` obs): `10 * log10(Var(x) / mean(se_t^2))` (`measurement_se`).
+          2. Malla anual densa (`mean(dt) <= 1.0`) con `irt_level_se`, `none` o sin `se_t`: `GSJS` (`gsjs_temporal`).
+          3. Malla gruesa (`mean(dt) > 1.0`) con `irt_level_se`: `NO_EVALUABLE` + bandera `IRT_LEVEL_SE_ONLY`.
+          4. Malla gruesa sin `se_t`: `NO_EVALUABLE` (`coarse_clock_without_se`).
+      (b) `N_eff` de Bretherton sobre `x_detrended = x - OLS_lineal(t_years)` con piso `>= 2.0`.
     """
     t = np.ascontiguousarray(t_years, dtype=np.float64)
     x = np.ascontiguousarray(values, dtype=np.float64)
     n = len(x)
-    if n < 3:
+    if n < 2:
         used = max(float(n), float(neff_floor))
         return {
             "snr_db": None,
-            "snr_status": "NO_EVALUABLE",
-            "snr_method": "insufficient_n",
+            "snr_status": "DEGENERATE_CHANNEL",
+            "snr_method": "degenerate_zero_var",
+            "se_semantics": se_semantics,
+            "irt_level_se_only": False,
+            "degenerate_reason": "var_le_1e-12",
+            "flatline_ratio": 1.0,
             "rho1_detrended": 0.0,
             "n_eff_raw": float(n),
             "n_eff_used": used,
@@ -248,10 +253,64 @@ def m5_snr_neff_1d_v1(
         }
 
     var_total = float(np.var(x, ddof=1))
+    flat_ratio = float(np.mean(np.abs(np.diff(x)) <= 1e-12))
+
+    # Calcular N_eff incluso cuando es degenerado para trazabilidad completa
+    x_det = ols_detrend_1d(t, x)
+    if n >= 3:
+        x_prev = x_det[:-1] - float(np.mean(x_det[:-1]))
+        x_next = x_det[1:] - float(np.mean(x_det[1:]))
+        denom_r = math.sqrt(float(np.dot(x_prev, x_prev) * np.dot(x_next, x_next)))
+        raw_rho1 = float(np.dot(x_prev, x_next) / denom_r) if denom_r > 1e-15 else 0.0
+    else:
+        raw_rho1 = 0.0
+    rho1_eff = float(np.clip(raw_rho1, 0.0, 0.98))
+    n_eff_raw = float(n) * (1.0 - rho1_eff) / (1.0 + rho1_eff)
+    floor_applied = bool(n_eff_raw < float(neff_floor))
+    n_eff_used = max(n_eff_raw, float(neff_floor))
+
+    zero_var = bool(var_total <= 1e-12)
+    high_flat = bool(flat_ratio >= 0.95)
+    if zero_var or high_flat:
+        deg_reason = "var_le_1e-12" if zero_var else "flatline_ge_0.95"
+        deg_method = "degenerate_zero_var" if zero_var else "degenerate_high_flatline"
+        return {
+            "snr_db": None,
+            "snr_status": "DEGENERATE_CHANNEL",
+            "snr_method": deg_method,
+            "se_semantics": se_semantics,
+            "irt_level_se_only": False,
+            "degenerate_reason": deg_reason,
+            "flatline_ratio": round(flat_ratio, 4),
+            "rho1_detrended": round(raw_rho1, 4),
+            "n_eff_raw": round(n_eff_raw, 3),
+            "n_eff_used": round(n_eff_used, 3),
+            "neff_floor_applied": floor_applied,
+            "var_total": round(var_total, 8),
+            "var_noise": None,
+        }
+
+    if n < 3:
+        return {
+            "snr_db": None,
+            "snr_status": "NO_EVALUABLE",
+            "snr_method": "insufficient_n",
+            "se_semantics": se_semantics,
+            "irt_level_se_only": False,
+            "degenerate_reason": None,
+            "flatline_ratio": round(flat_ratio, 4),
+            "rho1_detrended": round(raw_rho1, 4),
+            "n_eff_raw": round(n_eff_raw, 3),
+            "n_eff_used": round(n_eff_used, 3),
+            "neff_floor_applied": floor_applied,
+            "var_total": round(var_total, 6),
+            "var_noise": None,
+        }
+
     mean_dt = float(np.mean(np.diff(t)))
 
     finite_se = np.array([], dtype=np.float64)
-    if se_values is not None:
+    if se_semantics == "sampling_error" and se_values is not None:
         se_arr = np.asarray(se_values, dtype=np.float64)
         mask_se = np.isfinite(se_arr) & (se_arr >= 0.0)
         if int(np.sum(mask_se)) >= max(2, int(0.5 * n)):
@@ -259,7 +318,9 @@ def m5_snr_neff_1d_v1(
 
     snr_db: Optional[float]
     var_noise: Optional[float]
-    if len(finite_se) > 0:
+    irt_only = False
+
+    if se_semantics == "sampling_error" and len(finite_se) > 0:
         var_noise = float(np.mean(finite_se * finite_se))
         snr_db = round(10.0 * math.log10(max(var_total, 1e-12) / max(var_noise, 1e-12)), 3)
         snr_status = "EVALUATED"
@@ -274,27 +335,27 @@ def m5_snr_neff_1d_v1(
         sig_struct = max(var_total - var_noise, 1e-12)
         snr_db = round(10.0 * math.log10(sig_struct / max(var_noise, 1e-12)), 3)
         snr_status = "EVALUATED"
-        snr_method = "gsjs_2nd_diff"
+        snr_method = "gsjs_temporal"
+    elif se_semantics == "irt_level_se":
+        var_noise = None
+        snr_db = None
+        snr_status = "NO_EVALUABLE"
+        snr_method = "irt_level_se_only"
+        irt_only = True
     else:
         var_noise = None
         snr_db = None
         snr_status = "NO_EVALUABLE"
         snr_method = "coarse_clock_without_se"
 
-    x_det = ols_detrend_1d(t, x)
-    x_prev = x_det[:-1] - float(np.mean(x_det[:-1]))
-    x_next = x_det[1:] - float(np.mean(x_det[1:]))
-    denom_r = math.sqrt(float(np.dot(x_prev, x_prev) * np.dot(x_next, x_next)))
-    raw_rho1 = float(np.dot(x_prev, x_next) / denom_r) if denom_r > 1e-15 else 0.0
-    rho1_eff = float(np.clip(raw_rho1, 0.0, 0.98))
-    n_eff_raw = float(n) * (1.0 - rho1_eff) / (1.0 + rho1_eff)
-    floor_applied = bool(n_eff_raw < float(neff_floor))
-    n_eff_used = max(n_eff_raw, float(neff_floor))
-
     return {
         "snr_db": snr_db,
         "snr_status": snr_status,
         "snr_method": snr_method,
+        "se_semantics": se_semantics,
+        "irt_level_se_only": irt_only,
+        "degenerate_reason": None,
+        "flatline_ratio": round(flat_ratio, 4),
         "rho1_detrended": round(raw_rho1, 4),
         "n_eff_raw": round(n_eff_raw, 3),
         "n_eff_used": round(n_eff_used, 3),
@@ -376,12 +437,14 @@ def evaluate_spell_quality_v1(
     ideology_kind: str,
     is_ideology_primary: bool,
     se_kind: str,
+    se_semantics: str = "sampling_error",
+    channel_se_semantics: Optional[Sequence[str]] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, np.ndarray]]:
     """
-    Ejecuta M1–M6 v1.0 sobre un spell multicanal `(N, D)` incluyendo:
+    Ejecuta M1–M6 v1.1 sobre un spell multicanal `(N, D)` incluyendo:
       - Colapso selectivo M3 (`step_hold_by_design`).
       - Regla Anti-Tony-Blair (`static_party` bloqueado si `is_ideology_primary` y `N_obs > 2`).
-      - Jerarquía `SNR_dB` por `state_se` / `GSJS` / `NO_EVALUABLE` y `N_eff` detrended con piso `2.0`.
+      - Filtro `DEGENERATE_CHANNEL` (`Var <= 1e-12` o `Flatline >= 0.95`) y jerarquía `SNR_dB` por `se_semantics`.
       - Banda de frontera M6 al `10%`.
     """
     col = collapse_joint_locf_v1(
@@ -443,6 +506,11 @@ def evaluate_spell_quality_v1(
     }
 
     n_ch = x_clean.shape[1]
+    eff_ch_sem = (
+        list(channel_se_semantics)
+        if channel_se_semantics is not None
+        else [se_semantics] * n_ch
+    )
     m5_by_ch: Dict[str, Any] = {}
     m6_by_ch: Dict[str, Any] = {}
     u_cols = []
@@ -450,11 +518,28 @@ def evaluate_spell_quality_v1(
     min_neff_used = math.inf
     min_neff_raw = math.inf
     any_floor = False
+    any_degenerate = False
+    any_deg_zero_var = False
+    any_deg_high_flat = False
+    any_irt_only = False
 
     for j in range(n_ch):
         ch_name = channel_names[j]
-        s5 = m5_snr_neff_1d_v1(t_clean, x_clean[:, j], se_clean[:, j])
+        s5 = m5_snr_neff_1d_v1(
+            t_clean,
+            x_clean[:, j],
+            se_clean[:, j],
+            se_semantics=eff_ch_sem[j],
+        )
         m5_by_ch[ch_name] = s5
+        if s5["snr_status"] == "DEGENERATE_CHANNEL":
+            any_degenerate = True
+            if s5.get("degenerate_reason") == "var_le_1e-12":
+                any_deg_zero_var = True
+            elif s5.get("degenerate_reason") == "flatline_ge_0.95":
+                any_deg_high_flat = True
+        if s5.get("irt_level_se_only"):
+            any_irt_only = True
         if s5["snr_db"] is not None:
             eval_snrs.append(float(s5["snr_db"]))
         min_neff_used = min(min_neff_used, float(s5["n_eff_used"]))
@@ -472,7 +557,7 @@ def evaluate_spell_quality_v1(
     ]
 
     min_snr_eval = round(min(eval_snrs), 3) if eval_snrs else None
-    m5_pass = True if min_snr_eval is None else (min_snr_eval >= 0.0)
+    m5_pass = (not any_degenerate) and (True if min_snr_eval is None else (min_snr_eval >= 0.0))
 
     if (
         not m3_info["m3_pass"]
@@ -491,9 +576,15 @@ def evaluate_spell_quality_v1(
         "m3": m3_info,
         "m4": m4_info,
         "m5": {
+            "se_semantics": se_semantics,
+            "channel_se_semantics": eff_ch_sem,
             "by_channel": m5_by_ch,
             "min_snr_db": min_snr_eval,
             "m5_pass": bool(m5_pass),
+            "has_degenerate_channel": bool(any_degenerate),
+            "degenerate_zero_var": bool(any_deg_zero_var),
+            "degenerate_high_flatline": bool(any_deg_high_flat and not any_deg_zero_var),
+            "irt_level_se_only_flag": bool(any_irt_only),
             "min_n_eff_raw": round(float(min_neff_raw), 3),
             "min_n_eff_used": round(float(min_neff_used), 3),
             "any_neff_floor_applied": bool(any_floor),
@@ -503,6 +594,7 @@ def evaluate_spell_quality_v1(
         },
         "uncertainty": {
             "se_kind": se_kind,
+            "se_semantics": se_semantics,
             "se_finite_pct_by_ch": se_avail_pct,
         },
         "year_start": int(y_clean[0]) if len(y_clean) else None,

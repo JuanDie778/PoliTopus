@@ -1,4 +1,4 @@
-"""Universo de 48 países, asignación determinista de splits y cargador blindado con cuarentena (Spec v1.0 §5)."""
+"""Universo de 48 países, asignación determinista de splits y cargador blindado con cuarentena (Spec v1.1 §5)."""
 
 from __future__ import annotations
 
@@ -142,7 +142,7 @@ def write_splits_manifest_with_seal(
     quar_npz_count = sum(1 for e in npz_entries if not e.get("allowed_in_gate2", False))
 
     payload = {
-        "manifest_version": "gate1_splits_v1.0",
+        "manifest_version": "gate1_splits_v1.1",
         "s1_dev_countries": list(S1_DEV_COUNTRIES),
         "s1_dev_year_bounds": [S1_DEV_YEAR_MIN, S1_DEV_YEAR_MAX],
         "universe_counts": {

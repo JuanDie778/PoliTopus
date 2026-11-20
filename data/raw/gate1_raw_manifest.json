@@ -1,7 +1,7 @@
 {
   "countries_count": 48,
   "countries_mode": "all",
-  "manifest_version": "gate1_raw_v1.0",
+  "manifest_version": "gate1_raw_v1.1",
   "sources": [
     {
       "access_mode": "open_script",
@@ -290,32 +290,32 @@
     },
     {
       "access_mode": "manual",
-      "bytes": 0,
-      "cache_reused": false,
-      "checked_at_utc": "2026-11-19T19:49:04Z",
+      "bytes": 24843,
+      "cache_reused": true,
+      "checked_at_utc": "2026-11-20T15:30:19Z",
       "group_id": "stimson",
-      "http_status": 403,
-      "local_relpath": null,
-      "note": "Servidor devuelve HTTP 403 a scripts; requiere descarga manual en data/raw/manual/ (sin evasión).",
-      "sha256": null,
+      "http_status": null,
+      "local_relpath": "data/raw/manual/Mood5224.xlsx",
+      "note": "Archivo depositado manualmente (Mood5224.xlsx) verificado con SHA-256.",
+      "sha256": "0f3aa304346f6ed6a527d063092867dce21a4f23096c2a0180efd16f8bc342c6",
       "source_id": "stimson_mood",
-      "status": "blocked_manual_required",
+      "status": "ingested_manual",
       "title": "Stimson Public Policy Mood (USA, 1952–presente)",
       "url": "https://stimson.web.unc.edu/data/"
     },
     {
       "access_mode": "manual",
-      "bytes": 0,
-      "cache_reused": false,
-      "checked_at_utc": "2026-11-19T19:49:04Z",
+      "bytes": 5626170,
+      "cache_reused": true,
+      "checked_at_utc": "2026-11-20T15:30:19Z",
       "group_id": "dpi",
-      "http_status": 403,
-      "local_relpath": null,
-      "note": "Servidor devuelve HTTP 403 a scripts; requiere descarga manual en data/raw/manual/ (sin evasión).",
-      "sha256": null,
+      "http_status": null,
+      "local_relpath": "data/raw/manual/DPI2023.csv",
+      "note": "Archivo depositado manualmente (DPI2023.csv) verificado con SHA-256.",
+      "sha256": "5b5b047b88bdb659fefc73a36764de0fc8ca9f74cbeb20a8d06d74445881d1a2",
       "source_id": "dpi_2020",
-      "status": "blocked_manual_required",
-      "title": "Database of Political Institutions 2020 (IDB, 1975–2020)",
+      "status": "ingested_manual",
+      "title": "Database of Political Institutions (IDB, DPI2020/DPI2023, 1975–2023)",
       "url": "https://publications.iadb.org/en/database-political-institutions-2020-dpi2020"
     }
   ]

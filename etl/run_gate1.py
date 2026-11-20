@@ -1,4 +1,4 @@
-"""Orquestador maestro del ETL Gate 1 v1.0 (Fases 1B + 1C completas: canonical, splits, agregados, catálogo y auditoría)."""
+"""Orquestador maestro del ETL Gate 1 v1.1 (Fases 1B + 1C completas: canonical, splits, agregados, catálogo y auditoría)."""
 
 from __future__ import annotations
 
@@ -8,17 +8,19 @@ import json
 import math
 import shutil
 from pathlib import Path
-from typing import Any, Dict, List, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
 
 from etl.connectors.ches import extract_ches_election_long, fetch_ches, load_ches_la_2020_party_summary
+from etl.connectors.dpi import extract_dpi_execrlc
 from etl.connectors.maddison import fetch_maddison, load_maddison_lookups, merge_macro_lookups
 from etl.connectors.manual import probe_manual_sources
 from etl.connectors.marpor import extract_marpor_economic_peers, extract_marpor_long, fetch_marpor
 from etl.connectors.parlgov import extract_parlgov_competition_long, fetch_parlgov
 from etl.connectors.partyfacts import fetch_partyfacts
+from etl.connectors.stimson import extract_stimson_mood_long
 from etl.connectors.vdem import extract_vdem_long_and_lookups, fetch_vdem
 from etl.connectors.voteview import extract_voteview_long, fetch_voteview
 from etl.connectors.vparty import extract_vparty_long, fetch_vparty
@@ -56,6 +58,7 @@ FAMILY_IDEOLOGY_AXIS: Dict[str, str] = {
     "VDEM_IDEOL": "economic_lr",
     "VPARTY_ELECTION": "economic_lr",
     "VOTEVIEW_HOUSE": "economic_lr",
+    "USA_THERMOSTAT_BIENNIAL": "public_mood_lr",
     "CHES_ELECTION": "general_lr",
     "MARPOR_ELECTION": "general_lr",
 }
@@ -108,7 +111,7 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
             raw_entries.append(entry)
 
     raw_manifest = {
-        "manifest_version": "gate1_raw_v1.0",
+        "manifest_version": "gate1_raw_v1.1",
         "countries_mode": countries_mode,
         "countries_count": len(countries),
         "sources": raw_entries,
@@ -118,10 +121,12 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
     df_vdem, vdem_lookups = extract_vdem_long_and_lookups(project_root, countries)
     df_vparty = extract_vparty_long(project_root, countries)
     df_voteview = extract_voteview_long(project_root, countries)
+    df_stim_ann, df_thermo, stim_meta = extract_stimson_mood_long(project_root, df_voteview)
     df_parlgov = extract_parlgov_competition_long(project_root, countries)
     df_ches, ches_meta = extract_ches_election_long(project_root, countries)
     df_marpor = extract_marpor_long(project_root, countries)
     marpor_econ_peers = extract_marpor_economic_peers(project_root, countries)
+    df_dpi, dpi_peers, dpi_meta = extract_dpi_execrlc(project_root, countries)
     df_ches_la = load_ches_la_2020_party_summary(project_root)
 
     wdi_pop, wdi_gdp = load_wdi_lookups(project_root)
@@ -133,7 +138,21 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
         maddison_gdp_growth=mad_gdp,
     )
 
-    frames = [f for f in (df_vdem, df_vparty, df_voteview, df_parlgov, df_ches, df_marpor) if not f.empty]
+    frames = [
+        f
+        for f in (
+            df_vdem,
+            df_vparty,
+            df_voteview,
+            df_stim_ann,
+            df_thermo,
+            df_parlgov,
+            df_ches,
+            df_marpor,
+            df_dpi,
+        )
+        if not f.empty
+    ]
     df_all = (
         pd.concat(frames, ignore_index=True)
         .sort_values(["tensor_family", "country_iso3", "t_years", "variable"])
@@ -162,7 +181,7 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
         }
 
     staging_manifest = {
-        "manifest_version": "gate1_staging_v1.0",
+        "manifest_version": "gate1_staging_v1.1",
         "raw_manifest_sha256": raw_manifest_sha,
         "parquet_relpath": staging_parquet.relative_to(project_root).as_posix(),
         "parquet_bytes": staging_parquet.stat().st_size,
@@ -173,6 +192,8 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
             "pop_country_years": len(pop_merged),
             "gdp_growth_country_years": len(gdp_merged),
         },
+        "stimson_summary": stim_meta,
+        "dpi_summary": dpi_meta,
         "ches_la_2020_parties_n": int(len(df_ches_la)),
         "ches_post_parlgov": ches_meta.get("post_parlgov_elections_added", {}),
         "ches_reclassified_tipo_b": ches_meta.get("countries_reclassified_tipo_b", []),
@@ -190,6 +211,9 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
         "df_long": df_all,
         "vdem_lookups": vdem_lookups,
         "ches_meta": ches_meta,
+        "stim_meta": stim_meta,
+        "dpi_meta": dpi_meta,
+        "dpi_peers": dpi_peers,
         "marpor_econ_peers": marpor_econ_peers,
         "pop_lookup": pop_merged,
         "gdp_growth_lookup": gdp_merged,
@@ -245,6 +269,7 @@ def _build_convergence_maps(
     rc_map: Dict[Tuple[str, int], bool],
     ches_meta: Dict[str, Any],
     marpor_econ_peers: Dict[str, List[Tuple[float, int, float]]],
+    dpi_peers: Dict[str, List[Tuple[float, int, float]]],
 ) -> Tuple[Dict[Tuple[str, str], Dict[str, Any]], List[Dict[str, Any]]]:
     """
     Construye el mapa `(country_iso3, family_id) -> resultado_convergencia` y el listado completo
@@ -315,9 +340,34 @@ def _build_convergence_maps(
                 }
             )
 
+        # Añadir DPI execrlc exclusivamente como par ordinal diagnóstico corroborativo (corroborative_only=True)
+        dpi_pts = dpi_peers.get(iso, [])
+        dpi_rc = [(t, y, v) for (t, y, v) in dpi_pts if rc_map.get((iso, int(y)), False)]
+        if len(dpi_rc) >= 4:
+            dpi_vals = np.asarray([p[2] for p in dpi_rc], dtype=np.float64)
+            if float(np.std(dpi_vals)) > 1e-8:
+                elec_peers.append(
+                    {
+                        "source_id": "dpi_2020",
+                        "ideology_kind": "dynamic",
+                        "ideology_axis": "economic_lr",
+                        "corroborative_only": True,
+                        "t_years": np.asarray([p[0] for p in dpi_rc], dtype=np.float64),
+                        "year_ref": np.asarray([p[1] for p in dpi_rc], dtype=np.int32),
+                        "values": dpi_vals,
+                    }
+                )
+
         vdem_peer = primary_series.get((iso, "VDEM_IDEOL"))
 
-        for fam_id in ("VDEM_IDEOL", "VPARTY_ELECTION", "VOTEVIEW_HOUSE", "CHES_ELECTION", "MARPOR_ELECTION"):
+        for fam_id in (
+            "VDEM_IDEOL",
+            "VPARTY_ELECTION",
+            "VOTEVIEW_HOUSE",
+            "USA_THERMOSTAT_BIENNIAL",
+            "CHES_ELECTION",
+            "MARPOR_ELECTION",
+        ):
             target = primary_series.get((iso, fam_id))
             if target is None:
                 continue
@@ -383,12 +433,13 @@ def _build_convergence_maps(
 
 
 def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") -> Dict[str, Any]:
-    """Ejecuta de extremo a extremo Fase 1B + Fase 1C cerrando los 6 criterios de Gate 1."""
+    """Ejecuta de extremo a extremo Fase 1B + Fase 1C cerrando los 6 criterios de Gate 1 (Spec v1.1)."""
     stage_bundle = run_fetch_and_staging(project_root, countries_mode=countries_mode)
     countries: List[str] = stage_bundle["countries"]
     df_long: pd.DataFrame = stage_bundle["df_long"]
     vdem_lk = stage_bundle["vdem_lookups"]
     ches_meta = stage_bundle["ches_meta"]
+    dpi_peers = stage_bundle["dpi_peers"]
     marpor_econ_peers = stage_bundle["marpor_econ_peers"]
     pop_lookup = stage_bundle["pop_lookup"]
     gdp_lookup = stage_bundle["gdp_growth_lookup"]
@@ -415,10 +466,12 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
         target_sub.mkdir(parents=True, exist_ok=True)
 
     conv_map, all_conv_rows = _build_convergence_maps(
-        project_root, df_long, countries, rc_map, ches_meta, marpor_econ_peers
+        project_root, df_long, countries, rc_map, ches_meta, marpor_econ_peers, dpi_peers
     )
 
     emitted_tensors: List[Dict[str, Any]] = []
+    s1_emitted_details: List[Dict[str, Any]] = []
+    s1_slice_evals: List[Dict[str, Any]] = []
     panel_parquet_entries: List[Dict[str, Any]] = []
     accepted_s1_rows: List[Dict[str, Any]] = []
     accepted_s2_rows: List[Dict[str, Any]] = []
@@ -456,13 +509,20 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                 continue
 
             eff_causal = fspec.causal_class
-            eff_note = f"Spec v1.0 {fam_id}"
+            eff_note = f"Spec v1.1 {fam_id}"
             if fam_id == "CHES_ELECTION" and iso in ches_tipo_b_isos:
                 eff_causal = "B"
                 eff_note = (
                     "Incluye elección general 2023/2024 anterior al cierre de campo CHES 2024 (2024-12-15); "
                     "reclasificado a Tipo B para impedir fuga sub-anual."
                 )
+
+            fam_sources = (
+                ["stimson_mood", "voteview_members"]
+                if fam_id == "USA_THERMOSTAT_BIENNIAL"
+                else [fspec.source_id]
+            )
+            fam_raw_shas = {sid: raw_sha_by_source.get(sid) for sid in fam_sources}
 
             for rule_name, rule_map, ann_lookup in (
                 ("RC", rc_map, ann_rc_iso),
@@ -508,6 +568,8 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                         ideology_kind=fspec.ideology_kind,
                         is_ideology_primary=fspec.is_ideology_primary,
                         se_kind=fspec.se_kind,
+                        se_semantics=fspec.se_semantics,
+                        channel_se_semantics=fspec.channel_se_semantics,
                     )
 
                     all_spell_metrics.append(
@@ -517,13 +579,158 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                             "tensor_family": fam_id,
                             "regime_rule": rule_name,
                             "clock_type": fspec.clock,
+                            "se_semantics": fspec.se_semantics,
                             "year_start": q_metrics["year_start"],
                             "year_end": q_metrics["year_end"],
                             "n_obs": q_metrics["m1"]["n_obs"],
                             "span_yr": q_metrics["m1"]["span_yr"],
+                            "m1_tier": q_metrics["m1"]["m1_tier"],
+                            "min_snr_db": q_metrics["m5"]["min_snr_db"],
+                            "has_degenerate_channel": q_metrics["m5"]["has_degenerate_channel"],
+                            "degenerate_zero_var": q_metrics["m5"]["degenerate_zero_var"],
+                            "degenerate_high_flatline": q_metrics["m5"]["degenerate_high_flatline"],
+                            "irt_level_se_only_flag": q_metrics["m5"]["irt_level_se_only_flag"],
+                            "channel_snr_methods": [
+                                q_metrics["m5"]["by_channel"][ch]["snr_method"]
+                                for ch in fspec.channel_names
+                            ],
                             "verdict": q_metrics["verdict"],
                         }
                     )
+
+                    meta_common = {
+                        "country_iso3": iso,
+                        "tensor_family": fam_id,
+                        "regime_rule": rule_name,
+                        "clock_type": fspec.clock,
+                        "channel_names": list(fspec.channel_names),
+                        "source_ids": list(fam_sources),
+                        "raw_sha256": dict(fam_raw_shas),
+                        "causal_class": eff_causal,
+                        "ideology_kind": fspec.ideology_kind,
+                        "is_ideology_primary": fspec.is_ideology_primary,
+                        "ideology_sign_convention": fspec.ideology_sign_convention,
+                        "se_semantics": fspec.se_semantics,
+                        "channel_se_semantics": (
+                            list(fspec.channel_se_semantics)
+                            if fspec.channel_se_semantics is not None
+                            else [fspec.se_semantics] * len(fspec.channel_names)
+                        ),
+                        "convergence_status": conv_info.get("convergence_status"),
+                        "convergence_detail": conv_info,
+                        "is_aggregate": False,
+                        "is_full_panel": False,
+                    }
+
+                    # Evaluar rebanada pura S1_DEV [1945, 1995] exclusivamente sobre observaciones 1945..1995
+                    # (cero dependencia de S3_ERA >= 1996 y telemetría explícita cuando GBR cae por Var=0)
+                    if rule_name == "RC" and iso in S1_DEV_COUNTRIES:
+                        s1_mask = (y_sub >= S1_DEV_YEAR_MIN) & (y_sub <= S1_DEV_YEAR_MAX)
+                        if int(np.sum(s1_mask)) >= 10:
+                            s1_id = f"{iso}_{fam_id}_S1DEV_S{s_idx}"
+                            t_s1 = t_sub[s1_mask]
+                            y_s1 = y_sub[s1_mask]
+                            x_s1 = x_sub[s1_mask]
+                            se_s1 = se_sub[s1_mask]
+                            fl_s1 = fl_sub[s1_mask]
+
+                            q_s1, arr_s1 = evaluate_spell_quality_v1(
+                                t_s1,
+                                y_s1,
+                                x_s1,
+                                se_s1,
+                                fl_s1,
+                                clock=fspec.clock,
+                                step_hold_by_design=fspec.step_hold_by_design,
+                                channel_names=fspec.channel_names,
+                                channel_bounds=fspec.channel_bounds,
+                                causal_class=eff_causal,
+                                causal_note=eff_note,
+                                ideology_kind=fspec.ideology_kind,
+                                is_ideology_primary=fspec.is_ideology_primary,
+                                se_kind=fspec.se_kind,
+                                se_semantics=fspec.se_semantics,
+                                channel_se_semantics=fspec.channel_se_semantics,
+                            )
+                            s1_slice_evals.append(
+                                {
+                                    "spell_id": s1_id,
+                                    "country_iso3": iso,
+                                    "tensor_family": fam_id,
+                                    "is_ideology_primary": fspec.is_ideology_primary,
+                                    "year_start": q_s1["year_start"],
+                                    "year_end": q_s1["year_end"],
+                                    "n_obs": q_s1["m1"]["n_obs"],
+                                    "m1_tier": q_s1["m1"]["m1_tier"],
+                                    "min_snr_db": q_s1["m5"]["min_snr_db"],
+                                    "has_degenerate_channel": q_s1["m5"]["has_degenerate_channel"],
+                                    "degenerate_zero_var": q_s1["m5"]["degenerate_zero_var"],
+                                    "degenerate_high_flatline": q_s1["m5"]["degenerate_high_flatline"],
+                                    "verdict": q_s1["verdict"],
+                                }
+                            )
+                            if q_s1["verdict"] != "RECHAZADO":
+                                s1_path = canon_root / "panels" / "s1_dev" / f"{s1_id}.npz"
+                                q_s1_quar = evaluate_tensor_quarantine(
+                                    iso, arr_s1["year_ref"], allow_gate2_slice=True
+                                )
+                                assert q_s1_quar["allowed_in_gate2"] is True
+
+                                for idx_s1 in range(len(arr_s1["t_years"])):
+                                    accepted_s1_rows.append(
+                                        {
+                                            "spell_id": s1_id,
+                                            "country_iso3": iso,
+                                            "tensor_family": fam_id,
+                                            "clock": fspec.clock,
+                                            "causal_class": eff_causal,
+                                            "year_ref": int(arr_s1["year_ref"][idx_s1]),
+                                            "t_years": float(arr_s1["t_years"][idx_s1]),
+                                            "ch0_name": fspec.channel_names[0],
+                                            "ch0_value": float(arr_s1["state_raw"][idx_s1, 0]),
+                                            "ch0_se": float(arr_s1["state_se"][idx_s1, 0]),
+                                            "ch1_name": fspec.channel_names[1],
+                                            "ch1_value": float(arr_s1["state_raw"][idx_s1, 1]),
+                                            "ch1_se": float(arr_s1["state_se"][idx_s1, 1]),
+                                            "exog_shock_flag": int(arr_s1["exog_shock_flag"][idx_s1]),
+                                        }
+                                    )
+
+                                meta_s1 = dict(meta_common)
+                                meta_s1["spell_id"] = s1_id
+                                meta_s1["split_visibility"] = q_s1_quar["split_visibility"]
+                                meta_s1["allowed_in_gate2"] = True
+                                meta_s1["allowed_gates"] = q_s1_quar["allowed_gates"]
+                                meta_s1["obs_split_counts"] = q_s1_quar["obs_split_counts"]
+                                meta_s1["quality"] = q_s1
+
+                                rec_s1 = save_poli_state_tensor_v1(
+                                    s1_path,
+                                    t_years=arr_s1["t_years"],
+                                    year_ref=arr_s1["year_ref"],
+                                    state_raw=arr_s1["state_raw"],
+                                    state_unbounded=arr_s1["state_unbounded"],
+                                    state_se=arr_s1["state_se"],
+                                    exog_shock_flag=arr_s1["exog_shock_flag"],
+                                    metadata=meta_s1,
+                                    allowed_timestamps=allowed_ts,
+                                )
+                                rec_s1["relpath"] = s1_path.relative_to(project_root).as_posix()
+                                verify_poli_state_tensor_v1(s1_path)
+                                emitted_tensors.append(rec_s1)
+                                s1_emitted_details.append(
+                                    {
+                                        "spell_id": s1_id,
+                                        "country_iso3": iso,
+                                        "tensor_family": fam_id,
+                                        "is_ideology_primary": fspec.is_ideology_primary,
+                                        "year_start": int(arr_s1["year_ref"][0]),
+                                        "year_end": int(arr_s1["year_ref"][-1]),
+                                        "n_obs": int(len(arr_s1["year_ref"])),
+                                        "min_snr_db": q_s1["m5"]["min_snr_db"],
+                                        "verdict": q_s1["verdict"],
+                                    }
+                                )
 
                     if q_metrics["verdict"] == "RECHAZADO":
                         continue
@@ -567,29 +774,13 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                     )
                     out_npz = out_dir / f"{spell_id}.npz"
 
-                    meta = {
-                        "spell_id": spell_id,
-                        "country_iso3": iso,
-                        "tensor_family": fam_id,
-                        "regime_rule": rule_name,
-                        "clock_type": fspec.clock,
-                        "channel_names": list(fspec.channel_names),
-                        "source_ids": [fspec.source_id],
-                        "raw_sha256": {fspec.source_id: raw_sha_by_source.get(fspec.source_id)},
-                        "causal_class": eff_causal,
-                        "ideology_kind": fspec.ideology_kind,
-                        "is_ideology_primary": fspec.is_ideology_primary,
-                        "ideology_sign_convention": fspec.ideology_sign_convention,
-                        "convergence_status": conv_info.get("convergence_status"),
-                        "convergence_detail": conv_info,
-                        "is_aggregate": False,
-                        "is_full_panel": False,
-                        "split_visibility": quar_info["split_visibility"],
-                        "allowed_in_gate2": quar_info["allowed_in_gate2"],
-                        "allowed_gates": quar_info["allowed_gates"],
-                        "obs_split_counts": quar_info["obs_split_counts"],
-                        "quality": q_metrics,
-                    }
+                    meta = dict(meta_common)
+                    meta["spell_id"] = spell_id
+                    meta["split_visibility"] = quar_info["split_visibility"]
+                    meta["allowed_in_gate2"] = quar_info["allowed_in_gate2"]
+                    meta["allowed_gates"] = quar_info["allowed_gates"]
+                    meta["obs_split_counts"] = quar_info["obs_split_counts"]
+                    meta["quality"] = q_metrics
 
                     rec = save_poli_state_tensor_v1(
                         out_npz,
@@ -605,83 +796,6 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                     rec["relpath"] = out_npz.relative_to(project_root).as_posix()
                     verify_poli_state_tensor_v1(out_npz)
                     emitted_tensors.append(rec)
-
-                    # Emitir rebanada pura S1_DEV [1945, 1995] cuando el país pertenece a S1_DEV_COUNTRIES y la regla es RC
-                    if rule_name == "RC" and iso in S1_DEV_COUNTRIES:
-                        s1_mask = (q_arrays["year_ref"] >= S1_DEV_YEAR_MIN) & (q_arrays["year_ref"] <= S1_DEV_YEAR_MAX)
-                        if int(np.sum(s1_mask)) >= 10:
-                            t_s1 = q_arrays["t_years"][s1_mask]
-                            y_s1 = q_arrays["year_ref"][s1_mask]
-                            x_s1 = q_arrays["state_raw"][s1_mask]
-                            se_s1 = q_arrays["state_se"][s1_mask]
-                            fl_s1 = q_arrays["exog_shock_flag"][s1_mask]
-
-                            q_s1, arr_s1 = evaluate_spell_quality_v1(
-                                t_s1,
-                                y_s1,
-                                x_s1,
-                                se_s1,
-                                fl_s1,
-                                clock=fspec.clock,
-                                step_hold_by_design=fspec.step_hold_by_design,
-                                channel_names=fspec.channel_names,
-                                channel_bounds=fspec.channel_bounds,
-                                causal_class=eff_causal,
-                                causal_note=eff_note,
-                                ideology_kind=fspec.ideology_kind,
-                                is_ideology_primary=fspec.is_ideology_primary,
-                                se_kind=fspec.se_kind,
-                            )
-                            if q_s1["verdict"] != "RECHAZADO":
-                                s1_id = f"{iso}_{fam_id}_S1DEV_S{s_idx}"
-                                s1_path = canon_root / "panels" / "s1_dev" / f"{s1_id}.npz"
-                                q_s1_quar = evaluate_tensor_quarantine(
-                                    iso, arr_s1["year_ref"], allow_gate2_slice=True
-                                )
-                                assert q_s1_quar["allowed_in_gate2"] is True
-
-                                for idx_s1 in range(len(arr_s1["t_years"])):
-                                    accepted_s1_rows.append(
-                                        {
-                                            "spell_id": s1_id,
-                                            "country_iso3": iso,
-                                            "tensor_family": fam_id,
-                                            "clock": fspec.clock,
-                                            "causal_class": eff_causal,
-                                            "year_ref": int(arr_s1["year_ref"][idx_s1]),
-                                            "t_years": float(arr_s1["t_years"][idx_s1]),
-                                            "ch0_name": fspec.channel_names[0],
-                                            "ch0_value": float(arr_s1["state_raw"][idx_s1, 0]),
-                                            "ch0_se": float(arr_s1["state_se"][idx_s1, 0]),
-                                            "ch1_name": fspec.channel_names[1],
-                                            "ch1_value": float(arr_s1["state_raw"][idx_s1, 1]),
-                                            "ch1_se": float(arr_s1["state_se"][idx_s1, 1]),
-                                            "exog_shock_flag": int(arr_s1["exog_shock_flag"][idx_s1]),
-                                        }
-                                    )
-
-                                meta_s1 = dict(meta)
-                                meta_s1["spell_id"] = s1_id
-                                meta_s1["split_visibility"] = q_s1_quar["split_visibility"]
-                                meta_s1["allowed_in_gate2"] = True
-                                meta_s1["allowed_gates"] = q_s1_quar["allowed_gates"]
-                                meta_s1["obs_split_counts"] = q_s1_quar["obs_split_counts"]
-                                meta_s1["quality"] = q_s1
-
-                                rec_s1 = save_poli_state_tensor_v1(
-                                    s1_path,
-                                    t_years=arr_s1["t_years"],
-                                    year_ref=arr_s1["year_ref"],
-                                    state_raw=arr_s1["state_raw"],
-                                    state_unbounded=arr_s1["state_unbounded"],
-                                    state_se=arr_s1["state_se"],
-                                    exog_shock_flag=arr_s1["exog_shock_flag"],
-                                    metadata=meta_s1,
-                                    allowed_timestamps=allowed_ts,
-                                )
-                                rec_s1["relpath"] = s1_path.relative_to(project_root).as_posix()
-                                verify_poli_state_tensor_v1(s1_path)
-                                emitted_tensors.append(rec_s1)
 
     # 2. Emisión de agregados macro-regionales (`aggregates/`, Ajustes A y B: UNBALANCED_RC + BALANCED_FIXED)
     agg_items_summary: List[Dict[str, Any]] = []
@@ -724,6 +838,8 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                         ideology_kind=fspec.ideology_kind,
                         is_ideology_primary=fspec.is_ideology_primary,
                         se_kind="posterior_propagated",
+                        se_semantics=fspec.se_semantics,
+                        channel_se_semantics=fspec.channel_se_semantics,
                     )
 
                     agg_spell_id = f"{reg_id}_{fam_id}_{b_mode}_{w_mode}"
@@ -769,6 +885,7 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                         "ideology_kind": fspec.ideology_kind,
                         "is_ideology_primary": fspec.is_ideology_primary,
                         "ideology_sign_convention": fspec.ideology_sign_convention,
+                        "se_semantics": fspec.se_semantics,
                         "convergence_status": "AGGREGATED_REGIONAL_SERIES" if fspec.is_ideology_primary else "NOT_APPLICABLE",
                         "is_aggregate": True,
                         "is_full_panel": False,
@@ -829,7 +946,7 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
 
     # 4. Manifiesto canónico y `splits_manifest.json` + `.sha256`
     canonical_manifest = {
-        "manifest_version": "gate1_canonical_v1.0",
+        "manifest_version": "gate1_canonical_v1.1",
         "spec_sha256": spec_sha,
         "staging_manifest_sha256": stage_bundle["staging_manifest_sha256"],
         "tensor_count": len(emitted_tensors),
@@ -861,15 +978,28 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
     rc_spells = [s for s in all_spell_metrics if s["regime_rule"] == "RC"]
     tier_counts_rc: Dict[str, int] = {"ESPECTRAL": 0, "PANEL": 0, "RECHAZADO": 0}
     by_family_rc: Dict[str, Dict[str, Any]] = {}
+    ch_method_counts_rc: Dict[str, int] = {}
+
+    deg_zv_rc = [s for s in rc_spells if s["degenerate_zero_var"]]
+    deg_hf_rc = [s for s in rc_spells if s["degenerate_high_flatline"]]
+    full_zv_rc = [s for s in deg_zv_rc if s["m1_tier"] != "RECHAZADO"]
+    full_hf_rc = [s for s in deg_hf_rc if s["m1_tier"] != "RECHAZADO"]
+    irt_only_rc = [s for s in rc_spells if s["irt_level_se_only_flag"]]
+
+    s1_deg_zv = [s for s in s1_slice_evals if s["degenerate_zero_var"]]
+    s1_deg_hf = [s for s in s1_slice_evals if s["degenerate_high_flatline"]]
 
     for s in rc_spells:
         v = s["verdict"]
         tier_counts_rc[v] = tier_counts_rc.get(v, 0) + 1
+        for m_name in s["channel_snr_methods"]:
+            ch_method_counts_rc[m_name] = ch_method_counts_rc.get(m_name, 0) + 1
         fam = s["tensor_family"]
         fstat = by_family_rc.setdefault(
             fam,
             {
                 "clock": s["clock_type"],
+                "se_semantics": s["se_semantics"],
                 "ESPECTRAL": 0,
                 "PANEL": 0,
                 "RECHAZADO": 0,
@@ -890,6 +1020,7 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
     for fam, fst in by_family_rc.items():
         by_family_clean[fam] = {
             "clock": fst["clock"],
+            "se_semantics": fst["se_semantics"],
             "ESPECTRAL": fst["ESPECTRAL"],
             "PANEL": fst["PANEL"],
             "RECHAZADO": fst["RECHAZADO"],
@@ -897,6 +1028,57 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
             "year_min": fst["_ymin"] if fst["_ymin"] < 9999 else None,
             "year_max": fst["_ymax"] if fst["_ymax"] > 0 else None,
         }
+
+    m5_v11_summary = {
+        "degenerate_spells_rc_total": len(deg_zv_rc) + len(deg_hf_rc),
+        "degenerate_zero_var_spells_rc": len(deg_zv_rc),
+        "degenerate_high_flatline_spells_rc": len(deg_hf_rc),
+        "full_spells_degenerate_rc_total": len(full_zv_rc) + len(full_hf_rc),
+        "full_spells_zero_var_rc": len(full_zv_rc),
+        "full_spells_high_flatline_rc": len(full_hf_rc),
+        "zero_var_full_examples": [s["spell_id"] for s in full_zv_rc[:6]],
+        "high_flatline_examples": [s["spell_id"] for s in full_hf_rc[:6]],
+        "s1_dev_degenerate_total": len(s1_deg_zv) + len(s1_deg_hf),
+        "s1_dev_zero_var": len(s1_deg_zv),
+        "s1_dev_high_flatline": len(s1_deg_hf),
+        "s1_dev_degenerate_examples": [s["spell_id"] for s in (s1_deg_zv + s1_deg_hf)[:6]],
+        "irt_level_se_only_spells_rc": len(irt_only_rc),
+        "channel_method_counts_rc": ch_method_counts_rc,
+    }
+
+    s1_sorted = sorted(
+        s1_emitted_details,
+        key=lambda d: (d["country_iso3"], d["tensor_family"], d["spell_id"]),
+    )
+    s1_ideol_isos = [
+        iso
+        for iso in S1_DEV_COUNTRIES
+        if any(d["country_iso3"] == iso and d["is_ideology_primary"] for d in s1_sorted)
+    ]
+    s1_dev_coverage = {
+        "ideology_primary_countries": s1_ideol_isos,
+        "ideology_primary_countries_n": len(s1_ideol_isos),
+        "tensors": s1_sorted,
+    }
+
+    esp_col_quarantine_readiness = sorted(
+        [
+            {
+                "spell_id": e["spell_id"],
+                "country_iso3": e["country_iso3"],
+                "tensor_family": e["tensor_family"],
+                "year_start": e["year_start"],
+                "year_end": e["year_end"],
+                "n_obs": e["n_obs"],
+                "verdict": e["verdict"],
+                "split_visibility": e["split_visibility"],
+                "allowed_in_gate2": e["allowed_in_gate2"],
+            }
+            for e in emitted_tensors
+            if e["country_iso3"] in {"ESP", "COL"} and e.get("regime_rule") == "RC"
+        ],
+        key=lambda d: (d["country_iso3"], d["tensor_family"], d["spell_id"]),
+    )
 
     conv_counts = {"CONVERGENT_VALIDATED": 0, "SINGLE_ELECTORAL_SOURCE": 0, "CONSTRUCT_FAILED": 0}
     for crow in all_conv_rows:
@@ -909,7 +1091,7 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
     rep_rows = [
         r for r in sorted(all_conv_rows, key=lambda d: (d["country_iso3"], d["source_id"]))
         if r["country_iso3"] in priority_isos
-    ][:18]
+    ][:20]
 
     downloaded_groups = sorted(
         {
@@ -924,17 +1106,20 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
     if marpor_entries and marpor_entries[0]["status"] not in {"downloaded", "ingested_manual"}:
         limitations.append(
             "MARPOR / MPDS (`marpor_mpds`) permanece en estado `deferred_api_key` (servidor WZB con timeout en red y sin CSV manual en `data/raw/manual/`). "
-            "En América Latina, la ideología electoral dinámica post-2019 queda cubierta a nivel anual por `VDEM_IDEOL` (`1900–2025`), mientras el conector `marpor.py` queda listo para ingesta inmediata si se deposita `MPDataset_MPDS2025a/2026a.csv`."
+            "En América Latina, la ideología dinámica queda cubierta por `VDEM_IDEOL` (`1900–2025`), `VPARTY_ELECTION` (`1970–2019`) y corroboración `DPI2023`, mientras `marpor.py` queda listo para ingesta inmediata si se deposita `MPDataset_MPDS2025a/2026a.csv`."
         )
     limitations.append(
-        "Stimson Policy Mood (`stimson_mood`) y `DPI2020` (`dpi_2020`) devuelven `HTTP 403` a descargas no interactivas; documentados bajo ingesta manual sin evasión."
+        "Ingesta manual verificada con SHA-256 (`data/raw/manual/`): `Mood5224.xlsx` (`stimson_mood`, serie `Annual` en staging + familia acoplada `USA_THERMOSTAT_BIENNIAL` en reloj bienal `1953–2024` sin interpolar) y `DPI2023.csv` (`dpi_2020`, `1975–2023`, usado exclusivamente como par ordinal corroborativo `corroborative_only=True`)."
+    )
+    limitations.append(
+        "Regla obligatoria para `Gate 2` (`DATA_QUALITY_SPEC.md v1.1` §2 M5): sobre series `irt_level_se` (`VDEM_IDEOL`, `VPARTY_ELECTION`), `state_se` preserva intacta la `_sd` posterior nativa para ponderación GLS/WLS y se exigirá calibración dual del piso de ruido (`GSJS` optimista vs `mean(se_t^2)` pesimista)."
     )
     limitations.append(
         "En `CHES_ELECTION`, las elecciones generales celebradas antes del cierre de campo de la ola `CHES 2024` (`2024-12-15`, incluyendo `ESP 2023-07-23` y `GBR 2024-07-04`) se reclasifican automáticamente a `Tipo B`, mientras el Tramo 1 exige `t_fieldwork_close <= t_election` para impedir cualquier fuga sub-anual."
     )
 
     audit_payload = {
-        "audit_version": "gate1_audit_v1.0",
+        "audit_version": "gate1_audit_v1.1",
         "spec_sha256": spec_sha,
         "raw_manifest_sha256": stage_bundle["raw_manifest_sha256"],
         "staging_manifest_sha256": stage_bundle["staging_manifest_sha256"],
@@ -963,6 +1148,9 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
             "by_family_rc": by_family_clean,
             "all_evaluated_spells_n": len(all_spell_metrics),
         },
+        "m5_v11_summary": m5_v11_summary,
+        "s1_dev_coverage": s1_dev_coverage,
+        "esp_col_quarantine_readiness": esp_col_quarantine_readiness,
         "aggregates_summary": {
             "total_aggregates": len(agg_items_summary),
             "items": agg_items_summary,
@@ -1000,7 +1188,7 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Orquestador ETL Gate 1 (PoliTopus v1.0)")
+    parser = argparse.ArgumentParser(description="Orquestador ETL Gate 1 (PoliTopus v1.1)")
     parser.add_argument("--countries", choices=("core", "all"), default="all")
     parser.add_argument("--stage-only", action="store_true", help="Ejecuta solo descarga y staging (Fase 1B)")
     args = parser.parse_args()

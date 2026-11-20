@@ -25,7 +25,7 @@ def probe_manual_sources(project_root: Path) -> List[Dict[str, Any]]:
         (
             "dpi_2020",
             "dpi",
-            "Database of Political Institutions 2020 (IDB, 1975–2020)",
+            "Database of Political Institutions (IDB, DPI2020/DPI2023, 1975–2023)",
             "https://publications.iadb.org/en/database-political-institutions-2020-dpi2020",
             "*DPI*.*",
         ),
