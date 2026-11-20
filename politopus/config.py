@@ -21,10 +21,10 @@ class Gate2Config:
     kuramoto_alpha: float = 0.025
     fdr_q_gate3: float = 0.05
 
-    # Suavizado sobre t_years exacto
+    # Suavizado sobre t_years exacto (escala adimensional tau in [0, 1])
     spline_lambda_grid_size: int = 25
-    spline_lambda_log10_min: float = -3.0
-    spline_lambda_log10_max: float = 3.5
+    spline_lambda_log10_min: float = -5.5
+    spline_lambda_log10_max: float = -0.5
     spline_lambda_scale: float = 1.0  # factor multiplicativo para perturbación ±20% en 2C
 
     # Espectral: GLS Lomb-Scargle + WWZ Morlet
@@ -38,10 +38,16 @@ class Gate2Config:
     wwz_n_freqs: int = 48
     wwz_drift_n_surrogates: int = 149
 
-    # Geometría y quiralidad 2D
+    # Geometría, rotación y quiralidad 2D
     chirality_n_surrogates: int = 199
     min_r_cycles_for_detection: float = 2.0
     period_concordance_max_ratio: float = 1.65
+    min_lz_conjugate_2d: float = 0.05
+    min_lz_kinematic: float = 0.10
+    min_winding_conjugate_2d: float = 1.15
+    min_winding_kinematic: float = 1.35
+    bag_complex_prob_conjugate: float = 0.85
+    bag_complex_prob_kinematic: float = 0.75
 
     # Weak-SINDy / E-SINDy y BIC con N_eff común sobre residuos
     wsindy_min_nobs: int = 28

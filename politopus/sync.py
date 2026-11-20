@@ -39,6 +39,10 @@ def _extract_country_phase_and_surrogates(
     pair_mode: str,
     n_surrogates: int,
     rng: np.random.Generator,
+    *,
+    spline_n_grid: int = 25,
+    spline_log10_min: float = -5.5,
+    spline_log10_max: float = -0.5,
 ) -> Dict[str, Any]:
     t = np.ascontiguousarray(t_years, dtype=np.float64)
     X_det = ols_detrend_batch(t, X)
@@ -46,12 +50,16 @@ def _extract_country_phase_and_surrogates(
     use_iaaft = cv < 0.05
     b_cnt = int(n_surrogates)
 
-    b0 = precompute_spline_basis(t)
+    b0 = precompute_spline_basis(
+        t, n_grid=spline_n_grid, log10_min=spline_log10_min, log10_max=spline_log10_max
+    )
     x0_s, dx0_s, _, lam0, _ = smooth_batch_with_basis(b0, X_det[:, 0])
     lam0_val = float(lam0[0])
 
     if str(pair_mode) == "conjugate_2d":
-        b1 = precompute_spline_basis(t)
+        b1 = precompute_spline_basis(
+            t, n_grid=spline_n_grid, log10_min=spline_log10_min, log10_max=spline_log10_max
+        )
         x1_s, _, _, lam1, _ = smooth_batch_with_basis(b1, X_det[:, 1])
         lam1_val = float(lam1[0])
 
@@ -113,6 +121,9 @@ def evaluate_kuramoto_synchronization(
     n_surrogates: int = 299,
     min_countries: int = 3,
     alpha: float = 0.05,
+    spline_n_grid: int = 25,
+    spline_log10_min: float = -5.5,
+    spline_log10_max: float = -0.5,
     rng: Optional[np.random.Generator] = None,
 ) -> Dict[str, Any]:
     """
@@ -158,7 +169,16 @@ def evaluate_kuramoto_synchronization(
         X_c = np.ascontiguousarray(item["X"], dtype=np.float64)
         pm_c = str(item.get("pair_mode", "ideology_polarization"))
 
-        ph = _extract_country_phase_and_surrogates(t_c, X_c, pm_c, b_cnt, gen)
+        ph = _extract_country_phase_and_surrogates(
+            t_c,
+            X_c,
+            pm_c,
+            b_cnt,
+            gen,
+            spline_n_grid=spline_n_grid,
+            spline_log10_min=spline_log10_min,
+            spline_log10_max=spline_log10_max,
+        )
         null_methods.append(str(ph["null_method"]))
 
         yr_to_idx = {int(yr): idx for idx, yr in enumerate(yr_c)}

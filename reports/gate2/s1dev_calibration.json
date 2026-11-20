@@ -1,0 +1,5367 @@
+{
+  "config": {
+    "alpha_level": 0.05,
+    "bag_complex_prob_conjugate": 0.85,
+    "bag_complex_prob_kinematic": 0.75,
+    "chirality_n_surrogates": 199,
+    "config_version": "gate2_v1.0",
+    "conventional_eta_opt": 0.1,
+    "conventional_eta_pes": 0.5,
+    "cycle_kinematic_gls_alpha": 0.033,
+    "esindy_inclusion_prob": 0.6,
+    "esindy_n_bags": 60,
+    "extremes_alpha": 0.02,
+    "extremes_hac_max_lags": 0,
+    "extremes_n_surrogates": 249,
+    "extremes_vertex_quantile_bounds": [
+      0.1,
+      0.9
+    ],
+    "fdr_q_gate3": 0.05,
+    "gls_bg_floor": 0.08,
+    "gls_daniell_half_bins": 4,
+    "gls_min_cycles_in_span": 1.75,
+    "gls_n_surrogates": 199,
+    "gls_nyquist_factor": 0.55,
+    "gls_oversample": 8,
+    "kuramoto_alpha": 0.025,
+    "kuramoto_min_countries": 3,
+    "kuramoto_n_surrogates": 299,
+    "master_seed": 20261120,
+    "min_lz_conjugate_2d": 0.05,
+    "min_lz_kinematic": 0.1,
+    "min_r_cycles_for_detection": 2.0,
+    "min_winding_conjugate_2d": 1.15,
+    "min_winding_kinematic": 1.35,
+    "neff_floor": 2.0,
+    "operating_point_r_cycles": 3.2,
+    "operating_point_zeta": 0.08,
+    "period_concordance_max_ratio": 1.65,
+    "seismograph_min_prefix_obs": 8,
+    "seismograph_n_surrogates": 199,
+    "seismograph_window_obs": 8,
+    "sensitivity_min_threshold": 0.85,
+    "spline_lambda_grid_size": 25,
+    "spline_lambda_log10_max": -0.5,
+    "spline_lambda_log10_min": -5.5,
+    "spline_lambda_scale": 1.0,
+    "wsindy_min_nobs": 28,
+    "wsindy_n_test_funcs": 28,
+    "wsindy_ridge": 1e-05,
+    "wsindy_stlsq_thresholds": [
+      0.05,
+      0.14,
+      0.28
+    ],
+    "wsindy_support_frac": 0.16,
+    "wsindy_test_poly_p": 4,
+    "wwz_decay_c": 0.0125,
+    "wwz_drift_n_surrogates": 149,
+    "wwz_n_freqs": 48
+  },
+  "epistemic_scope": "EXPLORATORIO_S1_DEV",
+  "kuramoto_panels": {
+    "VDEM_IDEOL": {
+      "common_years": [
+        1950,
+        1951,
+        1952,
+        1953,
+        1954,
+        1955,
+        1956,
+        1957,
+        1958,
+        1959,
+        1960,
+        1961,
+        1962,
+        1963,
+        1964,
+        1965,
+        1966,
+        1967,
+        1968,
+        1969,
+        1970,
+        1971,
+        1972,
+        1973,
+        1974,
+        1975,
+        1976,
+        1977,
+        1978,
+        1979,
+        1980,
+        1981,
+        1982,
+        1983,
+        1984,
+        1985,
+        1986,
+        1987,
+        1988,
+        1989,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994,
+        1995
+      ],
+      "countries": [
+        "CRI",
+        "DEU",
+        "NLD",
+        "SWE",
+        "USA"
+      ],
+      "loco_r_mean": {
+        "CRI": 0.7477,
+        "DEU": 0.7862,
+        "NLD": 0.7914,
+        "SWE": 0.7809,
+        "USA": 0.7669
+      },
+      "m_countries": 5,
+      "n_common_years": 46,
+      "null_method": "iaaft_independent",
+      "p_value": 0.0033,
+      "p_value_shock_masked": 0.0033,
+      "r_excess_over_q95": 0.2196,
+      "r_mean_geometric": 0.762,
+      "r_mean_shock_masked": 0.762,
+      "r_mean_wwz_sensitivity": 0.4785,
+      "r_null_expected": 0.392,
+      "r_null_q95": 0.5424,
+      "r_series": [
+        0.5207,
+        0.6747,
+        0.716,
+        0.7885,
+        0.822,
+        0.8463,
+        0.8733,
+        0.8809,
+        0.7936,
+        0.7216,
+        0.6902,
+        0.6139,
+        0.4684,
+        0.5056,
+        0.5702,
+        0.6279,
+        0.7144,
+        0.7507,
+        0.7761,
+        0.8296,
+        0.8837,
+        0.8993,
+        0.975,
+        0.9176,
+        0.9132,
+        0.9297,
+        0.9569,
+        0.9588,
+        0.9323,
+        0.8888,
+        0.8504,
+        0.8139,
+        0.7137,
+        0.5722,
+        0.5089,
+        0.4923,
+        0.4409,
+        0.4647,
+        0.6297,
+        0.7445,
+        0.8622,
+        0.9253,
+        0.9064,
+        0.8925,
+        0.8951,
+        0.8981
+      ],
+      "status": "OK",
+      "sync_excess_detected": true,
+      "sync_excess_shock_masked": true,
+      "year_end_common": 1995,
+      "year_start_common": 1950
+    },
+    "VDEM_INST": {
+      "common_years": [
+        1950,
+        1951,
+        1952,
+        1953,
+        1954,
+        1955,
+        1956,
+        1957,
+        1958,
+        1959,
+        1960,
+        1961,
+        1962,
+        1963,
+        1964,
+        1965,
+        1966,
+        1967,
+        1968,
+        1969,
+        1970,
+        1971,
+        1972,
+        1973,
+        1974,
+        1975,
+        1976,
+        1977,
+        1978,
+        1979,
+        1980,
+        1981,
+        1982,
+        1983,
+        1984,
+        1985,
+        1986,
+        1987,
+        1988,
+        1989,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994,
+        1995
+      ],
+      "countries": [
+        "CRI",
+        "DEU",
+        "NLD",
+        "SWE",
+        "USA"
+      ],
+      "loco_r_mean": {
+        "CRI": 0.4804,
+        "DEU": 0.633,
+        "NLD": 0.4763,
+        "SWE": 0.4341,
+        "USA": 0.4525
+      },
+      "m_countries": 5,
+      "n_common_years": 46,
+      "null_method": "iaaft_independent",
+      "p_value": 0.21,
+      "p_value_shock_masked": 0.21,
+      "r_excess_over_q95": -0.057,
+      "r_mean_geometric": 0.4557,
+      "r_mean_shock_masked": 0.4557,
+      "r_mean_wwz_sensitivity": 0.5475,
+      "r_null_expected": 0.3985,
+      "r_null_q95": 0.5126,
+      "r_series": [
+        0.1448,
+        0.2685,
+        0.2255,
+        0.1739,
+        0.1666,
+        0.0376,
+        0.2028,
+        0.2927,
+        0.321,
+        0.2799,
+        0.2376,
+        0.1466,
+        0.2773,
+        0.5832,
+        0.5725,
+        0.4295,
+        0.4158,
+        0.4543,
+        0.1945,
+        0.3966,
+        0.4096,
+        0.2796,
+        0.2029,
+        0.2211,
+        0.2689,
+        0.294,
+        0.3817,
+        0.5574,
+        0.6779,
+        0.7131,
+        0.6261,
+        0.7504,
+        0.7795,
+        0.8044,
+        0.8182,
+        0.8137,
+        0.7794,
+        0.7435,
+        0.6841,
+        0.4474,
+        0.5379,
+        0.5379,
+        0.6218,
+        0.6951,
+        0.73,
+        0.7634
+      ],
+      "status": "OK",
+      "sync_excess_detected": false,
+      "sync_excess_shock_masked": false,
+      "year_end_common": 1995,
+      "year_start_common": 1950
+    }
+  },
+  "oracle_battery_sha256_used": "6ac77965c60fadb4ef1472c4f8cea9fc10d66da8ab05772c2b0a29e114483959",
+  "seismograph_tipo_a": [
+    {
+      "country_iso3": "DEU",
+      "family": "PARLGOV_COMPETITION",
+      "seismograph": {
+        "csd_alert_2d": false,
+        "n_prefixes_evaluated": 6,
+        "p_value_2d": 0.545,
+        "p_value_scheffer_1d": 0.405,
+        "scheffer_alert_1d": false,
+        "status": "OK",
+        "target_pre_crisis_year": null,
+        "tau_re_lambda_2d": 0.0667,
+        "tau_scheffer_1d": 0.0667,
+        "terminal_re_lambda_max": 0.13872
+      },
+      "tensor_id": "DEU_PARLGOV_COMPETITION_S1DEV_S2"
+    },
+    {
+      "country_iso3": "GBR",
+      "family": "PARLGOV_COMPETITION",
+      "seismograph": {
+        "csd_alert_2d": false,
+        "n_prefixes_evaluated": 4,
+        "p_value_2d": 0.63,
+        "p_value_scheffer_1d": 0.685,
+        "scheffer_alert_1d": false,
+        "status": "OK",
+        "target_pre_crisis_year": 1983.437,
+        "tau_re_lambda_2d": 0.0,
+        "tau_scheffer_1d": 0.0,
+        "terminal_re_lambda_max": 0.32367
+      },
+      "tensor_id": "GBR_PARLGOV_COMPETITION_S1DEV_S2"
+    },
+    {
+      "country_iso3": "NLD",
+      "family": "PARLGOV_COMPETITION",
+      "seismograph": {
+        "csd_alert_2d": false,
+        "n_prefixes_evaluated": 8,
+        "p_value_2d": 0.36,
+        "p_value_scheffer_1d": 0.865,
+        "scheffer_alert_1d": false,
+        "status": "OK",
+        "target_pre_crisis_year": null,
+        "tau_re_lambda_2d": 0.2857,
+        "tau_scheffer_1d": -0.5,
+        "terminal_re_lambda_max": 0.29571
+      },
+      "tensor_id": "NLD_PARLGOV_COMPETITION_S1DEV_S2"
+    },
+    {
+      "country_iso3": "SWE",
+      "family": "PARLGOV_COMPETITION",
+      "seismograph": {
+        "csd_alert_2d": false,
+        "n_prefixes_evaluated": 9,
+        "p_value_2d": 0.92,
+        "p_value_scheffer_1d": 0.115,
+        "scheffer_alert_1d": false,
+        "status": "OK",
+        "target_pre_crisis_year": null,
+        "tau_re_lambda_2d": -0.6111,
+        "tau_scheffer_1d": 0.3056,
+        "terminal_re_lambda_max": 0.27856
+      },
+      "tensor_id": "SWE_PARLGOV_COMPETITION_S1DEV_S1"
+    }
+  ],
+  "summary": {
+    "n_cycles_exploratory_gsjs": 0,
+    "n_horseshoe_exploratory_gsjs": 0,
+    "n_regime_concordant": 16,
+    "n_stable_tensors": 16,
+    "n_tensors_loaded": 16,
+    "n_tipo_a_seismograph": 4
+  },
+  "tensors": [
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "CRI",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_IDEOL",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 10.2857,
+        "extremes": {
+          "gamma_d2p_di2": 0.27036,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 1.9658,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": 0.7335,
+          "vertex_ic": -2.7175
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 46,
+          "pessimistic_not_robust": false,
+          "span_yr": 45.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.34951,
+          "lz_trap_observed_xy": -0.06652,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.12003,
+          "spline_df_eff": [
+            16.381,
+            13.13
+          ],
+          "winding_turns_conjugate": 1.3869
+        },
+        "gls": {
+          "n_freqs_tested": 86,
+          "null_car2_params": {
+            "amp": 0.10199799825159639,
+            "g1": 0.12,
+            "g2": 0.192,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.733861574910876,
+          "p_value": 0.99,
+          "peak_freq_cpy": 0.09722222222222222,
+          "peak_gls_power": 0.05436702750799151,
+          "peak_period_yr": 10.285714285714285,
+          "peak_whitened_ratio": 0.36336976273278815,
+          "r_cycles_in_span": 4.375
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.014526,
+            0.016864
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 30.3892,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.9545,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.19698,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.85,
+          "bic_table": [
+            {
+              "bic": -15.7161,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 29.160764,
+              "threshold": 0.28
+            },
+            {
+              "bic": -15.7161,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 29.160764,
+              "threshold": 0.28
+            },
+            {
+              "bic": -12.2371,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.949182,
+              "threshold": 0.14
+            },
+            {
+              "bic": -9.1411,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 28.495624,
+              "threshold": 0.05
+            },
+            {
+              "bic": -9.1411,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 28.495624,
+              "threshold": 0.14
+            },
+            {
+              "bic": -7.2403,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 29.72502,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.683,
+            "I": 0.783,
+            "I^2*dI/dt": 0.767,
+            "I^3": 0.9,
+            "dI/dt": 0.733
+          },
+          "linear_im_lambda": 0.20676,
+          "linear_period_yr": 30.3892,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 45.0,
+          "neff_residual_shared": 45.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -15.7161,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.9565,
+          "dominant_wwz_freq_cpy": 0.04444,
+          "period_drift_p_value": 0.3333,
+          "period_drift_slope_yr_per_yr": 0.17953,
+          "wwz_max": 6.3431
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 20.0,
+        "extremes": {
+          "gamma_d2p_di2": 0.27036,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 2.7234,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": 0.7335,
+          "vertex_ic": -2.7175
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 46,
+          "pessimistic_not_robust": true,
+          "span_yr": 45.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.35267,
+          "lz_trap_observed_xy": -0.06299,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.11886,
+          "spline_df_eff": [
+            16.154,
+            13.084
+          ],
+          "winding_turns_conjugate": 1.5633
+        },
+        "gls": {
+          "n_freqs_tested": 86,
+          "null_car2_params": {
+            "amp": 0.10199799825159639,
+            "g1": 0.12,
+            "g2": 0.192,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.5309541444291583,
+          "p_value": 0.97,
+          "peak_freq_cpy": 0.05,
+          "peak_gls_power": 0.16649366279625363,
+          "peak_period_yr": 20.0,
+          "peak_whitened_ratio": 0.4966842329451971,
+          "r_cycles_in_span": 2.25
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            2.622839,
+            0.347927
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 30.3892,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.5195,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.20061,
+          "bag_im_lambda_q10": 0.0902,
+          "bag_prob_complex": 0.9833,
+          "bic_table": [
+            {
+              "bic": -15.7161,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 29.160764,
+              "threshold": 0.28
+            },
+            {
+              "bic": -15.7161,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 29.160764,
+              "threshold": 0.28
+            },
+            {
+              "bic": -12.2371,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.949182,
+              "threshold": 0.14
+            },
+            {
+              "bic": -9.1411,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 28.495624,
+              "threshold": 0.05
+            },
+            {
+              "bic": -9.1411,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 28.495624,
+              "threshold": 0.14
+            },
+            {
+              "bic": -7.2403,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 29.72502,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.517,
+            "I": 0.717,
+            "I^2*dI/dt": 0.733,
+            "I^3": 0.9,
+            "dI/dt": 0.717
+          },
+          "linear_im_lambda": 0.20676,
+          "linear_period_yr": 30.3892,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 45.0,
+          "neff_residual_shared": 45.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -15.7161,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.05,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 46,
+      "pair_mode": "ideology_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/CRI_VDEM_IDEOL_S1DEV_S3.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "CRI_VDEM_IDEOL_S1DEV_S3",
+      "year_end": 1995,
+      "year_start": 1950
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "CRI",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_INST",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 22.5,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 46,
+          "pessimistic_not_robust": false,
+          "span_yr": 45.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.6473,
+          "lz_trap_observed_xy": -0.14833,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.24268,
+          "spline_df_eff": [
+            16.381,
+            13.13
+          ],
+          "winding_turns_conjugate": 1.8422
+        },
+        "gls": {
+          "n_freqs_tested": 86,
+          "null_car2_params": {
+            "amp": 0.03097504151172581,
+            "g1": 0.3,
+            "g2": 1.5,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.964915896196137,
+          "p_value": 0.36,
+          "peak_freq_cpy": 0.044444444444444446,
+          "peak_gls_power": 0.5246757741158381,
+          "peak_period_yr": 22.5,
+          "peak_whitened_ratio": 1.8514713089586132,
+          "r_cycles_in_span": 2.0
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.007917,
+            0.016864
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 19.5692,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.1498,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.301,
+          "bag_im_lambda_q10": 0.176,
+          "bag_prob_complex": 0.9667,
+          "bic_table": [
+            {
+              "bic": -30.4358,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 19.319741,
+              "threshold": 0.14
+            },
+            {
+              "bic": -30.4358,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 19.319741,
+              "threshold": 0.28
+            },
+            {
+              "bic": -28.6131,
+              "k_params": 2,
+              "library": "L2_DUFFING",
+              "rss": 20.118332,
+              "threshold": 0.28
+            },
+            {
+              "bic": -26.2923,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 19.464874,
+              "threshold": 0.05
+            },
+            {
+              "bic": -22.2316,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 21.303013,
+              "threshold": 0.0
+            },
+            {
+              "bic": -12.7946,
+              "k_params": 5,
+              "library": "L2_DUFFING",
+              "rss": 22.184088,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.533,
+            "I": 0.75,
+            "I^2*dI/dt": 0.883,
+            "I^3": 0.867,
+            "dI/dt": 0.883
+          },
+          "linear_im_lambda": 0.32108,
+          "linear_period_yr": 19.5692,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 45.0,
+          "neff_residual_shared": 45.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -30.4358,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.9565,
+          "dominant_wwz_freq_cpy": 0.04444,
+          "period_drift_p_value": 0.2733,
+          "period_drift_slope_yr_per_yr": 0.02309,
+          "wwz_max": 26.2973
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 24.0,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 46,
+          "pessimistic_not_robust": true,
+          "span_yr": 45.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.60423,
+          "lz_trap_observed_xy": -0.14631,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.26925,
+          "spline_df_eff": [
+            16.191,
+            13.084
+          ],
+          "winding_turns_conjugate": 1.8725
+        },
+        "gls": {
+          "n_freqs_tested": 86,
+          "null_car2_params": {
+            "amp": 0.03097504151172581,
+            "g1": 0.3,
+            "g2": 1.5,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.948013492305804,
+          "p_value": 0.4,
+          "peak_freq_cpy": 0.041666666666666664,
+          "peak_gls_power": 0.5449749445952323,
+          "peak_period_yr": 24.0,
+          "peak_whitened_ratio": 1.8026275453280893,
+          "r_cycles_in_span": 1.875
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.39509,
+            0.347927
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 19.5692,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.2264,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.31005,
+          "bag_im_lambda_q10": 0.20326,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -30.4358,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 19.319741,
+              "threshold": 0.14
+            },
+            {
+              "bic": -30.4358,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 19.319741,
+              "threshold": 0.28
+            },
+            {
+              "bic": -28.6131,
+              "k_params": 2,
+              "library": "L2_DUFFING",
+              "rss": 20.118332,
+              "threshold": 0.28
+            },
+            {
+              "bic": -26.2923,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 19.464874,
+              "threshold": 0.05
+            },
+            {
+              "bic": -22.2316,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 21.303013,
+              "threshold": 0.0
+            },
+            {
+              "bic": -12.7946,
+              "k_params": 5,
+              "library": "L2_DUFFING",
+              "rss": 22.184088,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.417,
+            "I": 0.633,
+            "I^2*dI/dt": 0.8,
+            "I^3": 0.917,
+            "dI/dt": 0.883
+          },
+          "linear_im_lambda": 0.32108,
+          "linear_period_yr": 19.5692,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 45.0,
+          "neff_residual_shared": 45.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -30.4358,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.04167,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 46,
+      "pair_mode": "institutional_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/CRI_VDEM_INST_S1DEV_S3.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "CRI_VDEM_INST_S1DEV_S3",
+      "year_end": 1995,
+      "year_start": 1950
+    },
+    {
+      "causal_class": "A",
+      "clock_type": "electoral",
+      "country_iso3": "DEU",
+      "design_archetype": "G4_ELECTORAL_16_MOD",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "PARLGOV_COMPETITION",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 14.6386,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 13,
+          "pessimistic_not_robust": false,
+          "span_yr": 45.1726
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.15971,
+          "lz_trap_observed_xy": -0.02236,
+          "pair_mode": "competition_2d",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.03889,
+          "spline_df_eff": [
+            8.642,
+            8.642
+          ],
+          "winding_turns_conjugate": 0.8706
+        },
+        "gls": {
+          "n_freqs_tested": 24,
+          "null_car2_params": {
+            "amp": 1.1851454200690852,
+            "g1": 0.0759890406803105,
+            "g2": 0.1215824650884968,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 4.04768859481354,
+          "p_value": 0.65,
+          "peak_freq_cpy": 0.06831243259532278,
+          "peak_gls_power": 0.1535397583697054,
+          "peak_period_yr": 14.638623776200703,
+          "peak_whitened_ratio": 0.8152021483668012,
+          "r_cycles_in_span": 3.0858503798128267
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.1,
+            0.1
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 72.7634,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 4.9706,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I"
+          ],
+          "bag_im_lambda_median": 0.09999,
+          "bag_im_lambda_q10": 0.03612,
+          "bag_prob_complex": 0.9167,
+          "bic_table": [
+            {
+              "bic": -20.19,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 0.982141,
+              "threshold": 0.0
+            },
+            {
+              "bic": 18.5713,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 42.349899,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.567,
+            "I": 0.783,
+            "dI/dt": 0.367
+          },
+          "linear_im_lambda": 0.08635,
+          "linear_period_yr": 72.7634,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 10.9334,
+          "neff_residual_shared": 10.9334,
+          "residual_rho1": 0.0465,
+          "selected_bic": -20.19,
+          "selected_library": "L1_DAMPED_2ND",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.8462,
+          "dominant_wwz_freq_cpy": 0.04953,
+          "period_drift_p_value": 0.1933,
+          "period_drift_slope_yr_per_yr": 0.16934,
+          "wwz_max": 1.0914
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 14.6386,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 13,
+          "pessimistic_not_robust": true,
+          "span_yr": 45.1726
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.15971,
+          "lz_trap_observed_xy": -0.02236,
+          "pair_mode": "competition_2d",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.03889,
+          "spline_df_eff": [
+            8.642,
+            8.642
+          ],
+          "winding_turns_conjugate": 0.8706
+        },
+        "gls": {
+          "n_freqs_tested": 24,
+          "null_car2_params": {
+            "amp": 1.1851454200690852,
+            "g1": 0.0759890406803105,
+            "g2": 0.1215824650884968,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 4.04768859481354,
+          "p_value": 0.65,
+          "peak_freq_cpy": 0.06831243259532278,
+          "peak_gls_power": 0.1535397583697054,
+          "peak_period_yr": 14.638623776200703,
+          "peak_whitened_ratio": 0.8152021483668012,
+          "r_cycles_in_span": 3.0858503798128267
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.5,
+            0.5
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 72.7634,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 4.9706,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I"
+          ],
+          "bag_im_lambda_median": 0.09071,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.85,
+          "bic_table": [
+            {
+              "bic": -20.19,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 0.982141,
+              "threshold": 0.0
+            },
+            {
+              "bic": 18.5713,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 42.349899,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.683,
+            "I": 0.7,
+            "dI/dt": 0.383
+          },
+          "linear_im_lambda": 0.08635,
+          "linear_period_yr": 72.7634,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 10.9334,
+          "neff_residual_shared": 10.9334,
+          "residual_rho1": 0.0465,
+          "selected_bic": -20.19,
+          "selected_library": "L1_DAMPED_2ND",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.06831,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 13,
+      "pair_mode": "competition_2d",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/DEU_PARLGOV_COMPETITION_S1DEV_S2.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "DEU_PARLGOV_COMPETITION_S1DEV_S2",
+      "year_end": 1994,
+      "year_start": 1949
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "DEU",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_IDEOL",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 10.572,
+        "extremes": {
+          "gamma_d2p_di2": 0.2645,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": 2.1909,
+          "vertex_ic": 2.5762
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 47,
+          "pessimistic_not_robust": false,
+          "span_yr": 46.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.30759,
+          "lz_trap_observed_xy": 0.16906,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.07211,
+          "spline_df_eff": [
+            11.823,
+            16.464
+          ],
+          "winding_turns_conjugate": 0.8747
+        },
+        "gls": {
+          "n_freqs_tested": 89,
+          "null_car2_params": {
+            "amp": 0.2954204816073069,
+            "g1": 0.04,
+            "g2": 0.2,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.7659968997454274,
+          "p_value": 0.555,
+          "peak_freq_cpy": 0.0945899209486166,
+          "peak_gls_power": 0.1237855635756722,
+          "peak_period_yr": 10.571950901018543,
+          "peak_whitened_ratio": 0.9897572117230248,
+          "r_cycles_in_span": 4.351136363636363
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.08329,
+            0.059276
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 33.5869,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 3.177,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.12626,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.65,
+          "bic_table": [
+            {
+              "bic": 0.62,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.165455,
+              "threshold": 0.28
+            },
+            {
+              "bic": 2.564,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 28.776353,
+              "threshold": 0.0
+            },
+            {
+              "bic": 3.6287,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 46.02749,
+              "threshold": 0.0
+            },
+            {
+              "bic": 5.7799,
+              "k_params": 4,
+              "library": "L3_VDP_HOPF",
+              "rss": 36.185313,
+              "threshold": 0.14
+            },
+            {
+              "bic": 6.5866,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 41.278309,
+              "threshold": 0.05
+            },
+            {
+              "bic": 6.5866,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 41.278309,
+              "threshold": 0.14
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.517,
+            "I": 0.667,
+            "I^2*dI/dt": 0.833,
+            "I^3": 0.75,
+            "dI/dt": 0.767
+          },
+          "linear_im_lambda": 0.18707,
+          "linear_period_yr": 33.5869,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 6.1258,
+          "neff_residual_shared": 6.1258,
+          "residual_rho1": 0.765,
+          "selected_bic": 0.62,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.9574,
+          "dominant_wwz_freq_cpy": 0.05319,
+          "period_drift_p_value": 0.7467,
+          "period_drift_slope_yr_per_yr": 0.09592,
+          "wwz_max": 6.0374
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 10.572,
+        "extremes": {
+          "gamma_d2p_di2": 0.2645,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": 2.1909,
+          "vertex_ic": 2.5762
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 47,
+          "pessimistic_not_robust": true,
+          "span_yr": 46.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.31043,
+          "lz_trap_observed_xy": 0.1707,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.07484,
+          "spline_df_eff": [
+            11.818,
+            16.45
+          ],
+          "winding_turns_conjugate": 0.8778
+        },
+        "gls": {
+          "n_freqs_tested": 89,
+          "null_car2_params": {
+            "amp": 0.2954204816073069,
+            "g1": 0.04,
+            "g2": 0.2,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.7508177668324265,
+          "p_value": 0.605,
+          "peak_freq_cpy": 0.0945899209486166,
+          "peak_gls_power": 0.11534111774064512,
+          "peak_period_yr": 10.571950901018543,
+          "peak_whitened_ratio": 0.9174872956269712,
+          "r_cycles_in_span": 4.351136363636363
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            13.327999,
+            0.619378
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 33.5869,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 3.177,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.07573,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.55,
+          "bic_table": [
+            {
+              "bic": 0.62,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.165455,
+              "threshold": 0.28
+            },
+            {
+              "bic": 2.564,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 28.776353,
+              "threshold": 0.0
+            },
+            {
+              "bic": 3.6287,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 46.02749,
+              "threshold": 0.0
+            },
+            {
+              "bic": 5.7799,
+              "k_params": 4,
+              "library": "L3_VDP_HOPF",
+              "rss": 36.185313,
+              "threshold": 0.14
+            },
+            {
+              "bic": 6.5866,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 41.278309,
+              "threshold": 0.05
+            },
+            {
+              "bic": 6.5866,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 41.278309,
+              "threshold": 0.14
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.35,
+            "I": 0.567,
+            "I^2*dI/dt": 0.9,
+            "I^3": 0.633,
+            "dI/dt": 0.767
+          },
+          "linear_im_lambda": 0.18707,
+          "linear_period_yr": 33.5869,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 6.1258,
+          "neff_residual_shared": 6.1258,
+          "residual_rho1": 0.765,
+          "selected_bic": 0.62,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.09459,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 47,
+      "pair_mode": "ideology_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/DEU_VDEM_IDEOL_S1DEV_S2.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "DEU_VDEM_IDEOL_S1DEV_S2",
+      "year_end": 1995,
+      "year_start": 1949
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "DEU",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_INST",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 9.2547,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 47,
+          "pessimistic_not_robust": false,
+          "span_yr": 46.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.66224,
+          "lz_trap_observed_xy": 0.22113,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.38776,
+          "spline_df_eff": [
+            16.464,
+            16.464
+          ],
+          "winding_turns_conjugate": 3.7146
+        },
+        "gls": {
+          "n_freqs_tested": 89,
+          "null_car2_params": {
+            "amp": 0.00762563583919947,
+            "g1": 0.65,
+            "g2": 3.25,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.6645862851765325,
+          "p_value": 0.935,
+          "peak_freq_cpy": 0.10805335968379447,
+          "peak_gls_power": 0.18479259028125625,
+          "peak_period_yr": 9.254686785550984,
+          "peak_whitened_ratio": 1.0083717518462108,
+          "r_cycles_in_span": 4.970454545454546
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.023367,
+            0.059276
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 13.4168,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.4497,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.45715,
+          "bag_im_lambda_q10": 0.37095,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -16.8482,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 27.00206,
+              "threshold": 0.28
+            },
+            {
+              "bic": -13.3256,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 24.680906,
+              "threshold": 0.14
+            },
+            {
+              "bic": -13.3256,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 24.680906,
+              "threshold": 0.28
+            },
+            {
+              "bic": -10.9725,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 28.230856,
+              "threshold": 0.0
+            },
+            {
+              "bic": -9.7032,
+              "k_params": 5,
+              "library": "L2_DUFFING",
+              "rss": 24.570499,
+              "threshold": 0.05
+            },
+            {
+              "bic": -9.6534,
+              "k_params": 4,
+              "library": "L3_VDP_HOPF",
+              "rss": 26.731958,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.75,
+            "I": 0.867,
+            "I^2*dI/dt": 0.917,
+            "I^3": 0.983,
+            "dI/dt": 0.817
+          },
+          "linear_im_lambda": 0.46831,
+          "linear_period_yr": 13.4168,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 46.0,
+          "neff_residual_shared": 46.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -16.8482,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.9574,
+          "dominant_wwz_freq_cpy": 0.10176,
+          "period_drift_p_value": 0.0733,
+          "period_drift_slope_yr_per_yr": 0.14368,
+          "wwz_max": 10.2226
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 9.2547,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 47,
+          "pessimistic_not_robust": true,
+          "span_yr": 46.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.68115,
+          "lz_trap_observed_xy": 0.22919,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.37709,
+          "spline_df_eff": [
+            16.418,
+            16.45
+          ],
+          "winding_turns_conjugate": 3.6316
+        },
+        "gls": {
+          "n_freqs_tested": 89,
+          "null_car2_params": {
+            "amp": 0.00762563583919947,
+            "g1": 0.65,
+            "g2": 3.25,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.6935972657679836,
+          "p_value": 0.845,
+          "peak_freq_cpy": 0.10805335968379447,
+          "peak_gls_power": 0.20731065522936834,
+          "peak_period_yr": 9.254686785550984,
+          "peak_whitened_ratio": 1.1379168453184634,
+          "r_cycles_in_span": 4.970454545454546
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            3.832537,
+            0.619378
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 13.4168,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.4497,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.44227,
+          "bag_im_lambda_q10": 0.35455,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -16.8482,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "rss": 27.00206,
+              "threshold": 0.28
+            },
+            {
+              "bic": -13.3256,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 24.680906,
+              "threshold": 0.14
+            },
+            {
+              "bic": -13.3256,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 24.680906,
+              "threshold": 0.28
+            },
+            {
+              "bic": -10.9725,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 28.230856,
+              "threshold": 0.0
+            },
+            {
+              "bic": -9.7032,
+              "k_params": 5,
+              "library": "L2_DUFFING",
+              "rss": 24.570499,
+              "threshold": 0.05
+            },
+            {
+              "bic": -9.6534,
+              "k_params": 4,
+              "library": "L3_VDP_HOPF",
+              "rss": 26.731958,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.75,
+            "I": 0.883,
+            "I^2*dI/dt": 0.867,
+            "I^3": 0.983,
+            "dI/dt": 0.9
+          },
+          "linear_im_lambda": 0.46831,
+          "linear_period_yr": 13.4168,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 46.0,
+          "neff_residual_shared": 46.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -16.8482,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.10805,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 47,
+      "pair_mode": "institutional_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/DEU_VDEM_INST_S1DEV_S2.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "DEU_VDEM_INST_S1DEV_S2",
+      "year_end": 1995,
+      "year_start": 1949
+    },
+    {
+      "causal_class": "A",
+      "clock_type": "electoral",
+      "country_iso3": "GBR",
+      "design_archetype": "G5_ELECTORAL_14_HIGH",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "PARLGOV_COMPETITION",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 25.8328,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 14,
+          "pessimistic_not_robust": false,
+          "span_yr": 46.7636
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.19283,
+          "lz_trap_observed_xy": 0.15914,
+          "pair_mode": "competition_2d",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.03933,
+          "spline_df_eff": [
+            2.741,
+            9.238
+          ],
+          "winding_turns_conjugate": 0.8174
+        },
+        "gls": {
+          "n_freqs_tested": 24,
+          "null_car2_params": {
+            "amp": 0.33799062506516725,
+            "g1": 0.3169672678690625,
+            "g2": 1.5848363393453124,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 3.3393595526504565,
+          "p_value": 0.97,
+          "peak_freq_cpy": 0.038710434579234614,
+          "peak_gls_power": 0.1664980470725754,
+          "peak_period_yr": 25.832828044158116,
+          "peak_whitened_ratio": 0.38861247576667907,
+          "r_cycles_in_span": 1.810240778341346
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.1,
+            0.1
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 25.1538,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.027,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.23714,
+          "bag_im_lambda_q10": 0.17432,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": 0.2447,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 7.329153,
+              "threshold": 0.0
+            },
+            {
+              "bic": 4.929,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 12.800664,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.55,
+            "I": 1.0,
+            "dI/dt": 0.65
+          },
+          "linear_im_lambda": 0.24979,
+          "linear_period_yr": 25.1538,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 13.0,
+          "neff_residual_shared": 13.0,
+          "residual_rho1": 0.0,
+          "selected_bic": 0.2447,
+          "selected_library": "L1_DAMPED_2ND",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.8571,
+          "dominant_wwz_freq_cpy": 0.10844,
+          "period_drift_p_value": 0.24,
+          "period_drift_slope_yr_per_yr": 0.03829,
+          "wwz_max": 8.9826
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 25.8328,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 14,
+          "pessimistic_not_robust": true,
+          "span_yr": 46.7636
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.19283,
+          "lz_trap_observed_xy": 0.15914,
+          "pair_mode": "competition_2d",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.03933,
+          "spline_df_eff": [
+            2.741,
+            9.238
+          ],
+          "winding_turns_conjugate": 0.8174
+        },
+        "gls": {
+          "n_freqs_tested": 24,
+          "null_car2_params": {
+            "amp": 0.33799062506516725,
+            "g1": 0.3169672678690625,
+            "g2": 1.5848363393453124,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 3.3393595526504565,
+          "p_value": 0.97,
+          "peak_freq_cpy": 0.038710434579234614,
+          "peak_gls_power": 0.1664980470725754,
+          "peak_period_yr": 25.832828044158116,
+          "peak_whitened_ratio": 0.38861247576667907,
+          "r_cycles_in_span": 1.810240778341346
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.5,
+            0.5
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 25.1538,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.027,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I"
+          ],
+          "bag_im_lambda_median": 0.25553,
+          "bag_im_lambda_q10": 0.21928,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": 0.2447,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 7.329153,
+              "threshold": 0.0
+            },
+            {
+              "bic": 4.929,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 12.800664,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.55,
+            "I": 1.0,
+            "dI/dt": 0.533
+          },
+          "linear_im_lambda": 0.24979,
+          "linear_period_yr": 25.1538,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 13.0,
+          "neff_residual_shared": 13.0,
+          "residual_rho1": 0.0,
+          "selected_bic": 0.2447,
+          "selected_library": "L1_DAMPED_2ND",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.03871,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 14,
+      "pair_mode": "competition_2d",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/GBR_PARLGOV_COMPETITION_S1DEV_S2.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "GBR_PARLGOV_COMPETITION_S1DEV_S2",
+      "year_end": 1992,
+      "year_start": 1945
+    },
+    {
+      "causal_class": "A",
+      "clock_type": "electoral",
+      "country_iso3": "NLD",
+      "design_archetype": "G5_ELECTORAL_14_HIGH",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "PARLGOV_COMPETITION",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 26.3177,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 15,
+          "pessimistic_not_robust": false,
+          "span_yr": 47.9616
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.38435,
+          "lz_trap_observed_xy": 0.00139,
+          "pair_mode": "competition_2d",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.08807,
+          "spline_df_eff": [
+            9.659,
+            9.659
+          ],
+          "winding_turns_conjugate": 1.9362
+        },
+        "gls": {
+          "n_freqs_tested": 24,
+          "null_car2_params": {
+            "amp": 0.9186135640619255,
+            "g1": 0.33664028471572727,
+            "g2": 0.5386244555451637,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 3.1290296674078615,
+          "p_value": 0.405,
+          "peak_freq_cpy": 0.03799726730417563,
+          "peak_gls_power": 0.5560128352613172,
+          "peak_period_yr": 26.31768205841758,
+          "peak_whitened_ratio": 1.6539182800098218,
+          "r_cycles_in_span": 1.8224114011695804
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.1,
+            0.1
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 27.4792,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.0441,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.22813,
+          "bag_im_lambda_q10": 0.20552,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -15.6366,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 2.602942,
+              "threshold": 0.0
+            },
+            {
+              "bic": 6.712,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 15.509885,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.667,
+            "I": 1.0,
+            "dI/dt": 0.683
+          },
+          "linear_im_lambda": 0.22865,
+          "linear_period_yr": 27.4792,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 14.0,
+          "neff_residual_shared": 14.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -15.6366,
+          "selected_library": "L1_DAMPED_2ND",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.8667,
+          "dominant_wwz_freq_cpy": 0.0417,
+          "period_drift_p_value": 0.7933,
+          "period_drift_slope_yr_per_yr": -0.01298,
+          "wwz_max": 6.4674
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 26.3177,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 15,
+          "pessimistic_not_robust": true,
+          "span_yr": 47.9616
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.38435,
+          "lz_trap_observed_xy": 0.00139,
+          "pair_mode": "competition_2d",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.08807,
+          "spline_df_eff": [
+            9.659,
+            9.659
+          ],
+          "winding_turns_conjugate": 1.9362
+        },
+        "gls": {
+          "n_freqs_tested": 24,
+          "null_car2_params": {
+            "amp": 0.9186135640619255,
+            "g1": 0.33664028471572727,
+            "g2": 0.5386244555451637,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 3.1290296674078615,
+          "p_value": 0.405,
+          "peak_freq_cpy": 0.03799726730417563,
+          "peak_gls_power": 0.5560128352613172,
+          "peak_period_yr": 26.31768205841758,
+          "peak_whitened_ratio": 1.6539182800098218,
+          "r_cycles_in_span": 1.8224114011695804
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.5,
+            0.5
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 27.4792,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.0441,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I"
+          ],
+          "bag_im_lambda_median": 0.22627,
+          "bag_im_lambda_q10": 0.20612,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -15.6366,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 2.602942,
+              "threshold": 0.0
+            },
+            {
+              "bic": 6.712,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 15.509885,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.85,
+            "I": 1.0,
+            "dI/dt": 0.583
+          },
+          "linear_im_lambda": 0.22865,
+          "linear_period_yr": 27.4792,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 14.0,
+          "neff_residual_shared": 14.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -15.6366,
+          "selected_library": "L1_DAMPED_2ND",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.038,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 15,
+      "pair_mode": "competition_2d",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/NLD_PARLGOV_COMPETITION_S1DEV_S2.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "NLD_PARLGOV_COMPETITION_S1DEV_S2",
+      "year_end": 1994,
+      "year_start": 1946
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "NLD",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_IDEOL",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 28.0,
+        "extremes": {
+          "gamma_d2p_di2": 1.24048,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": true,
+          "null_q95_gated_t": 4.1549,
+          "p_value": 0.072,
+          "pole_asymmetry_index": 0.3396,
+          "t_hac": 3.8988,
+          "vertex_ic": 0.0877
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 50,
+          "pessimistic_not_robust": false,
+          "span_yr": 49.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.50884,
+          "lz_trap_observed_xy": 0.05132,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.15749,
+          "spline_df_eff": [
+            16.703,
+            16.703
+          ],
+          "winding_turns_conjugate": 1.538
+        },
+        "gls": {
+          "n_freqs_tested": 95,
+          "null_car2_params": {
+            "amp": 0.3137922215110475,
+            "g1": 0.3,
+            "g2": 0.48,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.7527871454930204,
+          "p_value": 0.585,
+          "peak_freq_cpy": 0.03571428571428571,
+          "peak_gls_power": 0.5693391927713511,
+          "peak_period_yr": 28.0,
+          "peak_whitened_ratio": 1.3747453589454341,
+          "r_cycles_in_span": 1.75
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.030529,
+            0.059835
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 22.5095,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.2439,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.21852,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.75,
+          "bic_table": [
+            {
+              "bic": -16.3152,
+              "k_params": 2,
+              "library": "L2_DUFFING",
+              "rss": 29.964323,
+              "threshold": 0.28
+            },
+            {
+              "bic": -12.9646,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 29.635167,
+              "threshold": 0.14
+            },
+            {
+              "bic": -8.7744,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 32.280945,
+              "threshold": 0.0
+            },
+            {
+              "bic": -7.0179,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.54477,
+              "threshold": 0.05
+            },
+            {
+              "bic": -7.0179,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.54477,
+              "threshold": 0.14
+            },
+            {
+              "bic": -7.0179,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.54477,
+              "threshold": 0.28
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.9,
+            "I": 0.95,
+            "I^2*dI/dt": 0.85,
+            "I^3": 0.967,
+            "dI/dt": 0.867
+          },
+          "linear_im_lambda": 0.27914,
+          "linear_period_yr": 22.5095,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 49.0,
+          "neff_residual_shared": 49.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -16.3152,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.96,
+          "dominant_wwz_freq_cpy": 0.04082,
+          "period_drift_p_value": 0.9867,
+          "period_drift_slope_yr_per_yr": 0.0006,
+          "wwz_max": 17.0877
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 28.0,
+        "extremes": {
+          "gamma_d2p_di2": 1.24048,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": true,
+          "null_q95_gated_t": 3.5617,
+          "p_value": 0.044,
+          "pole_asymmetry_index": 0.3396,
+          "t_hac": 3.8988,
+          "vertex_ic": 0.0877
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 50,
+          "pessimistic_not_robust": true,
+          "span_yr": 49.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.50427,
+          "lz_trap_observed_xy": 0.05532,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.14322,
+          "spline_df_eff": [
+            16.66,
+            16.693
+          ],
+          "winding_turns_conjugate": 1.5081
+        },
+        "gls": {
+          "n_freqs_tested": 95,
+          "null_car2_params": {
+            "amp": 0.3137922215110475,
+            "g1": 0.3,
+            "g2": 0.48,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.678739297452311,
+          "p_value": 0.675,
+          "peak_freq_cpy": 0.03571428571428571,
+          "peak_gls_power": 0.5453232074544931,
+          "peak_period_yr": 28.0,
+          "peak_whitened_ratio": 1.2980312351130883,
+          "r_cycles_in_span": 1.75
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.380508,
+            1.641529
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 22.5095,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.2439,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.2252,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.7667,
+          "bic_table": [
+            {
+              "bic": -16.3152,
+              "k_params": 2,
+              "library": "L2_DUFFING",
+              "rss": 29.964323,
+              "threshold": 0.28
+            },
+            {
+              "bic": -12.9646,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 29.635167,
+              "threshold": 0.14
+            },
+            {
+              "bic": -8.7744,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 32.280945,
+              "threshold": 0.0
+            },
+            {
+              "bic": -7.0179,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.54477,
+              "threshold": 0.05
+            },
+            {
+              "bic": -7.0179,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.54477,
+              "threshold": 0.14
+            },
+            {
+              "bic": -7.0179,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 28.54477,
+              "threshold": 0.28
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.95,
+            "I": 0.95,
+            "I^2*dI/dt": 0.95,
+            "I^3": 0.983,
+            "dI/dt": 0.933
+          },
+          "linear_im_lambda": 0.27914,
+          "linear_period_yr": 22.5095,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 49.0,
+          "neff_residual_shared": 49.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -16.3152,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.03571,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 50,
+      "pair_mode": "ideology_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/NLD_VDEM_IDEOL_S1DEV_S2.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "NLD_VDEM_IDEOL_S1DEV_S2",
+      "year_end": 1995,
+      "year_start": 1946
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "NLD",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_INST",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 9.5744,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 50,
+          "pessimistic_not_robust": false,
+          "span_yr": 49.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.43897,
+          "lz_trap_observed_xy": 0.15172,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.12413,
+          "spline_df_eff": [
+            16.703,
+            16.703
+          ],
+          "winding_turns_conjugate": 2.9829
+        },
+        "gls": {
+          "n_freqs_tested": 95,
+          "null_car2_params": {
+            "amp": 0.04707970191495984,
+            "g1": 0.65,
+            "g2": 1.04,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.7044784556867967,
+          "p_value": 1.0,
+          "peak_freq_cpy": 0.1044452887537994,
+          "peak_gls_power": 0.10107635827393735,
+          "peak_period_yr": 9.574390687522735,
+          "peak_whitened_ratio": 0.519496618328461,
+          "r_cycles_in_span": 5.11781914893617
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.058873,
+            0.059835
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 19.6147,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.0487,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I",
+            "I^2*dI/dt"
+          ],
+          "bag_im_lambda_median": 0.31611,
+          "bag_im_lambda_q10": 0.20356,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -39.6714,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 20.141365,
+              "threshold": 0.28
+            },
+            {
+              "bic": -39.6714,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 20.141365,
+              "threshold": 0.28
+            },
+            {
+              "bic": -33.8694,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 19.343054,
+              "threshold": 0.0
+            },
+            {
+              "bic": 9.7697,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 55.244951,
+              "threshold": 0.14
+            },
+            {
+              "bic": 13.924,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 55.541701,
+              "threshold": 0.0
+            },
+            {
+              "bic": 25.626,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 55.571747,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.517,
+            "I": 0.867,
+            "I^2*dI/dt": 0.767,
+            "I^3": 0.467,
+            "dI/dt": 0.533
+          },
+          "linear_im_lambda": 0.32033,
+          "linear_period_yr": 19.6147,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 49.0,
+          "neff_residual_shared": 49.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -39.6714,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.96,
+          "dominant_wwz_freq_cpy": 0.09944,
+          "period_drift_p_value": 0.18,
+          "period_drift_slope_yr_per_yr": 0.25394,
+          "wwz_max": 3.1705
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 4.4124,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 50,
+          "pessimistic_not_robust": true,
+          "span_yr": 49.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.41362,
+          "lz_trap_observed_xy": 0.15009,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.11282,
+          "spline_df_eff": [
+            16.654,
+            16.693
+          ],
+          "winding_turns_conjugate": 2.4368
+        },
+        "gls": {
+          "n_freqs_tested": 95,
+          "null_car2_params": {
+            "amp": 0.04707970191495984,
+            "g1": 0.65,
+            "g2": 1.04,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.693672581354295,
+          "p_value": 1.0,
+          "peak_freq_cpy": 0.22663373860182373,
+          "peak_gls_power": 0.07747132467399274,
+          "peak_period_yr": 4.412405699916177,
+          "peak_whitened_ratio": 0.7409336780135793,
+          "r_cycles_in_span": 11.105053191489363
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.755664,
+            1.641529
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 19.6147,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 4.4454,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I",
+            "I^2*dI/dt"
+          ],
+          "bag_im_lambda_median": 0.31636,
+          "bag_im_lambda_q10": 0.21483,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -39.6714,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 20.141365,
+              "threshold": 0.28
+            },
+            {
+              "bic": -39.6714,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 20.141365,
+              "threshold": 0.28
+            },
+            {
+              "bic": -33.8694,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 19.343054,
+              "threshold": 0.0
+            },
+            {
+              "bic": 9.7697,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 55.244951,
+              "threshold": 0.14
+            },
+            {
+              "bic": 13.924,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 55.541701,
+              "threshold": 0.0
+            },
+            {
+              "bic": 25.626,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 55.571747,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.55,
+            "I": 0.8,
+            "I^2*dI/dt": 0.767,
+            "I^3": 0.517,
+            "dI/dt": 0.433
+          },
+          "linear_im_lambda": 0.32033,
+          "linear_period_yr": 19.6147,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 49.0,
+          "neff_residual_shared": 49.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -39.6714,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.22663,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 50,
+      "pair_mode": "institutional_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/NLD_VDEM_INST_S1DEV_S2.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "NLD_VDEM_INST_S1DEV_S2",
+      "year_end": 1995,
+      "year_start": 1946
+    },
+    {
+      "causal_class": "A",
+      "clock_type": "electoral",
+      "country_iso3": "SWE",
+      "design_archetype": "G4_ELECTORAL_16_MOD",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "PARLGOV_COMPETITION",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 14.1779,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 16,
+          "pessimistic_not_robust": false,
+          "span_yr": 45.9965
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "HIPERBOLA_EYECCION_BALISTICA",
+          "lz_trap_conjugate": 0.46633,
+          "lz_trap_observed_xy": 0.10124,
+          "pair_mode": "competition_2d",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.23062,
+          "spline_df_eff": [
+            10.015,
+            10.015
+          ],
+          "winding_turns_conjugate": 2.066
+        },
+        "gls": {
+          "n_freqs_tested": 24,
+          "null_car2_params": {
+            "amp": 0.18890862621640253,
+            "g1": 0.43214936247721586,
+            "g2": 17.285974499088635,
+            "meas_ratio": 0.5384615384615384
+          },
+          "null_q95_whitened_ratio": 2.8208342974753267,
+          "p_value": 0.415,
+          "peak_freq_cpy": 0.07053236625120352,
+          "peak_gls_power": 0.3114277396644639,
+          "peak_period_yr": 14.177888154758124,
+          "peak_whitened_ratio": 1.4598689277130652,
+          "r_cycles_in_span": 3.2442409626391733
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.1,
+            0.1
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 18.9803,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.3387,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.32716,
+          "bag_im_lambda_q10": 0.26491,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -15.8341,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 3.036888,
+              "threshold": 0.0
+            },
+            {
+              "bic": 12.0956,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 23.414361,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 1.0,
+            "I": 1.0,
+            "dI/dt": 0.983
+          },
+          "linear_im_lambda": 0.33104,
+          "linear_period_yr": 18.9803,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 15.0,
+          "neff_residual_shared": 15.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -15.8341,
+          "selected_library": "L1_DAMPED_2ND",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.875,
+          "dominant_wwz_freq_cpy": 0.06959,
+          "period_drift_p_value": 0.3733,
+          "period_drift_slope_yr_per_yr": 0.24045,
+          "wwz_max": 3.9484
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 14.1779,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 16,
+          "pessimistic_not_robust": true,
+          "span_yr": 45.9965
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "HIPERBOLA_EYECCION_BALISTICA",
+          "lz_trap_conjugate": 0.46633,
+          "lz_trap_observed_xy": 0.10124,
+          "pair_mode": "competition_2d",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.23062,
+          "spline_df_eff": [
+            10.015,
+            10.015
+          ],
+          "winding_turns_conjugate": 2.066
+        },
+        "gls": {
+          "n_freqs_tested": 24,
+          "null_car2_params": {
+            "amp": 0.18890862621640253,
+            "g1": 0.43214936247721586,
+            "g2": 17.285974499088635,
+            "meas_ratio": 0.5384615384615384
+          },
+          "null_q95_whitened_ratio": 2.8208342974753267,
+          "p_value": 0.415,
+          "peak_freq_cpy": 0.07053236625120352,
+          "peak_gls_power": 0.3114277396644639,
+          "peak_period_yr": 14.177888154758124,
+          "peak_whitened_ratio": 1.4598689277130652,
+          "r_cycles_in_span": 3.2442409626391733
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.5,
+            0.5
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 18.9803,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.3387,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.3277,
+          "bag_im_lambda_q10": 0.29287,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": -15.8341,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 3.036888,
+              "threshold": 0.0
+            },
+            {
+              "bic": 12.0956,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 23.414361,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.883,
+            "I": 1.0,
+            "dI/dt": 0.983
+          },
+          "linear_im_lambda": 0.33104,
+          "linear_period_yr": 18.9803,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 15.0,
+          "neff_residual_shared": 15.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -15.8341,
+          "selected_library": "L1_DAMPED_2ND",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.07053,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 16,
+      "pair_mode": "competition_2d",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/SWE_PARLGOV_COMPETITION_S1DEV_S1.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "SWE_PARLGOV_COMPETITION_S1DEV_S1",
+      "year_end": 1994,
+      "year_start": 1948
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "SWE",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_IDEOL",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 11.7647,
+        "extremes": {
+          "gamma_d2p_di2": 0.12622,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 2.472,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": 0.4706,
+          "vertex_ic": -2.8558
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 51,
+          "pessimistic_not_robust": false,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.38947,
+          "lz_trap_observed_xy": -0.07864,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.36703,
+          "spline_df_eff": [
+            16.78,
+            16.78
+          ],
+          "winding_turns_conjugate": 2.1966
+        },
+        "gls": {
+          "n_freqs_tested": 97,
+          "null_car2_params": {
+            "amp": 0.16024095871268385,
+            "g1": 0.12,
+            "g2": 4.8,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.7383074936228327,
+          "p_value": 0.85,
+          "peak_freq_cpy": 0.085,
+          "peak_gls_power": 0.1782745056496569,
+          "peak_period_yr": 11.76470588235294,
+          "peak_whitened_ratio": 0.9643734015770572,
+          "r_cycles_in_span": 4.25
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.025695,
+            0.057335
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 25.4297,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.1615,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.20761,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.8333,
+          "bic_table": [
+            {
+              "bic": -16.6299,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 33.154676,
+              "threshold": 0.14
+            },
+            {
+              "bic": -16.6299,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 33.154676,
+              "threshold": 0.28
+            },
+            {
+              "bic": -16.6299,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 33.154676,
+              "threshold": 0.28
+            },
+            {
+              "bic": -10.1897,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 32.249652,
+              "threshold": 0.14
+            },
+            {
+              "bic": -8.0408,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 33.665908,
+              "threshold": 0.0
+            },
+            {
+              "bic": -3.1174,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 31.768427,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.8,
+            "I": 0.65,
+            "I^2*dI/dt": 0.85,
+            "I^3": 0.967,
+            "dI/dt": 0.9
+          },
+          "linear_im_lambda": 0.24708,
+          "linear_period_yr": 25.4297,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 50.0,
+          "neff_residual_shared": 50.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -16.6299,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.9608,
+          "dominant_wwz_freq_cpy": 0.04979,
+          "period_drift_p_value": 0.1667,
+          "period_drift_slope_yr_per_yr": 0.20917,
+          "wwz_max": 6.1793
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 11.7647,
+        "extremes": {
+          "gamma_d2p_di2": 0.12622,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 2.3316,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": 0.4706,
+          "vertex_ic": -2.8558
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 51,
+          "pessimistic_not_robust": true,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.39285,
+          "lz_trap_observed_xy": -0.07401,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.37612,
+          "spline_df_eff": [
+            16.721,
+            16.733
+          ],
+          "winding_turns_conjugate": 2.1763
+        },
+        "gls": {
+          "n_freqs_tested": 97,
+          "null_car2_params": {
+            "amp": 0.16024095871268385,
+            "g1": 0.12,
+            "g2": 4.8,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.7643630986865557,
+          "p_value": 0.895,
+          "peak_freq_cpy": 0.085,
+          "peak_gls_power": 0.18337741870634147,
+          "peak_period_yr": 11.76470588235294,
+          "peak_whitened_ratio": 0.9370469711143216,
+          "r_cycles_in_span": 4.25
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            1.367158,
+            5.23017
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 25.4297,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.1615,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.21594,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.8833,
+          "bic_table": [
+            {
+              "bic": -16.6299,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 33.154676,
+              "threshold": 0.14
+            },
+            {
+              "bic": -16.6299,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 33.154676,
+              "threshold": 0.28
+            },
+            {
+              "bic": -16.6299,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 33.154676,
+              "threshold": 0.28
+            },
+            {
+              "bic": -10.1897,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 32.249652,
+              "threshold": 0.14
+            },
+            {
+              "bic": -8.0408,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 33.665908,
+              "threshold": 0.0
+            },
+            {
+              "bic": -3.1174,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 31.768427,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.583,
+            "I": 0.817,
+            "I^2*dI/dt": 0.85,
+            "I^3": 0.95,
+            "dI/dt": 0.867
+          },
+          "linear_im_lambda": 0.24708,
+          "linear_period_yr": 25.4297,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 50.0,
+          "neff_residual_shared": 50.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -16.6299,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.085,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 51,
+      "pair_mode": "ideology_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/SWE_VDEM_IDEOL_S1DEV_S1.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "SWE_VDEM_IDEOL_S1DEV_S1",
+      "year_end": 1995,
+      "year_start": 1945
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "SWE",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_INST",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 26.6667,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 51,
+          "pessimistic_not_robust": false,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.55089,
+          "lz_trap_observed_xy": -0.12345,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.14674,
+          "spline_df_eff": [
+            16.78,
+            16.78
+          ],
+          "winding_turns_conjugate": 1.699
+        },
+        "gls": {
+          "n_freqs_tested": 97,
+          "null_car2_params": {
+            "amp": 0.19506685901597995,
+            "g1": 0.3,
+            "g2": 1.5,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.9105983254781376,
+          "p_value": 0.19,
+          "peak_freq_cpy": 0.037500000000000006,
+          "peak_gls_power": 0.5667157815925409,
+          "peak_period_yr": 26.666666666666664,
+          "peak_whitened_ratio": 2.208481890516757,
+          "r_cycles_in_span": 1.8750000000000002
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.02052,
+            0.057335
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 22.109,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.2061,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.2452,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.7833,
+          "bic_table": [
+            {
+              "bic": -21.1468,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 30.290872,
+              "threshold": 0.28
+            },
+            {
+              "bic": -21.1468,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.290872,
+              "threshold": 0.28
+            },
+            {
+              "bic": -13.2135,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 30.357136,
+              "threshold": 0.14
+            },
+            {
+              "bic": -11.4067,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 31.474159,
+              "threshold": 0.0
+            },
+            {
+              "bic": -9.3023,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 30.356649,
+              "threshold": 0.05
+            },
+            {
+              "bic": -4.9749,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.6099,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.817,
+            "I": 0.9,
+            "I^2*dI/dt": 0.917,
+            "I^3": 0.967,
+            "dI/dt": 0.933
+          },
+          "linear_im_lambda": 0.28419,
+          "linear_period_yr": 22.109,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 50.0,
+          "neff_residual_shared": 50.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -21.1468,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.9608,
+          "dominant_wwz_freq_cpy": 0.04,
+          "period_drift_p_value": 0.4133,
+          "period_drift_slope_yr_per_yr": 0.02662,
+          "wwz_max": 25.8728
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 26.6667,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 51,
+          "pessimistic_not_robust": true,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.55127,
+          "lz_trap_observed_xy": -0.10948,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.14287,
+          "spline_df_eff": [
+            16.736,
+            16.733
+          ],
+          "winding_turns_conjugate": 1.6828
+        },
+        "gls": {
+          "n_freqs_tested": 97,
+          "null_car2_params": {
+            "amp": 0.19506685901597995,
+            "g1": 0.3,
+            "g2": 1.5,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.8871648059176453,
+          "p_value": 0.205,
+          "peak_freq_cpy": 0.037500000000000006,
+          "peak_gls_power": 0.5783232620485236,
+          "peak_period_yr": 26.666666666666664,
+          "peak_whitened_ratio": 2.234967366269282,
+          "r_cycles_in_span": 1.8750000000000002
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.004124,
+            5.23017
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 22.109,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.2061,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.20476,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.7833,
+          "bic_table": [
+            {
+              "bic": -21.1468,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "rss": 30.290872,
+              "threshold": 0.28
+            },
+            {
+              "bic": -21.1468,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.290872,
+              "threshold": 0.28
+            },
+            {
+              "bic": -13.2135,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 30.357136,
+              "threshold": 0.14
+            },
+            {
+              "bic": -11.4067,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 31.474159,
+              "threshold": 0.0
+            },
+            {
+              "bic": -9.3023,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 30.356649,
+              "threshold": 0.05
+            },
+            {
+              "bic": -4.9749,
+              "k_params": 5,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.6099,
+              "threshold": 0.05
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.883,
+            "I": 0.8,
+            "I^2*dI/dt": 0.883,
+            "I^3": 0.917,
+            "dI/dt": 0.967
+          },
+          "linear_im_lambda": 0.28419,
+          "linear_period_yr": 22.109,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 50.0,
+          "neff_residual_shared": 50.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -21.1468,
+          "selected_library": "L2_DUFFING",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.0375,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 51,
+      "pair_mode": "institutional_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/SWE_VDEM_INST_S1DEV_S1.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "SWE_VDEM_INST_S1DEV_S1",
+      "year_end": 1995,
+      "year_start": 1945
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "biennial",
+      "country_iso3": "USA",
+      "design_archetype": "G3_BIENNIAL_22",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "USA_THERMOSTAT_BIENNIAL",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 13.5849,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 22,
+          "pessimistic_not_robust": false,
+          "span_yr": 42.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 0.405,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.14085,
+          "lz_trap_observed_xy": 0.14085,
+          "pair_mode": "conjugate_2d",
+          "plane_kind": "observed_conjugate_xy",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.23074,
+          "spline_df_eff": [
+            9.001,
+            8.995
+          ],
+          "winding_turns_conjugate": 1.5682
+        },
+        "gls": {
+          "n_freqs_tested": 34,
+          "null_car2_params": {
+            "amp": 4.2029400932947905,
+            "g1": 0.325,
+            "g2": 0.52,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.1993567879663027,
+          "p_value": 0.795,
+          "peak_freq_cpy": 0.07361111111111111,
+          "peak_gls_power": 0.23501129197392912,
+          "peak_period_yr": 13.584905660377357,
+          "peak_whitened_ratio": 0.9369965277816702,
+          "r_cycles_in_span": 3.091666666666667
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.1,
+            0.029847
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 32.0048,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.3559,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1_eq0",
+            "1_eq1",
+            "X_eq0",
+            "X_eq1",
+            "Y_eq0",
+            "Y_eq1"
+          ],
+          "bag_im_lambda_median": 0.19902,
+          "bag_im_lambda_q10": 0.13818,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": 11.6249,
+              "k_params": 4,
+              "library": "L0_OU_DIAG",
+              "rss": 20.454036,
+              "threshold": 0.0
+            },
+            {
+              "bic": 17.4161,
+              "k_params": 6,
+              "library": "L1_LINEAR",
+              "rss": 20.16595,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1_eq0": 1.0,
+            "1_eq1": 1.0,
+            "X_eq0": 0.983,
+            "X_eq1": 1.0,
+            "Y_eq0": 1.0,
+            "Y_eq1": 0.917
+          },
+          "linear_im_lambda": 0.19632,
+          "linear_period_yr": 32.0048,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 21.0,
+          "neff_residual_shared": 21.0,
+          "residual_rho1": 0.0,
+          "selected_bic": 11.6249,
+          "selected_library": "L0_OU_DIAG",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.9091,
+          "dominant_wwz_freq_cpy": 0.04762,
+          "period_drift_p_value": 0.88,
+          "period_drift_slope_yr_per_yr": 0.02279,
+          "wwz_max": 5.4993
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 13.5849,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": true,
+          "n_obs": 22,
+          "pessimistic_not_robust": true,
+          "span_yr": 42.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 0.36,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.14085,
+          "lz_trap_observed_xy": 0.14085,
+          "pair_mode": "conjugate_2d",
+          "plane_kind": "observed_conjugate_xy",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_ESTABLE",
+          "sampson_residual_conjugate": 0.23074,
+          "spline_df_eff": [
+            9.001,
+            8.995
+          ],
+          "winding_turns_conjugate": 1.5682
+        },
+        "gls": {
+          "n_freqs_tested": 34,
+          "null_car2_params": {
+            "amp": 4.2029400932947905,
+            "g1": 0.325,
+            "g2": 0.52,
+            "meas_ratio": 0.08695652173913043
+          },
+          "null_q95_whitened_ratio": 2.1993567879663027,
+          "p_value": 0.795,
+          "peak_freq_cpy": 0.07361111111111111,
+          "peak_gls_power": 0.23501129197392912,
+          "peak_period_yr": 13.584905660377357,
+          "peak_whitened_ratio": 0.9369965277816702,
+          "r_cycles_in_span": 3.091666666666667
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.5,
+            0.029847
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 32.0048,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.3559,
+        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1_eq0",
+            "1_eq1",
+            "X_eq0",
+            "X_eq1",
+            "Y_eq0",
+            "Y_eq1"
+          ],
+          "bag_im_lambda_median": 0.19109,
+          "bag_im_lambda_q10": 0.13291,
+          "bag_prob_complex": 1.0,
+          "bic_table": [
+            {
+              "bic": 11.6249,
+              "k_params": 4,
+              "library": "L0_OU_DIAG",
+              "rss": 20.454036,
+              "threshold": 0.0
+            },
+            {
+              "bic": 17.4161,
+              "k_params": 6,
+              "library": "L1_LINEAR",
+              "rss": 20.16595,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1_eq0": 1.0,
+            "1_eq1": 0.9,
+            "X_eq0": 1.0,
+            "X_eq1": 1.0,
+            "Y_eq0": 1.0,
+            "Y_eq1": 0.9
+          },
+          "linear_im_lambda": 0.19632,
+          "linear_period_yr": 32.0048,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 21.0,
+          "neff_residual_shared": 21.0,
+          "residual_rho1": 0.0,
+          "selected_bic": 11.6249,
+          "selected_library": "L0_OU_DIAG",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.07361,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 22,
+      "pair_mode": "conjugate_2d",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/USA_USA_THERMOSTAT_BIENNIAL_S1DEV_S1.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "USA_USA_THERMOSTAT_BIENNIAL_S1DEV_S1",
+      "year_end": 1995,
+      "year_start": 1953
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "USA",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_IDEOL",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 11.4286,
+        "extremes": {
+          "gamma_d2p_di2": 0.13682,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 2.7448,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": 0.1482,
+          "vertex_ic": 1.2661
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 51,
+          "pessimistic_not_robust": false,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.39458,
+          "lz_trap_observed_xy": 0.09569,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.13428,
+          "spline_df_eff": [
+            16.78,
+            16.78
+          ],
+          "winding_turns_conjugate": 1.6772
+        },
+        "gls": {
+          "n_freqs_tested": 97,
+          "null_car2_params": {
+            "amp": 0.0951581234039063,
+            "g1": 0.12,
+            "g2": 4.8,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.5977128314793547,
+          "p_value": 0.98,
+          "peak_freq_cpy": 0.0875,
+          "peak_gls_power": 0.0992553187204811,
+          "peak_period_yr": 11.428571428571429,
+          "peak_whitened_ratio": 0.556310499898739,
+          "r_cycles_in_span": 4.375
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.042725,
+            0.13278
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 30.1824,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.641,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.18959,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.8833,
+          "bic_table": [
+            {
+              "bic": -22.8946,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 29.250324,
+              "threshold": 0.28
+            },
+            {
+              "bic": -15.2366,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 29.153373,
+              "threshold": 0.14
+            },
+            {
+              "bic": -15.0768,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 29.246688,
+              "threshold": 0.0
+            },
+            {
+              "bic": -14.1991,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 29.764574,
+              "threshold": 0.28
+            },
+            {
+              "bic": -10.2873,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 29.764448,
+              "threshold": 0.05
+            },
+            {
+              "bic": -10.2873,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 29.764448,
+              "threshold": 0.14
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.95,
+            "I": 0.933,
+            "I^2*dI/dt": 0.817,
+            "I^3": 1.0,
+            "dI/dt": 0.783
+          },
+          "linear_im_lambda": 0.20817,
+          "linear_period_yr": 30.1824,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 50.0,
+          "neff_residual_shared": 50.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -22.8946,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.9608,
+          "dominant_wwz_freq_cpy": 0.04,
+          "period_drift_p_value": 0.8933,
+          "period_drift_slope_yr_per_yr": 0.02287,
+          "wwz_max": 6.1145
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 11.4286,
+        "extremes": {
+          "gamma_d2p_di2": 0.13682,
+          "hac_lags_used": 3,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 2.6863,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": 0.1482,
+          "vertex_ic": 1.2661
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 51,
+          "pessimistic_not_robust": true,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.39408,
+          "lz_trap_observed_xy": 0.09113,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.13375,
+          "spline_df_eff": [
+            16.774,
+            16.777
+          ],
+          "winding_turns_conjugate": 1.6786
+        },
+        "gls": {
+          "n_freqs_tested": 97,
+          "null_car2_params": {
+            "amp": 0.0951581234039063,
+            "g1": 0.12,
+            "g2": 4.8,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.6126026056286697,
+          "p_value": 0.97,
+          "peak_freq_cpy": 0.0875,
+          "peak_gls_power": 0.10428100654219474,
+          "peak_period_yr": 11.428571428571429,
+          "peak_whitened_ratio": 0.584528512961501,
+          "r_cycles_in_span": 4.375
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            7.264848,
+            2.035422
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 30.1824,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.641,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.17942,
+          "bag_im_lambda_q10": 0.07545,
+          "bag_prob_complex": 0.9,
+          "bic_table": [
+            {
+              "bic": -22.8946,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 29.250324,
+              "threshold": 0.28
+            },
+            {
+              "bic": -15.2366,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 29.153373,
+              "threshold": 0.14
+            },
+            {
+              "bic": -15.0768,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 29.246688,
+              "threshold": 0.0
+            },
+            {
+              "bic": -14.1991,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 29.764574,
+              "threshold": 0.28
+            },
+            {
+              "bic": -10.2873,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 29.764448,
+              "threshold": 0.05
+            },
+            {
+              "bic": -10.2873,
+              "k_params": 4,
+              "library": "L2_DUFFING",
+              "rss": 29.764448,
+              "threshold": 0.14
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.933,
+            "I": 0.967,
+            "I^2*dI/dt": 0.817,
+            "I^3": 0.95,
+            "dI/dt": 0.85
+          },
+          "linear_im_lambda": 0.20817,
+          "linear_period_yr": 30.1824,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 50.0,
+          "neff_residual_shared": 50.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -22.8946,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.0875,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 51,
+      "pair_mode": "ideology_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/USA_VDEM_IDEOL_S1DEV_S1.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "USA_VDEM_IDEOL_S1DEV_S1",
+      "year_end": 1995,
+      "year_start": 1945
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "annual",
+      "country_iso3": "USA",
+      "design_archetype": "G1_ANNUAL_51",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VDEM_INST",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 28.5714,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 51,
+          "pessimistic_not_robust": false,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.44922,
+          "lz_trap_observed_xy": 0.07465,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.25222,
+          "spline_df_eff": [
+            16.78,
+            16.78
+          ],
+          "winding_turns_conjugate": 2.4095
+        },
+        "gls": {
+          "n_freqs_tested": 97,
+          "null_car2_params": {
+            "amp": 0.02403630362077036,
+            "g1": 0.3,
+            "g2": 1.5,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.643981750360638,
+          "p_value": 0.7,
+          "peak_freq_cpy": 0.035,
+          "peak_gls_power": 0.503464556035375,
+          "peak_period_yr": 28.57142857142857,
+          "peak_whitened_ratio": 1.3073799140762896,
+          "r_cycles_in_span": 1.7500000000000002
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.003398,
+            0.13278
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 29.2462,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.0236,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^2*dI/dt",
+            "I^3"
+          ],
+          "bag_im_lambda_median": 0.20364,
+          "bag_im_lambda_q10": 0.14792,
+          "bag_prob_complex": 0.9833,
+          "bic_table": [
+            {
+              "bic": -20.4486,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.716814,
+              "threshold": 0.28
+            },
+            {
+              "bic": -15.0207,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 29.279482,
+              "threshold": 0.14
+            },
+            {
+              "bic": -15.0207,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 29.279482,
+              "threshold": 0.28
+            },
+            {
+              "bic": -13.2628,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.327233,
+              "threshold": 0.05
+            },
+            {
+              "bic": -13.2628,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.327233,
+              "threshold": 0.14
+            },
+            {
+              "bic": -11.8176,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 31.216617,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.667,
+            "I": 0.633,
+            "I^2*dI/dt": 0.617,
+            "I^3": 0.867,
+            "dI/dt": 0.583
+          },
+          "linear_im_lambda": 0.21484,
+          "linear_period_yr": 29.2462,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 50.0,
+          "neff_residual_shared": 50.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -20.4486,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.9608,
+          "dominant_wwz_freq_cpy": 0.04,
+          "period_drift_p_value": 0.34,
+          "period_drift_slope_yr_per_yr": 0.16469,
+          "wwz_max": 23.5458
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": true,
+          "rotation_conjugate_ok": true
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 28.5714,
+        "extremes": {
+          "gamma_d2p_di2": 0.0,
+          "hac_lags_used": 0,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 0.0,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 0.0,
+          "t_hac": 0.0,
+          "vertex_ic": null
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 51,
+          "pessimistic_not_robust": true,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.43981,
+          "lz_trap_observed_xy": 0.07348,
+          "pair_mode": "institutional_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.25318,
+          "spline_df_eff": [
+            16.666,
+            16.777
+          ],
+          "winding_turns_conjugate": 2.2558
+        },
+        "gls": {
+          "n_freqs_tested": 97,
+          "null_car2_params": {
+            "amp": 0.02403630362077036,
+            "g1": 0.3,
+            "g2": 1.5,
+            "meas_ratio": 0.005025125628140704
+          },
+          "null_q95_whitened_ratio": 2.7238102180441865,
+          "p_value": 0.44,
+          "peak_freq_cpy": 0.035,
+          "peak_gls_power": 0.5796467743076781,
+          "peak_period_yr": 28.57142857142857,
+          "peak_whitened_ratio": 1.7127774854628357,
+          "r_cycles_in_span": 1.7500000000000002
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.274262,
+            2.035422
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 29.2462,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 1.0236,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "I^3"
+          ],
+          "bag_im_lambda_median": 0.20711,
+          "bag_im_lambda_q10": 0.12059,
+          "bag_prob_complex": 0.95,
+          "bic_table": [
+            {
+              "bic": -20.4486,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.716814,
+              "threshold": 0.28
+            },
+            {
+              "bic": -15.0207,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 29.279482,
+              "threshold": 0.14
+            },
+            {
+              "bic": -15.0207,
+              "k_params": 3,
+              "library": "L2_DUFFING",
+              "rss": 29.279482,
+              "threshold": 0.28
+            },
+            {
+              "bic": -13.2628,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.327233,
+              "threshold": 0.05
+            },
+            {
+              "bic": -13.2628,
+              "k_params": 3,
+              "library": "L3_VDP_HOPF",
+              "rss": 30.327233,
+              "threshold": 0.14
+            },
+            {
+              "bic": -11.8176,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 31.216617,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": true,
+          "inclusion_probabilities": {
+            "1": 0.767,
+            "I": 0.733,
+            "I^2*dI/dt": 0.517,
+            "I^3": 0.883,
+            "dI/dt": 0.467
+          },
+          "linear_im_lambda": 0.21484,
+          "linear_period_yr": 29.2462,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 50.0,
+          "neff_residual_shared": 50.0,
+          "residual_rho1": 0.0,
+          "selected_bic": -20.4486,
+          "selected_library": "L3_VDP_HOPF",
+          "status": "OK"
+        },
+        "wsindy_complex_recovered": true,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.035,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 51,
+      "pair_mode": "institutional_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/USA_VDEM_INST_S1DEV_S1.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "USA_VDEM_INST_S1DEV_S1",
+      "year_end": 1995,
+      "year_start": 1945
+    },
+    {
+      "causal_class": "B",
+      "clock_type": "biennial",
+      "country_iso3": "USA",
+      "design_archetype": "G2_BIENNIAL_26",
+      "dual_regime_concordant": true,
+      "dual_regime_label": "CONCORDANTE",
+      "family": "VOTEVIEW_HOUSE",
+      "gsjs": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 12.5,
+        "extremes": {
+          "gamma_d2p_di2": -0.29315,
+          "hac_lags_used": 2,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 1.812,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": -0.6105,
+          "vertex_ic": 1.969
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 26,
+          "pessimistic_not_robust": false,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.16635,
+          "lz_trap_observed_xy": 0.07664,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.02461,
+          "spline_df_eff": [
+            3.52,
+            4.611
+          ],
+          "winding_turns_conjugate": 0.801
+        },
+        "gls": {
+          "n_freqs_tested": 42,
+          "null_car2_params": {
+            "amp": 0.042599458881838984,
+            "g1": 0.15,
+            "g2": 0.24,
+            "meas_ratio": 0.5384615384615384
+          },
+          "null_q95_whitened_ratio": 2.755152094647679,
+          "p_value": 0.855,
+          "peak_freq_cpy": 0.08,
+          "peak_gls_power": 0.12624241513086962,
+          "peak_period_yr": 12.5,
+          "peak_whitened_ratio": 0.7374648247869398,
+          "r_cycles_in_span": 4.0
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.023306,
+            0.062281
+          ],
+          "regime": "GSJS"
+        },
+        "orbital_period_yr": 28.6688,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.2935,
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.24809,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.8833,
+          "bic_table": [
+            {
+              "bic": 6.196,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 24.75938,
+              "threshold": 0.0
+            },
+            {
+              "bic": 6.7568,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 22.262004,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.867,
+            "I": 0.983,
+            "dI/dt": 0.9
+          },
+          "linear_im_lambda": 0.21916,
+          "linear_period_yr": 28.6688,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 25.0,
+          "neff_residual_shared": 25.0,
+          "residual_rho1": 0.0,
+          "selected_bic": 6.196,
+          "selected_library": "L0_OU1D",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.9231,
+          "dominant_wwz_freq_cpy": 0.08021,
+          "period_drift_p_value": 0.2867,
+          "period_drift_slope_yr_per_yr": 0.18457,
+          "wwz_max": 3.595
+        }
+      },
+      "mean_se2": {
+        "chirality_detected": false,
+        "components": {
+          "complex_eigenvalues_ok": true,
+          "gls_significant": false,
+          "period_concordant": false,
+          "rotation_conjugate_ok": false
+        },
+        "cycle_detected": false,
+        "estimated_period_yr": 12.5,
+        "extremes": {
+          "gamma_d2p_di2": -0.29315,
+          "hac_lags_used": 2,
+          "horseshoe_detected": false,
+          "lind_mehlum_two_poles": false,
+          "null_q95_gated_t": 1.8775,
+          "p_value": 1.0,
+          "pole_asymmetry_index": 1.0,
+          "t_hac": -0.6105,
+          "vertex_ic": 1.969
+        },
+        "flags": {
+          "below_detectability_frontier": false,
+          "n_obs": 26,
+          "pessimistic_not_robust": true,
+          "span_yr": 50.0
+        },
+        "geometry": {
+          "chirality_2d_p_value": 1.0,
+          "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
+          "lz_trap_conjugate": 0.16635,
+          "lz_trap_observed_xy": 0.07664,
+          "pair_mode": "ideology_polarization",
+          "plane_kind": "kinematic_i_minus_didt",
+          "poincare_regime_conjugate": "FOCO_ESPIRAL_INESTABLE",
+          "sampson_residual_conjugate": 0.02461,
+          "spline_df_eff": [
+            3.52,
+            4.611
+          ],
+          "winding_turns_conjugate": 0.801
+        },
+        "gls": {
+          "n_freqs_tested": 42,
+          "null_car2_params": {
+            "amp": 0.042599458881838984,
+            "g1": 0.15,
+            "g2": 0.24,
+            "meas_ratio": 0.5384615384615384
+          },
+          "null_q95_whitened_ratio": 2.755152094647679,
+          "p_value": 0.855,
+          "peak_freq_cpy": 0.08,
+          "peak_gls_power": 0.12624241513086962,
+          "peak_period_yr": 12.5,
+          "peak_whitened_ratio": 0.7374648247869398,
+          "r_cycles_in_span": 4.0
+        },
+        "horseshoe_detected": false,
+        "noise_profile": {
+          "eta_by_ch": [
+            0.023306,
+            0.062281
+          ],
+          "regime": "MEAN_SE2"
+        },
+        "orbital_period_yr": 28.6688,
+        "period_drift_detected": false,
+        "period_ratio_gls_vs_ode": 2.2935,
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "wsindy": {
+          "active_esindy_terms": [
+            "1",
+            "I",
+            "dI/dt"
+          ],
+          "bag_im_lambda_median": 0.21942,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.8833,
+          "bic_table": [
+            {
+              "bic": 6.196,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "rss": 24.75938,
+              "threshold": 0.0
+            },
+            {
+              "bic": 6.7568,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "rss": 22.262004,
+              "threshold": 0.0
+            }
+          ],
+          "identifiable_nonlinear": false,
+          "inclusion_probabilities": {
+            "1": 0.917,
+            "I": 0.95,
+            "dI/dt": 0.833
+          },
+          "linear_im_lambda": 0.21916,
+          "linear_period_yr": 28.6688,
+          "n_test_equations": 28,
+          "neff_floor_applied": false,
+          "neff_residual_raw": 25.0,
+          "neff_residual_shared": 25.0,
+          "residual_rho1": 0.0,
+          "selected_bic": 6.196,
+          "selected_library": "L0_OU1D",
+          "status": "WSINDY_SUBUMBRAL_N"
+        },
+        "wsindy_complex_recovered": false,
+        "wwz": {
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.08,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 0.0
+        }
+      },
+      "n_obs": 26,
+      "pair_mode": "ideology_polarization",
+      "perturbation_concordance": {
+        "bag_complex_prob_minus_20pct": true,
+        "bag_complex_prob_plus_20pct": true,
+        "concordance_minus_20pct": true,
+        "concordance_plus_20pct": true,
+        "gls_bandwidth_minus_25pct": true,
+        "gls_bandwidth_plus_25pct": true,
+        "lambda_minus_20pct": true,
+        "lambda_plus_20pct": true,
+        "wsindy_support_minus_20pct": true,
+        "wsindy_support_plus_20pct": true
+      },
+      "relpath": "data/canonical/panels/s1_dev/USA_VOTEVIEW_HOUSE_S1DEV_S1.npz",
+      "stability_invariance_ratio": 1.0,
+      "stability_label": "ESTABLE",
+      "tensor_id": "USA_VOTEVIEW_HOUSE_S1DEV_S1",
+      "year_end": 1995,
+      "year_start": 1945
+    }
+  ]
+}

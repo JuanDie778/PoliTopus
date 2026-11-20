@@ -115,6 +115,9 @@ def analyze_single_spell(
         pair_mode=pair_mode,
         weights=weights,
         lambda_scale=conf.spline_lambda_scale,
+        spline_n_grid=conf.spline_lambda_grid_size,
+        spline_log10_min=conf.spline_lambda_log10_min,
+        spline_log10_max=conf.spline_lambda_log10_max,
         n_chirality_surrogates=conf.chirality_n_surrogates if pair_mode == "conjugate_2d" else 0,
         bridge_mode=bridge_mode,
         rng=gen,
@@ -133,6 +136,9 @@ def analyze_single_spell(
         n_bags=conf.esindy_n_bags,
         inclusion_prob=conf.esindy_inclusion_prob,
         neff_floor=conf.neff_floor,
+        spline_n_grid=conf.spline_lambda_grid_size,
+        spline_log10_min=conf.spline_lambda_log10_min,
+        spline_log10_max=conf.spline_lambda_log10_max,
         rng=gen,
     )
 
@@ -313,5 +319,8 @@ def analyze_oracle_panel(
         n_surrogates=conf.kuramoto_n_surrogates,
         min_countries=conf.kuramoto_min_countries,
         alpha=conf.kuramoto_alpha,
+        spline_n_grid=conf.spline_lambda_grid_size,
+        spline_log10_min=conf.spline_lambda_log10_min,
+        spline_log10_max=conf.spline_lambda_log10_max,
         rng=gen,
     )

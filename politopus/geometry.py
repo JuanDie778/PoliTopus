@@ -52,6 +52,9 @@ def build_natural_conjugate_plane(
     pair_mode: str,
     weights: Optional[np.ndarray] = None,
     lambda_scale: float = 1.0,
+    spline_n_grid: int = 25,
+    spline_log10_min: float = -5.5,
+    spline_log10_max: float = -0.5,
 ) -> Dict[str, Any]:
     """
     Construye sobre `t_years` exactos tanto el plano observado suavizado `(X_s, Y_s)` como
@@ -64,8 +67,12 @@ def build_natural_conjugate_plane(
     w0 = None if weights is None else weights[:, 0]
     w1 = None if weights is None else weights[:, 1]
 
-    b0 = precompute_spline_basis(t, w0)
-    b1 = precompute_spline_basis(t, w1)
+    b0 = precompute_spline_basis(
+        t, w0, n_grid=spline_n_grid, log10_min=spline_log10_min, log10_max=spline_log10_max
+    )
+    b1 = precompute_spline_basis(
+        t, w1, n_grid=spline_n_grid, log10_min=spline_log10_min, log10_max=spline_log10_max
+    )
     x0_s, dx0, d2x0, lam0, df0 = smooth_batch_with_basis(b0, X_det[:, 0], lambda_scale=lambda_scale)
     x1_s, dx1, d2x1, lam1, df1 = smooth_batch_with_basis(b1, X_det[:, 1], lambda_scale=lambda_scale)
 
@@ -118,6 +125,9 @@ def evaluate_phase_geometry_and_chirality(
     pair_mode: str = "ideology_polarization",
     weights: Optional[np.ndarray] = None,
     lambda_scale: float = 1.0,
+    spline_n_grid: int = 25,
+    spline_log10_min: float = -5.5,
+    spline_log10_max: float = -0.5,
     n_chirality_surrogates: int = 199,
     bridge_mode: str = "auto",
     rng: Optional[np.random.Generator] = None,
@@ -131,7 +141,14 @@ def evaluate_phase_geometry_and_chirality(
     gen = np.random.default_rng(20261120) if rng is None else rng
     t = np.ascontiguousarray(t_years, dtype=np.float64)
     planes = build_natural_conjugate_plane(
-        t, X, pair_mode=pair_mode, weights=weights, lambda_scale=lambda_scale
+        t,
+        X,
+        pair_mode=pair_mode,
+        weights=weights,
+        lambda_scale=lambda_scale,
+        spline_n_grid=spline_n_grid,
+        spline_log10_min=spline_log10_min,
+        spline_log10_max=spline_log10_max,
     )
 
     conj_diag = evaluate_2d_topology_via_bridge(

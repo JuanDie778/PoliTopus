@@ -304,9 +304,12 @@ def fit_weak_esindy(
     poly_p: int = 4,
     stlsq_thresholds: Tuple[float, ...] = (0.0, 0.05, 0.12, 0.22),
     ridge: float = 1e-5,
-    n_bags: int = 80,
+    n_bags: int = 60,
     inclusion_prob: float = 0.60,
     neff_floor: float = 2.0,
+    spline_n_grid: int = 25,
+    spline_log10_min: float = -5.5,
+    spline_log10_max: float = -0.5,
     rng: Optional[np.random.Generator] = None,
 ) -> Dict[str, Any]:
     """
@@ -525,7 +528,9 @@ def fit_weak_esindy(
         # Modo escalar de 2.º orden sobre el canal primario I(t) (libre de derivar I en términos lineales)
         si = max(float(np.std(X_det[:, 0])), 1e-12)
         i_obs = np.ascontiguousarray(X_det[:, 0] / si, dtype=np.float64)
-        basis_i = precompute_spline_basis(t)
+        basis_i = precompute_spline_basis(
+            t, n_grid=spline_n_grid, log10_min=spline_log10_min, log10_max=spline_log10_max
+        )
         i_sm, di_sm, _, _, _ = smooth_batch_with_basis(basis_i, i_obs)
         Z2 = np.column_stack((i_obs, di_sm))
         step_scale_i = max(float(np.std(np.diff(i_obs))), 1e-6)
@@ -688,6 +693,9 @@ def fit_weak_esindy(
     prob_complex = float(np.mean(bag_arr > 1e-4))
     im_q10 = float(np.quantile(bag_arr, 0.10))
     im_med = float(np.median(bag_arr))
+    active_esindy_terms = sorted(
+        term_k for term_k, prob_v in inc_probs.items() if float(prob_v) >= float(inclusion_prob)
+    )
 
     return {
         "status": "OK" if identifiable_nl else "WSINDY_SUBUMBRAL_N",
@@ -706,4 +714,5 @@ def fit_weak_esindy(
         "bag_im_lambda_q10": round(im_q10, 5),
         "bag_im_lambda_median": round(im_med, 5),
         "inclusion_probabilities": inc_probs,
+        "active_esindy_terms": active_esindy_terms,
     }

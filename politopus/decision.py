@@ -53,12 +53,24 @@ def evaluate_series_decisions(
     if pair_mode == "conjugate_2d":
         # En 2D observado exigimos quiralidad significativa + autovalores complejos robustos
         # (bloquea N6_OU2D_IRREV donde L_z != 0 pero Im(lambda) == 0)
-        rotation_ok = bool(chirality_detected and lz_conj > 0.05 and winding_conj >= 1.15)
-        complex_eigs_ok = bool(bag_im_q10 > 1e-4 and bag_prob_complex >= 0.85)
+        rotation_ok = bool(
+            chirality_detected
+            and lz_conj > float(cfg.min_lz_conjugate_2d)
+            and winding_conj >= float(cfg.min_winding_conjugate_2d)
+        )
+        complex_eigs_ok = bool(
+            bag_im_q10 > 1e-4 and bag_prob_complex >= float(cfg.bag_complex_prob_conjugate)
+        )
     else:
         # En familias (I, P) evaluamos rotación sobre (Ĩ, -dĨ/dt_norm) sin exigir L_z(I, P) != 0
-        rotation_ok = bool(lz_conj > 0.10 and winding_conj >= 1.35)
-        complex_eigs_ok = bool((bag_im_q10 > 1e-4 and bag_prob_complex >= 0.75) or jac_im > 1e-4)
+        rotation_ok = bool(
+            lz_conj > float(cfg.min_lz_kinematic)
+            and winding_conj >= float(cfg.min_winding_kinematic)
+        )
+        complex_eigs_ok = bool(
+            (bag_im_q10 > 1e-4 and bag_prob_complex >= float(cfg.bag_complex_prob_kinematic))
+            or jac_im > 1e-4
+        )
 
     # 4. Concordancia de período entre estimador espectral GLS y operador diferencial
     ref_orb_period: Optional[float] = None

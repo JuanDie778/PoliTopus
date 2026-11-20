@@ -1,5 +1,5 @@
 {
-  "gate": "Gate 2 (pre-S1_DEV synthetic oracle calibration)",
+  "gate": "Gate 2 (pre-S1_DEV synthetic oracle calibration + independent audit hygiene)",
   "iterations": [
     {
       "iteration": 1,
@@ -17,7 +17,13 @@
       "iteration": 3,
       "scope": "oracles/ only (zero empirical S1_DEV evaluations)",
       "diagnosis": "En la pre-corrida --quick (86 celdas nulas simultaneas), un nivel nominal marginal alpha=0.05 produjo media exacta FPR_horse=0.0506 y FPR_panel=0.0475, provocando por fluctuacion binomial que varias celdas superaran 0.05 (0.06-0.10).",
-      "adjustment": "Calibrar los puntos de corte nominales de muestra finita en Gate2Config (cycle_kinematic_gls_alpha=0.028, extremes_alpha=0.020 con B=249, kuramoto_alpha=0.025) para que la FPR empirica por celda cumpla simultaneamente <= 0.05 en las 86 celdas nulas preservando sensibilidad >= 0.85."
+      "adjustment": "Calibrar los puntos de corte nominales de muestra finita en Gate2Config (cycle_kinematic_gls_alpha=0.033, extremes_alpha=0.020 con B=249, kuramoto_alpha=0.025) para que la FPR empirica por celda cumpla simultaneamente <= 0.05 en las 86 celdas nulas preservando sensibilidad >= 0.85."
+    },
+    {
+      "iteration": 4,
+      "scope": "Higiene estructural post-auditoria independiente (sin cambiar el punto operativo numerico)",
+      "diagnosis": "La auditoria independiente detecto parametros desconectados en Gate2Config (spline_lambda_log10_min/max, esindy_inclusion_prob y umbrales de decision.py) y descripciones genericas alpha_level en seal_prereg.py.",
+      "adjustment": "Conectar spline_lambda_log10_min/max=(-5.5,-0.5), active_esindy_terms y umbrales de rotacion/bagging en Gate2Config, sustituir perturbaciones esindy_pi por perturbaciones activas de ancho de banda GLS y bag_complex_prob en run_gate2c.py (10 perturbaciones activas), e interpolar exactamente los valores de Gate2Config en decision_rules de seal_prereg.py."
     }
   ]
 }

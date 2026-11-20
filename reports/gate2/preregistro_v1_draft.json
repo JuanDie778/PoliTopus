@@ -1,0 +1,260 @@
+{
+  "anchors": {
+    "data_quality_spec_v1_1_sha256": "1eaacf8cfd06fab51b0ef2338cf6ad541bb92e3ffdd97d74e0c566d6352ffa20",
+    "engine_bridge": {
+      "mode": "live_plus_sealed_snapshot",
+      "pinned_sha256": {
+        "blender.py": "f86e59e7a226a8a56685307d07e27a71588250063166ffc64741b2055e240014",
+        "nervous.py": "76a64c695e12393bc77c83174b7bf47d1dcb82e7cfdc477714103f01ccbf171b",
+        "topology.py": "30f5817b22277486460c93ba8e1917151f7786aa67298838d368fe7bfbba4210"
+      }
+    },
+    "gate1_canonical_manifest_sha256": "3c31a0ff949e98ca0772efa82afcedef630f4ae7184c3ff07600cd10bd84169a",
+    "git_commit_gate1_sealed": "6363175",
+    "oracle_battery_json_sha256": "6ac77965c60fadb4ef1472c4f8cea9fc10d66da8ab05772c2b0a29e114483959",
+    "redteam_gate2_json_sha256": "60747e6e005e35da20bc0b8195ce12b2511bb18c720a597d068ada790707b27f",
+    "s1dev_calibration_json_sha256": "ee4d90320034a693e22828002c94d7267b1185dbec1f8782c005b961cfc14503",
+    "splits_manifest_sha256": "376d21503e5c4fe17301fe192dda6e895c2beffb4777b2970eebe0aca89bff9b"
+  },
+  "config": {
+    "alpha_level": 0.05,
+    "bag_complex_prob_conjugate": 0.85,
+    "bag_complex_prob_kinematic": 0.75,
+    "chirality_n_surrogates": 199,
+    "config_version": "gate2_v1.0",
+    "conventional_eta_opt": 0.1,
+    "conventional_eta_pes": 0.5,
+    "cycle_kinematic_gls_alpha": 0.033,
+    "esindy_inclusion_prob": 0.6,
+    "esindy_n_bags": 60,
+    "extremes_alpha": 0.02,
+    "extremes_hac_max_lags": 0,
+    "extremes_n_surrogates": 249,
+    "extremes_vertex_quantile_bounds": [
+      0.1,
+      0.9
+    ],
+    "fdr_q_gate3": 0.05,
+    "gls_bg_floor": 0.08,
+    "gls_daniell_half_bins": 4,
+    "gls_min_cycles_in_span": 1.75,
+    "gls_n_surrogates": 199,
+    "gls_nyquist_factor": 0.55,
+    "gls_oversample": 8,
+    "kuramoto_alpha": 0.025,
+    "kuramoto_min_countries": 3,
+    "kuramoto_n_surrogates": 299,
+    "master_seed": 20261120,
+    "min_lz_conjugate_2d": 0.05,
+    "min_lz_kinematic": 0.1,
+    "min_r_cycles_for_detection": 2.0,
+    "min_winding_conjugate_2d": 1.15,
+    "min_winding_kinematic": 1.35,
+    "neff_floor": 2.0,
+    "operating_point_r_cycles": 3.2,
+    "operating_point_zeta": 0.08,
+    "period_concordance_max_ratio": 1.65,
+    "seismograph_min_prefix_obs": 8,
+    "seismograph_n_surrogates": 199,
+    "seismograph_window_obs": 8,
+    "sensitivity_min_threshold": 0.85,
+    "spline_lambda_grid_size": 25,
+    "spline_lambda_log10_max": -0.5,
+    "spline_lambda_log10_min": -5.5,
+    "spline_lambda_scale": 1.0,
+    "wsindy_min_nobs": 28,
+    "wsindy_n_test_funcs": 28,
+    "wsindy_ridge": 1e-05,
+    "wsindy_stlsq_thresholds": [
+      0.05,
+      0.14,
+      0.28
+    ],
+    "wsindy_support_frac": 0.16,
+    "wsindy_test_poly_p": 4,
+    "wwz_decay_c": 0.0125,
+    "wwz_drift_n_surrogates": 149,
+    "wwz_n_freqs": 48
+  },
+  "decision_rules": {
+    "ALERTA_CSD_DETECTADA": {
+      "conditions_all_required": [
+        "causal_class == 'A' estricto (prohibido en Tipo B)",
+        "tau_re_lambda_2d > 0 y p_value_2d <= 0.05 (B=199) en prefijos causales cut_t < event_t"
+      ],
+      "hypothesis": "H1d"
+    },
+    "CICLO_DETECTADO": {
+      "conditions_all_required": [
+        "gls_p_value <= 0.05 en conjugate_2d y gls_p_value <= 0.033 en modo cinemático 1D (REDFIT sobre Z(f)=-ln(1-P_GLS) suavizado Daniell frente a CAR(2) sobreamortiguado)",
+        "r_cycles_in_span >= 2.0",
+        "rotación en el par conjugado natural: en conjugate_2d requiere QUIRALIDAD_DETECTADA, |L_z| > 0.05 y winding >= 1.15; en familias (I, P)/competition_2d evalúa (Ĩ, -dĨ/dt_norm) con |L_z| > 0.1 y winding >= 1.35 sin exigir área neta en (I, P)",
+        "autovalores complejos robustos: cuantil 10% de |Im(lambda)| > 1e-4 y prob_complex >= 0.85 en conjugate_2d (>= 0.75 o J_raw Im > 1e-4 en modo cinemático)",
+        "concordancia de período max(T_GLS/T_ODE, T_ODE/T_GLS) <= 1.65"
+      ],
+      "hypothesis": "H1a"
+    },
+    "CURVATURA_EXTREMOS_DETECTADA": {
+      "conditions_all_required": [
+        "pair_mode == 'ideology_polarization' y gamma = d^2 P / dI^2 > 0 controlado por tendencia lineal",
+        "condición de dos polos de Lind-Mehlum: pendiente izquierda < 0 en q10(I) y derecha > 0 en q90(I)",
+        "p_value <= 0.02 (B=249) en bootstrap pivotal HAC Newey-West bajo nulo lineal CAR(2)"
+      ],
+      "hypothesis": "H1c"
+    },
+    "QUIRALIDAD_DETECTADA": {
+      "conditions_all_required": [
+        "pair_mode == 'conjugate_2d'",
+        "chirality_2d_p_value <= 0.05 (B=199) frente a OU 2D reversible con balance detallado exacto"
+      ],
+      "hypothesis": "H1b"
+    },
+    "SYNC_EXCESO": {
+      "conditions_all_required": [
+        "fase geométrica atan2(-dĨ/dt_norm, Ĩ) en familias (I, P)/VDEM_INST y atan2(Ỹ, X̃) en conjugate_2d sobre años comunes exactos",
+        "p_value <= 0.025 (B=299) de R_mean frente a paneles de subrogados independientes por país (IAAFT si CV_dt < 0.05)"
+      ],
+      "hypothesis": "H1b / Manifiesto Q2"
+    },
+    "epistemic_safeguards": {
+      "INCONCLUSO_BAJO_FRONTERA": "Emitido cuando N_obs o el diseño caen bajo la frontera de potencia >= 0.85 en GSJS; prohibido interpretarlo como ausencia de ciclo.",
+      "INCONCLUSO_NO_ROBUSTO_PESIMISTA": "Emitido cuando una familia cae < 0.85 de sensibilidad bajo MEAN_SE2 y no detecta ciclo (Q2 = A)."
+    }
+  },
+  "gate3_analysis_plan": {
+    "hypotheses_scope": {
+      "H1a": "Contraste ciego de CICLO_DETECTADO en S2_OOS (incluidos ESP, COL, CEE_8 y resto de 42 países) y S3_ERA (1996-2026 y <1945); nulos IAAFT en malla uniforme / CAR(2)+OU continuo + block bootstrap en malla irregular.",
+      "H1b": "Quiralidad L_z en USA_THERMOSTAT_BIENNIAL (S3_ERA 1996-2024) y sincronización de Kuramoto R(t) inter-país sobre canastas fijas BALANCED_POST1950 / BALANCED_POST1980 y UNBALANCED_RC.",
+      "H1c": "Curvatura simétrica d^2P/dI^2 > 0 e índice de asimetría entre polos en VDEM_IDEOL, VPARTY_ELECTION y VOTEVIEW_HOUSE.",
+      "H1d": {
+        "active_operational_family": "PARLGOV_COMPETITION (Tipo A, Re(lambda_max) vs Scheffer 1D en cut_t < crisis_t)",
+        "ideological_tipo_a_status": "DEFERRED_PENDING_MARPOR_TIPO_A"
+      }
+    },
+    "manifesto_questions_mapping": {
+      "Q1_western_rightward_turn": "Posición de fase y velocidad orbital actual en WEST_DEM (BALANCED_POST1950/1980 vs UNBALANCED_RC) y S3_ERA nacional.",
+      "Q2_global_synchronization": "Exceso de Kuramoto R(t) - q95(nulo) pre-1995 vs era digital 1996-2025, con control LOCO y máscara de shocks globales.",
+      "Q3_spain_colombia_mirror": "Comparación ciega de retrato de fases, período, desfase angular y curvatura H1c entre ESP (1977-2025) y COL (1959-2025) en S2_OOS.",
+      "Q4_historical_acceleration": "Pendiente dT/dt sobre cresta WWZ Morlet dentro del COI en series largas seculares.",
+      "Q5_extremes_similarity": "Prueba H1c (gamma > 0 + Lind-Mehlum dos polos) e índice de asimetría de polarización e impacto institucional."
+    },
+    "multiple_testing": {
+      "fdr_families": [
+        "F1_H1a_cycles_S2_OOS_and_S3_ERA",
+        "F2_H1b_chirality_and_kuramoto_sync",
+        "F3_H1c_horseshoe_extremes_curvature",
+        "F4_H1d_causal_seismograph_Tipo_A"
+      ],
+      "method": "Benjamini-Hochberg_FDR",
+      "q_threshold": 0.05
+    },
+    "single_master_run": true,
+    "zero_retuning": true
+  },
+  "oracle_validation_summary": {
+    "all_nulls_fpr_le_005": true,
+    "failing_null_cells": [],
+    "max_cycle_fpr": 0.04,
+    "max_horseshoe_fpr": 0.03,
+    "max_panel_independent_fpr": 0.029,
+    "sensitivity_by_design_regime": {
+      "G1_ANNUAL_51": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.8747,
+          "min_sensitivity_ref": 0.699,
+          "passes_085": true,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.3652,
+          "min_sensitivity_ref": 0.093,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G2_BIENNIAL_26": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.8513,
+          "min_sensitivity_ref": 0.651,
+          "passes_085": true,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.8367,
+          "min_sensitivity_ref": 0.635,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G3_BIENNIAL_22": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.8353,
+          "min_sensitivity_ref": 0.603,
+          "passes_085": false,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.7142,
+          "min_sensitivity_ref": 0.308,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G4_ELECTORAL_16_MOD": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.7662,
+          "min_sensitivity_ref": 0.556,
+          "passes_085": false,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.3982,
+          "min_sensitivity_ref": 0.294,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G5_ELECTORAL_14_HIGH": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.5598,
+          "min_sensitivity_ref": 0.317,
+          "passes_085": false,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.1773,
+          "min_sensitivity_ref": 0.119,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      },
+      "G6_SYNTH_IRREG_40": {
+        "GSJS": {
+          "mean_sensitivity_ref": 0.8387,
+          "min_sensitivity_ref": 0.656,
+          "passes_085": false,
+          "pessimistic_flag": "ROBUSTO"
+        },
+        "MEAN_SE2": {
+          "mean_sensitivity_ref": 0.7555,
+          "min_sensitivity_ref": 0.468,
+          "passes_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+        }
+      }
+    }
+  },
+  "prereg_version": "v1.0",
+  "project": "PoliTopus",
+  "s1dev_stability_summary": {
+    "n_cycles_exploratory_gsjs": 0,
+    "n_horseshoe_exploratory_gsjs": 0,
+    "n_regime_concordant": 16,
+    "n_stable_tensors": 16,
+    "n_tensors_loaded": 16,
+    "n_tipo_a_seismograph": 4
+  },
+  "seeds": {
+    "master_seed": 20261120
+  }
+}
