@@ -220,6 +220,7 @@ def m5_snr_neff_1d_v1(
     *,
     se_semantics: str = "sampling_error",
     neff_floor: float = 2.0,
+    clock: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     M5 v1.1 (DATA_QUALITY_SPEC v1.1 §2):
@@ -290,7 +291,8 @@ def m5_snr_neff_1d_v1(
             "var_noise": None,
         }
 
-    if n < 3:
+    # [v1.2 P0-1] Evaluar n < 4 -> insufficient_n ANTES de cualquier rama de reloj o paso temporal
+    if n < 4:
         return {
             "snr_db": None,
             "snr_status": "NO_EVALUABLE",
@@ -320,12 +322,14 @@ def m5_snr_neff_1d_v1(
     var_noise: Optional[float]
     irt_only = False
 
+    dense_clock = (clock in {"annual", "quarterly"}) or (mean_dt <= 1.05)
+
     if se_semantics == "sampling_error" and len(finite_se) > 0:
         var_noise = float(np.mean(finite_se * finite_se))
         snr_db = round(10.0 * math.log10(max(var_total, 1e-12) / max(var_noise, 1e-12)), 3)
         snr_status = "EVALUATED"
         snr_method = "measurement_se"
-    elif mean_dt <= 1.0 + 1e-6 and n >= 4:
+    elif dense_clock:
         span_2 = np.maximum(t[2:] - t[:-2], 1e-12)
         a_w = (t[2:] - t[1:-1]) / span_2
         b_w = (t[1:-1] - t[:-2]) / span_2
@@ -530,6 +534,7 @@ def evaluate_spell_quality_v1(
             x_clean[:, j],
             se_clean[:, j],
             se_semantics=eff_ch_sem[j],
+            clock=clock,
         )
         m5_by_ch[ch_name] = s5
         if s5["snr_status"] == "DEGENERATE_CHANNEL":
