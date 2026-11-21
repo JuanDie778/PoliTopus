@@ -211,8 +211,41 @@ def write_prereg_draft(project_root: Path | None = None) -> Dict[str, Any]:
     return {"mode": "preview_draft", "draft_path": str(draft_json), "sha256": sha_j}
 
 
+def _assert_no_anchor_drift_vs_draft(root: Path) -> None:
+    """
+    Candado anti-sellado accidental: si existe `reports/gate2/preregistro_v1_draft.json` y alguna
+    ancla en disco (`DATA_QUALITY_SPEC.md`, `splits_manifest.json`, `gate1_canonical_manifest.json`,
+    etc.) cambió después de generar ese borrador (ej. actualización Gate 1 v1.2a), bloquea `--seal`
+    exigiendo recalibrar y previsualizar Gate 2 v1.2 antes de congelar cualquier prerregistro.
+    """
+    draft_json = root / "reports" / "gate2" / "preregistro_v1_draft.json"
+    if not draft_json.is_file():
+        return
+    draft_data = json.loads(draft_json.read_text(encoding="utf-8"))
+    anc = draft_data.get("anchors", {})
+    anchor_paths = {
+        "data_quality_spec_v1_1_sha256": root / "docs" / "DATA_QUALITY_SPEC.md",
+        "splits_manifest_sha256": root / "data" / "canonical" / "splits_manifest.json",
+        "gate1_canonical_manifest_sha256": root / "data" / "canonical" / "gate1_canonical_manifest.json",
+        "oracle_battery_json_sha256": root / "reports" / "gate2" / "oracle_battery.json",
+        "s1dev_calibration_json_sha256": root / "reports" / "gate2" / "s1dev_calibration.json",
+        "redteam_gate2_json_sha256": root / "reports" / "gate2" / "redteam_gate2.json",
+    }
+    drifted = []
+    for k, p in anchor_paths.items():
+        if not p.is_file() or anc.get(k) != sha256_file(p):
+            drifted.append(k)
+    if drifted:
+        raise PreregSealError(
+            "Candado anti-deriva activo: las anclas en disco difieren del borrador preview vigente "
+            f"({', '.join(drifted)}). Prohibido sellar PREREGISTRO_v1.json tras actualizar Gate 1 v1.2a "
+            "sin recalibrar primero Gate 2 v1.2."
+        )
+
+
 def seal_preregistro_v1(project_root: Path | None = None) -> Dict[str, Any]:
     root = (project_root or DEFAULT_PROJECT_ROOT).resolve()
+    _assert_no_anchor_drift_vs_draft(root)
     payload = build_preregistro_v1_payload(project_root=root)
     target_json = root / "docs" / "PREREGISTRO_v1.json"
     target_sha = root / "docs" / "PREREGISTRO_v1.sha256"

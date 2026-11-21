@@ -504,6 +504,36 @@ def _build_convergence_maps(
             else []
         )
 
+        dpi_usa_95 = [(t, y, v) for (t, y, v) in dpi_peers.get("USA", []) if int(y) <= S1_DEV_YEAR_MAX and rc_map.get(("USA", int(y)), False)]
+        peer_dpi_usa_95 = (
+            [
+                {
+                    "source_id": "dpi_2020",
+                    "ideology_kind": "dynamic",
+                    "ideology_axis": "economic_lr",
+                    "corroborative_only": True,
+                    "t_years": np.asarray([p[0] for p in dpi_usa_95], dtype=np.float64),
+                    "year_ref": np.asarray([p[1] for p in dpi_usa_95], dtype=np.int32),
+                    "values": np.asarray([p[2] for p in dpi_usa_95], dtype=np.float64),
+                }
+            ]
+            if len(dpi_usa_95) >= 8
+            else []
+        )
+        vdem_usa_full = primary_series.get(("USA", "VDEM_IDEOL"))
+        vdem_usa_95: Optional[Dict[str, Any]] = None
+        if vdem_usa_full is not None:
+            m_vd95 = vdem_usa_full["year_ref"] <= S1_DEV_YEAR_MAX
+            if int(np.sum(m_vd95)) >= 8:
+                vdem_usa_95 = {
+                    "source_id": "vdem_annual",
+                    "ideology_kind": "dynamic",
+                    "ideology_axis": "economic_lr",
+                    "t_years": vdem_usa_full["t_years"][m_vd95],
+                    "year_ref": vdem_usa_full["year_ref"][m_vd95],
+                    "values": vdem_usa_full["values"][m_vd95],
+                }
+
         f3a_peer_list: List[Dict[str, Any]] = []
         for fam_v12 in (
             "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
@@ -527,6 +557,7 @@ def _build_convergence_maps(
             t_95 = piv_u["t_years"][mask_95]
             y_95 = piv_u["year_ref"][mask_95]
             v_95 = piv_u["state_raw"][mask_95, 0]
+            ann_peer_u: Optional[Dict[str, Any]] = None
 
             if fam_v12 == "USA_PARTY_POLES_HOUSE":
                 f3a_peer_list = [
@@ -542,8 +573,11 @@ def _build_convergence_maps(
                 peers_u = peer_nokken_dem
             elif fam_v12 == "USA_PARTY_POLES_SENATE":
                 peers_u = f3a_peer_list or peer_nokken_dem
-            elif fam_v12 in {"USA_VOTEVIEW_BICAMERAL_BIENNIAL", "USA_VOTEVIEW_TRIFECTA_BIENNIAL"}:
+            elif fam_v12 == "USA_VOTEVIEW_BICAMERAL_BIENNIAL":
                 peers_u = peer_nokken_chamber
+            elif fam_v12 == "USA_VOTEVIEW_TRIFECTA_BIENNIAL":
+                peers_u = peer_dpi_usa_95
+                ann_peer_u = vdem_usa_95
             else:
                 peers_u = []
 
@@ -557,7 +591,7 @@ def _build_convergence_maps(
                 target_ideology_kind=fspec_u.ideology_kind,
                 target_ideology_axis=FAMILY_IDEOLOGY_AXIS.get(fam_v12, "economic_lr"),
                 electoral_peers=peers_u,
-                annual_vdem_peer=None,
+                annual_vdem_peer=ann_peer_u,
             )
             res_u["tensor_family"] = fam_v12
             res_u["eval_window_max_year"] = S1_DEV_YEAR_MAX

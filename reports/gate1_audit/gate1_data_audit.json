@@ -284,13 +284,70 @@
     ],
     "total_aggregates": 20
   },
-  "audit_version": "gate1_audit_v1.1",
-  "canonical_manifest_sha256": "3c31a0ff949e98ca0772efa82afcedef630f4ae7184c3ff07600cd10bd84169a",
-  "catalog_sources_n": 21,
+  "audit_version": "gate1_audit_v1.2a",
+  "canonical_diff_v11_to_v12a": {
+    "added_in_v12a_count": 33,
+    "added_in_v12a_relpaths": [
+      "data/canonical/by_country/USA/USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2.npz",
+      "data/canonical/by_country/USA/USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_HOUSE_POPVOTE_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_INST_EROSION_ANNUAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_MACRO_POLITY_ANNUAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_MOOD_QUARTERLY_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_PARTY_POLES_HOUSE_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_PARTY_POLES_SENATE_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_EXEC_APPROVAL_QUARTERLY_R2_S2.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_EXEC_COMPETITION_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_HOUSE_POPVOTE_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_INST_EROSION_ANNUAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_MACRO_POLITY_ANNUAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_MOOD_QUARTERLY_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_PARTY_POLES_HOUSE_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_PARTY_POLES_SENATE_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_PRES_ELECTION_INCUMBENCY_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_R2_S1.npz",
+      "data/canonical/panels/s1_dev/USA_USA_MACRO_POLITY_ANNUAL_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/USA_USA_MOOD_QUARTERLY_S1DEV_S1.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_EXEC_COMPETITION_BIENNIAL_S1LONG_S1.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_HOUSE_POPVOTE_BIENNIAL_S1LONG_S1.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_INST_EROSION_ANNUAL_S1LONG_S1.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_PARTY_POLES_HOUSE_S1LONG_S1.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_PARTY_POLES_SENATE_S1LONG_S1.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_S1LONG_S1.npz",
+      "data/canonical/panels/s1_long_dev/USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_S1LONG_S1.npz"
+    ],
+    "common_identical_arrays_count": 337,
+    "common_modified_arrays": [],
+    "common_modified_arrays_count": 0,
+    "common_retained_npz_count": 337,
+    "removed_from_v11_count": 0,
+    "removed_from_v11_relpaths": [],
+    "s1_dev_16_bit_for_bit_array_identical": true,
+    "s1_dev_invariance_failures": [],
+    "s1_dev_legacy_count_v11": 16,
+    "s1_dev_legacy_count_v12a": 16,
+    "s1_dev_metadata_new_keys_sample": [
+      "channel_causal_classes",
+      "channel_ideology_kinds",
+      "deterministic_counter",
+      "wsindy_derivative_allowed"
+    ],
+    "schema_version": "canonical_diff_v1_1_to_v1_2a_1.0",
+    "v11_total_npz": 337,
+    "v12a_total_npz": 370
+  },
+  "canonical_manifest_sha256": "58a1f79edea830c814644d78a534e766a87daffc774542776c172d512096ff1a",
+  "catalog_sources_n": 24,
   "convergence_summary": {
-    "CONSTRUCT_FAILED": 34,
-    "CONVERGENT_VALIDATED": 55,
-    "SINGLE_ELECTORAL_SOURCE": 60,
+    "CONSTRUCT_FAILED": 35,
+    "CONVERGENT_VALIDATED": 58,
+    "SINGLE_ELECTORAL_SOURCE": 62,
     "all_rows": [
       {
         "convergence_status": "CONVERGENT_VALIDATED",
@@ -581,15 +638,15 @@
       {
         "convergence_status": "CONVERGENT_VALIDATED",
         "country_iso3": "FIN",
-        "electoral_peer_status": "SINGLE_ELECTORAL_CORROBORATED_BY_DPI",
+        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": "dpi_2020",
-        "n_overlap": 12,
-        "pearson_r": 0.7241,
+        "matched_peer_id": "vdem_annual",
+        "n_overlap": 14,
+        "pearson_r": 0.8574,
         "primary_allowed": true,
         "source_id": "vparty_election",
         "tensor_family": "VPARTY_ELECTION",
-        "validation_mode": "CORROBORATED_ORDINAL_DPI"
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -1632,17 +1689,17 @@
         "validation_mode": "ANNUAL_CROSS_CLOCK"
       },
       {
-        "convergence_status": "CONVERGENT_VALIDATED",
+        "convergence_status": "CONSTRUCT_FAILED",
         "country_iso3": "HUN",
-        "electoral_peer_status": "SINGLE_ELECTORAL_CORROBORATED_BY_DPI",
+        "electoral_peer_status": "SAME_AXIS_SIGN_INVERSION",
         "ideology_axis": "economic_lr",
-        "matched_peer_id": "dpi_2020",
+        "matched_peer_id": "vdem_annual",
         "n_overlap": 8,
-        "pearson_r": 0.5386,
-        "primary_allowed": true,
+        "pearson_r": -0.7155,
+        "primary_allowed": false,
         "source_id": "vparty_election",
         "tensor_family": "VPARTY_ELECTION",
-        "validation_mode": "CORROBORATED_ORDINAL_DPI"
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
       },
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
@@ -1851,6 +1908,90 @@
         "source_id": "ches_eu_trend",
         "tensor_family": "CHES_ELECTION",
         "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
+      },
+      {
+        "convergence_status": "CONVERGENT_VALIDATED",
+        "country_iso3": "USA",
+        "electoral_peer_status": "MULTI_ELECTORAL_SAME_AXIS",
+        "eval_window_max_year": 1995,
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "nokken_poole_dim1",
+        "n_overlap": 70,
+        "pearson_r": 0.9978,
+        "primary_allowed": true,
+        "source_id": "voteview_members",
+        "tensor_family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "validation_mode": "ELECTORAL_PEER"
+      },
+      {
+        "convergence_status": "CONVERGENT_VALIDATED",
+        "country_iso3": "USA",
+        "electoral_peer_status": "SINGLE_ELECTORAL_CORROBORATED_BY_DPI",
+        "eval_window_max_year": 1995,
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "dpi_2020",
+        "n_overlap": 11,
+        "pearson_r": 0.9833,
+        "primary_allowed": true,
+        "source_id": "voteview_members",
+        "tensor_family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "validation_mode": "CORROBORATED_ORDINAL_DPI"
+      },
+      {
+        "convergence_status": "CONVERGENT_VALIDATED",
+        "country_iso3": "USA",
+        "electoral_peer_status": "MULTI_ELECTORAL_SAME_AXIS",
+        "eval_window_max_year": 1995,
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "nokken_poole_dem_dim1",
+        "n_overlap": 70,
+        "pearson_r": 0.9286,
+        "primary_allowed": true,
+        "source_id": "voteview_members",
+        "tensor_family": "USA_PARTY_POLES_HOUSE",
+        "validation_mode": "ELECTORAL_PEER"
+      },
+      {
+        "convergence_status": "CONVERGENT_VALIDATED",
+        "country_iso3": "USA",
+        "electoral_peer_status": "MULTI_ELECTORAL_SAME_AXIS",
+        "eval_window_max_year": 1995,
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "usa_party_poles_house",
+        "n_overlap": 70,
+        "pearson_r": 0.8078,
+        "primary_allowed": true,
+        "source_id": "voteview_members",
+        "tensor_family": "USA_PARTY_POLES_SENATE",
+        "validation_mode": "ELECTORAL_PEER"
+      },
+      {
+        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "country_iso3": "USA",
+        "electoral_peer_status": "THERMOSTATIC_DEMAND_AXIS",
+        "eval_window_max_year": 1995,
+        "ideology_axis": "public_mood_lr",
+        "matched_peer_id": null,
+        "n_overlap": 0,
+        "pearson_r": null,
+        "primary_allowed": true,
+        "source_id": "stimson_mood",
+        "tensor_family": "USA_MACRO_POLITY_ANNUAL",
+        "validation_mode": "SINGLE_PUBLIC_MOOD_SURVEY_SERIES"
+      },
+      {
+        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "country_iso3": "USA",
+        "electoral_peer_status": "THERMOSTATIC_DEMAND_AXIS",
+        "eval_window_max_year": 1995,
+        "ideology_axis": "public_mood_lr",
+        "matched_peer_id": null,
+        "n_overlap": 0,
+        "pearson_r": null,
+        "primary_allowed": true,
+        "source_id": "stimson_mood",
+        "tensor_family": "USA_MOOD_QUARTERLY",
+        "validation_mode": "SINGLE_PUBLIC_MOOD_SURVEY_SERIES"
       },
       {
         "convergence_status": "CONSTRUCT_FAILED",
@@ -2258,32 +2399,6 @@
         "validation_mode": "ANNUAL_CROSS_CLOCK"
       },
       {
-        "convergence_status": "CONVERGENT_VALIDATED",
-        "country_iso3": "CHL",
-        "electoral_peer_status": "ECONOMIC_AXIS_VALIDATED",
-        "ideology_axis": "economic_lr",
-        "matched_peer_id": "vparty_election",
-        "n_overlap": 8,
-        "pearson_r": 0.8145,
-        "primary_allowed": true,
-        "source_id": "vdem_annual",
-        "tensor_family": "VDEM_IDEOL",
-        "validation_mode": "ANNUAL_CROSS_CLOCK"
-      },
-      {
-        "convergence_status": "CONVERGENT_VALIDATED",
-        "country_iso3": "CHL",
-        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
-        "ideology_axis": "economic_lr",
-        "matched_peer_id": "vdem_annual",
-        "n_overlap": 8,
-        "pearson_r": 0.8145,
-        "primary_allowed": true,
-        "source_id": "vparty_election",
-        "tensor_family": "VPARTY_ELECTION",
-        "validation_mode": "ANNUAL_CROSS_CLOCK"
-      },
-      {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
         "country_iso3": "COL",
         "electoral_peer_status": "CROSS_CLOCK_STOCK_VS_CAMPAIGN",
@@ -2334,19 +2449,6 @@
         "source_id": "vparty_election",
         "tensor_family": "VPARTY_ELECTION",
         "validation_mode": "ANNUAL_CROSS_CLOCK"
-      },
-      {
-        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
-        "country_iso3": "DEU",
-        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
-        "ideology_axis": "general_lr",
-        "matched_peer_id": null,
-        "n_overlap": 5,
-        "pearson_r": null,
-        "primary_allowed": true,
-        "source_id": "ches_eu_trend",
-        "tensor_family": "CHES_ELECTION",
-        "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
       },
       {
         "convergence_status": "CONSTRUCT_FAILED",
@@ -2364,6 +2466,19 @@
       {
         "convergence_status": "SINGLE_ELECTORAL_SOURCE",
         "country_iso3": "DEU",
+        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "ideology_axis": "general_lr",
+        "matched_peer_id": null,
+        "n_overlap": 5,
+        "pearson_r": null,
+        "primary_allowed": true,
+        "source_id": "ches_eu_trend",
+        "tensor_family": "CHES_ELECTION",
+        "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
+      },
+      {
+        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "country_iso3": "DEU",
         "electoral_peer_status": "CROSS_CLOCK_STOCK_VS_CAMPAIGN",
         "ideology_axis": "economic_lr",
         "matched_peer_id": "vparty_election",
@@ -2388,19 +2503,6 @@
         "validation_mode": "SINGLE_ELECTORAL_CROSS_CLOCK_SUBTHRESHOLD"
       },
       {
-        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
-        "country_iso3": "ESP",
-        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
-        "ideology_axis": "general_lr",
-        "matched_peer_id": null,
-        "n_overlap": 6,
-        "pearson_r": null,
-        "primary_allowed": true,
-        "source_id": "ches_eu_trend",
-        "tensor_family": "CHES_ELECTION",
-        "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
-      },
-      {
         "convergence_status": "CONSTRUCT_FAILED",
         "country_iso3": "ESP",
         "electoral_peer_status": "PROHIBITED_ANTI_BLAIR",
@@ -2412,6 +2514,19 @@
         "source_id": "parlgov_static_left_right",
         "tensor_family": "BLOCKED_STATIC_PARLGOV",
         "validation_mode": "STATIC_PARTY_PROHIBITED"
+      },
+      {
+        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "country_iso3": "ESP",
+        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "ideology_axis": "general_lr",
+        "matched_peer_id": null,
+        "n_overlap": 6,
+        "pearson_r": null,
+        "primary_allowed": true,
+        "source_id": "ches_eu_trend",
+        "tensor_family": "CHES_ELECTION",
+        "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
       },
       {
         "convergence_status": "CONVERGENT_VALIDATED",
@@ -2440,19 +2555,6 @@
         "validation_mode": "ANNUAL_CROSS_CLOCK"
       },
       {
-        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
-        "country_iso3": "GBR",
-        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
-        "ideology_axis": "general_lr",
-        "matched_peer_id": null,
-        "n_overlap": 6,
-        "pearson_r": null,
-        "primary_allowed": true,
-        "source_id": "ches_eu_trend",
-        "tensor_family": "CHES_ELECTION",
-        "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
-      },
-      {
         "convergence_status": "CONSTRUCT_FAILED",
         "country_iso3": "GBR",
         "electoral_peer_status": "PROHIBITED_ANTI_BLAIR",
@@ -2464,6 +2566,19 @@
         "source_id": "parlgov_static_left_right",
         "tensor_family": "BLOCKED_STATIC_PARLGOV",
         "validation_mode": "STATIC_PARTY_PROHIBITED"
+      },
+      {
+        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "country_iso3": "GBR",
+        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "ideology_axis": "general_lr",
+        "matched_peer_id": null,
+        "n_overlap": 6,
+        "pearson_r": null,
+        "primary_allowed": true,
+        "source_id": "ches_eu_trend",
+        "tensor_family": "CHES_ELECTION",
+        "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
       },
       {
         "convergence_status": "CONVERGENT_VALIDATED",
@@ -2490,36 +2605,143 @@
         "source_id": "vparty_election",
         "tensor_family": "VPARTY_ELECTION",
         "validation_mode": "SINGLE_ELECTORAL_CROSS_CLOCK_SUBTHRESHOLD"
+      },
+      {
+        "convergence_status": "CONSTRUCT_FAILED",
+        "country_iso3": "HUN",
+        "electoral_peer_status": "PROHIBITED_ANTI_BLAIR",
+        "ideology_axis": "general_lr",
+        "matched_peer_id": "vparty_election",
+        "n_overlap": 8,
+        "pearson_r": 0.9048,
+        "primary_allowed": false,
+        "source_id": "parlgov_static_left_right",
+        "tensor_family": "BLOCKED_STATIC_PARLGOV",
+        "validation_mode": "STATIC_PARTY_PROHIBITED"
+      },
+      {
+        "convergence_status": "SINGLE_ELECTORAL_SOURCE",
+        "country_iso3": "HUN",
+        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "ideology_axis": "general_lr",
+        "matched_peer_id": null,
+        "n_overlap": 4,
+        "pearson_r": null,
+        "primary_allowed": true,
+        "source_id": "ches_eu_trend",
+        "tensor_family": "CHES_ELECTION",
+        "validation_mode": "NO_PEER_WITH_MIN_OVERLAP"
+      },
+      {
+        "convergence_status": "CONSTRUCT_FAILED",
+        "country_iso3": "HUN",
+        "electoral_peer_status": "SAME_AXIS_SIGN_INVERSION",
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "vparty_election",
+        "n_overlap": 8,
+        "pearson_r": -0.7155,
+        "primary_allowed": false,
+        "source_id": "vdem_annual",
+        "tensor_family": "VDEM_IDEOL",
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
+      },
+      {
+        "convergence_status": "CONSTRUCT_FAILED",
+        "country_iso3": "HUN",
+        "electoral_peer_status": "SAME_AXIS_SIGN_INVERSION",
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "vdem_annual",
+        "n_overlap": 8,
+        "pearson_r": -0.7155,
+        "primary_allowed": false,
+        "source_id": "vparty_election",
+        "tensor_family": "VPARTY_ELECTION",
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
+      },
+      {
+        "convergence_status": "CONSTRUCT_FAILED",
+        "country_iso3": "NLD",
+        "electoral_peer_status": "PROHIBITED_ANTI_BLAIR",
+        "ideology_axis": "general_lr",
+        "matched_peer_id": "vparty_election",
+        "n_overlap": 15,
+        "pearson_r": 0.7738,
+        "primary_allowed": false,
+        "source_id": "parlgov_static_left_right",
+        "tensor_family": "BLOCKED_STATIC_PARLGOV",
+        "validation_mode": "STATIC_PARTY_PROHIBITED"
+      },
+      {
+        "convergence_status": "CONVERGENT_VALIDATED",
+        "country_iso3": "NLD",
+        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "ideology_axis": "general_lr",
+        "matched_peer_id": "vdem_annual",
+        "n_overlap": 8,
+        "pearson_r": 0.9781,
+        "primary_allowed": true,
+        "source_id": "ches_eu_trend",
+        "tensor_family": "CHES_ELECTION",
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
+      },
+      {
+        "convergence_status": "CONVERGENT_VALIDATED",
+        "country_iso3": "NLD",
+        "electoral_peer_status": "ECONOMIC_AXIS_VALIDATED",
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "ches_lrecon",
+        "n_overlap": 8,
+        "pearson_r": 0.8677,
+        "primary_allowed": true,
+        "source_id": "vdem_annual",
+        "tensor_family": "VDEM_IDEOL",
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
+      },
+      {
+        "convergence_status": "CONVERGENT_VALIDATED",
+        "country_iso3": "NLD",
+        "electoral_peer_status": "SINGLE_ELECTORAL_SOURCE",
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "vdem_annual",
+        "n_overlap": 15,
+        "pearson_r": 0.5973,
+        "primary_allowed": true,
+        "source_id": "vparty_election",
+        "tensor_family": "VPARTY_ELECTION",
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
       }
     ],
-    "total_evaluated": 149
+    "total_evaluated": 155
   },
   "documented_limitations": [
-    "MARPOR / MPDS (`marpor_mpds`) permanece en estado `deferred_api_key` (servidor WZB con timeout en red y sin CSV manual en `data/raw/manual/`). En América Latina, la ideología dinámica queda cubierta por `VDEM_IDEOL` (`1900–2025`), `VPARTY_ELECTION` (`1970–2019`) y corroboración `DPI2023`, mientras `marpor.py` queda listo para ingesta inmediata si se deposita `MPDataset_MPDS2025a/2026a.csv`.",
-    "Ingesta manual verificada con SHA-256 (`data/raw/manual/`): `Mood5224.xlsx` (`stimson_mood`, serie `Annual` en staging + familia acoplada `USA_THERMOSTAT_BIENNIAL` en reloj bienal `1953–2024` sin interpolar) y `DPI2023.csv` (`dpi_2020`, `1975–2023`, usado exclusivamente como par ordinal corroborativo `corroborative_only=True`).",
-    "Regla obligatoria para `Gate 2` (`DATA_QUALITY_SPEC.md v1.1` §2 M5): sobre series `irt_level_se` (`VDEM_IDEOL`, `VPARTY_ELECTION`), `state_se` preserva intacta la `_sd` posterior nativa para ponderación GLS/WLS y se exigirá calibración dual del piso de ruido (`GSJS` optimista vs `mean(se_t^2)` pesimista).",
-    "En `CHES_ELECTION`, las elecciones generales celebradas antes del cierre de campo de la ola `CHES 2024` (`2024-12-15`, incluyendo `ESP 2023-07-23` y `GBR 2024-07-04`) se reclasifican automáticamente a `Tipo B`, mientras el Tramo 1 exige `t_fieldwork_close <= t_election` para impedir cualquier fuga sub-anual."
+    "Oleada `v1.2b` diferida limpiamente para no alterar el snapshot de cierre `v1.2a`: `ANES CDF` (`anes_timeseries_cdf_csv_20260205.csv` ya depositado en `data/raw/manual/`) entrará como oleada separada `F10` tras la auditoría diff `v1.1 -> v1.2a` del Data Steward; `MARPOR / MPDS` (`F11`) permanece pendiente de CSV manual o clave API.",
+    "En `USA_MACRO_POLITY_ANNUAL` (`F4`, `1952–1995`, `Span = 43.0y`, `N = 44`) y `USA_MOOD_QUARTERLY` (`F5`, `1958Q4–1995Q4`, `Span = 37.0y`, `N = 149`), las rebanadas `<= 1995` entran a `Gate 2 v1.2` estrictamente como `PANEL` intra-mandato (`N >= 28` suficiente para ecuaciones diferenciales), alcanzando `ESPECTRAL` (`72.0y` y `66.0y`) en `Gate 3`.",
+    "Guarda obligatoria de traspaso a `Gate 2 v1.2` (§8 del Pliego): todo canal con `deterministic_counter = True` lleva `wsindy_derivative_allowed = False` en `metadata_json` y queda prohibido en estimación de derivadas crudas (restringido a `CCF`, riesgo de alternancia Q4 y condicionamiento de régimen), usando en su lugar los stocks causales ZOH `exec_exp_stock_*_d8yr` y `bipartisan_exec_stock_d8yr`.",
+    "Regla Anti-Tony-Blair pre-1933 verificada: `F1`, `F6` y `F9` llevan `ideology_kind = 'none'` en todo el rango pre-*New Deal*; `F2b` (`USA_VOTEVIEW_TRIFECTA_BIENNIAL`) arranca en `C73` (`1933+`) con `0` reponderaciones silenciosas de presidencia.",
+    "Borrador `reports/gate2/preregistro_v1_draft.json` (`v1.1`) obsoleto tras `v1.2a`: `seal_prereg --seal` incorpora candado anti-deriva de anclas y **no** se sellará ningún prerregistro hasta recalibrar `Gate 2 v1.2`."
   ],
   "downloaded_source_groups": [
     "ches",
     "dpi",
+    "exec_calendar",
     "maddison",
     "parlgov",
     "partyfacts",
     "stimson",
+    "ucsb_app",
     "vdem",
     "voteview",
     "vparty",
     "wdi"
   ],
-  "downloaded_source_groups_n": 10,
+  "downloaded_source_groups_n": 12,
   "esp_col_quarantine_readiness": [
     {
       "allowed_in_gate2": false,
       "country_iso3": "COL",
       "n_obs": 67,
       "spell_id": "COL_VDEM_IDEOL_RC_S2",
-      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "split_visibility": "S2_OOS_AND_S3_MODERN_HOLDOUT",
       "tensor_family": "VDEM_IDEOL",
       "verdict": "ESPECTRAL",
       "year_end": 2025,
@@ -2530,7 +2752,7 @@
       "country_iso3": "COL",
       "n_obs": 67,
       "spell_id": "COL_VDEM_INST_RC_S2",
-      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "split_visibility": "S2_OOS_AND_S3_MODERN_HOLDOUT",
       "tensor_family": "VDEM_INST",
       "verdict": "ESPECTRAL",
       "year_end": 2025,
@@ -2541,7 +2763,7 @@
       "country_iso3": "COL",
       "n_obs": 14,
       "spell_id": "COL_VPARTY_ELECTION_RC_S1",
-      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "split_visibility": "S2_OOS_AND_S3_MODERN_HOLDOUT",
       "tensor_family": "VPARTY_ELECTION",
       "verdict": "ESPECTRAL",
       "year_end": 2018,
@@ -2552,7 +2774,7 @@
       "country_iso3": "ESP",
       "n_obs": 15,
       "spell_id": "ESP_PARLGOV_COMPETITION_RC_S1",
-      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "split_visibility": "S2_OOS_AND_S3_MODERN_HOLDOUT",
       "tensor_family": "PARLGOV_COMPETITION",
       "verdict": "PANEL",
       "year_end": 2019,
@@ -2563,7 +2785,7 @@
       "country_iso3": "ESP",
       "n_obs": 49,
       "spell_id": "ESP_VDEM_IDEOL_RC_S2",
-      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "split_visibility": "S2_OOS_AND_S3_MODERN_HOLDOUT",
       "tensor_family": "VDEM_IDEOL",
       "verdict": "ESPECTRAL",
       "year_end": 2025,
@@ -2574,7 +2796,7 @@
       "country_iso3": "ESP",
       "n_obs": 49,
       "spell_id": "ESP_VDEM_INST_RC_S2",
-      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "split_visibility": "S2_OOS_AND_S3_MODERN_HOLDOUT",
       "tensor_family": "VDEM_INST",
       "verdict": "ESPECTRAL",
       "year_end": 2025,
@@ -2585,7 +2807,7 @@
       "country_iso3": "ESP",
       "n_obs": 14,
       "spell_id": "ESP_VPARTY_ELECTION_RC_S1",
-      "split_visibility": "S2_OOS_AND_S3_ERA",
+      "split_visibility": "S2_OOS_AND_S3_MODERN_HOLDOUT",
       "tensor_family": "VPARTY_ELECTION",
       "verdict": "PANEL",
       "year_end": 2019,
@@ -2594,13 +2816,14 @@
   ],
   "m5_v11_summary": {
     "channel_method_counts_rc": {
-      "coarse_clock_without_se": 123,
+      "coarse_clock_without_se": 131,
       "degenerate_high_flatline": 6,
       "degenerate_zero_var": 57,
-      "gsjs_temporal": 321,
-      "insufficient_n": 5,
-      "irt_level_se_only": 105,
-      "measurement_se": 3
+      "exact_count": 11,
+      "gsjs_temporal": 326,
+      "insufficient_n": 17,
+      "irt_level_se_only": 90,
+      "measurement_se": 24
     },
     "degenerate_high_flatline_spells_rc": 6,
     "degenerate_spells_rc_total": 49,
@@ -2616,7 +2839,7 @@
       "PAN_VDEM_IDEOL_RC_S1",
       "GBR_VDEM_INST_RC_S1"
     ],
-    "irt_level_se_only_spells_rc": 57,
+    "irt_level_se_only_spells_rc": 45,
     "s1_dev_degenerate_examples": [
       "GBR_VDEM_IDEOL_S1DEV_S1",
       "GBR_VDEM_INST_S1DEV_S1"
@@ -2626,8 +2849,14 @@
     "s1_dev_zero_var": 2,
     "zero_var_full_examples": []
   },
+  "p0_remediation_summary": {
+    "annual_irt_level_se_only_channels": 0,
+    "hun_vparty_matched_peer": "vdem_annual",
+    "hun_vparty_pearson_r": -0.7155,
+    "hun_vparty_status": "CONSTRUCT_FAILED"
+  },
   "quality_summary": {
-    "all_evaluated_spells_n": 566,
+    "all_evaluated_spells_n": 588,
     "by_family_rc": {
       "CHES_ELECTION": {
         "ESPECTRAL": 0,
@@ -2649,6 +2878,96 @@
         "year_max": 2023,
         "year_min": 1900
       },
+      "USA_EXEC_APPROVAL_QUARTERLY": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 1,
+        "accepted_countries_n": 1,
+        "clock": "quarterly",
+        "se_semantics": "sampling_error",
+        "year_max": 2025,
+        "year_min": 1945
+      },
+      "USA_EXEC_COMPETITION_BIENNIAL": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "biennial",
+        "se_semantics": "exact_count",
+        "year_max": 2025,
+        "year_min": 1857
+      },
+      "USA_HOUSE_POPVOTE_BIENNIAL": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "biennial",
+        "se_semantics": "none",
+        "year_max": 2018,
+        "year_min": 1900
+      },
+      "USA_INST_EROSION_ANNUAL": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "annual",
+        "se_semantics": "none",
+        "year_max": 2025,
+        "year_min": 1900
+      },
+      "USA_MACRO_POLITY_ANNUAL": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "annual",
+        "se_semantics": "none",
+        "year_max": 2024,
+        "year_min": 1952
+      },
+      "USA_MOOD_QUARTERLY": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "quarterly",
+        "se_semantics": "none",
+        "year_max": 2024,
+        "year_min": 1958
+      },
+      "USA_PARTY_POLES_HOUSE": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "biennial",
+        "se_semantics": "sampling_error",
+        "year_max": 2025,
+        "year_min": 1857
+      },
+      "USA_PARTY_POLES_SENATE": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "biennial",
+        "se_semantics": "sampling_error",
+        "year_max": 2025,
+        "year_min": 1857
+      },
+      "USA_PRES_ELECTION_INCUMBENCY": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "electoral",
+        "se_semantics": "none",
+        "year_max": 2024,
+        "year_min": 1828
+      },
       "USA_THERMOSTAT_BIENNIAL": {
         "ESPECTRAL": 1,
         "PANEL": 0,
@@ -2658,6 +2977,26 @@
         "se_semantics": "sampling_error",
         "year_max": 2023,
         "year_min": 1953
+      },
+      "USA_VOTEVIEW_BICAMERAL_BIENNIAL": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "biennial",
+        "se_semantics": "sampling_error",
+        "year_max": 2025,
+        "year_min": 1857
+      },
+      "USA_VOTEVIEW_TRIFECTA_BIENNIAL": {
+        "ESPECTRAL": 1,
+        "PANEL": 0,
+        "RECHAZADO": 0,
+        "accepted_countries_n": 1,
+        "clock": "biennial",
+        "se_semantics": "sampling_error",
+        "year_max": 2025,
+        "year_min": 1933
       },
       "VDEM_IDEOL": {
         "ESPECTRAL": 25,
@@ -2692,7 +3031,7 @@
       "VPARTY_ELECTION": {
         "ESPECTRAL": 11,
         "PANEL": 19,
-        "RECHAZADO": 17,
+        "RECHAZADO": 16,
         "accepted_countries_n": 30,
         "clock": "electoral",
         "se_semantics": "irt_level_se",
@@ -2700,64 +3039,64 @@
         "year_min": 1970
       }
     },
-    "emitted_tensors_total": 337,
-    "invariant_pass_count": 337,
-    "r2_tensors_total": 139,
+    "emitted_tensors_total": 370,
+    "invariant_pass_count": 370,
+    "r2_tensors_total": 150,
     "tier_counts_rc": {
-      "ESPECTRAL": 84,
+      "ESPECTRAL": 95,
       "PANEL": 78,
       "RECHAZADO": 148
     }
   },
-  "raw_manifest_sha256": "82ace7579391bb04f041d3af55fe32839f549bad19d7924d810108c6d71637e2",
+  "raw_manifest_sha256": "cb5840248c84989d7835c93529b97dae29af79083e4f92ce243f6f627052cc19",
   "red_team_summary": {
     "attack_log": [
       {
         "attack": "load_ESP_in_G2",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/ESP/ESP_PARLGOV_COMPETITION_RC_S1.npz' no autorizada en s1_dev_relpaths.",
+        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/ESP/ESP_PARLGOV_COMPETITION_RC_S1.npz' no autorizada en gate2_authorized_relpaths.",
         "target": "data/canonical/by_country/ESP/ESP_PARLGOV_COMPETITION_RC_S1.npz"
       },
       {
         "attack": "load_COL_in_G2",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/COL/COL_VDEM_IDEOL_RC_S2.npz' no autorizada en s1_dev_relpaths.",
+        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/COL/COL_VDEM_IDEOL_RC_S2.npz' no autorizada en gate2_authorized_relpaths.",
         "target": "data/canonical/by_country/COL/COL_VDEM_IDEOL_RC_S2.npz"
       },
       {
         "attack": "load_CEE8_in_G2",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/CZE/CZE_PARLGOV_COMPETITION_RC_S1.npz' no autorizada en s1_dev_relpaths.",
+        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/CZE/CZE_PARLGOV_COMPETITION_RC_S1.npz' no autorizada en gate2_authorized_relpaths.",
         "target": "data/canonical/by_country/CZE/CZE_PARLGOV_COMPETITION_RC_S1.npz"
       },
       {
         "attack": "bypass_manifest_none_with_USA_post1995",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/USA/USA_USA_THERMOSTAT_BIENNIAL_RC_S1.npz' no autorizada en s1_dev_relpaths.",
-        "target": "data/canonical/by_country/USA/USA_USA_THERMOSTAT_BIENNIAL_RC_S1.npz"
+        "reason": "Bloqueo G2: ruta 'data/canonical/by_country/USA/USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2.npz' no autorizada en gate2_authorized_relpaths.",
+        "target": "data/canonical/by_country/USA/USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2.npz"
       },
       {
         "attack": "load_WEST_DEM_aggregate_in_G2",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/aggregates/WEST_DEM_VDEM_IDEOL_BALANCED_POST1950_EQW.npz' no autorizada en s1_dev_relpaths.",
+        "reason": "Bloqueo G2: ruta 'data/canonical/aggregates/WEST_DEM_VDEM_IDEOL_BALANCED_POST1950_EQW.npz' no autorizada en gate2_authorized_relpaths.",
         "target": "data/canonical/aggregates/WEST_DEM_VDEM_IDEOL_BALANCED_POST1950_EQW.npz"
       },
       {
         "attack": "load_LATAM_DEM_aggregate_in_G2",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/aggregates/LATAM_DEM_VDEM_IDEOL_BALANCED_POST1980_EQW.npz' no autorizada en s1_dev_relpaths.",
+        "reason": "Bloqueo G2: ruta 'data/canonical/aggregates/LATAM_DEM_VDEM_IDEOL_BALANCED_POST1980_EQW.npz' no autorizada en gate2_authorized_relpaths.",
         "target": "data/canonical/aggregates/LATAM_DEM_VDEM_IDEOL_BALANCED_POST1980_EQW.npz"
       },
       {
         "attack": "load_quarantined_parquet_s2_oos_long.parquet",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/panels/s2_oos_long.parquet' no autorizada en s1_dev_relpaths.",
+        "reason": "Bloqueo G2: ruta 'data/canonical/panels/s2_oos_long.parquet' no autorizada en gate2_authorized_relpaths.",
         "target": "data/canonical/panels/s2_oos_long.parquet"
       },
       {
         "attack": "load_quarantined_parquet_s3_era_long.parquet",
         "blocked": true,
-        "reason": "Bloqueo G2: ruta 'data/canonical/panels/s3_era_long.parquet' no autorizada en s1_dev_relpaths.",
+        "reason": "Bloqueo G2: ruta 'data/canonical/panels/s3_era_long.parquet' no autorizada en gate2_authorized_relpaths.",
         "target": "data/canonical/panels/s3_era_long.parquet"
       },
       {
@@ -2775,15 +3114,41 @@
       {
         "attack": "tampered_splits_manifest_seal",
         "blocked": true,
-        "reason": "Sello SHA-256 inválido en splits_manifest.json: esperado 376d21503e5c4fe17301fe192dda6e895c2beffb4777b2970eebe0aca89bff9b, actual 8bd445389a",
+        "reason": "Sello SHA-256 inválido en splits_manifest.json: esperado b49b199a246b2d16101d7146f9a416900f65434cfb757065c498d0f481d89db5, actual 607518b85c",
         "target": "splits_manifest.json"
+      },
+      {
+        "attack": "infiltrated_1996_row_in_s1_long_dev",
+        "blocked": true,
+        "reason": "Bloqueo G2: 'USA_INFILTRATED_1996.npz' contiene años S3_MODERN_HOLDOUT >= 1996 ([1996]).",
+        "target": "data/canonical/panels/s1_long_dev/USA_INFILTRATED_1996.npz"
+      },
+      {
+        "attack": "gbr_pre1945_quarantined_in_s1_long_dev",
+        "blocked": true,
+        "reason": "Bloqueo G2 (P1=B): 'GBR' está prohibido en panels/s1_long_dev/ (exclusivo de USA).",
+        "target": "data/canonical/panels/s1_long_dev/GBR_PRE1945_QUARANTINED.npz"
+      },
+      {
+        "attack": "s2_oos_pre1945_leak",
+        "blocked": true,
+        "reason": "Bloqueo G2 (P1=B): 'ARG' está prohibido en panels/s1_long_dev/ (exclusivo de USA).",
+        "target": "data/canonical/panels/s1_long_dev/ARG_PRE1945_S2_OOS.npz"
+      },
+      {
+        "attack": "unmanifested_usa_long_relocated",
+        "blocked": true,
+        "reason": "Bloqueo G2: '<TMP_DIR>\\USA_LONG_UNMANIFESTED.npz' está fuera de la raíz controlada 'C:\\Users\\ussaa\\Documents\\Análisis y estudio de las tende",
+        "target": "USA_LONG_UNMANIFESTED.npz"
       }
     ],
-    "attacks_blocked": 11,
-    "attacks_run": 11,
-    "quarantined_verified_count": 321,
+    "attacks_blocked": 15,
+    "attacks_run": 15,
+    "gate2_authorized_verified_count": 27,
+    "quarantined_verified_count": 343,
     "s1_dev_verified_count": 16,
-    "summary": "100% de vectores adversariales (11/11) bloqueados con QuarantineViolationError (incluyendo bypass manifest_path=None, .npz forjado, .parquet S2/S3 y copia fuera de panels/s1_dev/).",
+    "s1_long_dev_verified_count": 9,
+    "summary": "100% de vectores adversariales (15/15) bloqueados con QuarantineViolationError (incluyendo V12 fila 1996 infiltrada, V13 GBR<=1944 en s1_long_dev, V14 S2_OOS<=1944 y V15 copia no manifestada).",
     "verdict": "PASS_ZERO_LEAKS"
   },
   "s1_dev_coverage": {
@@ -2798,6 +3163,7 @@
     "tensors": [
       {
         "country_iso3": "CRI",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": true,
         "min_snr_db": 17.656,
         "n_obs": 46,
@@ -2809,6 +3175,7 @@
       },
       {
         "country_iso3": "CRI",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": 17.656,
         "n_obs": 46,
@@ -2820,6 +3187,7 @@
       },
       {
         "country_iso3": "DEU",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": null,
         "n_obs": 13,
@@ -2831,6 +3199,7 @@
       },
       {
         "country_iso3": "DEU",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": true,
         "min_snr_db": 10.416,
         "n_obs": 47,
@@ -2842,6 +3211,7 @@
       },
       {
         "country_iso3": "DEU",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": 12.006,
         "n_obs": 47,
@@ -2853,6 +3223,7 @@
       },
       {
         "country_iso3": "GBR",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": null,
         "n_obs": 14,
@@ -2864,6 +3235,7 @@
       },
       {
         "country_iso3": "NLD",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": null,
         "n_obs": 15,
@@ -2875,6 +3247,7 @@
       },
       {
         "country_iso3": "NLD",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": true,
         "min_snr_db": 11.962,
         "n_obs": 50,
@@ -2886,6 +3259,7 @@
       },
       {
         "country_iso3": "NLD",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": 11.962,
         "n_obs": 50,
@@ -2897,6 +3271,7 @@
       },
       {
         "country_iso3": "SWE",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": null,
         "n_obs": 16,
@@ -2908,6 +3283,7 @@
       },
       {
         "country_iso3": "SWE",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": true,
         "min_snr_db": 12.159,
         "n_obs": 51,
@@ -2919,6 +3295,7 @@
       },
       {
         "country_iso3": "SWE",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": 12.159,
         "n_obs": 51,
@@ -2930,6 +3307,7 @@
       },
       {
         "country_iso3": "USA",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": true,
         "min_snr_db": 15.251,
         "n_obs": 22,
@@ -2941,6 +3319,7 @@
       },
       {
         "country_iso3": "USA",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": true,
         "min_snr_db": 8.15,
         "n_obs": 51,
@@ -2952,6 +3331,7 @@
       },
       {
         "country_iso3": "USA",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": false,
         "min_snr_db": 8.15,
         "n_obs": 51,
@@ -2963,6 +3343,7 @@
       },
       {
         "country_iso3": "USA",
+        "gate2_bucket": "s1_dev_legacy",
         "is_ideology_primary": true,
         "min_snr_db": 12.056,
         "n_obs": 26,
@@ -2971,13 +3352,161 @@
         "verdict": "ESPECTRAL",
         "year_end": 1995,
         "year_start": 1945
+      },
+      {
+        "country_iso3": "USA",
+        "gate2_bucket": "s1_dev_v12_ext",
+        "is_ideology_primary": true,
+        "min_snr_db": 9.19,
+        "n_obs": 44,
+        "spell_id": "USA_USA_MACRO_POLITY_ANNUAL_S1DEV_S1",
+        "tensor_family": "USA_MACRO_POLITY_ANNUAL",
+        "verdict": "PANEL",
+        "year_end": 1995,
+        "year_start": 1952
+      },
+      {
+        "country_iso3": "USA",
+        "gate2_bucket": "s1_dev_v12_ext",
+        "is_ideology_primary": true,
+        "min_snr_db": 12.115,
+        "n_obs": 149,
+        "spell_id": "USA_USA_MOOD_QUARTERLY_S1DEV_S1",
+        "tensor_family": "USA_MOOD_QUARTERLY",
+        "verdict": "PANEL",
+        "year_end": 1995,
+        "year_start": 1958
       }
     ]
   },
-  "spec_sha256": "1eaacf8cfd06fab51b0ef2338cf6ad541bb92e3ffdd97d74e0c566d6352ffa20",
+  "s1_long_dev_coverage": {
+    "country_iso3": "USA",
+    "tensors": [
+      {
+        "causal_class": "A",
+        "clock_type": "quarterly",
+        "country_iso3": "USA",
+        "min_snr_db": 17.011,
+        "n_obs": 196,
+        "span_yr": 50.5,
+        "spell_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2",
+        "tensor_family": "USA_EXEC_APPROVAL_QUARTERLY",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1945
+      },
+      {
+        "causal_class": "A",
+        "clock_type": "biennial",
+        "country_iso3": "USA",
+        "min_snr_db": null,
+        "n_obs": 70,
+        "span_yr": 137.8356,
+        "spell_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_S1LONG_S1",
+        "tensor_family": "USA_EXEC_COMPETITION_BIENNIAL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1857
+      },
+      {
+        "causal_class": "A",
+        "clock_type": "biennial",
+        "country_iso3": "USA",
+        "min_snr_db": null,
+        "n_obs": 48,
+        "span_yr": 93.9863,
+        "spell_id": "USA_USA_HOUSE_POPVOTE_BIENNIAL_S1LONG_S1",
+        "tensor_family": "USA_HOUSE_POPVOTE_BIENNIAL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1994,
+        "year_start": 1900
+      },
+      {
+        "causal_class": "B",
+        "clock_type": "annual",
+        "country_iso3": "USA",
+        "min_snr_db": 15.827,
+        "n_obs": 96,
+        "span_yr": 95.0,
+        "spell_id": "USA_USA_INST_EROSION_ANNUAL_S1LONG_S1",
+        "tensor_family": "USA_INST_EROSION_ANNUAL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1900
+      },
+      {
+        "causal_class": "B",
+        "clock_type": "biennial",
+        "country_iso3": "USA",
+        "min_snr_db": 5.959,
+        "n_obs": 70,
+        "span_yr": 137.8356,
+        "spell_id": "USA_USA_PARTY_POLES_HOUSE_S1LONG_S1",
+        "tensor_family": "USA_PARTY_POLES_HOUSE",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1857
+      },
+      {
+        "causal_class": "B",
+        "clock_type": "biennial",
+        "country_iso3": "USA",
+        "min_snr_db": 2.905,
+        "n_obs": 70,
+        "span_yr": 137.8356,
+        "spell_id": "USA_USA_PARTY_POLES_SENATE_S1LONG_S1",
+        "tensor_family": "USA_PARTY_POLES_SENATE",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1857
+      },
+      {
+        "causal_class": "A",
+        "clock_type": "electoral",
+        "country_iso3": "USA",
+        "min_snr_db": null,
+        "n_obs": 42,
+        "span_yr": 163.9973,
+        "spell_id": "USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1",
+        "tensor_family": "USA_PRES_ELECTION_INCUMBENCY",
+        "verdict": "ESPECTRAL",
+        "year_end": 1992,
+        "year_start": 1828
+      },
+      {
+        "causal_class": "B",
+        "clock_type": "biennial",
+        "country_iso3": "USA",
+        "min_snr_db": 5.936,
+        "n_obs": 70,
+        "span_yr": 137.8356,
+        "spell_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_S1LONG_S1",
+        "tensor_family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1857
+      },
+      {
+        "causal_class": "B",
+        "clock_type": "biennial",
+        "country_iso3": "USA",
+        "min_snr_db": 3.644,
+        "n_obs": 32,
+        "span_yr": 61.8356,
+        "spell_id": "USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_S1LONG_S1",
+        "tensor_family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1933
+      }
+    ]
+  },
+  "spec_sha256": "4a4d2d376e090645082e37958625b855b1044c5ac37f5ec02ed78840d48d912e",
   "splits_summary": {
-    "manifest_sha256": "376d21503e5c4fe17301fe192dda6e895c2beffb4777b2970eebe0aca89bff9b",
-    "quarantined_tensor_count": 321,
+    "gate2_authorized_tensor_count": 27,
+    "manifest_sha256": "b49b199a246b2d16101d7146f9a416900f65434cfb757065c498d0f481d89db5",
+    "partition_policy": "P1_Option_B_USA_only_S1_HIST_DEV",
+    "quarantined_tensor_count": 343,
     "s1_dev_countries": [
       "USA",
       "GBR",
@@ -2987,16 +3516,267 @@
       "DEU"
     ],
     "s1_dev_tensor_count": 16,
+    "s1_dev_v12_ext_tensor_count": 2,
     "s1_dev_year_bounds": [
       1945,
       1995
-    ]
+    ],
+    "s1_hist_countries": [
+      "USA"
+    ],
+    "s1_long_dev_tensor_count": 9
   },
-  "staging_manifest_sha256": "a55ed221030e77a322c4d31379a2ab715dc0bfd610808cfc5d7252cb649ae966",
+  "staging_manifest_sha256": "8433e3ff9dfce1b61dfdc0c36ca6d51bd8239bc54fd2c488035d7162c3dad4b2",
   "universe": {
     "CEE_8": 8,
     "LATAM_18": 18,
     "WEST_22": 22,
     "total_countries": 48
+  },
+  "usa_v12_pair_diagnostics": {
+    "max_year_evaluated": 1995,
+    "pairs_le1995": [
+      {
+        "n": 70,
+        "note": "Estabilidad DW-NOMINATE frente a escalamiento por Congreso aislado.",
+        "pair": "F2a.house_lr_center vs Nokken-Poole House dim1 (1857–1995)",
+        "pearson_r": 0.9978
+      },
+      {
+        "n": 70,
+        "note": "Estabilidad Senado deduplicado (<=2 por estado).",
+        "pair": "F2a.senate_lr_center vs Nokken-Poole Senate dim1 (1857–1995)",
+        "pearson_r": 0.9922
+      },
+      {
+        "n": 70,
+        "note": "Documenta Q1=A: VOTEVIEW_HOUSE legado intacto vs Cámara deduplicada F2a.",
+        "pair": "F2a.house_lr_center (dedup mean) vs VOTEVIEW_HOUSE legado (1857–1995)",
+        "pearson_r": 0.9917
+      },
+      {
+        "n": 48,
+        "note": "Validez convergente voto popular legislativo V-Party vs escaños Voteview deduplicados.",
+        "pair": "F6.incumbent_wh_house_vote_margin_2p vs F1 elected-Congress seat margin (1900–1994)",
+        "pearson_r": 0.8501
+      },
+      {
+        "n": 146,
+        "note": "Diagnóstico trimestral no bloqueante (aprobación de desempeño != dirección ideológica).",
+        "pair": "F8.gallup_net_approval vs F5.stimson_mood_qtr_lr (1958Q4–1995Q4)",
+        "pearson_r": -0.4343
+      },
+      {
+        "n": 42,
+        "note": "Señal secular de desgaste ejecutivo ('cost of ruling') en 42 elecciones presidenciales <= 1992.",
+        "pair": "F9.incumbent_party_pop_vote_margin_2p vs incumbent_wh_tenure_yr_pre_elec (1828–1992)",
+        "pearson_r": -0.33
+      }
+    ]
+  },
+  "v12a_usa_acceptance": {
+    "accepted_le1995_families_n": 11,
+    "items": [
+      {
+        "causal_class": "A",
+        "clock": "biennial",
+        "code": "F1",
+        "cv_dt": 0.0098,
+        "family_id": "USA_EXEC_COMPETITION_BIENNIAL",
+        "m3_pass": true,
+        "max_gap_yr": 2.0,
+        "min_snr_db": null,
+        "n_obs": 70,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 137.8356,
+        "spell_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_S1LONG_S1",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1857
+      },
+      {
+        "causal_class": "B",
+        "clock": "biennial",
+        "code": "F2a",
+        "cv_dt": 0.0098,
+        "family_id": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "m3_pass": true,
+        "max_gap_yr": 2.0,
+        "min_snr_db": 5.936,
+        "n_obs": 70,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 137.8356,
+        "spell_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_S1LONG_S1",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1857
+      },
+      {
+        "causal_class": "B",
+        "clock": "biennial",
+        "code": "F2b",
+        "cv_dt": 0.0146,
+        "family_id": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "m3_pass": true,
+        "max_gap_yr": 2.0,
+        "min_snr_db": 3.644,
+        "n_obs": 32,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 61.8356,
+        "spell_id": "USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_S1LONG_S1",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1933
+      },
+      {
+        "causal_class": "B",
+        "clock": "biennial",
+        "code": "F3a",
+        "cv_dt": 0.0098,
+        "family_id": "USA_PARTY_POLES_HOUSE",
+        "m3_pass": true,
+        "max_gap_yr": 2.0,
+        "min_snr_db": 5.959,
+        "n_obs": 70,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 137.8356,
+        "spell_id": "USA_USA_PARTY_POLES_HOUSE_S1LONG_S1",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1857
+      },
+      {
+        "causal_class": "B",
+        "clock": "biennial",
+        "code": "F3b",
+        "cv_dt": 0.0098,
+        "family_id": "USA_PARTY_POLES_SENATE",
+        "m3_pass": true,
+        "max_gap_yr": 2.0,
+        "min_snr_db": 2.905,
+        "n_obs": 70,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 137.8356,
+        "spell_id": "USA_USA_PARTY_POLES_SENATE_S1LONG_S1",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1857
+      },
+      {
+        "causal_class": "B",
+        "clock": "annual",
+        "code": "F4",
+        "cv_dt": 0.0,
+        "family_id": "USA_MACRO_POLITY_ANNUAL",
+        "m3_pass": true,
+        "max_gap_yr": 1.0,
+        "min_snr_db": 9.19,
+        "n_obs": 44,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 43.0,
+        "spell_id": "USA_USA_MACRO_POLITY_ANNUAL_S1DEV_S1",
+        "split_visibility": "S1_DEV",
+        "verdict": "PANEL",
+        "year_end": 1995,
+        "year_start": 1952
+      },
+      {
+        "causal_class": "B",
+        "clock": "quarterly",
+        "code": "F5",
+        "cv_dt": 0.0,
+        "family_id": "USA_MOOD_QUARTERLY",
+        "m3_pass": true,
+        "max_gap_yr": 0.25,
+        "min_snr_db": 12.115,
+        "n_obs": 149,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 37.0,
+        "spell_id": "USA_USA_MOOD_QUARTERLY_S1DEV_S1",
+        "split_visibility": "S1_DEV",
+        "verdict": "PANEL",
+        "year_end": 1995,
+        "year_start": 1958
+      },
+      {
+        "causal_class": "A",
+        "clock": "biennial",
+        "code": "F6",
+        "cv_dt": 0.0049,
+        "family_id": "USA_HOUSE_POPVOTE_BIENNIAL",
+        "m3_pass": true,
+        "max_gap_yr": 2.0196,
+        "min_snr_db": null,
+        "n_obs": 48,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 93.9863,
+        "spell_id": "USA_USA_HOUSE_POPVOTE_BIENNIAL_S1LONG_S1",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1994,
+        "year_start": 1900
+      },
+      {
+        "causal_class": "B",
+        "clock": "annual",
+        "code": "F7",
+        "cv_dt": 0.0,
+        "family_id": "USA_INST_EROSION_ANNUAL",
+        "m3_pass": true,
+        "max_gap_yr": 1.0,
+        "min_snr_db": 15.827,
+        "n_obs": 96,
+        "pliego_parity": "EXACT_PARITY",
+        "span_yr": 95.0,
+        "spell_id": "USA_USA_INST_EROSION_ANNUAL_S1LONG_S1",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1900
+      },
+      {
+        "causal_class": "A",
+        "clock": "quarterly",
+        "code": "F8",
+        "cv_dt": 0.2045,
+        "family_id": "USA_EXEC_APPROVAL_QUARTERLY",
+        "m3_pass": true,
+        "max_gap_yr": 0.75,
+        "min_snr_db": 17.011,
+        "n_obs": 196,
+        "pliego_parity": "NEW_PHASE1B_VERIFIED",
+        "span_yr": 50.5,
+        "spell_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1995,
+        "year_start": 1945
+      },
+      {
+        "causal_class": "A",
+        "clock": "electoral",
+        "code": "F9",
+        "cv_dt": 0.0022,
+        "family_id": "USA_PRES_ELECTION_INCUMBENCY",
+        "m3_pass": true,
+        "max_gap_yr": 4.0078,
+        "min_snr_db": null,
+        "n_obs": 42,
+        "pliego_parity": "NEW_PHASE1B_VERIFIED",
+        "span_yr": 163.9973,
+        "spell_id": "USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1",
+        "split_visibility": "S1_LONG_DEV",
+        "verdict": "ESPECTRAL",
+        "year_end": 1992,
+        "year_start": 1828
+      }
+    ],
+    "m3_failures_n": 0,
+    "target_families_n": 11
   }
 }

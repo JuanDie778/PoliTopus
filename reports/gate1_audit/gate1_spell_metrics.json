@@ -876,14 +876,14 @@
   {
     "channel_snr_methods": [
       "degenerate_zero_var",
-      "irt_level_se_only"
+      "insufficient_n"
     ],
     "clock_type": "annual",
     "country_iso3": "GRC",
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -2071,7 +2071,7 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
+      "insufficient_n",
       "degenerate_zero_var"
     ],
     "clock_type": "annual",
@@ -2079,7 +2079,7 @@
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -2416,7 +2416,7 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
+      "insufficient_n",
       "degenerate_zero_var"
     ],
     "clock_type": "annual",
@@ -2424,7 +2424,7 @@
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -4716,15 +4716,15 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
-      "irt_level_se_only"
+      "insufficient_n",
+      "insufficient_n"
     ],
     "clock_type": "annual",
     "country_iso3": "GRC",
     "degenerate_high_flatline": false,
     "degenerate_zero_var": false,
     "has_degenerate_channel": false,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -5337,7 +5337,7 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
+      "insufficient_n",
       "degenerate_zero_var"
     ],
     "clock_type": "annual",
@@ -5345,7 +5345,7 @@
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -5613,7 +5613,7 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
+      "insufficient_n",
       "degenerate_zero_var"
     ],
     "clock_type": "annual",
@@ -5621,7 +5621,7 @@
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -6004,7 +6004,7 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
+      "insufficient_n",
       "degenerate_zero_var"
     ],
     "clock_type": "annual",
@@ -6012,7 +6012,7 @@
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -6165,7 +6165,7 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
+      "gsjs_temporal",
       "degenerate_zero_var"
     ],
     "clock_type": "annual",
@@ -6173,9 +6173,9 @@
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
-    "min_snr_db": null,
+    "min_snr_db": -75.911,
     "n_obs": 4,
     "regime_rule": "RC",
     "se_semantics": "irt_level_se",
@@ -6349,7 +6349,7 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
+      "insufficient_n",
       "degenerate_zero_var"
     ],
     "clock_type": "annual",
@@ -6357,7 +6357,7 @@
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -6763,7 +6763,7 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
+      "insufficient_n",
       "degenerate_zero_var"
     ],
     "clock_type": "annual",
@@ -6771,7 +6771,7 @@
     "degenerate_high_flatline": false,
     "degenerate_zero_var": true,
     "has_degenerate_channel": true,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -9293,15 +9293,15 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
-      "irt_level_se_only"
+      "insufficient_n",
+      "insufficient_n"
     ],
     "clock_type": "electoral",
     "country_iso3": "HND",
     "degenerate_high_flatline": false,
     "degenerate_zero_var": false,
     "has_degenerate_channel": false,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -9454,15 +9454,15 @@
   },
   {
     "channel_snr_methods": [
-      "irt_level_se_only",
-      "irt_level_se_only"
+      "insufficient_n",
+      "insufficient_n"
     ],
     "clock_type": "electoral",
     "country_iso3": "PER",
     "degenerate_high_flatline": false,
     "degenerate_zero_var": false,
     "has_degenerate_channel": false,
-    "irt_level_se_only_flag": true,
+    "irt_level_se_only_flag": false,
     "m1_tier": "RECHAZADO",
     "min_snr_db": null,
     "n_obs": 3,
@@ -9819,52 +9819,6 @@
     "verdict": "RECHAZADO",
     "year_end": 2019,
     "year_start": 1995
-  },
-  {
-    "channel_snr_methods": [
-      "irt_level_se_only",
-      "irt_level_se_only"
-    ],
-    "clock_type": "electoral",
-    "country_iso3": "HUN",
-    "degenerate_high_flatline": false,
-    "degenerate_zero_var": false,
-    "has_degenerate_channel": false,
-    "irt_level_se_only_flag": true,
-    "m1_tier": "RECHAZADO",
-    "min_snr_db": null,
-    "n_obs": 8,
-    "regime_rule": "RC",
-    "se_semantics": "irt_level_se",
-    "span_yr": 28.0,
-    "spell_id": "HUN_VPARTY_ELECTION_RC_S1",
-    "tensor_family": "VPARTY_ELECTION",
-    "verdict": "RECHAZADO",
-    "year_end": 2018,
-    "year_start": 1990
-  },
-  {
-    "channel_snr_methods": [
-      "irt_level_se_only",
-      "irt_level_se_only"
-    ],
-    "clock_type": "electoral",
-    "country_iso3": "HUN",
-    "degenerate_high_flatline": false,
-    "degenerate_zero_var": false,
-    "has_degenerate_channel": false,
-    "irt_level_se_only_flag": true,
-    "m1_tier": "RECHAZADO",
-    "min_snr_db": null,
-    "n_obs": 7,
-    "regime_rule": "R2",
-    "se_semantics": "irt_level_se",
-    "span_yr": 23.9945,
-    "spell_id": "HUN_VPARTY_ELECTION_R2_S1",
-    "tensor_family": "VPARTY_ELECTION",
-    "verdict": "RECHAZADO",
-    "year_end": 2014,
-    "year_start": 1990
   },
   {
     "channel_snr_methods": [
@@ -10949,8 +10903,8 @@
   },
   {
     "channel_snr_methods": [
-      "coarse_clock_without_se",
-      "coarse_clock_without_se"
+      "insufficient_n",
+      "insufficient_n"
     ],
     "clock_type": "electoral",
     "country_iso3": "HUN",
@@ -11294,8 +11248,8 @@
   },
   {
     "channel_snr_methods": [
-      "coarse_clock_without_se",
-      "coarse_clock_without_se"
+      "insufficient_n",
+      "insufficient_n"
     ],
     "clock_type": "electoral",
     "country_iso3": "AUT",
@@ -13016,5 +12970,597 @@
     "verdict": "PANEL",
     "year_end": 2022,
     "year_start": 1990
+  },
+  {
+    "channel_snr_methods": [
+      "exact_count",
+      "exact_count",
+      "coarse_clock_without_se",
+      "coarse_clock_without_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": null,
+    "n_obs": 85,
+    "regime_rule": "RC",
+    "se_semantics": "exact_count",
+    "span_yr": 167.8356,
+    "spell_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1",
+    "tensor_family": "USA_EXEC_COMPETITION_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1857
+  },
+  {
+    "channel_snr_methods": [
+      "exact_count",
+      "exact_count",
+      "coarse_clock_without_se",
+      "coarse_clock_without_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": null,
+    "n_obs": 53,
+    "regime_rule": "R2",
+    "se_semantics": "exact_count",
+    "span_yr": 103.8356,
+    "spell_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_R2_S1",
+    "tensor_family": "USA_EXEC_COMPETITION_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1921
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 6.059,
+    "n_obs": 85,
+    "regime_rule": "RC",
+    "se_semantics": "sampling_error",
+    "span_yr": 167.8356,
+    "spell_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1",
+    "tensor_family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1857
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 4.773,
+    "n_obs": 53,
+    "regime_rule": "R2",
+    "se_semantics": "sampling_error",
+    "span_yr": 103.8356,
+    "spell_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_R2_S1",
+    "tensor_family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1921
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "coarse_clock_without_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 4.315,
+    "n_obs": 47,
+    "regime_rule": "RC",
+    "se_semantics": "sampling_error",
+    "span_yr": 91.8356,
+    "spell_id": "USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_RC_S1",
+    "tensor_family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1933
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "coarse_clock_without_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 4.315,
+    "n_obs": 47,
+    "regime_rule": "R2",
+    "se_semantics": "sampling_error",
+    "span_yr": 91.8356,
+    "spell_id": "USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_R2_S1",
+    "tensor_family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1933
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 5.912,
+    "n_obs": 85,
+    "regime_rule": "RC",
+    "se_semantics": "sampling_error",
+    "span_yr": 167.8356,
+    "spell_id": "USA_USA_PARTY_POLES_HOUSE_RC_S1",
+    "tensor_family": "USA_PARTY_POLES_HOUSE",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1857
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 4.021,
+    "n_obs": 53,
+    "regime_rule": "R2",
+    "se_semantics": "sampling_error",
+    "span_yr": 103.8356,
+    "spell_id": "USA_USA_PARTY_POLES_HOUSE_R2_S1",
+    "tensor_family": "USA_PARTY_POLES_HOUSE",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1921
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 3.549,
+    "n_obs": 85,
+    "regime_rule": "RC",
+    "se_semantics": "sampling_error",
+    "span_yr": 167.8356,
+    "spell_id": "USA_USA_PARTY_POLES_SENATE_RC_S1",
+    "tensor_family": "USA_PARTY_POLES_SENATE",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1857
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 2.185,
+    "n_obs": 53,
+    "regime_rule": "R2",
+    "se_semantics": "sampling_error",
+    "span_yr": 103.8356,
+    "spell_id": "USA_USA_PARTY_POLES_SENATE_R2_S1",
+    "tensor_family": "USA_PARTY_POLES_SENATE",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1921
+  },
+  {
+    "channel_snr_methods": [
+      "gsjs_temporal",
+      "exact_count",
+      "exact_count"
+    ],
+    "clock_type": "annual",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 9.947,
+    "n_obs": 73,
+    "regime_rule": "RC",
+    "se_semantics": "none",
+    "span_yr": 72.0,
+    "spell_id": "USA_USA_MACRO_POLITY_ANNUAL_RC_S1",
+    "tensor_family": "USA_MACRO_POLITY_ANNUAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2024,
+    "year_start": 1952
+  },
+  {
+    "channel_snr_methods": [
+      "gsjs_temporal",
+      "exact_count",
+      "exact_count"
+    ],
+    "clock_type": "annual",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 9.947,
+    "n_obs": 73,
+    "regime_rule": "R2",
+    "se_semantics": "none",
+    "span_yr": 72.0,
+    "spell_id": "USA_USA_MACRO_POLITY_ANNUAL_R2_S1",
+    "tensor_family": "USA_MACRO_POLITY_ANNUAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2024,
+    "year_start": 1952
+  },
+  {
+    "channel_snr_methods": [
+      "gsjs_temporal",
+      "exact_count",
+      "exact_count"
+    ],
+    "clock_type": "quarterly",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 12.378,
+    "n_obs": 265,
+    "regime_rule": "RC",
+    "se_semantics": "none",
+    "span_yr": 66.0,
+    "spell_id": "USA_USA_MOOD_QUARTERLY_RC_S1",
+    "tensor_family": "USA_MOOD_QUARTERLY",
+    "verdict": "ESPECTRAL",
+    "year_end": 2024,
+    "year_start": 1958
+  },
+  {
+    "channel_snr_methods": [
+      "gsjs_temporal",
+      "exact_count",
+      "exact_count"
+    ],
+    "clock_type": "quarterly",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 12.378,
+    "n_obs": 265,
+    "regime_rule": "R2",
+    "se_semantics": "none",
+    "span_yr": 66.0,
+    "spell_id": "USA_USA_MOOD_QUARTERLY_R2_S1",
+    "tensor_family": "USA_MOOD_QUARTERLY",
+    "verdict": "ESPECTRAL",
+    "year_end": 2024,
+    "year_start": 1958
+  },
+  {
+    "channel_snr_methods": [
+      "coarse_clock_without_se",
+      "coarse_clock_without_se",
+      "coarse_clock_without_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": null,
+    "n_obs": 60,
+    "regime_rule": "RC",
+    "se_semantics": "none",
+    "span_yr": 118.0,
+    "spell_id": "USA_USA_HOUSE_POPVOTE_BIENNIAL_RC_S1",
+    "tensor_family": "USA_HOUSE_POPVOTE_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2018,
+    "year_start": 1900
+  },
+  {
+    "channel_snr_methods": [
+      "coarse_clock_without_se",
+      "coarse_clock_without_se",
+      "coarse_clock_without_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": null,
+    "n_obs": 50,
+    "regime_rule": "R2",
+    "se_semantics": "none",
+    "span_yr": 98.0105,
+    "spell_id": "USA_USA_HOUSE_POPVOTE_BIENNIAL_R2_S1",
+    "tensor_family": "USA_HOUSE_POPVOTE_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2018,
+    "year_start": 1920
+  },
+  {
+    "channel_snr_methods": [
+      "gsjs_temporal",
+      "gsjs_temporal"
+    ],
+    "clock_type": "annual",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 13.861,
+    "n_obs": 126,
+    "regime_rule": "RC",
+    "se_semantics": "none",
+    "span_yr": 125.0,
+    "spell_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+    "tensor_family": "USA_INST_EROSION_ANNUAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1900
+  },
+  {
+    "channel_snr_methods": [
+      "gsjs_temporal",
+      "gsjs_temporal"
+    ],
+    "clock_type": "annual",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 13.076,
+    "n_obs": 106,
+    "regime_rule": "R2",
+    "se_semantics": "none",
+    "span_yr": 105.0,
+    "spell_id": "USA_USA_INST_EROSION_ANNUAL_R2_S1",
+    "tensor_family": "USA_INST_EROSION_ANNUAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1920
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "exact_count",
+      "exact_count"
+    ],
+    "clock_type": "quarterly",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "RECHAZADO",
+    "min_snr_db": 11.706,
+    "n_obs": 7,
+    "regime_rule": "RC",
+    "se_semantics": "sampling_error",
+    "span_yr": 2.25,
+    "spell_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S1",
+    "tensor_family": "USA_EXEC_APPROVAL_QUARTERLY",
+    "verdict": "RECHAZADO",
+    "year_end": 1943,
+    "year_start": 1941
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "exact_count",
+      "exact_count"
+    ],
+    "clock_type": "quarterly",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 18.143,
+    "n_obs": 313,
+    "regime_rule": "RC",
+    "se_semantics": "sampling_error",
+    "span_yr": 79.75,
+    "spell_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2",
+    "tensor_family": "USA_EXEC_APPROVAL_QUARTERLY",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1945
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "exact_count",
+      "exact_count"
+    ],
+    "clock_type": "quarterly",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "RECHAZADO",
+    "min_snr_db": 11.706,
+    "n_obs": 7,
+    "regime_rule": "R2",
+    "se_semantics": "sampling_error",
+    "span_yr": 2.25,
+    "spell_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_R2_S1",
+    "tensor_family": "USA_EXEC_APPROVAL_QUARTERLY",
+    "verdict": "RECHAZADO",
+    "year_end": 1943,
+    "year_start": 1941
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "exact_count",
+      "exact_count"
+    ],
+    "clock_type": "quarterly",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 18.143,
+    "n_obs": 313,
+    "regime_rule": "R2",
+    "se_semantics": "sampling_error",
+    "span_yr": 79.75,
+    "spell_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_R2_S2",
+    "tensor_family": "USA_EXEC_APPROVAL_QUARTERLY",
+    "verdict": "ESPECTRAL",
+    "year_end": 2025,
+    "year_start": 1945
+  },
+  {
+    "channel_snr_methods": [
+      "coarse_clock_without_se",
+      "coarse_clock_without_se",
+      "exact_count"
+    ],
+    "clock_type": "electoral",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": null,
+    "n_obs": 50,
+    "regime_rule": "RC",
+    "se_semantics": "none",
+    "span_yr": 196.0027,
+    "spell_id": "USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1",
+    "tensor_family": "USA_PRES_ELECTION_INCUMBENCY",
+    "verdict": "ESPECTRAL",
+    "year_end": 2024,
+    "year_start": 1828
+  },
+  {
+    "channel_snr_methods": [
+      "coarse_clock_without_se",
+      "coarse_clock_without_se",
+      "exact_count"
+    ],
+    "clock_type": "electoral",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": null,
+    "n_obs": 27,
+    "regime_rule": "R2",
+    "se_semantics": "none",
+    "span_yr": 104.0082,
+    "spell_id": "USA_USA_PRES_ELECTION_INCUMBENCY_R2_S1",
+    "tensor_family": "USA_PRES_ELECTION_INCUMBENCY",
+    "verdict": "ESPECTRAL",
+    "year_end": 2024,
+    "year_start": 1920
   }
 ]

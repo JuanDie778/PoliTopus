@@ -1,6 +1,6 @@
-# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.1`)
+# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.2a`)
 
-> **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.1` §3.1 y §5).
+> **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.2` §3.1 y §5).
 > **Cláusula ShareAlike (`CC BY-SA 4.0`):** Cualquier artefacto derivado público que integre series de **V-Dem / V-Party** o **ParlGov** debe distribuirse bajo licencia compatible `CC BY-SA 4.0` con atribución explícita.
 
 ---
@@ -30,6 +30,9 @@
 | `marpor_mpds` | `electoral` | `A` | `dynamic` | `False` | `manual_or_api_key` | **deferred_api_key** | 0 | `—` | MARPOR Academic ToU |
 | `stimson_mood` | `biennial` | `B` | `dynamic` | `False` | `manual` | **ingested_manual** | 24,843 | `0f3aa304346f` | Open Academic |
 | `dpi_2020` | `annual` | `A` | `dynamic` | `True` | `manual` | **ingested_manual** | 5,626,170 | `5b5b047b88bd` | CC BY 3.0 IGO |
+| `exec_calendar_usa` | `metadata` | `A` | `none` | `False` | `deterministic_local_code` | **deterministic_local_code** | 7,904 | `60cf72847816` | CC0 1.0 |
+| `ucsb_app_gallup` | `quarterly` | `A` | `none` | `False` | `open_script` | **cached_or_downloaded** | 1,966,286 | `5a056620590e` | Open Academic |
+| `ucsb_app_popvote` | `electoral` | `A` | `none` | `False` | `open_script` | **cached_or_downloaded** | 7,023,115 | `d716f0f17eea` | Open Academic |
 
 ---
 
@@ -44,7 +47,7 @@
 - **Licencia y Redistribución:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Derivados públicos heredan ShareAlike.
 - **Cita Académica Oficial:** Coppedge, Michael, John Gerring, Carl Henrik Knutsen, Staffan I. Lindberg, Jan Teorell, et al. 2026. 'V-Dem [Country-Year/Country-Date] Dataset v16.' Varieties of Democracy (V-Dem) Project.
 - **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/vdem/vdem.RData`)
-- **Cobertura Extraída en Staging:** `48` países · `21,718` filas · años `1900–2025`
+- **Cobertura Extraída en Staging:** `48` países · `21,970` filas · años `1900–2025`
 
 ### `vdem_codebook` — V-Dem Official Codebook Metadata
 - **URL / Origen:** https://github.com/vdeminstitute/vdemdata/raw/master/data/codebook.RData
@@ -65,7 +68,7 @@
 - **Licencia y Redistribución:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
 - **Cita Académica Oficial:** Lindberg, Staffan I., Nils Düpont, Masaaki Higashijima, Yaman Berker Kavasoglu, et al. 2022. 'Varieties of Party Identity and Organization (V-Party) Dataset V2.' V-Dem Institute.
 - **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/vparty/vparty.RData`)
-- **Cobertura Extraída en Staging:** `48` países · `1,254` filas · años `1970–2019`
+- **Cobertura Extraída en Staging:** `48` países · `1,434` filas · años `1900–2019`
 
 ### `voteview_members` — Voteview HSall Members (DW-NOMINATE US Congress, 1857–2025)
 - **URL / Origen:** https://voteview.com/static/data/out/members/HSall_members.csv
@@ -76,7 +79,7 @@
 - **Licencia y Redistribución:** Dominio académico abierto con atribución obligatoria (Voteview.com, UCLA).
 - **Cita Académica Oficial:** Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2025. 'Voteview: Congressional Roll-Call Votes Database.' https://voteview.com/
 - **Estado en Disco (`data/raw/`):** `downloaded` (`data/raw/voteview/HSall_members.csv`)
-- **Cobertura Extraída en Staging:** `1` países · `206` filas · años `1857–2025`
+- **Cobertura Extraída en Staging:** `1` países · `1,754` filas · años `1857–2025`
 
 ### `voteview_parties` — Voteview HSall Parties Summary
 - **URL / Origen:** https://voteview.com/static/data/out/parties/HSall_parties.csv
@@ -239,7 +242,7 @@
 - **Licencia y Redistribución:** Datos académicos públicos de James A. Stimson (UNC Chapel Hill); atribución obligatoria.
 - **Cita Académica Oficial:** Stimson, James A. 1999 (updated 2024). 'Public Opinion in America: Moods, Cycles, and Swings (Mood 1952–2024).' UNC Chapel Hill.
 - **Estado en Disco (`data/raw/`):** `ingested_manual` (`data/raw/manual/Mood5224.xlsx`)
-- **Cobertura Extraída en Staging:** `1` países · `109` filas · años `1952–2024`
+- **Cobertura Extraída en Staging:** `1` países · `1,123` filas · años `1952–2024`
 
 ### `dpi_2020` — Database of Political Institutions (DPI2023.csv, IDB 1975–2023)
 - **URL / Origen:** https://publications.iadb.org/en/database-political-institutions-2020-dpi2020
@@ -251,3 +254,36 @@
 - **Cita Académica Oficial:** Cruz, Cesi, Philip Keefer, and Carlos Scartascini. 2023. 'Database of Political Institutions 2023 (DPI2023).' Inter-American Development Bank.
 - **Estado en Disco (`data/raw/`):** `ingested_manual` (`data/raw/manual/DPI2023.csv`)
 - **Cobertura Extraída en Staging:** `47` países · `284` filas · años `1975–2023`
+
+### `exec_calendar_usa` — U.S. Constitutional Executive & Congressional Term Calendar (1789–present)
+- **URL / Origen:** https://www.archives.gov/electoral-college/historical
+- **Reloj y Brecha Máxima (`M2`):** `metadata` (`Gap_Limit = 0.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Registro constitucional exacto de investiduras presidenciales, sucesiones e integración analítica ZOH del stock ejecutivo (semillas causales 1853-03-04 y 1933-03-04, cero fuga de futuro).
+- **Orientación de Escala y Signo:** Stock exponencial causal en (-1, +1) (vida media 8.0 años) y contador de desgaste incumbente en años (>= 0; firmado post-1933 solo en familias acopladas con Mood).
+- **Licencia y Redistribución:** Dominio público constitucional e histórico de los Estados Unidos (CC0 1.0).
+- **Cita Académica Oficial:** U.S. National Archives & Records Administration. 'U.S. Constitutional Inauguration & Congressional Term Record (1789–present).'
+- **Estado en Disco (`data/raw/`):** `deterministic_local_code` (`etl/connectors/exec_calendar.py`)
+- **Cobertura Extraída en Staging:** `1` países · `340` filas · años `1857–2025`
+
+### `ucsb_app_gallup` — UCSB American Presidency Project — Gallup Presidential Job Approval Archive (1941–2025)
+- **URL / Origen:** https://www.presidency.ucsb.edu/statistics/data/presidential-job-approval
+- **Reloj y Brecha Máxima (`M2`):** `quarterly` (`Gap_Limit = 1.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Encuestas contemporáneas Gallup agregadas causalmente por trimestre calendario según el punto medio exacto de trabajo de campo (start_date + end_date)/2 en 15 administraciones (FDR a Biden).
+- **Orientación de Escala y Signo:** gallup_net_approval = mean(Approve - Disapprove) en [-100, +100] puntos porcentuales con SE muestral combinado.
+- **Licencia y Redistribución:** Archivo académico público con atribución obligatoria (The American Presidency Project, UC Santa Barbara; Gallup Poll Archive).
+- **Cita Académica Oficial:** Woolley, John T., and Gerhard Peters. 2025. 'The American Presidency Project: Presidential Job Approval Archive (Gallup).' Santa Barbara, CA: University of California. https://www.presidency.ucsb.edu/
+- **Estado en Disco (`data/raw/`):** `cached_or_downloaded` (`data/raw/ucsb_app/ucsb_app_gallup_bundle.json`)
+- **Cobertura Extraída en Staging:** `1` países · `960` filas · años `1941–2025`
+
+### `ucsb_app_popvote` — UCSB American Presidency Project — Presidential Popular & Electoral Vote (1828–2024)
+- **URL / Origen:** https://www.presidency.ucsb.edu/statistics/data/presidential-election-mandates
+- **Reloj y Brecha Máxima (`M2`):** `electoral` (`Gap_Limit = 8.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = False`
+- **Justificación Causal:** Resultados oficiales de voto popular y Colegio Electoral publicados en cada elección presidencial desde 1828, expresados relativamente al partido incumbente en la Casa Blanca (Regla Anti-Tony-Blair).
+- **Orientación de Escala y Signo:** incumbent_party_pop_vote_margin_2p en [-100, +100]% e incumbent_party_ev_share en [0, 100]%, ideología neutra ('none').
+- **Licencia y Redistribución:** Archivo académico público con atribución obligatoria (The American Presidency Project, UC Santa Barbara).
+- **Cita Académica Oficial:** Woolley, John T., and Gerhard Peters. 2025. 'The American Presidency Project: Presidential Elections Data & Mandates (1828–2024).' Santa Barbara, CA: University of California.
+- **Estado en Disco (`data/raw/`):** `cached_or_downloaded` (`data/raw/ucsb_app/ucsb_app_popvote_bundle.json`)
+- **Cobertura Extraída en Staging:** `1` países · `150` filas · años `1828–2024`

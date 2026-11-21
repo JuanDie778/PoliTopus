@@ -1,7 +1,7 @@
 {
   "countries_count": 48,
   "countries_mode": "all",
-  "manifest_version": "gate1_raw_v1.1",
+  "manifest_version": "gate1_raw_v1.2",
   "sources": [
     {
       "access_mode": "open_script",
@@ -317,6 +317,36 @@
       "status": "ingested_manual",
       "title": "Database of Political Institutions (IDB, DPI2020/DPI2023, 1975–2023)",
       "url": "https://publications.iadb.org/en/database-political-institutions-2020-dpi2020"
+    },
+    {
+      "bytes": 7904,
+      "group_id": "exec_calendar",
+      "local_relpath": "etl/connectors/exec_calendar.py",
+      "sha256": "60cf7284781663327ee58ff325c28f2092ccbc30f30ce2734804c1f9995ac8e5",
+      "source_id": "exec_calendar_usa",
+      "status": "deterministic_local_code",
+      "title": "U.S. Constitutional Executive & Congressional Term Calendar (1789–present)",
+      "url": "https://www.archives.gov/electoral-college/historical"
+    },
+    {
+      "bytes": 1966286,
+      "group_id": "ucsb_app",
+      "local_relpath": "data/raw/ucsb_app/ucsb_app_gallup_bundle.json",
+      "sha256": "5a056620590eec065504d08e4ec60ac49ff63012e36461a43abc79499fbddff7",
+      "source_id": "ucsb_app_gallup",
+      "status": "cached_or_downloaded",
+      "title": "UCSB American Presidency Project — Gallup Presidential Job Approval Archive (15 slugs)",
+      "url": "https://www.presidency.ucsb.edu/statistics/data/presidential-job-approval"
+    },
+    {
+      "bytes": 7023115,
+      "group_id": "ucsb_app",
+      "local_relpath": "data/raw/ucsb_app/ucsb_app_popvote_bundle.json",
+      "sha256": "d716f0f17eeaa737127fb274b879b99eefc52ce90a8c8c7650fcc283206122b1",
+      "source_id": "ucsb_app_popvote",
+      "status": "cached_or_downloaded",
+      "title": "UCSB American Presidency Project — Presidential Popular & Electoral Vote (1828–2024)",
+      "url": "https://www.presidency.ucsb.edu/statistics/data/presidential-election-mandates"
     }
   ]
 }

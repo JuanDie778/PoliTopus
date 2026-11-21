@@ -24,11 +24,77 @@
       "year_max": 2024,
       "year_min": 1952
     },
+    "USA_EXEC_APPROVAL_QUARTERLY": {
+      "countries_n": 1,
+      "rows_n": 960,
+      "year_max": 2025,
+      "year_min": 1941
+    },
+    "USA_EXEC_COMPETITION_BIENNIAL": {
+      "countries_n": 1,
+      "rows_n": 340,
+      "year_max": 2025,
+      "year_min": 1857
+    },
+    "USA_HOUSE_POPVOTE_BIENNIAL": {
+      "countries_n": 1,
+      "rows_n": 180,
+      "year_max": 2018,
+      "year_min": 1900
+    },
+    "USA_INST_EROSION_ANNUAL": {
+      "countries_n": 1,
+      "rows_n": 252,
+      "year_max": 2025,
+      "year_min": 1900
+    },
+    "USA_MACRO_POLITY_ANNUAL": {
+      "countries_n": 1,
+      "rows_n": 219,
+      "year_max": 2024,
+      "year_min": 1952
+    },
+    "USA_MOOD_QUARTERLY": {
+      "countries_n": 1,
+      "rows_n": 795,
+      "year_max": 2024,
+      "year_min": 1958
+    },
+    "USA_PARTY_POLES_HOUSE": {
+      "countries_n": 1,
+      "rows_n": 510,
+      "year_max": 2025,
+      "year_min": 1857
+    },
+    "USA_PARTY_POLES_SENATE": {
+      "countries_n": 1,
+      "rows_n": 510,
+      "year_max": 2025,
+      "year_min": 1857
+    },
+    "USA_PRES_ELECTION_INCUMBENCY": {
+      "countries_n": 1,
+      "rows_n": 150,
+      "year_max": 2024,
+      "year_min": 1828
+    },
     "USA_THERMOSTAT_BIENNIAL": {
       "countries_n": 1,
       "rows_n": 72,
       "year_max": 2023,
       "year_min": 1953
+    },
+    "USA_VOTEVIEW_BICAMERAL_BIENNIAL": {
+      "countries_n": 1,
+      "rows_n": 340,
+      "year_max": 2025,
+      "year_min": 1857
+    },
+    "USA_VOTEVIEW_TRIFECTA_BIENNIAL": {
+      "countries_n": 1,
+      "rows_n": 188,
+      "year_max": 2025,
+      "year_min": 1933
     },
     "VDEM_IDEOL": {
       "countries_n": 48,
@@ -68,6 +134,12 @@
       "year_max": 2023,
       "year_min": 1975
     },
+    "exec_calendar_usa": {
+      "countries_n": 1,
+      "rows_n": 340,
+      "year_max": 2025,
+      "year_min": 1857
+    },
     "parlgov_election": {
       "countries_n": 29,
       "rows_n": 1442,
@@ -76,27 +148,39 @@
     },
     "stimson_mood": {
       "countries_n": 1,
-      "rows_n": 109,
+      "rows_n": 1123,
       "year_max": 2024,
       "year_min": 1952
     },
+    "ucsb_app_gallup": {
+      "countries_n": 1,
+      "rows_n": 960,
+      "year_max": 2025,
+      "year_min": 1941
+    },
+    "ucsb_app_popvote": {
+      "countries_n": 1,
+      "rows_n": 150,
+      "year_max": 2024,
+      "year_min": 1828
+    },
     "vdem_annual": {
       "countries_n": 48,
-      "rows_n": 21718,
+      "rows_n": 21970,
       "year_max": 2025,
       "year_min": 1900
     },
     "voteview_members": {
       "countries_n": 1,
-      "rows_n": 206,
+      "rows_n": 1754,
       "year_max": 2025,
       "year_min": 1857
     },
     "vparty_election": {
       "countries_n": 48,
-      "rows_n": 1254,
+      "rows_n": 1434,
       "year_max": 2019,
-      "year_min": 1970
+      "year_min": 1900
     }
   },
   "ches_la_2020_parties_n": 112,
@@ -211,11 +295,11 @@
     "gdp_growth_country_years": 7287,
     "pop_country_years": 7327
   },
-  "manifest_version": "gate1_staging_v1.1",
-  "parquet_bytes": 168561,
+  "manifest_version": "gate1_staging_v1.2",
+  "parquet_bytes": 254325,
   "parquet_relpath": "data/staging/gate1_long.parquet",
-  "parquet_sha256": "07687724bfef70bc38d66ceb423acccbafe04198513c004f1cb35dcd5607c117",
-  "raw_manifest_sha256": "82ace7579391bb04f041d3af55fe32839f549bad19d7924d810108c6d71637e2",
+  "parquet_sha256": "1bba0514fec03609a3ec6a67b22f1c79f7f1e43f2cb6d16d44275b01fb61ad18",
+  "raw_manifest_sha256": "cb5840248c84989d7835c93529b97dae29af79083e4f92ce243f6f627052cc19",
   "stimson_summary": {
     "annual_rows": 73,
     "annual_years": "1952–2024",
@@ -224,6 +308,45 @@
     "filename": "Mood5224.xlsx",
     "present": true
   },
-  "total_rows": 25299,
-  "vdem_release": "1-16. Release 1-5 used a different, preliminary aggregation formula."
+  "stimson_v12a_summary": {
+    "f4_annual_obs": 73,
+    "f5_quarterly_obs": 265,
+    "present": true
+  },
+  "total_rows": 29743,
+  "ucsb_f8_summary": {
+    "polls_parsed": 1907,
+    "present": true,
+    "quarters_total": 320,
+    "skipped_incomplete_rows": 0
+  },
+  "ucsb_f9_summary": {
+    "elections_emitted": 50,
+    "elections_le1995": 42,
+    "excluded_elections": [],
+    "mandates_cross_checked_n": 50,
+    "present": true
+  },
+  "vdem_release": "1-16. Release 1-5 used a different, preliminary aggregation formula.",
+  "voteview_v12a_dedup_summary": {
+    "house_c70_c104_dedup_min_med_max": [
+      422,
+      434,
+      437
+    ],
+    "present": true,
+    "president_missing_c35_c104": [
+      40,
+      45,
+      46,
+      71,
+      72
+    ],
+    "president_missing_c73_c104": [],
+    "senate_c70_c104_dedup_min_med_max": [
+      92,
+      98,
+      100
+    ]
+  }
 }

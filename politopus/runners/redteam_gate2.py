@@ -46,7 +46,9 @@ def run_gate2_redteam(
     s3_target = next(
         e["relpath"]
         for e in tensors
-        if not e.get("allowed_in_gate2", False) and e.get("split_visibility") == "S3_ERA"
+        if not e.get("allowed_in_gate2", False)
+        and str(e.get("split_visibility", "")).startswith("S3_")
+        and str(e.get("relpath", "")).endswith(".npz")
     )
     agg_target = next(
         e["relpath"]
