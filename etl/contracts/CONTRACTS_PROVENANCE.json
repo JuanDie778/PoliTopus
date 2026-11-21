@@ -1,0 +1,7 @@
+{
+  "contracts_relpath": "etl/contracts/gate1_v1_2_family_contracts.json",
+  "contracts_source_sha256": "76d6878031fb7588671a4e4b7089708d9b3e2613a5ff8d3e7eb3df92072c596d",
+  "feasibility_json_sha256": "ce757604e2dfc80b95b039f0f7b41faf9fd08728bbf2ad84b5c7f046273c5a12",
+  "pliego_md_sha256": "5ee5f5a4f4a34efc7a6ab7cdc5c4cdf0dba8776acdad5c44e9dff23a01b6ee33",
+  "schema_version": "contracts_provenance_1.0"
+}

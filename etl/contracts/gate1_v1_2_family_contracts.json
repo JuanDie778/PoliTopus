@@ -1,0 +1,987 @@
+{
+  "schema_version": "gate1_v1_2_contracts_1.0",
+  "spec_target": "DATA_QUALITY_SPEC_v1.2",
+  "previous_spec_sha256": "1eaacf8cfd06fab51b0ef2338cf6ad541bb92e3ffdd97d74e0c566d6352ffa20",
+  "feasibility_artifact": "reports/data_steward/artifacts/pliego_v1_2_feasibility.json",
+  "partition_policy": {
+    "decision_id": "P1_Option_B",
+    "s1_dev_countries": ["USA", "GBR", "CRI", "SWE", "NLD", "DEU"],
+    "s1_hist_countries": ["USA"],
+    "s3_pre1945_quarantined_countries": ["GBR", "CRI", "SWE", "NLD", "DEU"],
+    "s1_dev_year_min": 1945,
+    "s1_dev_year_max": 1995,
+    "s3_modern_holdout_min_year": 1996,
+    "labels": {
+      "S1_HIST_DEV": "country_iso3 == 'USA' and year_ref <= 1944",
+      "S1_DEV": "country_iso3 in S1_DEV_COUNTRIES and 1945 <= year_ref <= 1995",
+      "S1_LONG_DEV": "country_iso3 == 'USA' and year_ref <= 1995 (spans S1_HIST_DEV + S1_DEV)",
+      "S3_PRE1945_QUARANTINED": "country_iso3 in {GBR, CRI, SWE, NLD, DEU} and year_ref <= 1944",
+      "S2_OOS": "country_iso3 not in S1_DEV_COUNTRIES and year_ref <= 1995",
+      "S3_MODERN_HOLDOUT": "all 48 countries and year_ref >= 1996"
+    },
+    "gate2_loadable_panel_dirs": ["data/canonical/panels/s1_dev/", "data/canonical/panels/s1_long_dev/"]
+  },
+  "rollout_waves": {
+    "v1.2a_mandatory_immediate": {
+      "description": "Familias locales verificadas + fuentes abiertas HTTP 200 UCSB APP + familia ligera V-Dem erosion + 2 arreglos P0.",
+      "family_ids": [
+        "USA_EXEC_COMPETITION_BIENNIAL",
+        "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "USA_PARTY_POLES_HOUSE",
+        "USA_PARTY_POLES_SENATE",
+        "USA_MACRO_POLITY_ANNUAL",
+        "USA_MOOD_QUARTERLY",
+        "USA_HOUSE_POPVOTE_BIENNIAL",
+        "USA_INST_EROSION_ANNUAL",
+        "USA_EXEC_APPROVAL_QUARTERLY",
+        "USA_PRES_ELECTION_INCUMBENCY"
+      ],
+      "p0_bugfixes": ["convergence_hun_dpi_inversion_override", "quality_m5_n_lt_4_and_leap_year_mean_dt"]
+    },
+    "v1.2b_manual_or_apikey": {
+      "description": "Fuentes que requieren registro academico gratuito o clave de API gratuita en .env.",
+      "family_ids": ["USA_ANES_AFFECT_BIENNIAL", "USA_MARPOR_PLATFORMS"]
+    },
+    "v1.3_optional_deferred_annex": {
+      "description": "Anexo diferido para fase posterior (sin bloquear Gate 1 v1.2a ni v1.2b).",
+      "family_ids": ["USA_CAP_TOPIC_MOODS", "USA_CONGREC_SPEECH_PARTISANSHIP"]
+    }
+  },
+  "normative_spec_updates_v1_2": {
+    "quarterly_clock": {
+      "valid_clocks": ["annual", "biennial", "electoral", "quarterly"],
+      "gap_limit_yr": 1.0,
+      "m1_espectral": {"span_yr_min": 45.0, "n_obs_min": 120},
+      "m1_panel": {"span_yr_min": 25.0, "n_obs_min": 40},
+      "time_anchor": "quarter_midpoint: year + (quarter - 0.5) / 4.0"
+    },
+    "m3_deterministic_counter": {
+      "channel_flag": "deterministic_counter",
+      "exempts_from_linear_artifact_ratio": true,
+      "requires_wsindy_derivative_allowed_false": true,
+      "allowed_consumers": ["CCF", "survival_hazard_Q4", "regime_conditioning"]
+    },
+    "m5_se_semantics_extensions": {
+      "valid_se_semantics": ["sampling_error", "irt_level_se", "none", "exact_count"],
+      "exact_count_status": "EXACT_DETERMINISTIC",
+      "exact_count_snr_db": null
+    },
+    "mixed_causal_class_rule": {
+      "tensor_causal_class_formula": "B if any channel has causal_class == 'B' else A",
+      "requires_per_channel_metadata_key": "channel_causal_classes",
+      "walk_forward_h1d_filter": "Restrict H1d strictly to channels with causal_class == 'A'"
+    },
+    "voteview_deduplication_rule": {
+      "house": "Exclude state_abbrev in {DC,PR,VI,GU,AS,MP,PI}; exclude occupancy >= 2; dedup (congress, icpsr) keeping first; dedup district_code < 98 by (congress, state_icpsr, district_code) sorted by (occupancy fillna 99, icpsr) keeping initial occupant; keep multi-member at-large district_code >= 98.",
+      "senate": "Exclude occupancy >= 2; dedup (congress, icpsr) keeping first; sort by (occupancy fillna 99, last_means != 1, icpsr); keep head(2) per (congress, state_icpsr).",
+      "president": "In C73+ keep inaugural occupant sorted by icpsr ascending (zero look-ahead; 32/32 finite in C73..C104)."
+    },
+    "anti_tony_blair_pre1933_rule": {
+      "prohibited": "Static partisan sign Dem=-1 / Rep=+1 interpreted as Left/Right prior to 1933-03-04 in Tipo A series.",
+      "allowed_pre1933_tipo_a": "Non-ideological incumbent-relative margins or bipartisan alternation (ideology_kind='none').",
+      "allowed_pre1933_lr_direction": "Only dynamic ideological roll-call/manifesto scaling (Tipo B Voteview nominate_dim1 or Tipo A MARPOR post-1933)."
+    },
+    "p0_bugfixes": [
+      {
+        "id": "P0_CONVERGENCE_HUN_OVERRIDE",
+        "module": "etl/core/convergence.py",
+        "rule": "Check any continuous economic/same-axis peer for severe sign inversion (r <= -0.35 with n >= 8) BEFORE allowing corroborative_only=True (DPI) to grant CONVERGENT_VALIDATED."
+      },
+      {
+        "id": "P0_QUALITY_M5_N_AND_LEAP_YEAR",
+        "module": "etl/core/quality.py",
+        "rule": "Evaluate n < 4 -> insufficient_n BEFORE clock/mean_dt checks, and route clock in {'annual', 'quarterly'} (or mean_dt <= 1.05) to gsjs_temporal instead of strict mean_dt <= 1.0 + 1e-6."
+      }
+    ]
+  },
+  "sources": {
+    "exec_calendar_usa": {
+      "wave": "v1.2a_mandatory_immediate",
+      "access_mode": "deterministic_local_code",
+      "clock": "biennial",
+      "causal_class": "A",
+      "ideology_kind": "none",
+      "license": "CC0 / Public Constitutional Record",
+      "citation": "U.S. Constitutional Inauguration & Congressional Term Calendar (1789–present)",
+      "manual_glob_fallback": null
+    },
+    "voteview_members": {
+      "wave": "v1.2a_mandatory_immediate",
+      "access_mode": "open_script",
+      "urls": [
+        "https://voteview.com/static/data/out/members/HSall_members.csv",
+        "https://voteview.com/static/data/out/parties/HSall_parties.csv"
+      ],
+      "clock": "biennial",
+      "causal_class": "B",
+      "ideology_kind": "dynamic",
+      "license": "Open Academic (Lewis et al., Voteview)",
+      "citation": "Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2024. Voteview: Congressional Roll-Call Votes Database."
+    },
+    "stimson_mood": {
+      "wave": "v1.2a_mandatory_immediate",
+      "access_mode": "manual",
+      "urls": ["https://stimson.web.unc.edu/data/"],
+      "manual_glob_fallback": "*[Mm]ood*.xlsx",
+      "clock": "annual_and_quarterly",
+      "causal_class": "B",
+      "ideology_kind": "dynamic",
+      "license": "Open Academic (attributions required)",
+      "citation": "Stimson, James A. 1999 (updated 2024). Public Policy Mood 1952–2024 (Mood5224.xlsx). UNC Chapel Hill."
+    },
+    "vparty_election": {
+      "wave": "v1.2a_mandatory_immediate",
+      "access_mode": "open_script",
+      "urls": ["https://github.com/vdeminstitute/vdemdata/raw/master/data/vparty.RData"],
+      "clock": "biennial",
+      "causal_class": "A",
+      "ideology_kind": "none",
+      "license": "CC BY-SA 4.0",
+      "citation": "Lindberg, Staffan I., et al. V-Party Dataset (vdemdata). Varieties of Democracy Institute."
+    },
+    "vdem_annual": {
+      "wave": "v1.2a_mandatory_immediate",
+      "access_mode": "open_script",
+      "urls": ["https://github.com/vdeminstitute/vdemdata/raw/master/data/vdem.RData"],
+      "clock": "annual",
+      "causal_class": "B",
+      "ideology_kind": "none",
+      "license": "CC BY-SA 4.0",
+      "citation": "Coppedge, Michael, et al. V-Dem Dataset v16 (vdemdata). Varieties of Democracy Institute."
+    },
+    "ucsb_app_gallup": {
+      "wave": "v1.2a_mandatory_immediate",
+      "access_mode": "open_script",
+      "urls": [
+        "https://www.presidency.ucsb.edu/statistics/data/franklin-d-roosevelt-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/harry-s-truman-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/dwight-d-eisenhower-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/john-f-kennedy-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/lyndon-b-johnson-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/richard-m-nixon-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/gerald-r-ford-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/jimmy-carter-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/ronald-reagan-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/george-bush-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/william-j-clinton-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/george-w-bush-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/barack-obama-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/donald-j-trump-public-approval",
+        "https://www.presidency.ucsb.edu/statistics/data/joseph-r-biden-public-approval"
+      ],
+      "manual_glob_fallback": "*ucsb*approval*.csv",
+      "clock": "quarterly",
+      "causal_class": "A",
+      "ideology_kind": "none",
+      "license": "Academic Public Archive (The American Presidency Project, UCSB; Gallup Poll archive)",
+      "citation": "Woolley, John T., and Gerhard Peters. The American Presidency Project: Presidential Job Approval Archive (Gallup)."
+    },
+    "ucsb_app_popvote": {
+      "wave": "v1.2a_mandatory_immediate",
+      "access_mode": "open_script",
+      "urls": ["https://www.presidency.ucsb.edu/statistics/data/presidential-election-mandates"],
+      "manual_glob_fallback": "*pres*popvote*.csv",
+      "clock": "electoral",
+      "causal_class": "A",
+      "ideology_kind": "none",
+      "license": "Academic Public Archive (The American Presidency Project, UCSB)",
+      "citation": "Woolley, John T., and Gerhard Peters. The American Presidency Project: Presidential Election Mandates (1828–2024)."
+    },
+    "anes_cdf": {
+      "wave": "v1.2b_manual_or_apikey",
+      "access_mode": "manual",
+      "urls": ["https://electionstudies.org/data-center/anes-time-series-cumulative-data-file/"],
+      "manual_glob_fallback": "*anes*cdf*.*",
+      "clock": "biennial",
+      "causal_class": "A",
+      "ideology_kind": "dynamic",
+      "license": "Academic Research Use (ANES free registration required; deposit locally in data/raw/manual/)",
+      "citation": "American National Election Studies (ANES). Time Series Cumulative Data File (1948–2024)."
+    },
+    "marpor_mpds": {
+      "wave": "v1.2b_manual_or_apikey",
+      "access_mode": "manual_or_api_key",
+      "urls": ["https://manifesto-project.wzb.eu/api/v1/list_core_versions"],
+      "manual_glob_fallback": "MPDataset_MPDS*.csv",
+      "clock": "electoral",
+      "causal_class": "A",
+      "ideology_kind": "dynamic",
+      "license": "Manifesto Project Research License (WZB Berlin; free API key MARPOR_API_KEY)",
+      "citation": "Lehmann, Pola, et al. Manifesto Corpus / MARPOR Dataset. WZB Berlin Social Science Center."
+    },
+    "cap_policy_mood": {
+      "wave": "v1.3_optional_deferred_annex",
+      "access_mode": "manual_or_open",
+      "urls": ["https://www.comparativeagendas.net/us"],
+      "manual_glob_fallback": "*cap*mood*.csv",
+      "clock": "annual",
+      "causal_class": "B",
+      "ideology_kind": "dynamic",
+      "license": "Comparative Agendas Project Open Academic Data",
+      "citation": "Baumgartner, Frank R., Bryan D. Jones, et al. Comparative Agendas Project (Policy Agendas USA)."
+    },
+    "congrec_gst": {
+      "wave": "v1.3_optional_deferred_annex",
+      "access_mode": "bulk_download",
+      "urls": ["https://data.stanford.edu/congress_text"],
+      "manual_glob_fallback": "*congrec*partisanship*.*",
+      "clock": "biennial",
+      "causal_class": "B_or_A_vintage_only",
+      "ideology_kind": "dynamic",
+      "license": "Stanford Social Science Open Academic Data (Gentzkow, Shapiro & Taddy 2019)",
+      "citation": "Gentzkow, Matthew, Jesse M. Shapiro, and Matt Taddy. 2019. Measuring Group Differences in High-Dimensional Choices: Method and Application to Congressional Speech. Econometrica."
+    }
+  },
+  "families": {
+    "USA_EXEC_COMPETITION_BIENNIAL": {
+      "code": "F1",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "exec_calendar_usa",
+      "secondary_sources": ["voteview_members"],
+      "country_scope": ["USA"],
+      "clock": "biennial",
+      "tensor_causal_class": "A",
+      "ideology_kind": "none",
+      "is_ideology_primary": false,
+      "step_hold_by_design": false,
+      "global_year_range": [1857, 2025],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "congress_start_timeaxis(C): YYYY-03-04 for C<=73, YYYY-01-03 for C>=74; executive party matched to incoming term President without look-ahead (elected Nov t-1, effective C>=75 Jan 20).",
+      "expected_se_semantics": "hybrid_exact_count_and_none",
+      "channels": [
+        {
+          "name": "bipartisan_exec_stock_d8yr",
+          "formula": "Exact ZOH solution of dD/dt = -gamma*(D - P_wh(t)), gamma=ln(2)/8.0, P_wh in {-1 Dem, +1 Rep}, seeded at 1853-03-04 D=0",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "exact_count",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "incumbent_wh_tenure_yr",
+          "formula": "Continuous years held by current White House party on inauguration effective date; resets to 0.0 on party turnover",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": null,
+          "se_semantics": "exact_count",
+          "deterministic_counter": true,
+          "wsindy_derivative_allowed": false
+        },
+        {
+          "name": "incumbent_wh_house_seat_margin",
+          "formula": "(seats_inc_wh - seats_opp) / (seats_D + seats_R) on deduplicated voting House seats",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "incumbent_wh_senate_seat_margin",
+          "formula": "(seats_inc_wh - seats_opp) / (seats_D + seats_R) on deduplicated Senate seats (<=2 per state)",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        }
+      ],
+      "convergence_peers": ["USA_HOUSE_POPVOTE_BIENNIAL.incumbent_wh_house_vote_margin_2p"],
+      "construct_caveats": [
+        "Anti-Tony-Blair pre-1933: NEVER interpret Dem/Rep polarity as Left/Right prior to 1933.",
+        "Exog shock bit 2 sensitive in Civil War C37–C39 (Southern states absent: n_house=150 min)."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1857, 1995],
+        "n_obs": 70,
+        "span_yr": 137.8356,
+        "cv_dt": 0.0098,
+        "max_gap_yr": 2.0,
+        "m1_m6_verdict": "ESPECTRAL",
+        "passes_m3": true
+      }
+    },
+    "USA_VOTEVIEW_BICAMERAL_BIENNIAL": {
+      "code": "F2a",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "voteview_members",
+      "country_scope": ["USA"],
+      "clock": "biennial",
+      "tensor_causal_class": "B",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": true,
+      "step_hold_by_design": false,
+      "global_year_range": [1857, 2025],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "congress_start_timeaxis(C)",
+      "expected_se_semantics": "sampling_error",
+      "channels": [
+        {
+          "name": "house_lr_center",
+          "formula": "mean(nominate_dim1) over deduplicated D+R voting House members",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "senate_lr_center",
+          "formula": "mean(nominate_dim1) over deduplicated D+R Senate members",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "house_center_dim2",
+          "formula": "mean(nominate_dim2) over deduplicated D+R voting House members",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "senate_center_dim2",
+          "formula": "mean(nominate_dim2) over deduplicated D+R Senate members",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        }
+      ],
+      "convergence_peers": ["voteview_members.nokken_poole_dim1"],
+      "construct_caveats": [
+        "Separates clean legislative channel 1857–2025 without silent Presidential reweighting on C40, C45, C46, C71, C72.",
+        "DW-NOMINATE imposes linear within-member drift ex-post (Tipo B); check stability vs Nokken-Poole dim1 (r=0.9978 House, 0.9922 Senate)."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1857, 1995],
+        "n_obs": 70,
+        "span_yr": 137.8356,
+        "cv_dt": 0.0098,
+        "max_gap_yr": 2.0,
+        "m1_m6_verdict": "ESPECTRAL",
+        "passes_m3": true
+      }
+    },
+    "USA_VOTEVIEW_TRIFECTA_BIENNIAL": {
+      "code": "F2b",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "voteview_members",
+      "country_scope": ["USA"],
+      "clock": "biennial",
+      "tensor_causal_class": "B",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": true,
+      "step_hold_by_design": false,
+      "global_year_range": [1933, 2025],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "congress_start_timeaxis(C) for C>=73; inaugural President = lowest icpsr with finite dim1",
+      "expected_se_semantics": "hybrid_sampling_error_and_none",
+      "channels": [
+        {
+          "name": "federal_supply_dim1",
+          "formula": "0.50*pres_nominate_dim1 + 0.25*senate_lr_center + 0.25*house_lr_center",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "pres_nominate_dim1",
+          "formula": "Inaugural President nominate_dim1 in C>=73 (0 missing across 32/32 Congresses 1933–1995)",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "senate_lr_center",
+          "formula": "mean(nominate_dim1) Senate C>=73",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "house_lr_center",
+          "formula": "mean(nominate_dim1) House C>=73",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        }
+      ],
+      "convergence_peers": ["USA_VOTEVIEW_BICAMERAL_BIENNIAL.house_lr_center", "stimson_mood"],
+      "construct_caveats": [
+        "Restricted strictly to C>=73 (1933+) so presidential dim1 is 100% observed without silent weight substitution."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1933, 1995],
+        "n_obs": 32,
+        "span_yr": 61.8356,
+        "cv_dt": 0.0146,
+        "max_gap_yr": 2.0,
+        "m1_m6_verdict": "ESPECTRAL",
+        "passes_m3": true
+      }
+    },
+    "USA_PARTY_POLES_HOUSE": {
+      "code": "F3a",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "voteview_members",
+      "country_scope": ["USA"],
+      "clock": "biennial",
+      "tensor_causal_class": "B",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": true,
+      "step_hold_by_design": false,
+      "global_year_range": [1857, 2025],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "congress_start_timeaxis(C)",
+      "expected_se_semantics": "sampling_error",
+      "channels": [
+        {"name": "dem_median_dim1", "formula": "median(dim1 | Dem)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-1.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "rep_median_dim1", "formula": "median(dim1 | Rep)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-1.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "dem_p10_dim1", "formula": "p10(dim1 | Dem)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-1.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "rep_p90_dim1", "formula": "p90(dim1 | Rep)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-1.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "dem_iqr_dim2", "formula": "iqr(dim2 | Dem)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [0.0, 2.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "rep_iqr_dim2", "formula": "iqr(dim2 | Rep)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [0.0, 2.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true}
+      ],
+      "convergence_peers": ["voteview_members.nokken_poole_dim1"],
+      "construct_caveats": [
+        "Separates intra-party sorting and tail radicalization (Q5 pole-level curvature test instead of raw chamber mean)."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1857, 1995],
+        "n_obs": 70,
+        "span_yr": 137.8356,
+        "cv_dt": 0.0098,
+        "max_gap_yr": 2.0,
+        "m1_m6_verdict": "ESPECTRAL",
+        "passes_m3": true
+      }
+    },
+    "USA_PARTY_POLES_SENATE": {
+      "code": "F3b",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "voteview_members",
+      "country_scope": ["USA"],
+      "clock": "biennial",
+      "tensor_causal_class": "B",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": true,
+      "step_hold_by_design": false,
+      "global_year_range": [1857, 2025],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "congress_start_timeaxis(C)",
+      "expected_se_semantics": "sampling_error",
+      "channels": [
+        {"name": "dem_median_dim1", "formula": "median(dim1 | Dem Senate)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-1.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "rep_median_dim1", "formula": "median(dim1 | Rep Senate)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-1.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "dem_p10_dim1", "formula": "p10(dim1 | Dem Senate)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-1.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "rep_p90_dim1", "formula": "p90(dim1 | Rep Senate)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-1.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "dem_iqr_dim2", "formula": "iqr(dim2 | Dem Senate)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [0.0, 2.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "rep_iqr_dim2", "formula": "iqr(dim2 | Rep Senate)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [0.0, 2.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true}
+      ],
+      "convergence_peers": ["USA_PARTY_POLES_HOUSE"],
+      "construct_caveats": [
+        "17th Amendment (1913) changed Senate selection to direct popular vote."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1857, 1995],
+        "n_obs": 70,
+        "span_yr": 137.8356,
+        "cv_dt": 0.0098,
+        "max_gap_yr": 2.0,
+        "m1_m6_verdict": "ESPECTRAL",
+        "passes_m3": true
+      }
+    },
+    "USA_MACRO_POLITY_ANNUAL": {
+      "code": "F4",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "stimson_mood",
+      "secondary_sources": ["exec_calendar_usa"],
+      "country_scope": ["USA"],
+      "clock": "annual",
+      "tensor_causal_class": "B",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": true,
+      "step_hold_by_design": false,
+      "global_year_range": [1952, 2024],
+      "expected_split_le1995": "S1_DEV",
+      "time_anchor_rule": "year + 0.5 (July 2 midpoint)",
+      "expected_se_semantics": "hybrid_none_and_exact_count",
+      "channels": [
+        {
+          "name": "stimson_mood_annual_lr",
+          "formula": "50.0 - Mood_annual (<0 liberal/left, >0 conservative/right)",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-50.0, 50.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "exec_exp_stock_d8yr",
+          "formula": "dD/dt = -gamma*(D - I_exec), gamma=ln(2)/8.0, I_exec in {-1 Dem, +1 Rep} post-1933, D(1933-03-04)=0, evaluated at year+0.5",
+          "causal_class": "A",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "exact_count",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "exec_signed_tenure_sawtooth",
+          "formula": "Signed continuous WH tenure (yr) resetting on party turnover (for CCF/survival Q4 ONLY)",
+          "causal_class": "A",
+          "ideology_kind": "dynamic",
+          "scale_bounds": null,
+          "se_semantics": "exact_count",
+          "deterministic_counter": true,
+          "wsindy_derivative_allowed": false
+        }
+      ],
+      "convergence_peers": ["USA_EXEC_APPROVAL_QUARTERLY"],
+      "construct_caveats": [
+        "1952–1995 span is 43.0y (< 45.0y -> PANEL in Gate 2, N=44 >= 28 valid for WSINDy); reaches 72.0y ESPECTRAL in Gate 3.",
+        "MUST reject exec_signed_tenure_sawtooth from raw WSINDy derivatives (wsindy_derivative_allowed=false)."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1952, 1995],
+        "n_obs": 44,
+        "span_yr": 43.0,
+        "cv_dt": 0.0,
+        "max_gap_yr": 1.0,
+        "m1_m6_verdict": "PANEL",
+        "passes_m3": true
+      }
+    },
+    "USA_MOOD_QUARTERLY": {
+      "code": "F5",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "stimson_mood",
+      "secondary_sources": ["exec_calendar_usa"],
+      "country_scope": ["USA"],
+      "clock": "quarterly",
+      "tensor_causal_class": "B",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": true,
+      "step_hold_by_design": false,
+      "global_year_range": [1958, 2024],
+      "expected_split_le1995": "S1_DEV",
+      "time_anchor_rule": "year + (quarter - 0.5) / 4.0 (quarter midpoint)",
+      "expected_se_semantics": "hybrid_none_and_exact_count",
+      "channels": [
+        {
+          "name": "stimson_mood_qtr_lr",
+          "formula": "50.0 - Mood_quarterly (<0 liberal, >0 conservative); filter non-numeric summary rows like 'Average'",
+          "causal_class": "B",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-50.0, 50.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "exec_exp_stock_qtr_d8yr",
+          "formula": "Causal exponential WH stock (tau_1/2=8.0y, seed 1933-03-04) evaluated at quarter midpoint",
+          "causal_class": "A",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "exact_count",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "exec_signed_tenure_qtr_sawtooth",
+          "formula": "Signed WH tenure in yr at quarter midpoint (CCF/survival Q4 ONLY)",
+          "causal_class": "A",
+          "ideology_kind": "dynamic",
+          "scale_bounds": null,
+          "se_semantics": "exact_count",
+          "deterministic_counter": true,
+          "wsindy_derivative_allowed": false
+        }
+      ],
+      "convergence_peers": ["USA_EXEC_APPROVAL_QUARTERLY.gallup_net_approval"],
+      "construct_caveats": [
+        "1958Q4–1995Q4 has Span=37.0y < 45.0y (N=149) -> enters Gate 2 strictly as PANEL intra-mandate; reaches 66.0y ESPECTRAL in Gate 3."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1958, 1995],
+        "n_obs": 149,
+        "span_yr": 37.0,
+        "cv_dt": 0.0,
+        "max_gap_yr": 0.25,
+        "m1_m6_verdict": "PANEL",
+        "passes_m3": true
+      }
+    },
+    "USA_HOUSE_POPVOTE_BIENNIAL": {
+      "code": "F6",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "vparty_election",
+      "country_scope": ["USA"],
+      "clock": "biennial",
+      "tensor_causal_class": "A",
+      "ideology_kind": "none",
+      "is_ideology_primary": false,
+      "step_hold_by_design": false,
+      "global_year_range": [1900, 2018],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "parse_date_to_timeaxis(historical_date) in House election year",
+      "expected_se_semantics": "none",
+      "channels": [
+        {
+          "name": "incumbent_wh_house_vote_margin_2p",
+          "formula": "(v2pavote_inc_wh - v2pavote_opp) / (v2pavote_D + v2pavote_R)",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "bipartisan_rep_minus_dem_vote_margin_2p",
+          "formula": "(v2pavote_R - v2pavote_D) / (v2pavote_D + v2pavote_R) [non-ideological partisan axis pre-1933]",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "enp_votes",
+          "formula": "1 / sum(share_i^2) over all parties with v2pavote > 0",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": null,
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        }
+      ],
+      "convergence_peers": ["USA_EXEC_COMPETITION_BIENNIAL.incumbent_wh_house_seat_margin"],
+      "construct_caveats": [
+        "V-Party v2pavote starts cleanly in 1900 without depending on v2pariglef (which only begins in 1970).",
+        "Anti-Tony-Blair compliant: pre-1933 channels carry ideology_kind='none' (verified r=+0.8501 with Voteview incumbent seat margin, n=48)."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1900, 1994],
+        "n_obs": 48,
+        "span_yr": 94.0,
+        "cv_dt": 0.0002,
+        "max_gap_yr": 2.0004,
+        "m1_m6_verdict": "ESPECTRAL",
+        "passes_m3": true
+      }
+    },
+    "USA_INST_EROSION_ANNUAL": {
+      "code": "F7",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "vdem_annual",
+      "country_scope": ["USA"],
+      "clock": "annual",
+      "tensor_causal_class": "B",
+      "ideology_kind": "none",
+      "is_ideology_primary": false,
+      "step_hold_by_design": false,
+      "global_year_range": [1900, 2025],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "year + 0.5",
+      "expected_se_semantics": "hybrid_none_and_irt_level_se",
+      "channels": [
+        {
+          "name": "v2x_horacc",
+          "formula": "V-Dem Horizontal Accountability latent IRT score (unbounded in R!)",
+          "causal_class": "B",
+          "ideology_kind": "none",
+          "scale_bounds": null,
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "v2x_libdem",
+          "formula": "V-Dem Liberal Democracy Index bounded in [0, 1] with v2x_libdem_sd",
+          "causal_class": "B",
+          "ideology_kind": "none",
+          "scale_bounds": [0.0, 1.0],
+          "se_semantics": "irt_level_se",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        }
+      ],
+      "convergence_peers": ["VDEM_INST"],
+      "construct_caveats": [
+        "CRITICAL SCALE WARNING: v2x_horacc is UNBOUNDED IRT in R (USA 1900–1995 range [1.215, 1.751]); NEVER pass bounds=(0,1) or M6 Smithson-Verkuilen logit produces NaN."
+      ],
+      "verified_feasibility_le1995": {
+        "eval_window": [1900, 1995],
+        "n_obs": 96,
+        "span_yr": 95.0,
+        "cv_dt": 0.0,
+        "max_gap_yr": 1.0,
+        "m1_m6_verdict": "ESPECTRAL",
+        "passes_m3": true
+      }
+    },
+    "USA_EXEC_APPROVAL_QUARTERLY": {
+      "code": "F8",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "ucsb_app_gallup",
+      "secondary_sources": ["exec_calendar_usa"],
+      "country_scope": ["USA"],
+      "clock": "quarterly",
+      "tensor_causal_class": "A",
+      "ideology_kind": "none",
+      "is_ideology_primary": false,
+      "step_hold_by_design": false,
+      "global_year_range": [1941, 2025],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "quarter_midpoint (year + (q - 0.5)/4.0) computed from survey fieldwork midpoint date",
+      "expected_se_semantics": "sampling_error",
+      "channels": [
+        {
+          "name": "gallup_net_approval",
+          "formula": "Quarter mean of (Approve_pct - Disapprove_pct) weighted equally by Gallup field survey in quarter; gap > 1.0y splits spell natively",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-100.0, 100.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "exec_exp_stock_qtr_d8yr",
+          "formula": "Causal exponential WH stock evaluated at quarter midpoint (same ODE as F5)",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-1.0, 1.0],
+          "se_semantics": "exact_count",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "exec_signed_tenure_qtr_sawtooth",
+          "formula": "Incumbent WH continuous party tenure at quarter midpoint (CCF/survival Q4 ONLY)",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": null,
+          "se_semantics": "exact_count",
+          "deterministic_counter": true,
+          "wsindy_derivative_allowed": false
+        }
+      ],
+      "convergence_peers": ["USA_MOOD_QUARTERLY.stimson_mood_qtr_lr"],
+      "construct_caveats": [
+        "1941–1945 FDR surveys have occasional >1 quarter gaps; let M2 Gap_Limit=1.0y preserve contiguous Truman–Clinton main spell (1945Q3–1995Q4, 50.25y ESPECTRAL!)."
+      ],
+      "verified_feasibility_le1995": null
+    },
+    "USA_PRES_ELECTION_INCUMBENCY": {
+      "code": "F9",
+      "wave": "v1.2a_mandatory_immediate",
+      "source_id": "ucsb_app_popvote",
+      "secondary_sources": ["exec_calendar_usa"],
+      "country_scope": ["USA"],
+      "clock": "electoral",
+      "tensor_causal_class": "A",
+      "ideology_kind": "none",
+      "is_ideology_primary": false,
+      "step_hold_by_design": false,
+      "global_year_range": [1828, 2024],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "exact November presidential election date (first Tuesday after Nov 1)",
+      "expected_se_semantics": "none",
+      "channels": [
+        {
+          "name": "incumbent_party_pop_vote_margin_2p",
+          "formula": "Incumbent WH party popular vote margin vs main challenger on election day",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-100.0, 100.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "incumbent_party_ev_share",
+          "formula": "Incumbent WH party Electoral College share (%)",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [0.0, 100.0],
+          "se_semantics": "none",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "incumbent_wh_tenure_yr_pre_elec",
+          "formula": "Years WH held by incumbent party prior to election (deterministic_counter=True, CCF/hazard Q4 ONLY)",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": null,
+          "se_semantics": "exact_count",
+          "deterministic_counter": true,
+          "wsindy_derivative_allowed": false
+        }
+      ],
+      "convergence_peers": ["USA_EXEC_COMPETITION_BIENNIAL.bipartisan_exec_stock_d8yr"],
+      "construct_caveats": [
+        "Strictly incumbent-relative (Anti-Tony-Blair compliant across Whig/Dem/Rep eras 1828–1932)."
+      ],
+      "verified_feasibility_le1995": null
+    },
+    "USA_ANES_AFFECT_BIENNIAL": {
+      "code": "F10",
+      "wave": "v1.2b_manual_or_apikey",
+      "source_id": "anes_cdf",
+      "country_scope": ["USA"],
+      "clock": "biennial",
+      "tensor_causal_class": "A",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": false,
+      "step_hold_by_design": false,
+      "global_year_range": [1948, 2024],
+      "expected_split_le1995": "S1_DEV",
+      "time_anchor_rule": "survey fieldwork midpoint (~October of even year)",
+      "expected_se_semantics": "sampling_error",
+      "channels": [
+        {
+          "name": "affective_polarization_in_minus_out",
+          "formula": "Weighted mean (therm_inparty - therm_outparty) using VCF0218, VCF0224, VCF0301, VCF0009x (available from ~1978/1980)",
+          "causal_class": "A",
+          "ideology_kind": "none",
+          "scale_bounds": [-100.0, 100.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "mean_lr_selfplacement",
+          "formula": "Weighted mean centered 7-point self-placement (VCF0803 - 4.0) in [-3, +3] (starts 1972)",
+          "causal_class": "A",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [-3.0, 3.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "name": "ideological_sorting",
+          "formula": "abs(weighted_corr(VCF0301_pid7, VCF0803_lr7)) measuring partisan-ideological alignment",
+          "causal_class": "A",
+          "ideology_kind": "dynamic",
+          "scale_bounds": [0.0, 1.0],
+          "se_semantics": "sampling_error",
+          "deterministic_counter": false,
+          "wsindy_derivative_allowed": true
+        }
+      ],
+      "convergence_peers": ["USA_MACRO_POLITY_ANNUAL.stimson_mood_annual_lr", "USA_PARTY_POLES_HOUSE"],
+      "construct_caveats": [
+        "Feeling thermometers start 1978 (only 16–24y <=1995 -> PANEL sub-span unless combined with 1952+ party therm/likes if extracted); ideal for Q5 affective polarization test in Gate 3."
+      ],
+      "verified_feasibility_le1995": null
+    },
+    "USA_MARPOR_PLATFORMS": {
+      "code": "F11",
+      "wave": "v1.2b_manual_or_apikey",
+      "source_id": "marpor_mpds",
+      "country_scope": ["USA"],
+      "clock": "electoral",
+      "tensor_causal_class": "A",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": true,
+      "step_hold_by_design": false,
+      "global_year_range": [1920, 2020],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "exact election date edate",
+      "expected_se_semantics": "sampling_error",
+      "channels": [
+        {"name": "marpor_rile_dem", "formula": "Democratic platform RILE score in [-100, 100]", "causal_class": "A", "ideology_kind": "dynamic", "scale_bounds": [-100.0, 100.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "marpor_rile_rep", "formula": "Republican platform RILE score in [-100, 100]", "causal_class": "A", "ideology_kind": "dynamic", "scale_bounds": [-100.0, 100.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "marpor_galtan_dem", "formula": "Constructive SALience GAL-TAN proxy on MARPOR per6xx categories", "causal_class": "A", "ideology_kind": "dynamic", "scale_bounds": [-100.0, 100.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "marpor_galtan_rep", "formula": "Constructive SALience GAL-TAN proxy on MARPOR per6xx categories", "causal_class": "A", "ideology_kind": "dynamic", "scale_bounds": [-100.0, 100.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true}
+      ],
+      "convergence_peers": ["USA_PARTY_POLES_HOUSE", "USA_VOTEVIEW_BICAMERAL_BIENNIAL"],
+      "construct_caveats": [
+        "Benoit-Laver-Mikhaylov SE = sqrt(4*N_eff_sentences^-1...) when total coded sentences available; verify start year (1920 vs 1948) once MARPOR CSV/API ingested."
+      ],
+      "verified_feasibility_le1995": null
+    },
+    "USA_CAP_TOPIC_MOODS": {
+      "code": "F12",
+      "wave": "v1.3_optional_deferred_annex",
+      "source_id": "cap_policy_mood",
+      "country_scope": ["USA"],
+      "clock": "annual",
+      "tensor_causal_class": "B",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": false,
+      "step_hold_by_design": false,
+      "global_year_range": [1952, 2022],
+      "expected_split_le1995": "S1_DEV",
+      "time_anchor_rule": "year + 0.5",
+      "expected_se_semantics": "none",
+      "channels": [
+        {"name": "cap_econ_welfare_mood", "formula": "Domain-specific welfare/economic mood", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-50.0, 50.0], "se_semantics": "none", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "cap_cultural_civilrights_mood", "formula": "Domain-specific civil rights / social mood", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [-50.0, 50.0], "se_semantics": "none", "deterministic_counter": false, "wsindy_derivative_allowed": true}
+      ],
+      "convergence_peers": ["stimson_mood"],
+      "construct_caveats": ["Deferred to v1.3 pending public CAP subseries availability check."],
+      "verified_feasibility_le1995": null
+    },
+    "USA_CONGREC_SPEECH_PARTISANSHIP": {
+      "code": "F13",
+      "wave": "v1.3_optional_deferred_annex",
+      "source_id": "congrec_gst",
+      "country_scope": ["USA"],
+      "clock": "biennial",
+      "tensor_causal_class": "B",
+      "ideology_kind": "dynamic",
+      "is_ideology_primary": false,
+      "step_hold_by_design": false,
+      "global_year_range": [1873, 2016],
+      "expected_split_le1995": "S1_LONG_DEV",
+      "time_anchor_rule": "congress_start_timeaxis(C)",
+      "expected_se_semantics": "sampling_error",
+      "channels": [
+        {"name": "speech_partisanship_gst", "formula": "Posterior probability of correctly guessing speaker party from speech bigrams (GST 2019)", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [0.5, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true},
+        {"name": "vocab_polarization_kl", "formula": "Jensen-Shannon divergence between Dem and Rep Congress floor vocabularies", "causal_class": "B", "ideology_kind": "dynamic", "scale_bounds": [0.0, 1.0], "se_semantics": "sampling_error", "deterministic_counter": false, "wsindy_derivative_allowed": true}
+      ],
+      "convergence_peers": ["USA_PARTY_POLES_HOUSE"],
+      "construct_caveats": [
+        "CAUSAL RULE: Full-corpus LASSO bigrams are Tipo B; only strictly backward-looking expanding-window vocabulary scores can carry Tipo A."
+      ],
+      "verified_feasibility_le1995": null
+    }
+  }
+}
