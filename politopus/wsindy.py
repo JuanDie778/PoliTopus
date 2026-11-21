@@ -20,12 +20,13 @@ Características matemáticas esenciales:
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 from numpy.polynomial.legendre import leggauss
 from scipy.linalg import expm
 
+from politopus.planes import DerivativeGuardError
 from politopus.surrogates import ols_detrend_batch
 
 _GL6_NODES, _GL6_WEIGHTS = leggauss(6)
@@ -352,12 +353,17 @@ def fit_weak_esindy(
     spline_n_grid: int = 25,
     spline_log10_min: float = -5.5,
     spline_log10_max: float = -0.5,
+    channel_derivative_allowed: Optional[Sequence[bool]] = None,
     rng: Optional[np.random.Generator] = None,
 ) -> Dict[str, Any]:
     """
     Ajusta Weak-SINDy + E-SINDy con BIC sobre `N_eff` común de residuos (`Q3 = A`),
     sin *look-ahead* bilateral y con paridad completa de poda `STLSQ` entre `L0..L3`.
     """
+    if channel_derivative_allowed is not None and not all(bool(v) for v in channel_derivative_allowed):
+        raise DerivativeGuardError(
+            f"Bloqueo §8.1 en fit_weak_esindy: channel_derivative_allowed={list(channel_derivative_allowed)}."
+        )
     _ = (spline_n_grid, spline_log10_min, spline_log10_max)
     gen = np.random.default_rng(20261120) if rng is None else rng
     t = np.ascontiguousarray(t_years, dtype=np.float64)

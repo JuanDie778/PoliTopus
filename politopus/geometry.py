@@ -83,6 +83,16 @@ def build_natural_conjugate_plane(
         conj_plane = obs_plane
         conj_vel = obs_vel
         plane_kind = "observed_conjugate_xy"
+    elif str(pair_mode) == "ideology_kinematic":
+        s_i = max(float(np.std(x0_s)), 1e-12)
+        s_vi = max(float(np.std(dx0)), 1e-12)
+        u = (x0_s - float(np.mean(x0_s))) / s_i
+        du = dx0 / s_i
+        v = -dx0 / s_vi
+        dv = -d2x0 / s_vi
+        conj_plane = np.ascontiguousarray(np.column_stack((u, v)), dtype=np.float64)
+        conj_vel = np.ascontiguousarray(np.column_stack((du, dv)), dtype=np.float64)
+        plane_kind = "kinematic_i_minus_didt"
     else:
         s_i = max(float(np.std(x0_s)), 1e-12)
         s_vi = max(float(np.std(dx0)), 1e-12)

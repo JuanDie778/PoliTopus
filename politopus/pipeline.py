@@ -8,10 +8,12 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 
 from politopus.config import Gate2Config
+from politopus.data_access import PoliSeries
 from politopus.decision import evaluate_series_decisions
 from politopus.extremes import evaluate_extremes_curvature
 from politopus.geometry import evaluate_phase_geometry_and_chirality
 from politopus.noise import compute_dual_observation_weights
+from politopus.planes import DerivativeGuardError
 from politopus.spectral import compute_wwz_morlet, evaluate_gls_against_red_null
 from politopus.sync import evaluate_kuramoto_synchronization
 from politopus.wsindy import fit_weak_esindy
@@ -53,12 +55,28 @@ def analyze_single_spell(
     cfg: Optional[Gate2Config] = None,
     compute_wwz: bool = True,
     run_wwz_drift: bool = False,
+    run_exploratory_extremes: bool = False,
     pessimistic_not_robust: bool = False,
     below_detectability_frontier: bool = False,
+    plane_meta: Optional[Mapping[str, Any]] = None,
     bridge_mode: str = "auto",
     rng: Optional[np.random.Generator] = None,
 ) -> Dict[str, Any]:
     """Ejecuta el pipeline completo sobre un único *spell* continuo sin discontinuidades."""
+    ch_deriv_ok: Optional[Sequence[bool]] = None
+    if plane_meta is not None:
+        if "derivative_guard_passed" in plane_meta and not bool(plane_meta["derivative_guard_passed"]):
+            raise DerivativeGuardError(
+                "Bloqueo §8.1 en analyze_single_spell: plane_meta marca derivative_guard_passed=False."
+            )
+        if "projected_plane_id" not in plane_meta and "wsindy_derivative_allowed" in plane_meta:
+            raw_da = list(plane_meta["wsindy_derivative_allowed"])
+            if not all(bool(v) for v in raw_da):
+                raise DerivativeGuardError(
+                    f"Bloqueo §8.1 en analyze_single_spell: wsindy_derivative_allowed={raw_da} sin proyección por project_plane."
+                )
+            ch_deriv_ok = [bool(v) for v in raw_da]
+
     conf = cfg or Gate2Config()
     gen = np.random.default_rng(conf.master_seed) if rng is None else rng
     t = np.ascontiguousarray(t_years, dtype=np.float64)
@@ -119,10 +137,11 @@ def analyze_single_spell(
         spline_n_grid=conf.spline_lambda_grid_size,
         spline_log10_min=conf.spline_lambda_log10_min,
         spline_log10_max=conf.spline_lambda_log10_max,
+        channel_derivative_allowed=ch_deriv_ok,
         rng=gen,
     )
 
-    if str(pair_mode) == "ideology_polarization":
+    if str(pair_mode) == "ideology_polarization" or bool(run_exploratory_extremes):
         extremes_res = evaluate_extremes_curvature(
             t,
             Xp,
@@ -230,6 +249,45 @@ def analyze_single_spell(
         "wsindy": wsindy_res,
         "extremes": extremes_res,
     }
+
+
+def analyze_poli_series(
+    ps: PoliSeries,
+    *,
+    noise_regime: str = "GSJS",
+    cfg: Optional[Gate2Config] = None,
+    compute_wwz: bool = True,
+    run_wwz_drift: bool = False,
+    run_exploratory_extremes: bool = False,
+    pessimistic_not_robust: bool = False,
+    below_detectability_frontier: bool = False,
+    bridge_mode: str = "auto",
+    rng: Optional[np.random.Generator] = None,
+) -> Dict[str, Any]:
+    """
+    Punto de entrada blindado para un `PoliSeries` proyectado por `project_plane`:
+    rechaza inmediatamente (`DerivativeGuardError`) cualquier serie con `derivative_guard_passed=False`.
+    """
+    if not bool(ps.derivative_guard_passed):
+        raise DerivativeGuardError(
+            f"Bloqueo §8.1 en analyze_poli_series: '{ps.tensor_id}' no superó derivative_guard_passed."
+        )
+    return analyze_single_spell(
+        ps.t_years,
+        ps.X,
+        ps.se,
+        pair_mode=ps.pair_mode,
+        noise_regime=noise_regime,
+        cfg=cfg,
+        compute_wwz=compute_wwz,
+        run_wwz_drift=run_wwz_drift,
+        run_exploratory_extremes=run_exploratory_extremes,
+        pessimistic_not_robust=pessimistic_not_robust,
+        below_detectability_frontier=below_detectability_frontier,
+        plane_meta=ps.meta,
+        bridge_mode=bridge_mode,
+        rng=rng,
+    )
 
 
 def _stateless_sample_rng(arr: np.ndarray, master_seed: int) -> np.random.Generator:
