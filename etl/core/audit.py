@@ -27,30 +27,32 @@ def generate_gate1_audit_report(
     s1_cov = data["s1_dev_coverage"]
     s1_long_cov = data.get("s1_long_dev_coverage", {})
     v12a_acc = data.get("v12a_usa_acceptance", {})
+    v12b_acc = data.get("v12b_usa_acceptance", {})
     usa_diag = data.get("usa_v12_pair_diagnostics", {})
     p0_audit = data.get("p0_remediation_summary", {})
     diff_sum = data.get("canonical_diff_v11_to_v12a", {})
+    diff_v12a = data.get("canonical_diff_v12a_to_v12b", {})
     esp_col = data["esp_col_quarantine_readiness"]
     conv = data["convergence_summary"]
     agg = data["aggregates_summary"]
     rt = data.get("red_team_summary", {})
 
     lines = [
-        "# Auditoría Empírica y Certificación de Cierre — `Gate 1 (Spec v1.2a — USA Gold-Standard Lab)`",
+        "# Auditoría Empírica y Certificación de Cierre — `Gate 1 (Spec v1.2 — Oleadas USA v1.2a + v1.2b)`",
         "",
         f"> **Fuente única de cifras:** `{audit_json_path.as_posix()}` (SHA-256 spec `v1.2`: `{data['spec_sha256'][:16]}…`).",
         "> **Guardarraíl anti-contaminación:** `0` cálculos de ciclos, espectros, momento angular, Fitzgibbon, Jacobianos ni ecuaciones diferenciales.",
         "",
         "---",
         "",
-        "## 1. Resumen Ejecutivo de Criterios de Salida (`Gate 1 — v1.2a`)",
+        "## 1. Resumen Ejecutivo de Criterios de Salida (`Gate 1 — v1.2a + v1.2b`)",
         "",
         f"1. **Fuentes independientes selladas con SHA-256:** `{data['downloaded_source_groups_n']}` grupos activos (`{', '.join(data['downloaded_source_groups'])}`).",
         f"2. **Invariantes `PoliStateTensor v1.2` (`float64 C_CONTIGUOUS`, reloj único incluido `quarterly`, `0` degenerados, Anti-Tony-Blair pre-1933):** `{q_sum['invariant_pass_count']}/{q_sum['emitted_tensors_total']}` tensores verificados (`100%`).",
-        f"3. **Oleada `USA v1.2a` completa (`F1–F9`):** `{v12a_acc.get('accepted_le1995_families_n', 0)}/11` familias aceptadas en `USA <= 1995` con `0` fallos `M3`.",
-        f"4. **Cero regresiones en los `16` tensores `S1_DEV` legados + cierre `[P0]`:** `{diff_sum.get('s1_dev_legacy_count_v12a', 16)}/16` idénticos bit a bit en arrays (`s1_dev_16_bit_for_bit_array_identical = {diff_sum.get('s1_dev_16_bit_for_bit_array_identical')}`); `HUN / VPARTY_ELECTION` reclasificado a `{p0_audit.get('hun_vparty_status', 'N/A')}`; canales anuales en `irt_level_se_only`: `{p0_audit.get('annual_irt_level_se_only_channels', 0)}`.",
+        f"3. **Oleadas `USA v1.2a` (`11/11`) + `USA v1.2b` (`ANES CDF`):** `v1.2a = {v12a_acc.get('accepted_le1995_families_n', 0)}/11` aceptadas en `USA <= 1995` con `0` fallos `M3`; `v1.2b = {v12b_acc.get('accepted_le1995_families_n', 0)}` aceptada en `S1_DEV` (`F10b` `PANEL`, `1952–1994`, `N=17`; `F10` documentada `RECHAZADO` en `<= 1995` por `M1` y `ESPECTRAL` en cuarentena `1978–2024`).",
+        f"4. **Cero regresiones en `16` `S1_DEV` legados y `370` tensores `v1.2a` + cierre `[P0]`:** `{diff_sum.get('s1_dev_legacy_count_v12a', 16)}/16` legados idénticos bit a bit (`{diff_sum.get('s1_dev_16_bit_for_bit_array_identical')}`) y `{diff_v12a.get('common_identical_arrays_count', 0)}/{diff_v12a.get('base_total_npz', 0)}` tensores `v1.2a` idénticos bit a bit en arrays (`{diff_v12a.get('all_base_npz_bit_for_bit_array_identical')}`); `HUN / VPARTY_ELECTION` reclasificado a `{p0_audit.get('hun_vparty_status', 'N/A')}`; canales anuales en `irt_level_se_only`: `{p0_audit.get('annual_irt_level_se_only_channels', 0)}`.",
         f"5. **Licencias registradas en `docs/DATA_CATALOG.md`:** `{data['catalog_sources_n']}` fichas completas.",
-        f"6. **Partición `P1 = Opción B` y cuarentena sellada (`splits_manifest.sha256`):** `{sp_sum['s1_dev_tensor_count']}` tensores `S1_DEV` legados + `{sp_sum.get('s1_dev_v12_ext_tensor_count', 0)}` `S1_DEV v1.2a` (`F4, F5`) + `{sp_sum.get('s1_long_dev_tensor_count', 0)}` `S1_LONG_DEV` (`USA <= 1995`), y `{sp_sum['quarantined_tensor_count']}` tensores blindados en cuarentena (`GBR/CRI/SWE/NLD/DEU <= 1944`, `42` países `S2_OOS`, `48` países `>= 1996`, agregados). Hash: `{sp_sum['manifest_sha256'][:16]}…`.",
+        f"6. **Partición `P1 = Opción B` y cuarentena sellada (`splits_manifest.sha256`):** `{sp_sum['s1_dev_tensor_count']}` tensores `S1_DEV` legados + `{sp_sum.get('s1_dev_v12_ext_tensor_count', 0)}` `S1_DEV v1.2` (`F4, F5, F10b`) + `{sp_sum.get('s1_long_dev_tensor_count', 0)}` `S1_LONG_DEV` (`USA <= 1995`), y `{sp_sum['quarantined_tensor_count']}` tensores blindados en cuarentena. Hash: `{sp_sum['manifest_sha256'][:16]}…`.",
         f"7. **Cumplimiento *Red Team* (`15` vectores) e idempotencia:** `{rt.get('attacks_blocked', 0)}/{rt.get('attacks_run', 0)}` ataques bloqueados (`{rt.get('verdict', '')}`).",
         "",
         "---",
@@ -116,6 +118,29 @@ def generate_gate1_audit_report(
                 f"| `{it['code']}` | `{it['family_id']}` | `{it['clock']}` | `{it['causal_class']}` | "
                 f"`{it['split_visibility']}` | `{it['year_start']}–{it['year_end']}` | {it['n_obs']} | "
                 f"`{it['span_yr']:.2f}` | `{it['cv_dt']:.4f}` | `{it['m3_pass']}` | **{it['verdict']}** | `{it['pliego_parity']}` |"
+            )
+
+    if v12b_acc.get("items"):
+        lines.extend(
+            [
+                "",
+                "### 2.3 Aceptación de la `Oleada v1.2b` (`ANES CDF F10 / F10b` y Estado `F11 MARPOR`)",
+                "",
+                "| Código | Familia (`family_id`) | Reloj | Clase | Ventana `<= 1995` | `N_obs <= 1995` | `Span <= 1995 (y)` | Veredicto `<= 1995` | Veredicto Global (`RC`) | Nota |",
+                "| :---: | :--- | :---: | :---: | :---: | ---: | ---: | :---: | :---: | :--- |",
+            ]
+        )
+        for itb in v12b_acc["items"]:
+            win_str = (
+                f"{itb['year_start_le1995']}–{itb['year_end_le1995']}"
+                if itb.get("year_start_le1995") is not None
+                else "—"
+            )
+            span_str = f"{itb['span_yr_le1995']:.2f}" if itb.get("span_yr_le1995") is not None else "—"
+            lines.append(
+                f"| `{itb['code']}` | `{itb['family_id']}` | `{itb['clock']}` | `{itb['causal_class']}` | "
+                f"`{win_str}` | {itb.get('n_obs_le1995', 0)} | `{span_str}` | "
+                f"**{itb['verdict_le1995']}** | `{itb.get('verdict_global_rc', '—')}` | {itb.get('note', '')} |"
             )
 
     lines.extend(
@@ -238,22 +263,26 @@ def generate_gate1_audit_report(
             f"`{sample.get('matched_peer_id') or '—'}` | {sample['n_overlap']} | `{r_txt}` | `{sample['convergence_status']}` |"
         )
 
-    if rt or diff_sum:
+    if rt or diff_sum or diff_v12a:
         lines.extend(
             [
                 "",
                 "---",
                 "",
-                "## 6. Auditoría *Red Team* (`15` Vectores) y Diff Criptográfico `v1.1 -> v1.2a`",
+                "## 6. Auditoría *Red Team* (`15` Vectores) y Diffs Criptográficos (`v1.1 -> v1.2a -> v1.2b`)",
                 "",
                 f"- **Vectores *Red Team* ejecutados:** `{rt.get('attacks_run', 0)}` · **Ataques bloqueados:** `{rt.get('attacks_blocked', 0)}` (`{rt.get('verdict', 'VERIFIED')}`).",
                 f"- **Resumen *Red Team*:** {rt.get('summary', '')}",
-                f"- **Invariancia bit a bit en arrays de los `16` tensores `S1_DEV` legados:** **`{diff_sum.get('s1_dev_16_bit_for_bit_array_identical')}`** (`{diff_sum.get('s1_dev_legacy_count_v12a', 0)}/16`).",
-                f"- **Tensores `.npz` comunes retenidos con arrays idénticos:** `{diff_sum.get('common_identical_arrays_count', 0)}/{diff_sum.get('common_retained_npz_count', 0)}` (`modificados = {diff_sum.get('common_modified_arrays_count', 0)}`).",
-                f"- **Tensores `.npz` retirados respecto a `v1.1` (cierre `P0-2`):** `{diff_sum.get('removed_from_v11_count', 0)}` (`{', '.join(diff_sum.get('removed_from_v11_relpaths', [])) or 'ninguno'}`).",
-                f"- **Tensores `.npz` nuevos añadidos en `v1.2a` (`USA F1–F9`):** `{diff_sum.get('added_in_v12a_count', 0)}`.",
+                f"- **Invariancia bit a bit en arrays de los `16` tensores `S1_DEV` legados (`vs v1.1`):** **`{diff_sum.get('s1_dev_16_bit_for_bit_array_identical')}`** (`{diff_sum.get('s1_dev_legacy_count_v12a', 0)}/16`).",
+                f"- **Diff `v1.1 -> actual`:** comunes con arrays idénticos `{diff_sum.get('common_identical_arrays_count', 0)}/{diff_sum.get('common_retained_npz_count', 0)}` (`modificados = {diff_sum.get('common_modified_arrays_count', 0)}`, `retirados P0-2 = {diff_sum.get('removed_from_v11_count', 0)}`, `añadidos = {diff_sum.get('added_in_v12a_count', 0)}`).",
             ]
         )
+        if diff_v12a:
+            lines.extend(
+                [
+                    f"- **Invariancia bit a bit `v1.2a -> v1.2b` (`370` tensores `v1.2a`):** **`{diff_v12a.get('all_base_npz_bit_for_bit_array_identical')}`** (`{diff_v12a.get('common_identical_arrays_count', 0)}/{diff_v12a.get('base_total_npz', 0)}` idénticos, `modificados = {diff_v12a.get('common_modified_arrays_count', 0)}`, `eliminados = {diff_v12a.get('removed_from_v11_count', 0)}`, `añadidos en v1.2b = {diff_v12a.get('added_in_v12a_count', 0)}`).",
+                ]
+            )
 
     if data.get("documented_limitations"):
         lines.extend(

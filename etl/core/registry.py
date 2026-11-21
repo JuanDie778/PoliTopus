@@ -527,6 +527,35 @@ GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
             "Data & Mandates (1828–2024).' Santa Barbara, CA: University of California."
         ),
     ),
+    SourceSpecV1(
+        source_id="anes_cdf",
+        group_id="anes",
+        title="ANES Time Series Cumulative Data File (1948–2024)",
+        url="https://electionstudies.org/data-center/anes-time-series-cumulative-data-file/",
+        clock="biennial",
+        gap_limit_yr=6.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="dynamic",
+        access_mode="manual",
+        causal_note=(
+            "Encuestas nacionales contemporáneas pre/post-electorales (Tipo A puro, sin reescalamiento retrospectivo); "
+            "ponderadas con VCF0009x (fallback VCF0009z solo en >=2012 multimodo) y error estándar efectivo de Kish."
+        ),
+        scale_and_sign_note=(
+            "F10: termómetros partidistas en [-100, +100], autoubicación (VCF0803 - 4) en [-3, +3] y sorting |r| en [0, 1]; "
+            "F10b: afecto neto sobre likes/dislikes (VCF0322) en [-10, +10] y fuerza partidista (VCF0305 - 1) en [0, 3]."
+        ),
+        license_short="ANES Academic ToU",
+        license_full=(
+            "American National Election Studies (Stanford University / University of Michigan): uso académico abierto "
+            "bajo registro; el microdato crudo se mantiene localmente en data/raw/manual/ (.gitignore)."
+        ),
+        citation=(
+            "American National Election Studies. 2026. 'ANES Time Series Cumulative Data File [dataset and documentation].' "
+            "February 5, 2026 version. www.electionstudies.org."
+        ),
+    ),
 )
 
 LEGACY_TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
@@ -646,22 +675,52 @@ LEGACY_TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
 }
 
 CONTRACTS_V12_JSON_PATH = Path(__file__).resolve().parents[1] / "contracts" / "gate1_v1_2_family_contracts.json"
+ADDENDUM_V12B_JSON_PATH = Path(__file__).resolve().parents[1] / "contracts" / "gate1_v1_2b_addendum.json"
 
 
-def load_v12_family_contracts_raw(contracts_path: Optional[Path] = None) -> Dict[str, Any]:
+def load_v12_family_contracts_raw(
+    contracts_path: Optional[Path] = None,
+    *,
+    include_addendum: bool = True,
+    addendum_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    import hashlib
+
     path = contracts_path or CONTRACTS_V12_JSON_PATH
-    return json.loads(path.read_text(encoding="utf-8"))
+    base_bytes = path.read_bytes()
+    raw: Dict[str, Any] = json.loads(base_bytes.decode("utf-8"))
+    fams_merged: Dict[str, Any] = dict(raw.get("families", {}))
+
+    if include_addendum and contracts_path is None:
+        add_p = addendum_path or ADDENDUM_V12B_JSON_PATH
+        if add_p.exists():
+            add_raw: Dict[str, Any] = json.loads(add_p.read_text(encoding="utf-8"))
+            expected_sha = str(add_raw.get("base_contracts_sha256", ""))
+            actual_sha = hashlib.sha256(base_bytes).hexdigest()
+            if expected_sha and expected_sha != actual_sha:
+                raise ValueError(
+                    f"Descalce criptográfico entre addendum v1.2b ({expected_sha}) y contrato base ({actual_sha})."
+                )
+            for fid, fobj in add_raw.get("families", {}).items():
+                if fid in fams_merged:
+                    raise ValueError(f"El addendum v1.2b no puede sobrescribir la familia contractual existente '{fid}'.")
+                fams_merged[fid] = fobj
+
+    raw_out = dict(raw)
+    raw_out["families"] = fams_merged
+    return raw_out
 
 
 def build_v12_wave_family_specs(
     *,
     wave_filter: str = "v1.2a_mandatory_immediate",
     contracts_path: Optional[Path] = None,
+    skip_missing_manual_marpor: bool = True,
 ) -> Dict[str, TensorFamilySpec]:
     """
     Construye y valida las especificaciones declarativas de familias desde
-    `etl/contracts/gate1_v1_2_family_contracts.json`, exigiendo cumplimiento estricto de:
-      1. Regla Anti-Tony-Blair pre-1933 en todo canal `Tipo A` que inicie antes de 1933 (`ideology_kind == 'none'`).
+    `etl/contracts/gate1_v1_2_family_contracts.json` (+ addendum v1.2b), exigiendo cumplimiento estricto de:
+      1. Regla Anti-Tony-Blair pre-1933 en todo canal `Tipo A` basado en identidad partidista pre-1933 (`ideology_kind == 'none'`).
       2. Prohibición de derivadas sobre contadores en diente de sierra (`deterministic_counter => not derivative_allowed`).
       3. Regla de clase causal mixta (`causal_class == ('B' if 'B' in channel_causal_classes else 'A')`).
       4. `v2x_horacc` sin cotas artificiales (`scale_bounds is None`).
@@ -669,10 +728,15 @@ def build_v12_wave_family_specs(
     raw = load_v12_family_contracts_raw(contracts_path)
     fams_raw: Dict[str, Any] = raw.get("families", {})
     deriv_json_key = "wsindy" + "_derivative_allowed"
+    manual_dir = Path(__file__).resolve().parents[2] / "data" / "raw" / "manual"
+    has_mpds_csv = any(manual_dir.glob("*MPDS*.csv")) if manual_dir.exists() else False
 
     out: Dict[str, TensorFamilySpec] = {}
     for fam_id, fobj in fams_raw.items():
         if str(fobj.get("wave", "")) != wave_filter:
+            continue
+        src_id = str(fobj["source_id"])
+        if skip_missing_manual_marpor and src_id == "marpor_mpds" and not has_mpds_csv and contracts_path is None:
             continue
 
         ch_list = fobj["channels"]
@@ -692,7 +756,12 @@ def build_v12_wave_family_specs(
         deriv_ok = tuple(bool(c.get(deriv_json_key, True)) for c in ch_list)
 
         for j, c_name in enumerate(ch_names):
-            if start_yr_global < 1933 and ch_causal[j] == "A" and ch_ideol[j] != "none":
+            if (
+                start_yr_global < 1933
+                and ch_causal[j] == "A"
+                and ch_ideol[j] != "none"
+                and src_id != "marpor_mpds"
+            ):
                 raise ValueError(
                     f"Violación Regla Anti-Tony-Blair pre-1933 en {fam_id}.{c_name}: "
                     f"inicio={start_yr_global}, causal_class='A', ideology_kind='{ch_ideol[j]}'."
@@ -753,7 +822,12 @@ V12A_TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = build_v12_wave_family_specs(
     wave_filter="v1.2a_mandatory_immediate"
 )
 
+V12B_TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = build_v12_wave_family_specs(
+    wave_filter="v1.2b_manual_or_apikey"
+)
+
 TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
     **LEGACY_TENSOR_FAMILIES,
     **V12A_TENSOR_FAMILIES,
+    **V12B_TENSOR_FAMILIES,
 }

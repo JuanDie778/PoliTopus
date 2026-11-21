@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
+from etl.connectors.anes import extract_anes_cdf_long, probe_anes_cdf
 from etl.connectors.ches import extract_ches_election_long, fetch_ches, load_ches_la_2020_party_summary
 from etl.connectors.dpi import extract_dpi_execrlc
 from etl.connectors.maddison import fetch_maddison, load_maddison_lookups, merge_macro_lookups
@@ -39,7 +40,10 @@ from etl.connectors.vparty import (
 from etl.connectors.wdi import fetch_wdi, load_wdi_lookups
 from etl.core.aggregates import compute_annual_regional_aggregate
 from etl.core.audit import generate_gate1_audit_report
-from etl.core.canonical_diff import compute_v11_to_v12_canonical_diff
+from etl.core.canonical_diff import (
+    compute_canonical_diff_against_snapshot,
+    compute_v11_to_v12_canonical_diff,
+)
 from etl.core.catalog import render_data_catalog_md
 from etl.core.convergence import evaluate_series_convergence
 from etl.core.io import compute_sha256, write_json_lf
@@ -49,6 +53,7 @@ from etl.core.registry import (
     GATE1_SOURCES,
     TENSOR_FAMILIES,
     V12A_TENSOR_FAMILIES,
+    V12B_TENSOR_FAMILIES,
     TensorFamilySpec,
 )
 from etl.core.spells import split_spells_v1
@@ -151,6 +156,7 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
         fetch_maddison,
         fetch_marpor,
         probe_manual_sources,
+        probe_anes_cdf,
         _probe_exec_calendar_source,
         fetch_ucsb_app,
     ):
@@ -184,12 +190,13 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
     df_dpi, dpi_peers, dpi_meta = extract_dpi_execrlc(project_root, countries)
     df_ches_la = load_ches_la_2020_party_summary(project_root)
 
-    # Oleada USA Gold-Standard Lab v1.2a (F1–F9)
+    # Oleada USA Gold-Standard Lab v1.2a (F1–F9) + v1.2b (F10/F10b ANES CDF)
     df_vv_v12, vv_v12_meta = extract_usa_voteview_v12a_long(project_root, countries)
     df_stim_v12, stim_v12_meta = extract_stimson_v12a_long(project_root, countries)
     df_f6, f6_le1995 = extract_usa_house_popvote_long(project_root, countries)
     df_f8, f8_meta = extract_ucsb_gallup_quarterly_long(project_root, countries)
     df_f9, f9_meta = extract_ucsb_pres_elections_long(project_root, countries)
+    df_anes, anes_meta = extract_anes_cdf_long(project_root, countries)
 
     wdi_pop, wdi_gdp = load_wdi_lookups(project_root)
     mad_pop, mad_gdp = load_maddison_lookups(project_root)
@@ -217,6 +224,7 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
             df_f6,
             df_f8,
             df_f9,
+            df_anes,
         )
         if not f.empty
     ]
@@ -270,6 +278,11 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
         },
         "ucsb_f8_summary": {k: v for k, v in f8_meta.items() if k != "f8_le1995_net"},
         "ucsb_f9_summary": {k: v for k, v in f9_meta.items() if k != "f9_le1995_records"},
+        "anes_v12b_summary": {
+            k: v
+            for k, v in anes_meta.items()
+            if k not in {"f10_le1995_records", "f10b_le1995_records"}
+        },
         "dpi_summary": dpi_meta,
         "ches_la_2020_parties_n": int(len(df_ches_la)),
         "ches_post_parlgov": ches_meta.get("post_parlgov_elections_added", {}),
@@ -294,6 +307,7 @@ def run_fetch_and_staging(project_root: Path, *, countries_mode: str = "all") ->
         "f6_le1995": f6_le1995,
         "f8_meta": f8_meta,
         "f9_meta": f9_meta,
+        "anes_meta": anes_meta,
         "dpi_meta": dpi_meta,
         "dpi_peers": dpi_peers,
         "marpor_econ_peers": marpor_econ_peers,
@@ -651,6 +665,7 @@ def _build_usa_v12_pair_diagnostics_le1995(
     stim_v12_meta: Dict[str, Any],
     f8_meta: Dict[str, Any],
     f9_meta: Dict[str, Any],
+    anes_meta: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     pairs: List[Dict[str, Any]] = []
 
@@ -775,6 +790,66 @@ def _build_usa_v12_pair_diagnostics_le1995(
             }
         )
 
+    # 6. F10b ANES affective polarization (likes) vs F3a House pole spread (rep_p90 - dem_p10) (1952–1994)
+    if anes_meta and anes_meta.get("present"):
+        f10b_recs = anes_meta.get("f10b_le1995_records", [])
+        f3a_df = df_long[
+            (df_long["tensor_family"] == "USA_PARTY_POLES_HOUSE") & (df_long["year_ref"] <= S1_DEV_YEAR_MAX)
+        ]
+        if len(f10b_recs) >= 8 and not f3a_df.empty:
+            p90_map = dict(
+                zip(
+                    f3a_df[f3a_df["variable"] == "rep_p90_dim1"]["year_ref"].astype(int),
+                    f3a_df[f3a_df["variable"] == "rep_p90_dim1"]["value"].astype(float),
+                )
+            )
+            p10_map = dict(
+                zip(
+                    f3a_df[f3a_df["variable"] == "dem_p10_dim1"]["year_ref"].astype(int),
+                    f3a_df[f3a_df["variable"] == "dem_p10_dim1"]["value"].astype(float),
+                )
+            )
+            xs_aff: List[float] = []
+            ys_spread: List[float] = []
+            for rec_a in f10b_recs:
+                yr_sit = int(rec_a["year"]) - 1  # Congreso en funciones en oct-YYYY (F_t-medible)
+                if yr_sit in p90_map and yr_sit in p10_map:
+                    xs_aff.append(float(rec_a["affective_polarization_likes"]))
+                    ys_spread.append(float(p90_map[yr_sit] - p10_map[yr_sit]))
+            if len(xs_aff) >= 8:
+                pairs.append(
+                    {
+                        "pair": "F10b.affective_polarization_likes vs F3a pole spread (rep_p90 - dem_p10) (1952–1994)",
+                        "n": len(xs_aff),
+                        "pearson_r": round(_safe_pearson(xs_aff, ys_spread), 4),
+                        "note": "Diagnóstico no bloqueante polarización afectiva ciudadana vs polarización de polos élite.",
+                    }
+                )
+
+        # 7. F10 ANES mean_lr_selfplacement vs F4 Stimson Mood annual (1978–1994)
+        f10_recs = anes_meta.get("f10_le1995_records", [])
+        f4_df = df_long[
+            (df_long["tensor_family"] == "USA_MACRO_POLITY_ANNUAL") & (df_long["year_ref"] <= S1_DEV_YEAR_MAX)
+        ]
+        if len(f10_recs) >= 8 and not f4_df.empty:
+            f4_map = dict(
+                zip(
+                    f4_df[f4_df["variable"] == "stimson_mood_annual_lr"]["year_ref"].astype(int),
+                    f4_df[f4_df["variable"] == "stimson_mood_annual_lr"]["value"].astype(float),
+                )
+            )
+            xs_lr = [float(r["mean_lr_selfplacement"]) for r in f10_recs if int(r["year"]) in f4_map]
+            ys_md = [float(f4_map[int(r["year"])]) for r in f10_recs if int(r["year"]) in f4_map]
+            if len(xs_lr) >= 8:
+                pairs.append(
+                    {
+                        "pair": "F10.mean_lr_selfplacement vs F4.stimson_mood_annual_lr (1978–1994)",
+                        "n": len(xs_lr),
+                        "pearson_r": round(_safe_pearson(xs_lr, ys_md), 4),
+                        "note": "Diagnóstico no bloqueante autoubicación simbólica ANES vs Policy Mood operativo.",
+                    }
+                )
+
     return {"max_year_evaluated": S1_DEV_YEAR_MAX, "pairs_le1995": pairs}
 
 
@@ -872,6 +947,7 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
         stim_v12_meta=stage_bundle["stim_v12_meta"],
         f8_meta=stage_bundle["f8_meta"],
         f9_meta=stage_bundle["f9_meta"],
+        anes_meta=stage_bundle["anes_meta"],
     )
 
     emitted_tensors: List[Dict[str, Any]] = []
@@ -879,6 +955,8 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
     s1_long_emitted_details: List[Dict[str, Any]] = []
     s1_slice_evals: List[Dict[str, Any]] = []
     v12a_slice_metrics_by_fam: Dict[str, List[Dict[str, Any]]] = {}
+    v12b_slice_metrics_by_fam: Dict[str, List[Dict[str, Any]]] = {}
+    v12b_global_rc_by_fam: Dict[str, str] = {}
     panel_parquet_entries: List[Dict[str, Any]] = []
     accepted_s1_rows: List[Dict[str, Any]] = []
     accepted_s1_long_rows: List[Dict[str, Any]] = []
@@ -1065,13 +1143,18 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                     }
 
                     # 1A. Rebanadas autorizadas en Gate 2 (`panels/s1_dev/` y `panels/s1_long_dev/`)
+                    if rule_name == "RC" and fam_id in V12B_TENSOR_FAMILIES:
+                        v12b_global_rc_by_fam[fam_id] = str(q_metrics["verdict"])
+
                     if (
                         rule_name == "RC"
                         and fspec.le1995_slice_mode in {"LEGACY_S1_DEV", "V12_S1_DEV"}
                         and iso in S1_DEV_COUNTRIES
                     ):
                         s1_mask = (y_sub >= S1_DEV_YEAR_MIN) & (y_sub <= S1_DEV_YEAR_MAX)
-                        if int(np.sum(s1_mask)) >= 10:
+                        s1_n_cand = int(np.sum(s1_mask))
+                        min_eval_pts = 2 if fam_id in V12B_TENSOR_FAMILIES else 10
+                        if s1_n_cand >= min_eval_pts:
                             s1_id = f"{iso}_{fam_id}_S1DEV_S{s_idx}"
                             q_s1, arr_s1 = evaluate_spell_quality_v1(
                                 t_sub[s1_mask],
@@ -1092,25 +1175,34 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
                                 channel_se_semantics=fspec.channel_se_semantics,
                                 channel_deterministic_counter=det_cnt_list,
                             )
-                            s1_slice_evals.append(
-                                {
-                                    "spell_id": s1_id,
-                                    "country_iso3": iso,
-                                    "tensor_family": fam_id,
-                                    "is_ideology_primary": fspec.is_ideology_primary,
-                                    "year_start": q_s1["year_start"],
-                                    "year_end": q_s1["year_end"],
-                                    "n_obs": q_s1["m1"]["n_obs"],
-                                    "m1_tier": q_s1["m1"]["m1_tier"],
-                                    "min_snr_db": q_s1["m5"]["min_snr_db"],
-                                    "has_degenerate_channel": q_s1["m5"]["has_degenerate_channel"],
-                                    "degenerate_zero_var": q_s1["m5"]["degenerate_zero_var"],
-                                    "degenerate_high_flatline": q_s1["m5"]["degenerate_high_flatline"],
-                                    "verdict": q_s1["verdict"],
-                                }
-                            )
+                            if s1_n_cand >= 10:
+                                s1_slice_evals.append(
+                                    {
+                                        "spell_id": s1_id,
+                                        "country_iso3": iso,
+                                        "tensor_family": fam_id,
+                                        "is_ideology_primary": fspec.is_ideology_primary,
+                                        "year_start": q_s1["year_start"],
+                                        "year_end": q_s1["year_end"],
+                                        "n_obs": q_s1["m1"]["n_obs"],
+                                        "m1_tier": q_s1["m1"]["m1_tier"],
+                                        "min_snr_db": q_s1["m5"]["min_snr_db"],
+                                        "has_degenerate_channel": q_s1["m5"]["has_degenerate_channel"],
+                                        "degenerate_zero_var": q_s1["m5"]["degenerate_zero_var"],
+                                        "degenerate_high_flatline": q_s1["m5"]["degenerate_high_flatline"],
+                                        "verdict": q_s1["verdict"],
+                                    }
+                                )
                             if fam_id in V12A_TENSOR_FAMILIES:
                                 v12a_slice_metrics_by_fam.setdefault(fam_id, []).append(
+                                    {
+                                        "spell_id": s1_id,
+                                        "split_visibility": "S1_DEV",
+                                        "metrics": q_s1,
+                                    }
+                                )
+                            if fam_id in V12B_TENSOR_FAMILIES:
+                                v12b_slice_metrics_by_fam.setdefault(fam_id, []).append(
                                     {
                                         "spell_id": s1_id,
                                         "split_visibility": "S1_DEV",
@@ -1520,7 +1612,7 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
     )
     splits_written = json.loads(splits_manifest_path.read_text(encoding="utf-8"))
 
-    # 4B. Verificación automática obligatoria de invariancia bit a bit de arrays en los 16 S1_DEV legados
+    # 4B. Verificación automática obligatoria de invariancia bit a bit de arrays frente a v1.1 y v1.2a
     v11_fp_dir = project_root / "reports" / "gate1_audit" / "v1_1"
     canonical_diff_res: Dict[str, Any] = {}
     if countries_mode == "all" and (v11_fp_dir / "v1_1_array_fingerprints.json").exists():
@@ -1532,6 +1624,20 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
         write_json_lf(
             project_root / "reports" / "gate1_audit" / "v1_1_to_v1_2a_diff.json",
             canonical_diff_res,
+        )
+
+    v12a_fp_dir = project_root / "reports" / "gate1_audit" / "v1_2a"
+    canonical_diff_v12a_res: Dict[str, Any] = {}
+    if countries_mode == "all" and (v12a_fp_dir / "v1_2a_array_fingerprints.json").exists():
+        canonical_diff_v12a_res = compute_canonical_diff_against_snapshot(
+            project_root=project_root,
+            base_dir=v12a_fp_dir,
+            strict_s1_dev=True,
+            strict_zero_modified_or_removed=True,
+        )
+        write_json_lf(
+            project_root / "reports" / "gate1_audit" / "v1_2a_to_v1_2b_diff.json",
+            canonical_diff_v12a_res,
         )
 
     # 5. Ejecución automática de la batería Red Team (15 vectores) sobre los tensores reales emitidos
@@ -1605,6 +1711,68 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
         "accepted_le1995_families_n": sum(1 for it in v12a_items if it["verdict"] in {"ESPECTRAL", "PANEL"}),
         "m3_failures_n": sum(1 for it in v12a_items if not it["m3_pass"]),
         "items": v12a_items,
+    }
+
+    v12b_items: List[Dict[str, Any]] = []
+    for fam_id, fspec in V12B_TENSOR_FAMILIES.items():
+        code_b = str(fspec.contract_code or "")
+        cand_b = v12b_slice_metrics_by_fam.get(fam_id, [])
+        glob_v = v12b_global_rc_by_fam.get(fam_id)
+        if cand_b:
+            best_b = max(cand_b, key=lambda c: int(c["metrics"]["m1"]["n_obs"]))
+            qmb = best_b["metrics"]
+            note_b = (
+                "Rebanada <=1995 aceptada en S1_DEV (likes/dislikes 1952–1994, 17 olas) + ESPECTRAL global en by_country/USA/."
+                if qmb["verdict"] != "RECHAZADO"
+                else "Termómetros VCF0218/0224 inician en 1978 (N=9, Span=16.0y < 25.0y -> RECHAZADO por M1 en <=1995); ESPECTRAL global (1978–2024) en cuarentena G3."
+            )
+            v12b_items.append(
+                {
+                    "code": code_b,
+                    "family_id": fam_id,
+                    "clock": fspec.clock,
+                    "causal_class": fspec.causal_class,
+                    "year_start_le1995": qmb["year_start"],
+                    "year_end_le1995": qmb["year_end"],
+                    "n_obs_le1995": qmb["m1"]["n_obs"],
+                    "span_yr_le1995": qmb["m1"]["span_yr"],
+                    "m3_pass_le1995": qmb["m3"]["m3_pass"],
+                    "min_snr_db_le1995": qmb["m5"]["min_snr_db"],
+                    "verdict_le1995": qmb["verdict"],
+                    "verdict_global_rc": glob_v or "—",
+                    "note": note_b,
+                }
+            )
+        else:
+            v12b_items.append(
+                {
+                    "code": code_b,
+                    "family_id": fam_id,
+                    "clock": fspec.clock,
+                    "causal_class": fspec.causal_class,
+                    "year_start_le1995": None,
+                    "year_end_le1995": None,
+                    "n_obs_le1995": 0,
+                    "span_yr_le1995": None,
+                    "m3_pass_le1995": None,
+                    "min_snr_db_le1995": None,
+                    "verdict_le1995": "PENDING_MANUAL_SOURCE",
+                    "verdict_global_rc": glob_v or "NOT_INGESTED",
+                    "note": "Pendiente de archivo manual MPDataset_MPDS*.csv o clave API en data/raw/manual/.",
+                }
+            )
+
+    v12b_acc_summary = {
+        "target_families_n": len(V12B_TENSOR_FAMILIES),
+        "ingested_families_n": sum(1 for it in v12b_items if it["verdict_le1995"] != "PENDING_MANUAL_SOURCE"),
+        "accepted_le1995_families_n": sum(1 for it in v12b_items if it["verdict_le1995"] in {"ESPECTRAL", "PANEL"}),
+        "rejected_le1995_documented_n": sum(1 for it in v12b_items if it["verdict_le1995"] == "RECHAZADO"),
+        "anes_survey_metadata": {
+            k: v
+            for k, v in stage_bundle["anes_meta"].items()
+            if k not in {"f10_le1995_records", "f10b_le1995_records"}
+        },
+        "items": v12b_items,
     }
 
     # 8. Compilación de `reports/gate1_audit/gate1_data_audit.json` y `reports/gate1_data_audit.md`
@@ -1750,15 +1918,15 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
     )
 
     limitations: List[str] = [
-        "Oleada `v1.2b` diferida limpiamente para no alterar el snapshot de cierre `v1.2a`: `ANES CDF` (`anes_timeseries_cdf_csv_20260205.csv` ya depositado en `data/raw/manual/`) entrará como oleada separada `F10` tras la auditoría diff `v1.1 -> v1.2a` del Data Steward; `MARPOR / MPDS` (`F11`) permanece pendiente de CSV manual o clave API.",
-        "En `USA_MACRO_POLITY_ANNUAL` (`F4`, `1952–1995`, `Span = 43.0y`, `N = 44`) y `USA_MOOD_QUARTERLY` (`F5`, `1958Q4–1995Q4`, `Span = 37.0y`, `N = 149`), las rebanadas `<= 1995` entran a `Gate 2 v1.2` estrictamente como `PANEL` intra-mandato (`N >= 28` suficiente para ecuaciones diferenciales), alcanzando `ESPECTRAL` (`72.0y` y `66.0y`) en `Gate 3`.",
+        "Oleada `v1.2b` (`ANES CDF`, `anes_timeseries_cdf_csv_20260205.csv`) integrada sin alterar un solo byte de los `370` tensores `v1.2a`: `F10` (`USA_ANES_AFFECT_BIENNIAL`, termómetros `1978–2024`) alcanza `ESPECTRAL` en `by_country/USA/` (cuarentena `G3`) mientras su rebanada `<= 1995` (`1978–1994`, `N = 9`, `Span = 16.0y`) queda documentada `RECHAZADO` por `M1`; el addendum `F10b` (`USA_ANES_PARTY_AFFECT_LIKES`, `1952–2004`) entra a `panels/s1_dev/` como `PANEL` (`1952–1994`, `N = 17`, `Span = 42.0y`, `ideology_kind = 'none'`). `F11` (`MARPOR / MPDS`) permanece pendiente de CSV manual o clave API.",
+        "En `USA_MACRO_POLITY_ANNUAL` (`F4`, `1952–1995`, `Span = 43.0y`, `N = 44`), `USA_MOOD_QUARTERLY` (`F5`, `1958Q4–1995Q4`, `Span = 37.0y`, `N = 149`) y `USA_ANES_PARTY_AFFECT_LIKES` (`F10b`, `1952–1994`, `Span = 42.0y`, `N = 17`), las rebanadas `<= 1995` entran a `Gate 2 v1.2` estrictamente como `PANEL`, alcanzando `ESPECTRAL` (`72.0y`, `66.0y` y `52.0y`) en `Gate 3`.",
         "Guarda obligatoria de traspaso a `Gate 2 v1.2` (§8 del Pliego): todo canal con `deterministic_counter = True` lleva `wsindy_derivative_allowed = False` en `metadata_json` y queda prohibido en estimación de derivadas crudas (restringido a `CCF`, riesgo de alternancia Q4 y condicionamiento de régimen), usando en su lugar los stocks causales ZOH `exec_exp_stock_*_d8yr` y `bipartisan_exec_stock_d8yr`.",
         "Regla Anti-Tony-Blair pre-1933 verificada: `F1`, `F6` y `F9` llevan `ideology_kind = 'none'` en todo el rango pre-*New Deal*; `F2b` (`USA_VOTEVIEW_TRIFECTA_BIENNIAL`) arranca en `C73` (`1933+`) con `0` reponderaciones silenciosas de presidencia.",
-        "Borrador `reports/gate2/preregistro_v1_draft.json` (`v1.1`) obsoleto tras `v1.2a`: `seal_prereg --seal` incorpora candado anti-deriva de anclas y **no** se sellará ningún prerregistro hasta recalibrar `Gate 2 v1.2`.",
+        "Ningún prerregistro sellado (`docs/PREREGISTRO_v1*.json` inexistentes): el cierre de `Gate 2 v1.2` emitirá únicamente el borrador en modo `--preview` protegido por autorización explícita de hash.",
     ]
 
     audit_payload = {
-        "audit_version": "gate1_audit_v1.2a",
+        "audit_version": "gate1_audit_v1.2b",
         "spec_sha256": spec_sha,
         "raw_manifest_sha256": stage_bundle["raw_manifest_sha256"],
         "staging_manifest_sha256": stage_bundle["staging_manifest_sha256"],
@@ -1795,8 +1963,10 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
         "m5_v11_summary": m5_v11_summary,
         "p0_remediation_summary": p0_remediation_summary,
         "v12a_usa_acceptance": v12a_acc_summary,
+        "v12b_usa_acceptance": v12b_acc_summary,
         "usa_v12_pair_diagnostics": usa_pair_diag,
         "canonical_diff_v11_to_v12a": canonical_diff_res,
+        "canonical_diff_v12a_to_v12b": canonical_diff_v12a_res,
         "s1_dev_coverage": s1_dev_coverage,
         "s1_long_dev_coverage": s1_long_coverage,
         "esp_col_quarantine_readiness": esp_col_quarantine_readiness,

@@ -1,0 +1,87 @@
+{
+  "base_contracts_relpath": "etl/contracts/gate1_v1_2_family_contracts.json",
+  "base_contracts_sha256": "76d6878031fb7588671a4e4b7089708d9b3e2613a5ff8d3e7eb3df92072c596d",
+  "families": {
+    "USA_ANES_PARTY_AFFECT_LIKES": {
+      "channels": [
+        {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "formula": "Weighted mean of VCF0322 ((Dem_likes - Dem_dislikes) - (Rep_likes - Rep_dislikes)) in [-10, +10] using VCF0009x (fallback VCF0009z only if <90% finite in >=1996) and Kish n_eff SE",
+          "ideology_kind": "none",
+          "name": "net_party_affect_dem_minus_rep",
+          "scale_bounds": [
+            -10.0,
+            10.0
+          ],
+          "se_semantics": "sampling_error",
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "formula": "Weighted mean of (inparty_net_likes - outparty_net_likes) over partisan identifiers incl. leaners (VCF0301 in {1,2,3} -> +VCF0322; {5,6,7} -> -VCF0322; pure independents 4 and DK/0 excluded)",
+          "ideology_kind": "none",
+          "name": "affective_polarization_likes",
+          "scale_bounds": [
+            -10.0,
+            10.0
+          ],
+          "se_semantics": "sampling_error",
+          "wsindy_derivative_allowed": true
+        },
+        {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "formula": "Weighted mean of (VCF0305 - 1.0) over valid VCF0305 in {1..4} mapped to [0.0, 3.0] (0=Independent, 1=Leaner, 2=Weak partisan, 3=Strong partisan)",
+          "ideology_kind": "none",
+          "name": "partisan_strength_mean",
+          "scale_bounds": [
+            0.0,
+            3.0
+          ],
+          "se_semantics": "sampling_error",
+          "wsindy_derivative_allowed": true
+        }
+      ],
+      "clock": "biennial",
+      "code": "F10b",
+      "construct_caveats": [
+        "Open-ended party likes/dislikes (VCF0314–VCF0322) span 20 waves 1952–2004 in ANES CDF (17 waves 1952–1994 <=1995, Span=42.0y, max_gap=4.0y <= 6.0y -> PANEL in S1_DEV; 52.0y ESPECTRAL in by_country/USA/).",
+        "All channels carry ideology_kind='none' (partisan net affect and in-out affective polarization without retrospective ideological scaling)."
+      ],
+      "convergence_peers": [
+        "USA_PARTY_POLES_HOUSE"
+      ],
+      "country_scope": [
+        "USA"
+      ],
+      "expected_se_semantics": "sampling_error",
+      "expected_split_le1995": "S1_DEV",
+      "global_year_range": [
+        1952,
+        2024
+      ],
+      "ideology_kind": "none",
+      "is_ideology_primary": false,
+      "source_id": "anes_cdf",
+      "step_hold_by_design": false,
+      "tensor_causal_class": "A",
+      "time_anchor_rule": "YYYY-10-15 nominal pre-election fieldwork midpoint (date_imputed=True)",
+      "verified_feasibility_le1995": {
+        "eval_window": [
+          1952,
+          1994
+        ],
+        "m1_m6_verdict": "PANEL",
+        "max_gap_yr": 4.0,
+        "n_obs": 17,
+        "passes_m3": true,
+        "span_yr": 42.0
+      },
+      "wave": "v1.2b_manual_or_apikey"
+    }
+  },
+  "rationale": "F10 contractual (VCF0218/VCF0224 thermometers, 1978–2024) has only 9 waves <=1995 (1978–1994, Span=16.0y < 25.0y -> RECHAZADO by M1). F10b extracts ANES open-ended party likes/dislikes (VCF0314–VCF0322, 1952–2004; 17 waves <=1995, Span=42.0y -> PANEL in S1_DEV) with ideology_kind='none' and Tipo A contemporary survey semantics.",
+  "schema_version": "gate1_v1_2b_addendum_1.0"
+}

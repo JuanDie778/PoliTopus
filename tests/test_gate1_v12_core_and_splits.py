@@ -14,6 +14,7 @@ from etl.core.registry import (
     LEGACY_TENSOR_FAMILIES,
     TENSOR_FAMILIES,
     V12A_TENSOR_FAMILIES,
+    V12B_TENSOR_FAMILIES,
     build_v12_wave_family_specs,
     load_v12_family_contracts_raw,
 )
@@ -216,7 +217,7 @@ def test_m3_counter_exemption_m5_exact_count_and_mixed_causal_tensor(tmp_path: P
 def test_declarative_contracts_v12a_invariants(tmp_path: Path) -> None:
     assert len(LEGACY_TENSOR_FAMILIES) == 8
     assert len(V12A_TENSOR_FAMILIES) == 11
-    assert len(TENSOR_FAMILIES) == 19
+    assert len(TENSOR_FAMILIES) == len(LEGACY_TENSOR_FAMILIES) + len(V12A_TENSOR_FAMILIES) + len(V12B_TENSOR_FAMILIES)
     assert TENSOR_FAMILIES["USA_INST_EROSION_ANNUAL"].channel_bounds[0] is None
     assert TENSOR_FAMILIES["USA_PARTY_POLES_HOUSE"].channel_names == (
         "dem_median_dim1",
