@@ -36,6 +36,7 @@ from politopus.spectral import (
 from politopus.surrogates import (
     IrregularGridError,
     block_bootstrap_irregular,
+    car2_2d_reversible_batch,
     iaaft_batch,
     ols_detrend_batch,
     ou_2d_reversible_batch,
@@ -47,6 +48,7 @@ from politopus.wsindy import (
     build_weak_test_matrices,
     compute_bic_shared_neff,
     compute_bretherton_neff_residual,
+    compute_causal_velocity_1d,
     fit_weak_esindy,
 )
 
@@ -62,8 +64,10 @@ __all__ = [
     "block_bootstrap_irregular",
     "build_natural_conjugate_plane",
     "build_weak_test_matrices",
+    "car2_2d_reversible_batch",
     "compute_bic_shared_neff",
     "compute_bretherton_neff_residual",
+    "compute_causal_velocity_1d",
     "compute_dual_observation_weights",
     "compute_trapezoidal_lz_rate",
     "compute_wwz_morlet",

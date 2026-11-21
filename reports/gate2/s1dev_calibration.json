@@ -3,11 +3,12 @@
     "alpha_level": 0.05,
     "bag_complex_prob_conjugate": 0.85,
     "bag_complex_prob_kinematic": 0.75,
+    "chirality_alpha": 0.022,
     "chirality_n_surrogates": 199,
     "config_version": "gate2_v1.0",
     "conventional_eta_opt": 0.1,
     "conventional_eta_pes": 0.5,
-    "cycle_kinematic_gls_alpha": 0.033,
+    "cycle_kinematic_gls_alpha": 0.028,
     "esindy_inclusion_prob": 0.6,
     "esindy_n_bags": 60,
     "extremes_alpha": 0.02,
@@ -55,8 +56,9 @@
     ],
     "wsindy_support_frac": 0.16,
     "wsindy_test_poly_p": 4,
-    "wwz_decay_c": 0.0125,
-    "wwz_drift_n_surrogates": 149,
+    "wwz_decay_c": 0.045,
+    "wwz_drift_alpha": 0.017,
+    "wwz_drift_n_surrogates": 199,
     "wwz_n_freqs": 48
   },
   "epistemic_scope": "EXPLORATORIO_S1_DEV",
@@ -132,7 +134,7 @@
       "r_excess_over_q95": 0.2196,
       "r_mean_geometric": 0.762,
       "r_mean_shock_masked": 0.762,
-      "r_mean_wwz_sensitivity": 0.4785,
+      "r_mean_wwz_sensitivity": 0.601,
       "r_null_expected": 0.392,
       "r_null_q95": 0.5424,
       "r_series": [
@@ -260,7 +262,7 @@
       "r_excess_over_q95": -0.057,
       "r_mean_geometric": 0.4557,
       "r_mean_shock_masked": 0.4557,
-      "r_mean_wwz_sensitivity": 0.5475,
+      "r_mean_wwz_sensitivity": 0.5377,
       "r_null_expected": 0.3985,
       "r_null_q95": 0.5126,
       "r_series": [
@@ -318,7 +320,7 @@
       "year_start_common": 1950
     }
   },
-  "oracle_battery_sha256_used": "6ac77965c60fadb4ef1472c4f8cea9fc10d66da8ab05772c2b0a29e114483959",
+  "oracle_battery_sha256_used": "682ac7c75503dc876efb547a7c3003d3d8430f24c006aba2fd02ebe3378ceba2",
   "seismograph_tipo_a": [
     {
       "country_iso3": "DEU",
@@ -421,7 +423,7 @@
           "hac_lags_used": 3,
           "horseshoe_detected": false,
           "lind_mehlum_two_poles": false,
-          "null_q95_gated_t": 1.9658,
+          "null_q95_gated_t": 2.7234,
           "p_value": 1.0,
           "pole_asymmetry_index": 1.0,
           "t_hac": 0.7335,
@@ -478,85 +480,106 @@
         "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
         "wsindy": {
           "active_esindy_terms": [
-            "1",
             "I",
             "I^2*dI/dt",
             "I^3",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.19698,
-          "bag_im_lambda_q10": 0.0,
-          "bag_prob_complex": 0.85,
+          "bag_im_lambda_median": 0.20061,
+          "bag_im_lambda_q10": 0.0902,
+          "bag_prob_complex": 0.9833,
           "bic_table": [
             {
-              "bic": -15.7161,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 29.160764,
-              "threshold": 0.28
-            },
-            {
-              "bic": -15.7161,
-              "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 29.160764,
-              "threshold": 0.28
-            },
-            {
-              "bic": -12.2371,
-              "k_params": 2,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.949182,
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.00567,
               "threshold": 0.14
             },
             {
-              "bic": -9.1411,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 28.495624,
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.00567,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 44.00567,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L2_DUFFING",
+              "rss": 44.00567,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 44.00567,
+              "threshold": 0.28
+            },
+            {
+              "bic": 6.7906,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 47.111491,
               "threshold": 0.05
             },
             {
-              "bic": -9.1411,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 28.495624,
+              "bic": 6.7906,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 47.111491,
               "threshold": 0.14
             },
             {
-              "bic": -7.2403,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 29.72502,
+              "bic": 8.5381,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.980467,
               "threshold": 0.0
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.683,
+            "1": 0.55,
             "I": 0.783,
-            "I^2*dI/dt": 0.767,
-            "I^3": 0.9,
-            "dI/dt": 0.733
+            "I^2*dI/dt": 0.833,
+            "I^3": 0.967,
+            "dI/dt": 0.717
           },
           "linear_im_lambda": 0.20676,
           "linear_period_yr": 30.3892,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 45.0,
-          "neff_residual_shared": 45.0,
+          "neff_residual_raw": 44.0,
+          "neff_residual_shared": 44.0,
           "residual_rho1": 0.0,
-          "selected_bic": -15.7161,
-          "selected_library": "L2_DUFFING",
+          "selected_bic": 0.0057,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
-        "wsindy_complex_recovered": false,
+        "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.9565,
+          "coi_valid_fraction": 0.0435,
           "dominant_wwz_freq_cpy": 0.04444,
-          "period_drift_p_value": 0.3333,
-          "period_drift_slope_yr_per_yr": 0.17953,
-          "wwz_max": 6.3431
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 12.4706
         }
       },
       "mean_se2": {
@@ -641,65 +664,87 @@
           "bag_prob_complex": 0.9833,
           "bic_table": [
             {
-              "bic": -15.7161,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 29.160764,
-              "threshold": 0.28
-            },
-            {
-              "bic": -15.7161,
-              "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 29.160764,
-              "threshold": 0.28
-            },
-            {
-              "bic": -12.2371,
-              "k_params": 2,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.949182,
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.00567,
               "threshold": 0.14
             },
             {
-              "bic": -9.1411,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 28.495624,
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.00567,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 44.00567,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L2_DUFFING",
+              "rss": 44.00567,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0057,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 44.00567,
+              "threshold": 0.28
+            },
+            {
+              "bic": 6.7906,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 47.111491,
               "threshold": 0.05
             },
             {
-              "bic": -9.1411,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 28.495624,
+              "bic": 6.7906,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 47.111491,
               "threshold": 0.14
             },
             {
-              "bic": -7.2403,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 29.72502,
+              "bic": 8.5381,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.980467,
               "threshold": 0.0
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.517,
-            "I": 0.717,
-            "I^2*dI/dt": 0.733,
-            "I^3": 0.9,
+            "1": 0.55,
+            "I": 0.783,
+            "I^2*dI/dt": 0.833,
+            "I^3": 0.967,
             "dI/dt": 0.717
           },
           "linear_im_lambda": 0.20676,
           "linear_period_yr": 30.3892,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 45.0,
-          "neff_residual_shared": 45.0,
+          "neff_residual_raw": 44.0,
+          "neff_residual_shared": 44.0,
           "residual_rho1": 0.0,
-          "selected_bic": -15.7161,
-          "selected_library": "L2_DUFFING",
+          "selected_bic": 0.0057,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
@@ -812,84 +857,105 @@
         "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
         "wsindy": {
           "active_esindy_terms": [
-            "I",
             "I^2*dI/dt",
             "I^3",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.301,
-          "bag_im_lambda_q10": 0.176,
-          "bag_prob_complex": 0.9667,
+          "bag_im_lambda_median": 0.31005,
+          "bag_im_lambda_q10": 0.20326,
+          "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -30.4358,
+              "bic": -4.176,
               "k_params": 2,
               "library": "L3_VDP_HOPF",
-              "rss": 19.319741,
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 33.146344,
               "threshold": 0.14
             },
             {
-              "bic": -30.4358,
+              "bic": -4.176,
               "k_params": 2,
               "library": "L3_VDP_HOPF",
-              "rss": 19.319741,
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 33.146344,
               "threshold": 0.28
             },
             {
-              "bic": -28.6131,
-              "k_params": 2,
-              "library": "L2_DUFFING",
-              "rss": 20.118332,
-              "threshold": 0.28
-            },
-            {
-              "bic": -26.2923,
+              "bic": -0.8892,
               "k_params": 3,
               "library": "L3_VDP_HOPF",
-              "rss": 19.464874,
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 32.803635,
               "threshold": 0.05
             },
             {
-              "bic": -22.2316,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 21.303013,
-              "threshold": 0.0
+              "bic": -0.3577,
+              "k_params": 2,
+              "library": "L2_DUFFING",
+              "proposed_library": "L2_DUFFING",
+              "rss": 36.38522,
+              "threshold": 0.28
             },
             {
-              "bic": -12.7946,
+              "bic": 0.1287,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.138515,
+              "threshold": 0.05
+            },
+            {
+              "bic": 0.1287,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.138515,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.1287,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.138515,
+              "threshold": 0.28
+            },
+            {
+              "bic": 6.1929,
               "k_params": 5,
               "library": "L2_DUFFING",
-              "rss": 22.184088,
+              "proposed_library": "L2_DUFFING",
+              "rss": 32.530116,
               "threshold": 0.05
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.533,
-            "I": 0.75,
-            "I^2*dI/dt": 0.883,
-            "I^3": 0.867,
-            "dI/dt": 0.883
+            "1": 0.433,
+            "I": 0.567,
+            "I^2*dI/dt": 0.9,
+            "I^3": 0.95,
+            "dI/dt": 0.733
           },
           "linear_im_lambda": 0.32108,
           "linear_period_yr": 19.5692,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 45.0,
-          "neff_residual_shared": 45.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -30.4358,
+          "neff_residual_raw": 40.9558,
+          "neff_residual_shared": 40.9558,
+          "residual_rho1": 0.0358,
+          "selected_bic": -4.176,
           "selected_library": "L3_VDP_HOPF",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.9565,
+          "coi_valid_fraction": 0.0435,
           "dominant_wwz_freq_cpy": 0.04444,
-          "period_drift_p_value": 0.2733,
-          "period_drift_slope_yr_per_yr": 0.02309,
-          "wwz_max": 26.2973
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 34.3384
         }
       },
       "mean_se2": {
@@ -964,7 +1030,6 @@
         "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
         "wsindy": {
           "active_esindy_terms": [
-            "I",
             "I^2*dI/dt",
             "I^3",
             "dI/dt"
@@ -974,64 +1039,86 @@
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -30.4358,
+              "bic": -4.176,
               "k_params": 2,
               "library": "L3_VDP_HOPF",
-              "rss": 19.319741,
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 33.146344,
               "threshold": 0.14
             },
             {
-              "bic": -30.4358,
+              "bic": -4.176,
               "k_params": 2,
               "library": "L3_VDP_HOPF",
-              "rss": 19.319741,
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 33.146344,
               "threshold": 0.28
             },
             {
-              "bic": -28.6131,
-              "k_params": 2,
-              "library": "L2_DUFFING",
-              "rss": 20.118332,
-              "threshold": 0.28
-            },
-            {
-              "bic": -26.2923,
+              "bic": -0.8892,
               "k_params": 3,
               "library": "L3_VDP_HOPF",
-              "rss": 19.464874,
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 32.803635,
               "threshold": 0.05
             },
             {
-              "bic": -22.2316,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 21.303013,
-              "threshold": 0.0
+              "bic": -0.3577,
+              "k_params": 2,
+              "library": "L2_DUFFING",
+              "proposed_library": "L2_DUFFING",
+              "rss": 36.38522,
+              "threshold": 0.28
             },
             {
-              "bic": -12.7946,
+              "bic": 0.1287,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.138515,
+              "threshold": 0.05
+            },
+            {
+              "bic": 0.1287,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.138515,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.1287,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.138515,
+              "threshold": 0.28
+            },
+            {
+              "bic": 6.1929,
               "k_params": 5,
               "library": "L2_DUFFING",
-              "rss": 22.184088,
+              "proposed_library": "L2_DUFFING",
+              "rss": 32.530116,
               "threshold": 0.05
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.417,
-            "I": 0.633,
-            "I^2*dI/dt": 0.8,
-            "I^3": 0.917,
-            "dI/dt": 0.883
+            "1": 0.433,
+            "I": 0.567,
+            "I^2*dI/dt": 0.9,
+            "I^3": 0.95,
+            "dI/dt": 0.733
           },
           "linear_im_lambda": 0.32108,
           "linear_period_yr": 19.5692,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 45.0,
-          "neff_residual_shared": 45.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -30.4358,
+          "neff_residual_raw": 40.9558,
+          "neff_residual_shared": 40.9558,
+          "residual_rho1": 0.0358,
+          "selected_bic": -4.176,
           "selected_library": "L3_VDP_HOPF",
           "status": "OK"
         },
@@ -1145,51 +1232,102 @@
         "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
         "wsindy": {
           "active_esindy_terms": [
+            "1",
             "I"
           ],
-          "bag_im_lambda_median": 0.09999,
-          "bag_im_lambda_q10": 0.03612,
-          "bag_prob_complex": 0.9167,
+          "bag_im_lambda_median": 0.09071,
+          "bag_im_lambda_q10": 0.0,
+          "bag_prob_complex": 0.85,
           "bic_table": [
             {
-              "bic": -20.19,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 0.982141,
+              "bic": 0.0931,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.276975,
+              "threshold": 0.05
+            },
+            {
+              "bic": 0.0931,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.276975,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0931,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.276975,
+              "threshold": 0.28
+            },
+            {
+              "bic": 5.8445,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 25.887937,
               "threshold": 0.0
             },
             {
-              "bic": 18.5713,
+              "bic": 5.8445,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 42.349899,
+              "proposed_library": "L0_OU1D",
+              "rss": 25.887937,
+              "threshold": 0.05
+            },
+            {
+              "bic": 5.8445,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 25.887937,
+              "threshold": 0.14
+            },
+            {
+              "bic": 5.8445,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 25.887937,
+              "threshold": 0.28
+            },
+            {
+              "bic": 6.3838,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 21.014941,
               "threshold": 0.0
             }
           ],
           "identifiable_nonlinear": false,
           "inclusion_probabilities": {
-            "1": 0.567,
-            "I": 0.783,
-            "dI/dt": 0.367
+            "1": 0.683,
+            "I": 0.7,
+            "dI/dt": 0.383
           },
           "linear_im_lambda": 0.08635,
           "linear_period_yr": 72.7634,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 10.9334,
-          "neff_residual_shared": 10.9334,
-          "residual_rho1": 0.0465,
-          "selected_bic": -20.19,
-          "selected_library": "L1_DAMPED_2ND",
+          "neff_residual_raw": 3.7438,
+          "neff_residual_shared": 3.7438,
+          "residual_rho1": 0.4922,
+          "selected_bic": 0.0931,
+          "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
-        "wsindy_complex_recovered": true,
+        "wsindy_complex_recovered": false,
         "wwz": {
-          "coi_valid_fraction": 0.8462,
-          "dominant_wwz_freq_cpy": 0.04953,
-          "period_drift_p_value": 0.1933,
-          "period_drift_slope_yr_per_yr": 0.16934,
-          "wwz_max": 1.0914
+          "coi_valid_fraction": 0.2308,
+          "dominant_wwz_freq_cpy": 0.04427,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 1.2664
         }
       },
       "mean_se2": {
@@ -1272,17 +1410,67 @@
           "bag_prob_complex": 0.85,
           "bic_table": [
             {
-              "bic": -20.19,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 0.982141,
+              "bic": 0.0931,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.276975,
+              "threshold": 0.05
+            },
+            {
+              "bic": 0.0931,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.276975,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0931,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.276975,
+              "threshold": 0.28
+            },
+            {
+              "bic": 5.8445,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 25.887937,
               "threshold": 0.0
             },
             {
-              "bic": 18.5713,
+              "bic": 5.8445,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 42.349899,
+              "proposed_library": "L0_OU1D",
+              "rss": 25.887937,
+              "threshold": 0.05
+            },
+            {
+              "bic": 5.8445,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 25.887937,
+              "threshold": 0.14
+            },
+            {
+              "bic": 5.8445,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 25.887937,
+              "threshold": 0.28
+            },
+            {
+              "bic": 6.3838,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 21.014941,
               "threshold": 0.0
             }
           ],
@@ -1296,11 +1484,11 @@
           "linear_period_yr": 72.7634,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 10.9334,
-          "neff_residual_shared": 10.9334,
-          "residual_rho1": 0.0465,
-          "selected_bic": -20.19,
-          "selected_library": "L1_DAMPED_2ND",
+          "neff_residual_raw": 3.7438,
+          "neff_residual_shared": 3.7438,
+          "residual_rho1": 0.4922,
+          "selected_bic": 0.0931,
+          "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": false,
@@ -1413,84 +1601,105 @@
         "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
         "wsindy": {
           "active_esindy_terms": [
-            "I",
             "I^2*dI/dt",
             "I^3",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.12626,
+          "bag_im_lambda_median": 0.07573,
           "bag_im_lambda_q10": 0.0,
-          "bag_prob_complex": 0.65,
+          "bag_prob_complex": 0.55,
           "bic_table": [
             {
-              "bic": 0.62,
-              "k_params": 2,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.165455,
+              "bic": 0.9413,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.951262,
               "threshold": 0.28
             },
             {
-              "bic": 2.564,
-              "k_params": 3,
+              "bic": 3.0967,
+              "k_params": 1,
               "library": "L1_DAMPED_2ND",
-              "rss": 28.776353,
-              "threshold": 0.0
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 44.295655,
+              "threshold": 0.28
             },
             {
-              "bic": 3.6287,
+              "bic": 6.0203,
               "k_params": 2,
-              "library": "L0_OU1D",
-              "rss": 46.02749,
-              "threshold": 0.0
-            },
-            {
-              "bic": 5.7799,
-              "k_params": 4,
-              "library": "L3_VDP_HOPF",
-              "rss": 36.185313,
-              "threshold": 0.14
-            },
-            {
-              "bic": 6.5866,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 41.278309,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 43.434813,
               "threshold": 0.05
             },
             {
-              "bic": 6.5866,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 41.278309,
+              "bic": 6.0203,
+              "k_params": 2,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 43.434813,
               "threshold": 0.14
+            },
+            {
+              "bic": 7.6048,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.991508,
+              "threshold": 0.0
+            },
+            {
+              "bic": 7.6048,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.991508,
+              "threshold": 0.05
+            },
+            {
+              "bic": 7.6048,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.991508,
+              "threshold": 0.14
+            },
+            {
+              "bic": 9.8452,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 43.452445,
+              "threshold": 0.0
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.517,
-            "I": 0.667,
-            "I^2*dI/dt": 0.833,
-            "I^3": 0.75,
-            "dI/dt": 0.767
+            "1": 0.4,
+            "I": 0.483,
+            "I^2*dI/dt": 0.933,
+            "I^3": 0.733,
+            "dI/dt": 0.683
           },
           "linear_im_lambda": 0.18707,
           "linear_period_yr": 33.5869,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 6.1258,
-          "neff_residual_shared": 6.1258,
-          "residual_rho1": 0.765,
-          "selected_bic": 0.62,
-          "selected_library": "L3_VDP_HOPF",
+          "neff_residual_raw": 45.0,
+          "neff_residual_shared": 45.0,
+          "residual_rho1": 0.0,
+          "selected_bic": 0.9413,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": false,
         "wwz": {
-          "coi_valid_fraction": 0.9574,
-          "dominant_wwz_freq_cpy": 0.05319,
-          "period_drift_p_value": 0.7467,
-          "period_drift_slope_yr_per_yr": 0.09592,
-          "wwz_max": 6.0374
+          "coi_valid_fraction": 0.2766,
+          "dominant_wwz_freq_cpy": 0.0484,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.30449,
+          "wwz_max": 8.12
         }
       },
       "mean_se2": {
@@ -1574,65 +1783,87 @@
           "bag_prob_complex": 0.55,
           "bic_table": [
             {
-              "bic": 0.62,
-              "k_params": 2,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.165455,
+              "bic": 0.9413,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.951262,
               "threshold": 0.28
             },
             {
-              "bic": 2.564,
-              "k_params": 3,
+              "bic": 3.0967,
+              "k_params": 1,
               "library": "L1_DAMPED_2ND",
-              "rss": 28.776353,
-              "threshold": 0.0
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 44.295655,
+              "threshold": 0.28
             },
             {
-              "bic": 3.6287,
+              "bic": 6.0203,
               "k_params": 2,
-              "library": "L0_OU1D",
-              "rss": 46.02749,
-              "threshold": 0.0
-            },
-            {
-              "bic": 5.7799,
-              "k_params": 4,
-              "library": "L3_VDP_HOPF",
-              "rss": 36.185313,
-              "threshold": 0.14
-            },
-            {
-              "bic": 6.5866,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 41.278309,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 43.434813,
               "threshold": 0.05
             },
             {
-              "bic": 6.5866,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 41.278309,
+              "bic": 6.0203,
+              "k_params": 2,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 43.434813,
               "threshold": 0.14
+            },
+            {
+              "bic": 7.6048,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.991508,
+              "threshold": 0.0
+            },
+            {
+              "bic": 7.6048,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.991508,
+              "threshold": 0.05
+            },
+            {
+              "bic": 7.6048,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 44.991508,
+              "threshold": 0.14
+            },
+            {
+              "bic": 9.8452,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 43.452445,
+              "threshold": 0.0
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.35,
-            "I": 0.567,
-            "I^2*dI/dt": 0.9,
-            "I^3": 0.633,
-            "dI/dt": 0.767
+            "1": 0.4,
+            "I": 0.483,
+            "I^2*dI/dt": 0.933,
+            "I^3": 0.733,
+            "dI/dt": 0.683
           },
           "linear_im_lambda": 0.18707,
           "linear_period_yr": 33.5869,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 6.1258,
-          "neff_residual_shared": 6.1258,
-          "residual_rho1": 0.765,
-          "selected_bic": 0.62,
-          "selected_library": "L3_VDP_HOPF",
+          "neff_residual_raw": 45.0,
+          "neff_residual_shared": 45.0,
+          "residual_rho1": 0.0,
+          "selected_bic": 0.9413,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": false,
@@ -1751,79 +1982,101 @@
             "I^3",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.45715,
-          "bag_im_lambda_q10": 0.37095,
+          "bag_im_lambda_median": 0.44227,
+          "bag_im_lambda_q10": 0.35455,
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -16.8482,
-              "k_params": 2,
-              "library": "L3_VDP_HOPF",
-              "rss": 27.00206,
-              "threshold": 0.28
+              "bic": 3.6188,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.116513,
+              "threshold": 0.05
             },
             {
-              "bic": -13.3256,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 24.680906,
+              "bic": 3.6188,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.116513,
               "threshold": 0.14
             },
             {
-              "bic": -13.3256,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 24.680906,
+              "bic": 3.6188,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.116513,
               "threshold": 0.28
             },
             {
-              "bic": -10.9725,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 28.230856,
+              "bic": 7.5265,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.617633,
               "threshold": 0.0
             },
             {
-              "bic": -9.7032,
-              "k_params": 5,
+              "bic": 15.5502,
+              "k_params": 1,
               "library": "L2_DUFFING",
-              "rss": 24.570499,
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 63.988438,
+              "threshold": 0.28
+            },
+            {
+              "bic": 17.0545,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 66.870686,
               "threshold": 0.05
             },
             {
-              "bic": -9.6534,
-              "k_params": 4,
-              "library": "L3_VDP_HOPF",
-              "rss": 26.731958,
-              "threshold": 0.05
+              "bic": 17.0545,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 66.870686,
+              "threshold": 0.14
+            },
+            {
+              "bic": 17.0545,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 66.870686,
+              "threshold": 0.28
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.75,
-            "I": 0.867,
-            "I^2*dI/dt": 0.917,
+            "1": 0.7,
+            "I": 0.817,
+            "I^2*dI/dt": 0.883,
             "I^3": 0.983,
-            "dI/dt": 0.817
+            "dI/dt": 0.9
           },
           "linear_im_lambda": 0.46831,
           "linear_period_yr": 13.4168,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 46.0,
-          "neff_residual_shared": 46.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -16.8482,
-          "selected_library": "L3_VDP_HOPF",
+          "neff_residual_raw": 34.1429,
+          "neff_residual_shared": 34.1429,
+          "residual_rho1": 0.1372,
+          "selected_bic": 3.6188,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.9574,
-          "dominant_wwz_freq_cpy": 0.10176,
-          "period_drift_p_value": 0.0733,
-          "period_drift_slope_yr_per_yr": 0.14368,
-          "wwz_max": 10.2226
+          "coi_valid_fraction": 0.7021,
+          "dominant_wwz_freq_cpy": 0.11737,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.21733,
+          "wwz_max": 13.0037
         }
       },
       "mean_se2": {
@@ -1909,53 +2162,75 @@
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -16.8482,
-              "k_params": 2,
-              "library": "L3_VDP_HOPF",
-              "rss": 27.00206,
-              "threshold": 0.28
+              "bic": 3.6188,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.116513,
+              "threshold": 0.05
             },
             {
-              "bic": -13.3256,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 24.680906,
+              "bic": 3.6188,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.116513,
               "threshold": 0.14
             },
             {
-              "bic": -13.3256,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 24.680906,
+              "bic": 3.6188,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.116513,
               "threshold": 0.28
             },
             {
-              "bic": -10.9725,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 28.230856,
+              "bic": 7.5265,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 45.617633,
               "threshold": 0.0
             },
             {
-              "bic": -9.7032,
-              "k_params": 5,
+              "bic": 15.5502,
+              "k_params": 1,
               "library": "L2_DUFFING",
-              "rss": 24.570499,
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 63.988438,
+              "threshold": 0.28
+            },
+            {
+              "bic": 17.0545,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 66.870686,
               "threshold": 0.05
             },
             {
-              "bic": -9.6534,
-              "k_params": 4,
-              "library": "L3_VDP_HOPF",
-              "rss": 26.731958,
-              "threshold": 0.05
+              "bic": 17.0545,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 66.870686,
+              "threshold": 0.14
+            },
+            {
+              "bic": 17.0545,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 66.870686,
+              "threshold": 0.28
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.75,
-            "I": 0.883,
-            "I^2*dI/dt": 0.867,
+            "1": 0.7,
+            "I": 0.817,
+            "I^2*dI/dt": 0.883,
             "I^3": 0.983,
             "dI/dt": 0.9
           },
@@ -1963,11 +2238,11 @@
           "linear_period_yr": 13.4168,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 46.0,
-          "neff_residual_shared": 46.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -16.8482,
-          "selected_library": "L3_VDP_HOPF",
+          "neff_residual_raw": 34.1429,
+          "neff_residual_shared": 34.1429,
+          "residual_rho1": 0.1372,
+          "selected_bic": 3.6188,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
@@ -2080,25 +2355,74 @@
         "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
         "wsindy": {
           "active_esindy_terms": [
-            "I",
-            "dI/dt"
+            "I"
           ],
-          "bag_im_lambda_median": 0.23714,
-          "bag_im_lambda_q10": 0.17432,
+          "bag_im_lambda_median": 0.25553,
+          "bag_im_lambda_q10": 0.21928,
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": 0.2447,
-              "k_params": 3,
+              "bic": 0.0568,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 12.056901,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0568,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 12.056901,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0568,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 12.056901,
+              "threshold": 0.28
+            },
+            {
+              "bic": 1.8037,
+              "k_params": 1,
               "library": "L1_DAMPED_2ND",
-              "rss": 7.329153,
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.337778,
+              "threshold": 0.05
+            },
+            {
+              "bic": 1.8037,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.337778,
+              "threshold": 0.14
+            },
+            {
+              "bic": 2.5083,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 12.023393,
+              "threshold": 0.05
+            },
+            {
+              "bic": 4.6673,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 11.70124,
               "threshold": 0.0
             },
             {
-              "bic": 4.929,
-              "k_params": 2,
-              "library": "L0_OU1D",
-              "rss": 12.800664,
+              "bic": 6.7976,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.360564,
               "threshold": 0.0
             }
           ],
@@ -2106,26 +2430,26 @@
           "inclusion_probabilities": {
             "1": 0.55,
             "I": 1.0,
-            "dI/dt": 0.65
+            "dI/dt": 0.533
           },
           "linear_im_lambda": 0.24979,
           "linear_period_yr": 25.1538,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 13.0,
-          "neff_residual_shared": 13.0,
+          "neff_residual_raw": 12.0,
+          "neff_residual_shared": 12.0,
           "residual_rho1": 0.0,
-          "selected_bic": 0.2447,
-          "selected_library": "L1_DAMPED_2ND",
+          "selected_bic": 0.0568,
+          "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.8571,
-          "dominant_wwz_freq_cpy": 0.10844,
-          "period_drift_p_value": 0.24,
-          "period_drift_slope_yr_per_yr": 0.03829,
-          "wwz_max": 8.9826
+          "coi_valid_fraction": 0.0,
+          "dominant_wwz_freq_cpy": 0.06705,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 2.7926
         }
       },
       "mean_se2": {
@@ -2207,17 +2531,67 @@
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": 0.2447,
-              "k_params": 3,
+              "bic": 0.0568,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 12.056901,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0568,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 12.056901,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0568,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 12.056901,
+              "threshold": 0.28
+            },
+            {
+              "bic": 1.8037,
+              "k_params": 1,
               "library": "L1_DAMPED_2ND",
-              "rss": 7.329153,
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.337778,
+              "threshold": 0.05
+            },
+            {
+              "bic": 1.8037,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.337778,
+              "threshold": 0.14
+            },
+            {
+              "bic": 2.5083,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 12.023393,
+              "threshold": 0.05
+            },
+            {
+              "bic": 4.6673,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 11.70124,
               "threshold": 0.0
             },
             {
-              "bic": 4.929,
-              "k_params": 2,
-              "library": "L0_OU1D",
-              "rss": 12.800664,
+              "bic": 6.7976,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.360564,
               "threshold": 0.0
             }
           ],
@@ -2231,11 +2605,11 @@
           "linear_period_yr": 25.1538,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 13.0,
-          "neff_residual_shared": 13.0,
+          "neff_residual_raw": 12.0,
+          "neff_residual_shared": 12.0,
           "residual_rho1": 0.0,
-          "selected_bic": 0.2447,
-          "selected_library": "L1_DAMPED_2ND",
+          "selected_bic": 0.0568,
+          "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": true,
@@ -2349,52 +2723,101 @@
         "wsindy": {
           "active_esindy_terms": [
             "1",
-            "I",
-            "dI/dt"
+            "I"
           ],
-          "bag_im_lambda_median": 0.22813,
-          "bag_im_lambda_q10": 0.20552,
+          "bag_im_lambda_median": 0.22627,
+          "bag_im_lambda_q10": 0.20612,
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -15.6366,
+              "bic": 0.0484,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 13.058943,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0484,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 13.058943,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0484,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 13.058943,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.6369,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.055971,
+              "threshold": 0.05
+            },
+            {
+              "bic": 0.6369,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.055971,
+              "threshold": 0.14
+            },
+            {
+              "bic": 5.2231,
               "k_params": 3,
               "library": "L1_DAMPED_2ND",
-              "rss": 2.602942,
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 10.897187,
               "threshold": 0.0
             },
             {
-              "bic": 6.712,
+              "bic": 5.7978,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 15.509885,
+              "proposed_library": "L0_OU1D",
+              "rss": 14.349143,
               "threshold": 0.0
+            },
+            {
+              "bic": 5.7978,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 14.349143,
+              "threshold": 0.05
             }
           ],
           "identifiable_nonlinear": false,
           "inclusion_probabilities": {
-            "1": 0.667,
+            "1": 0.85,
             "I": 1.0,
-            "dI/dt": 0.683
+            "dI/dt": 0.583
           },
           "linear_im_lambda": 0.22865,
           "linear_period_yr": 27.4792,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 14.0,
-          "neff_residual_shared": 14.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -15.6366,
-          "selected_library": "L1_DAMPED_2ND",
+          "neff_residual_raw": 10.7029,
+          "neff_residual_shared": 10.7029,
+          "residual_rho1": 0.0969,
+          "selected_bic": 0.0484,
+          "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.8667,
+          "coi_valid_fraction": 0.0,
           "dominant_wwz_freq_cpy": 0.0417,
-          "period_drift_p_value": 0.7933,
-          "period_drift_slope_yr_per_yr": -0.01298,
-          "wwz_max": 6.4674
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 8.3548
         }
       },
       "mean_se2": {
@@ -2477,18 +2900,68 @@
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -15.6366,
+              "bic": 0.0484,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 13.058943,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0484,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 13.058943,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0484,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 13.058943,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.6369,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.055971,
+              "threshold": 0.05
+            },
+            {
+              "bic": 0.6369,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 11.055971,
+              "threshold": 0.14
+            },
+            {
+              "bic": 5.2231,
               "k_params": 3,
               "library": "L1_DAMPED_2ND",
-              "rss": 2.602942,
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 10.897187,
               "threshold": 0.0
             },
             {
-              "bic": 6.712,
+              "bic": 5.7978,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 15.509885,
+              "proposed_library": "L0_OU1D",
+              "rss": 14.349143,
               "threshold": 0.0
+            },
+            {
+              "bic": 5.7978,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 14.349143,
+              "threshold": 0.05
             }
           ],
           "identifiable_nonlinear": false,
@@ -2501,11 +2974,11 @@
           "linear_period_yr": 27.4792,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 14.0,
-          "neff_residual_shared": 14.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -15.6366,
-          "selected_library": "L1_DAMPED_2ND",
+          "neff_residual_raw": 10.7029,
+          "neff_residual_shared": 10.7029,
+          "residual_rho1": 0.0969,
+          "selected_bic": 0.0484,
+          "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": true,
@@ -2561,8 +3034,8 @@
           "hac_lags_used": 3,
           "horseshoe_detected": false,
           "lind_mehlum_two_poles": true,
-          "null_q95_gated_t": 4.1549,
-          "p_value": 0.072,
+          "null_q95_gated_t": 3.5617,
+          "p_value": 0.044,
           "pole_asymmetry_index": 0.3396,
           "t_hac": 3.8988,
           "vertex_ic": 0.0877
@@ -2624,79 +3097,101 @@
             "I^3",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.21852,
+          "bag_im_lambda_median": 0.2252,
           "bag_im_lambda_q10": 0.0,
-          "bag_prob_complex": 0.75,
+          "bag_prob_complex": 0.7667,
           "bic_table": [
             {
-              "bic": -16.3152,
-              "k_params": 2,
-              "library": "L2_DUFFING",
-              "rss": 29.964323,
+              "bic": 0.0613,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.177312,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0613,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.177312,
               "threshold": 0.28
             },
             {
-              "bic": -12.9646,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 29.635167,
-              "threshold": 0.14
-            },
-            {
-              "bic": -8.7744,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 32.280945,
-              "threshold": 0.0
-            },
-            {
-              "bic": -7.0179,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.54477,
+              "bic": 2.8159,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.014953,
               "threshold": 0.05
             },
             {
-              "bic": -7.0179,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.54477,
+              "bic": 4.6698,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 53.680141,
+              "threshold": 0.05
+            },
+            {
+              "bic": 4.6698,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 53.680141,
               "threshold": 0.14
             },
             {
-              "bic": -7.0179,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.54477,
+              "bic": 4.6698,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 53.680141,
+              "threshold": 0.28
+            },
+            {
+              "bic": 5.766,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.418992,
+              "threshold": 0.0
+            },
+            {
+              "bic": 5.8177,
+              "k_params": 2,
+              "library": "L2_DUFFING",
+              "proposed_library": "L2_DUFFING",
+              "rss": 48.570036,
               "threshold": 0.28
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.9,
-            "I": 0.95,
-            "I^2*dI/dt": 0.85,
-            "I^3": 0.967,
-            "dI/dt": 0.867
+            "1": 0.933,
+            "I": 0.9,
+            "I^2*dI/dt": 0.867,
+            "I^3": 0.933,
+            "dI/dt": 0.783
           },
           "linear_im_lambda": 0.27914,
           "linear_period_yr": 22.5095,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 49.0,
-          "neff_residual_shared": 49.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -16.3152,
-          "selected_library": "L2_DUFFING",
+          "neff_residual_raw": 16.6223,
+          "neff_residual_shared": 16.6223,
+          "residual_rho1": 0.4856,
+          "selected_bic": 0.0613,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": false,
         "wwz": {
-          "coi_valid_fraction": 0.96,
+          "coi_valid_fraction": 0.02,
           "dominant_wwz_freq_cpy": 0.04082,
-          "period_drift_p_value": 0.9867,
-          "period_drift_slope_yr_per_yr": 0.0006,
-          "wwz_max": 17.0877
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 21.671
         }
       },
       "mean_se2": {
@@ -2782,65 +3277,87 @@
           "bag_prob_complex": 0.7667,
           "bic_table": [
             {
-              "bic": -16.3152,
-              "k_params": 2,
-              "library": "L2_DUFFING",
-              "rss": 29.964323,
+              "bic": 0.0613,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.177312,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0613,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.177312,
               "threshold": 0.28
             },
             {
-              "bic": -12.9646,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 29.635167,
-              "threshold": 0.14
-            },
-            {
-              "bic": -8.7744,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 32.280945,
-              "threshold": 0.0
-            },
-            {
-              "bic": -7.0179,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.54477,
+              "bic": 2.8159,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.014953,
               "threshold": 0.05
             },
             {
-              "bic": -7.0179,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.54477,
+              "bic": 4.6698,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 53.680141,
+              "threshold": 0.05
+            },
+            {
+              "bic": 4.6698,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 53.680141,
               "threshold": 0.14
             },
             {
-              "bic": -7.0179,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 28.54477,
+              "bic": 4.6698,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 53.680141,
+              "threshold": 0.28
+            },
+            {
+              "bic": 5.766,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.418992,
+              "threshold": 0.0
+            },
+            {
+              "bic": 5.8177,
+              "k_params": 2,
+              "library": "L2_DUFFING",
+              "proposed_library": "L2_DUFFING",
+              "rss": 48.570036,
               "threshold": 0.28
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.95,
-            "I": 0.95,
-            "I^2*dI/dt": 0.95,
-            "I^3": 0.983,
-            "dI/dt": 0.933
+            "1": 0.933,
+            "I": 0.9,
+            "I^2*dI/dt": 0.867,
+            "I^3": 0.933,
+            "dI/dt": 0.783
           },
           "linear_im_lambda": 0.27914,
           "linear_period_yr": 22.5095,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 49.0,
-          "neff_residual_shared": 49.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -16.3152,
-          "selected_library": "L2_DUFFING",
+          "neff_residual_raw": 16.6223,
+          "neff_residual_shared": 16.6223,
+          "residual_rho1": 0.4856,
+          "selected_bic": 0.0613,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": false,
@@ -2956,79 +3473,101 @@
             "I",
             "I^2*dI/dt"
           ],
-          "bag_im_lambda_median": 0.31611,
-          "bag_im_lambda_q10": 0.20356,
+          "bag_im_lambda_median": 0.31636,
+          "bag_im_lambda_q10": 0.21483,
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -39.6714,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 20.141365,
+              "bic": 0.0702,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.051728,
               "threshold": 0.28
             },
             {
-              "bic": -39.6714,
-              "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 20.141365,
+              "bic": 0.0702,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 49.051728,
               "threshold": 0.28
             },
             {
-              "bic": -33.8694,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 19.343054,
-              "threshold": 0.0
+              "bic": 0.0702,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L2_DUFFING",
+              "rss": 49.051728,
+              "threshold": 0.28
             },
             {
-              "bic": 9.7697,
+              "bic": 0.0702,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 49.051728,
+              "threshold": 0.28
+            },
+            {
+              "bic": 1.176,
               "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 55.244951,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.005235,
               "threshold": 0.14
             },
             {
-              "bic": 13.924,
+              "bic": 2.4581,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 55.541701,
+              "proposed_library": "L0_OU1D",
+              "rss": 49.607126,
               "threshold": 0.0
             },
             {
-              "bic": 25.626,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 55.571747,
+              "bic": 2.4581,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.607126,
               "threshold": 0.05
+            },
+            {
+              "bic": 7.5956,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 348.079195,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.517,
-            "I": 0.867,
-            "I^2*dI/dt": 0.767,
-            "I^3": 0.467,
-            "dI/dt": 0.533
+            "1": 0.55,
+            "I": 0.783,
+            "I^2*dI/dt": 0.75,
+            "I^3": 0.517,
+            "dI/dt": 0.367
           },
           "linear_im_lambda": 0.32033,
           "linear_period_yr": 19.6147,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 49.0,
-          "neff_residual_shared": 49.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -39.6714,
-          "selected_library": "L2_DUFFING",
+          "neff_residual_raw": 3.2404,
+          "neff_residual_shared": 3.2404,
+          "residual_rho1": 0.8735,
+          "selected_bic": 0.0702,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.96,
-          "dominant_wwz_freq_cpy": 0.09944,
-          "period_drift_p_value": 0.18,
-          "period_drift_slope_yr_per_yr": 0.25394,
-          "wwz_max": 3.1705
+          "coi_valid_fraction": 0.54,
+          "dominant_wwz_freq_cpy": 0.09064,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.15633,
+          "wwz_max": 10.7249
         }
       },
       "mean_se2": {
@@ -3111,65 +3650,87 @@
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -39.6714,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 20.141365,
+              "bic": 0.0702,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.051728,
               "threshold": 0.28
             },
             {
-              "bic": -39.6714,
-              "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 20.141365,
+              "bic": 0.0702,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 49.051728,
               "threshold": 0.28
             },
             {
-              "bic": -33.8694,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 19.343054,
-              "threshold": 0.0
+              "bic": 0.0702,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L2_DUFFING",
+              "rss": 49.051728,
+              "threshold": 0.28
             },
             {
-              "bic": 9.7697,
+              "bic": 0.0702,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 49.051728,
+              "threshold": 0.28
+            },
+            {
+              "bic": 1.176,
               "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 55.244951,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.005235,
               "threshold": 0.14
             },
             {
-              "bic": 13.924,
+              "bic": 2.4581,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 55.541701,
+              "proposed_library": "L0_OU1D",
+              "rss": 49.607126,
               "threshold": 0.0
             },
             {
-              "bic": 25.626,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 55.571747,
+              "bic": 2.4581,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.607126,
               "threshold": 0.05
+            },
+            {
+              "bic": 7.5956,
+              "k_params": 1,
+              "library": "L3_VDP_HOPF",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 348.079195,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
             "1": 0.55,
-            "I": 0.8,
-            "I^2*dI/dt": 0.767,
+            "I": 0.783,
+            "I^2*dI/dt": 0.75,
             "I^3": 0.517,
-            "dI/dt": 0.433
+            "dI/dt": 0.367
           },
           "linear_im_lambda": 0.32033,
           "linear_period_yr": 19.6147,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 49.0,
-          "neff_residual_shared": 49.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -39.6714,
-          "selected_library": "L2_DUFFING",
+          "neff_residual_raw": 3.2404,
+          "neff_residual_shared": 3.2404,
+          "residual_rho1": 0.8735,
+          "selected_bic": 0.0702,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
@@ -3286,28 +3847,78 @@
             "I",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.32716,
-          "bag_im_lambda_q10": 0.26491,
+          "bag_im_lambda_median": 0.3277,
+          "bag_im_lambda_q10": 0.29287,
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -15.8341,
+              "bic": 0.0512,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 14.051335,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0512,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 14.051335,
+              "threshold": 0.28
+            },
+            {
+              "bic": 1.3619,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 12.779409,
+              "threshold": 0.14
+            },
+            {
+              "bic": 4.5365,
               "k_params": 3,
               "library": "L1_DAMPED_2ND",
-              "rss": 3.036888,
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 10.996503,
               "threshold": 0.0
             },
             {
-              "bic": 12.0956,
+              "bic": 4.5365,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 10.996503,
+              "threshold": 0.05
+            },
+            {
+              "bic": 11.1371,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 23.414361,
+              "proposed_library": "L0_OU1D",
+              "rss": 21.275493,
               "threshold": 0.0
+            },
+            {
+              "bic": 11.1371,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 21.275493,
+              "threshold": 0.05
+            },
+            {
+              "bic": 11.1371,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 21.275493,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": false,
           "inclusion_probabilities": {
-            "1": 1.0,
+            "1": 0.883,
             "I": 1.0,
             "dI/dt": 0.983
           },
@@ -3315,20 +3926,20 @@
           "linear_period_yr": 18.9803,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 15.0,
-          "neff_residual_shared": 15.0,
+          "neff_residual_raw": 14.0,
+          "neff_residual_shared": 14.0,
           "residual_rho1": 0.0,
-          "selected_bic": -15.8341,
-          "selected_library": "L1_DAMPED_2ND",
+          "selected_bic": 0.0512,
+          "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.875,
-          "dominant_wwz_freq_cpy": 0.06959,
-          "period_drift_p_value": 0.3733,
-          "period_drift_slope_yr_per_yr": 0.24045,
-          "wwz_max": 3.9484
+          "coi_valid_fraction": 0.625,
+          "dominant_wwz_freq_cpy": 0.06592,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": -0.10814,
+          "wwz_max": 3.4984
         }
       },
       "mean_se2": {
@@ -3412,18 +4023,68 @@
           "bag_prob_complex": 1.0,
           "bic_table": [
             {
-              "bic": -15.8341,
+              "bic": 0.0512,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 14.051335,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0512,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 14.051335,
+              "threshold": 0.28
+            },
+            {
+              "bic": 1.3619,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 12.779409,
+              "threshold": 0.14
+            },
+            {
+              "bic": 4.5365,
               "k_params": 3,
               "library": "L1_DAMPED_2ND",
-              "rss": 3.036888,
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 10.996503,
               "threshold": 0.0
             },
             {
-              "bic": 12.0956,
+              "bic": 4.5365,
+              "k_params": 3,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 10.996503,
+              "threshold": 0.05
+            },
+            {
+              "bic": 11.1371,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 23.414361,
+              "proposed_library": "L0_OU1D",
+              "rss": 21.275493,
               "threshold": 0.0
+            },
+            {
+              "bic": 11.1371,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 21.275493,
+              "threshold": 0.05
+            },
+            {
+              "bic": 11.1371,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 21.275493,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": false,
@@ -3436,11 +4097,11 @@
           "linear_period_yr": 18.9803,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 15.0,
-          "neff_residual_shared": 15.0,
+          "neff_residual_raw": 14.0,
+          "neff_residual_shared": 14.0,
           "residual_rho1": 0.0,
-          "selected_bic": -15.8341,
-          "selected_library": "L1_DAMPED_2ND",
+          "selected_bic": 0.0512,
+          "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": true,
@@ -3496,7 +4157,7 @@
           "hac_lags_used": 3,
           "horseshoe_detected": false,
           "lind_mehlum_two_poles": false,
-          "null_q95_gated_t": 2.472,
+          "null_q95_gated_t": 2.3316,
           "p_value": 1.0,
           "pole_asymmetry_index": 1.0,
           "t_hac": 0.4706,
@@ -3553,85 +4214,106 @@
         "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
         "wsindy": {
           "active_esindy_terms": [
-            "1",
             "I",
             "I^2*dI/dt",
             "I^3",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.20761,
+          "bag_im_lambda_median": 0.21594,
           "bag_im_lambda_q10": 0.0,
-          "bag_prob_complex": 0.8333,
+          "bag_prob_complex": 0.8833,
           "bic_table": [
             {
-              "bic": -16.6299,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 33.154676,
-              "threshold": 0.14
-            },
-            {
-              "bic": -16.6299,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 33.154676,
+              "bic": 0.0852,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.085299,
               "threshold": 0.28
             },
             {
-              "bic": -16.6299,
-              "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 33.154676,
+              "bic": 0.0852,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 49.085299,
               "threshold": 0.28
             },
             {
-              "bic": -10.1897,
-              "k_params": 3,
-              "library": "L3_VDP_HOPF",
-              "rss": 32.249652,
-              "threshold": 0.14
+              "bic": 0.0852,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L2_DUFFING",
+              "rss": 49.085299,
+              "threshold": 0.28
             },
             {
-              "bic": -8.0408,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 33.665908,
+              "bic": 0.0852,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 49.085299,
+              "threshold": 0.28
+            },
+            {
+              "bic": 9.7327,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 50.988334,
               "threshold": 0.0
             },
             {
-              "bic": -3.1174,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 31.768427,
+              "bic": 9.7327,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 50.988334,
               "threshold": 0.05
+            },
+            {
+              "bic": 9.7327,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 50.988334,
+              "threshold": 0.14
+            },
+            {
+              "bic": 10.3573,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "proposed_library": "L2_DUFFING",
+              "rss": 55.911378,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.8,
-            "I": 0.65,
-            "I^2*dI/dt": 0.85,
-            "I^3": 0.967,
-            "dI/dt": 0.9
+            "1": 0.583,
+            "I": 0.767,
+            "I^2*dI/dt": 0.917,
+            "I^3": 0.95,
+            "dI/dt": 0.85
           },
           "linear_im_lambda": 0.24708,
           "linear_period_yr": 25.4297,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 50.0,
-          "neff_residual_shared": 50.0,
+          "neff_residual_raw": 49.0,
+          "neff_residual_shared": 49.0,
           "residual_rho1": 0.0,
-          "selected_bic": -16.6299,
-          "selected_library": "L2_DUFFING",
+          "selected_bic": 0.0852,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": false,
         "wwz": {
-          "coi_valid_fraction": 0.9608,
-          "dominant_wwz_freq_cpy": 0.04979,
-          "period_drift_p_value": 0.1667,
-          "period_drift_slope_yr_per_yr": 0.20917,
-          "wwz_max": 6.1793
+          "coi_valid_fraction": 0.6275,
+          "dominant_wwz_freq_cpy": 0.08,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.10796,
+          "wwz_max": 13.7484
         }
       },
       "mean_se2": {
@@ -3716,65 +4398,87 @@
           "bag_prob_complex": 0.8833,
           "bic_table": [
             {
-              "bic": -16.6299,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 33.154676,
-              "threshold": 0.14
-            },
-            {
-              "bic": -16.6299,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 33.154676,
+              "bic": 0.0852,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.085299,
               "threshold": 0.28
             },
             {
-              "bic": -16.6299,
-              "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 33.154676,
+              "bic": 0.0852,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 49.085299,
               "threshold": 0.28
             },
             {
-              "bic": -10.1897,
-              "k_params": 3,
-              "library": "L3_VDP_HOPF",
-              "rss": 32.249652,
-              "threshold": 0.14
+              "bic": 0.0852,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L2_DUFFING",
+              "rss": 49.085299,
+              "threshold": 0.28
             },
             {
-              "bic": -8.0408,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 33.665908,
+              "bic": 0.0852,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 49.085299,
+              "threshold": 0.28
+            },
+            {
+              "bic": 9.7327,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 50.988334,
               "threshold": 0.0
             },
             {
-              "bic": -3.1174,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 31.768427,
+              "bic": 9.7327,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 50.988334,
               "threshold": 0.05
+            },
+            {
+              "bic": 9.7327,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 50.988334,
+              "threshold": 0.14
+            },
+            {
+              "bic": 10.3573,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "proposed_library": "L2_DUFFING",
+              "rss": 55.911378,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
             "1": 0.583,
-            "I": 0.817,
-            "I^2*dI/dt": 0.85,
+            "I": 0.767,
+            "I^2*dI/dt": 0.917,
             "I^3": 0.95,
-            "dI/dt": 0.867
+            "dI/dt": 0.85
           },
           "linear_im_lambda": 0.24708,
           "linear_period_yr": 25.4297,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 50.0,
-          "neff_residual_shared": 50.0,
+          "neff_residual_raw": 49.0,
+          "neff_residual_shared": 49.0,
           "residual_rho1": 0.0,
-          "selected_bic": -16.6299,
-          "selected_library": "L2_DUFFING",
+          "selected_bic": 0.0852,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": false,
@@ -3893,79 +4597,101 @@
             "I^3",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.2452,
+          "bag_im_lambda_median": 0.20476,
           "bag_im_lambda_q10": 0.0,
           "bag_prob_complex": 0.7833,
           "bic_table": [
             {
-              "bic": -21.1468,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 30.290872,
+              "bic": 0.2306,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.231122,
               "threshold": 0.28
             },
             {
-              "bic": -21.1468,
+              "bic": 3.9099,
               "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.290872,
-              "threshold": 0.28
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.018061,
+              "threshold": 0.05
             },
             {
-              "bic": -13.2135,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 30.357136,
+              "bic": 3.9099,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.018061,
               "threshold": 0.14
             },
             {
-              "bic": -11.4067,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 31.474159,
+              "bic": 7.7016,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.918061,
               "threshold": 0.0
             },
             {
-              "bic": -9.3023,
-              "k_params": 4,
+              "bic": 12.4501,
+              "k_params": 1,
               "library": "L2_DUFFING",
-              "rss": 30.356649,
+              "proposed_library": "L2_DUFFING",
+              "rss": 58.351123,
+              "threshold": 0.28
+            },
+            {
+              "bic": 12.4501,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 58.351123,
+              "threshold": 0.28
+            },
+            {
+              "bic": 15.5731,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 62.191231,
               "threshold": 0.05
             },
             {
-              "bic": -4.9749,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.6099,
-              "threshold": 0.05
+              "bic": 15.5731,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 62.191231,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.817,
-            "I": 0.9,
-            "I^2*dI/dt": 0.917,
-            "I^3": 0.967,
-            "dI/dt": 0.933
+            "1": 0.883,
+            "I": 0.883,
+            "I^2*dI/dt": 0.767,
+            "I^3": 0.95,
+            "dI/dt": 0.9
           },
           "linear_im_lambda": 0.28419,
           "linear_period_yr": 22.109,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 50.0,
-          "neff_residual_shared": 50.0,
+          "neff_residual_raw": 49.0,
+          "neff_residual_shared": 49.0,
           "residual_rho1": 0.0,
-          "selected_bic": -21.1468,
-          "selected_library": "L2_DUFFING",
+          "selected_bic": 0.2306,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": false,
         "wwz": {
-          "coi_valid_fraction": 0.9608,
+          "coi_valid_fraction": 0.0196,
           "dominant_wwz_freq_cpy": 0.04,
-          "period_drift_p_value": 0.4133,
-          "period_drift_slope_yr_per_yr": 0.02662,
-          "wwz_max": 25.8728
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 26.9128
         }
       },
       "mean_se2": {
@@ -4051,65 +4777,87 @@
           "bag_prob_complex": 0.7833,
           "bic_table": [
             {
-              "bic": -21.1468,
-              "k_params": 1,
-              "library": "L2_DUFFING",
-              "rss": 30.290872,
+              "bic": 0.2306,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.231122,
               "threshold": 0.28
             },
             {
-              "bic": -21.1468,
+              "bic": 3.9099,
               "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.290872,
-              "threshold": 0.28
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.018061,
+              "threshold": 0.05
             },
             {
-              "bic": -13.2135,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 30.357136,
+              "bic": 3.9099,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.018061,
               "threshold": 0.14
             },
             {
-              "bic": -11.4067,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 31.474159,
+              "bic": 7.7016,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.918061,
               "threshold": 0.0
             },
             {
-              "bic": -9.3023,
-              "k_params": 4,
+              "bic": 12.4501,
+              "k_params": 1,
               "library": "L2_DUFFING",
-              "rss": 30.356649,
+              "proposed_library": "L2_DUFFING",
+              "rss": 58.351123,
+              "threshold": 0.28
+            },
+            {
+              "bic": 12.4501,
+              "k_params": 1,
+              "library": "L2_DUFFING",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 58.351123,
+              "threshold": 0.28
+            },
+            {
+              "bic": 15.5731,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 62.191231,
               "threshold": 0.05
             },
             {
-              "bic": -4.9749,
-              "k_params": 5,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.6099,
-              "threshold": 0.05
+              "bic": 15.5731,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 62.191231,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
             "1": 0.883,
-            "I": 0.8,
-            "I^2*dI/dt": 0.883,
-            "I^3": 0.917,
-            "dI/dt": 0.967
+            "I": 0.883,
+            "I^2*dI/dt": 0.767,
+            "I^3": 0.95,
+            "dI/dt": 0.9
           },
           "linear_im_lambda": 0.28419,
           "linear_period_yr": 22.109,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 50.0,
-          "neff_residual_shared": 50.0,
+          "neff_residual_raw": 49.0,
+          "neff_residual_shared": 49.0,
           "residual_rho1": 0.0,
-          "selected_bic": -21.1468,
-          "selected_library": "L2_DUFFING",
+          "selected_bic": 0.2306,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": false,
@@ -4172,13 +4920,13 @@
           "vertex_ic": null
         },
         "flags": {
-          "below_detectability_frontier": true,
+          "below_detectability_frontier": false,
           "n_obs": 22,
           "pessimistic_not_robust": false,
           "span_yr": 42.0
         },
         "geometry": {
-          "chirality_2d_p_value": 0.405,
+          "chirality_2d_p_value": 0.39,
           "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
           "lz_trap_conjugate": 0.14085,
           "lz_trap_observed_xy": 0.14085,
@@ -4219,7 +4967,7 @@
         "orbital_period_yr": 32.0048,
         "period_drift_detected": false,
         "period_ratio_gls_vs_ode": 2.3559,
-        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
         "wsindy": {
           "active_esindy_terms": [
             "1_eq0",
@@ -4229,21 +4977,71 @@
             "Y_eq0",
             "Y_eq1"
           ],
-          "bag_im_lambda_median": 0.19902,
-          "bag_im_lambda_q10": 0.13818,
-          "bag_prob_complex": 1.0,
+          "bag_im_lambda_median": 0.19726,
+          "bag_im_lambda_q10": 0.13753,
+          "bag_prob_complex": 0.9833,
           "bic_table": [
+            {
+              "bic": 0.0246,
+              "k_params": 0,
+              "library": "L0_OU_DIAG",
+              "proposed_library": "L0_OU_DIAG",
+              "rss": 21.024651,
+              "threshold": 0.28
+            },
+            {
+              "bic": 5.162,
+              "k_params": 2,
+              "library": "L0_OU_DIAG",
+              "proposed_library": "L0_OU_DIAG",
+              "rss": 20.093082,
+              "threshold": 0.14
+            },
+            {
+              "bic": 10.5759,
+              "k_params": 4,
+              "library": "L1_LINEAR",
+              "proposed_library": "L1_LINEAR",
+              "rss": 19.45745,
+              "threshold": 0.14
+            },
+            {
+              "bic": 10.5759,
+              "k_params": 4,
+              "library": "L1_LINEAR",
+              "proposed_library": "L1_LINEAR",
+              "rss": 19.45745,
+              "threshold": 0.28
+            },
             {
               "bic": 11.6249,
               "k_params": 4,
               "library": "L0_OU_DIAG",
+              "proposed_library": "L0_OU_DIAG",
               "rss": 20.454036,
               "threshold": 0.0
+            },
+            {
+              "bic": 11.6249,
+              "k_params": 4,
+              "library": "L0_OU_DIAG",
+              "proposed_library": "L0_OU_DIAG",
+              "rss": 20.454036,
+              "threshold": 0.05
+            },
+            {
+              "bic": 14.6458,
+              "k_params": 5,
+              "library": "L1_LINEAR",
+              "proposed_library": "L1_LINEAR",
+              "rss": 20.431056,
+              "threshold": 0.05
             },
             {
               "bic": 17.4161,
               "k_params": 6,
               "library": "L1_LINEAR",
+              "proposed_library": "L1_LINEAR",
               "rss": 20.16595,
               "threshold": 0.0
             }
@@ -4251,11 +5049,11 @@
           "identifiable_nonlinear": false,
           "inclusion_probabilities": {
             "1_eq0": 1.0,
-            "1_eq1": 1.0,
-            "X_eq0": 0.983,
+            "1_eq1": 0.967,
+            "X_eq0": 1.0,
             "X_eq1": 1.0,
             "Y_eq0": 1.0,
-            "Y_eq1": 0.917
+            "Y_eq1": 0.95
           },
           "linear_im_lambda": 0.19632,
           "linear_period_yr": 32.0048,
@@ -4264,17 +5062,17 @@
           "neff_residual_raw": 21.0,
           "neff_residual_shared": 21.0,
           "residual_rho1": 0.0,
-          "selected_bic": 11.6249,
+          "selected_bic": 0.0246,
           "selected_library": "L0_OU_DIAG",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.9091,
+          "coi_valid_fraction": 0.0909,
           "dominant_wwz_freq_cpy": 0.04762,
-          "period_drift_p_value": 0.88,
-          "period_drift_slope_yr_per_yr": 0.02279,
-          "wwz_max": 5.4993
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.0,
+          "wwz_max": 16.4679
         }
       },
       "mean_se2": {
@@ -4299,13 +5097,13 @@
           "vertex_ic": null
         },
         "flags": {
-          "below_detectability_frontier": true,
+          "below_detectability_frontier": false,
           "n_obs": 22,
           "pessimistic_not_robust": true,
           "span_yr": 42.0
         },
         "geometry": {
-          "chirality_2d_p_value": 0.36,
+          "chirality_2d_p_value": 0.39,
           "conic_type_conjugate": "ELIPSE_ORBITAL_CERRADA",
           "lz_trap_conjugate": 0.14085,
           "lz_trap_observed_xy": 0.14085,
@@ -4346,7 +5144,7 @@
         "orbital_period_yr": 32.0048,
         "period_drift_detected": false,
         "period_ratio_gls_vs_ode": 2.3559,
-        "primary_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
         "wsindy": {
           "active_esindy_terms": [
             "1_eq0",
@@ -4356,21 +5154,71 @@
             "Y_eq0",
             "Y_eq1"
           ],
-          "bag_im_lambda_median": 0.19109,
-          "bag_im_lambda_q10": 0.13291,
-          "bag_prob_complex": 1.0,
+          "bag_im_lambda_median": 0.19726,
+          "bag_im_lambda_q10": 0.13753,
+          "bag_prob_complex": 0.9833,
           "bic_table": [
+            {
+              "bic": 0.0246,
+              "k_params": 0,
+              "library": "L0_OU_DIAG",
+              "proposed_library": "L0_OU_DIAG",
+              "rss": 21.024651,
+              "threshold": 0.28
+            },
+            {
+              "bic": 5.162,
+              "k_params": 2,
+              "library": "L0_OU_DIAG",
+              "proposed_library": "L0_OU_DIAG",
+              "rss": 20.093082,
+              "threshold": 0.14
+            },
+            {
+              "bic": 10.5759,
+              "k_params": 4,
+              "library": "L1_LINEAR",
+              "proposed_library": "L1_LINEAR",
+              "rss": 19.45745,
+              "threshold": 0.14
+            },
+            {
+              "bic": 10.5759,
+              "k_params": 4,
+              "library": "L1_LINEAR",
+              "proposed_library": "L1_LINEAR",
+              "rss": 19.45745,
+              "threshold": 0.28
+            },
             {
               "bic": 11.6249,
               "k_params": 4,
               "library": "L0_OU_DIAG",
+              "proposed_library": "L0_OU_DIAG",
               "rss": 20.454036,
               "threshold": 0.0
+            },
+            {
+              "bic": 11.6249,
+              "k_params": 4,
+              "library": "L0_OU_DIAG",
+              "proposed_library": "L0_OU_DIAG",
+              "rss": 20.454036,
+              "threshold": 0.05
+            },
+            {
+              "bic": 14.6458,
+              "k_params": 5,
+              "library": "L1_LINEAR",
+              "proposed_library": "L1_LINEAR",
+              "rss": 20.431056,
+              "threshold": 0.05
             },
             {
               "bic": 17.4161,
               "k_params": 6,
               "library": "L1_LINEAR",
+              "proposed_library": "L1_LINEAR",
               "rss": 20.16595,
               "threshold": 0.0
             }
@@ -4378,11 +5226,11 @@
           "identifiable_nonlinear": false,
           "inclusion_probabilities": {
             "1_eq0": 1.0,
-            "1_eq1": 0.9,
+            "1_eq1": 0.967,
             "X_eq0": 1.0,
             "X_eq1": 1.0,
             "Y_eq0": 1.0,
-            "Y_eq1": 0.9
+            "Y_eq1": 0.95
           },
           "linear_im_lambda": 0.19632,
           "linear_period_yr": 32.0048,
@@ -4391,7 +5239,7 @@
           "neff_residual_raw": 21.0,
           "neff_residual_shared": 21.0,
           "residual_rho1": 0.0,
-          "selected_bic": 11.6249,
+          "selected_bic": 0.0246,
           "selected_library": "L0_OU_DIAG",
           "status": "WSINDY_SUBUMBRAL_N"
         },
@@ -4448,7 +5296,7 @@
           "hac_lags_used": 3,
           "horseshoe_detected": false,
           "lind_mehlum_two_poles": false,
-          "null_q95_gated_t": 2.7448,
+          "null_q95_gated_t": 2.6863,
           "p_value": 1.0,
           "pole_asymmetry_index": 1.0,
           "t_hac": 0.1482,
@@ -4511,79 +5359,101 @@
             "I^3",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.18959,
-          "bag_im_lambda_q10": 0.0,
-          "bag_prob_complex": 0.8833,
+          "bag_im_lambda_median": 0.17942,
+          "bag_im_lambda_q10": 0.07545,
+          "bag_prob_complex": 0.9,
           "bic_table": [
             {
-              "bic": -22.8946,
-              "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 29.250324,
-              "threshold": 0.28
-            },
-            {
-              "bic": -15.2366,
-              "k_params": 3,
-              "library": "L3_VDP_HOPF",
-              "rss": 29.153373,
-              "threshold": 0.14
-            },
-            {
-              "bic": -15.0768,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 29.246688,
-              "threshold": 0.0
-            },
-            {
-              "bic": -14.1991,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 29.764574,
-              "threshold": 0.28
-            },
-            {
-              "bic": -10.2873,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 29.764448,
+              "bic": 0.006,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.00622,
               "threshold": 0.05
             },
             {
-              "bic": -10.2873,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 29.764448,
+              "bic": 0.006,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.00622,
               "threshold": 0.14
+            },
+            {
+              "bic": 0.006,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.00622,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.006,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 49.00622,
+              "threshold": 0.28
+            },
+            {
+              "bic": 7.6193,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.90536,
+              "threshold": 0.0
+            },
+            {
+              "bic": 8.7184,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 54.312546,
+              "threshold": 0.05
+            },
+            {
+              "bic": 8.7184,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 54.312546,
+              "threshold": 0.14
+            },
+            {
+              "bic": 13.1507,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 54.979964,
+              "threshold": 0.28
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.95,
-            "I": 0.933,
-            "I^2*dI/dt": 0.817,
-            "I^3": 1.0,
-            "dI/dt": 0.783
+            "1": 0.967,
+            "I": 0.967,
+            "I^2*dI/dt": 0.983,
+            "I^3": 0.983,
+            "dI/dt": 0.967
           },
           "linear_im_lambda": 0.20817,
           "linear_period_yr": 30.1824,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 50.0,
-          "neff_residual_shared": 50.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -22.8946,
-          "selected_library": "L3_VDP_HOPF",
+          "neff_residual_raw": 47.2439,
+          "neff_residual_shared": 47.2439,
+          "residual_rho1": 0.0182,
+          "selected_bic": 0.006,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
-        "wsindy_complex_recovered": false,
+        "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.9608,
+          "coi_valid_fraction": 0.1569,
           "dominant_wwz_freq_cpy": 0.04,
-          "period_drift_p_value": 0.8933,
-          "period_drift_slope_yr_per_yr": 0.02287,
-          "wwz_max": 6.1145
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": -0.11496,
+          "wwz_max": 13.0802
         }
       },
       "mean_se2": {
@@ -4669,65 +5539,87 @@
           "bag_prob_complex": 0.9,
           "bic_table": [
             {
-              "bic": -22.8946,
-              "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 29.250324,
-              "threshold": 0.28
-            },
-            {
-              "bic": -15.2366,
-              "k_params": 3,
-              "library": "L3_VDP_HOPF",
-              "rss": 29.153373,
-              "threshold": 0.14
-            },
-            {
-              "bic": -15.0768,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 29.246688,
-              "threshold": 0.0
-            },
-            {
-              "bic": -14.1991,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 29.764574,
-              "threshold": 0.28
-            },
-            {
-              "bic": -10.2873,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 29.764448,
+              "bic": 0.006,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.00622,
               "threshold": 0.05
             },
             {
-              "bic": -10.2873,
-              "k_params": 4,
-              "library": "L2_DUFFING",
-              "rss": 29.764448,
+              "bic": 0.006,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.00622,
               "threshold": 0.14
+            },
+            {
+              "bic": 0.006,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.00622,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.006,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 49.00622,
+              "threshold": 0.28
+            },
+            {
+              "bic": 7.6193,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 48.90536,
+              "threshold": 0.0
+            },
+            {
+              "bic": 8.7184,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 54.312546,
+              "threshold": 0.05
+            },
+            {
+              "bic": 8.7184,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 54.312546,
+              "threshold": 0.14
+            },
+            {
+              "bic": 13.1507,
+              "k_params": 2,
+              "library": "L3_VDP_HOPF",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 54.979964,
+              "threshold": 0.28
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.933,
+            "1": 0.967,
             "I": 0.967,
-            "I^2*dI/dt": 0.817,
-            "I^3": 0.95,
-            "dI/dt": 0.85
+            "I^2*dI/dt": 0.983,
+            "I^3": 0.983,
+            "dI/dt": 0.967
           },
           "linear_im_lambda": 0.20817,
           "linear_period_yr": 30.1824,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 50.0,
-          "neff_residual_shared": 50.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -22.8946,
-          "selected_library": "L3_VDP_HOPF",
+          "neff_residual_raw": 47.2439,
+          "neff_residual_shared": 47.2439,
+          "residual_rho1": 0.0182,
+          "selected_bic": 0.006,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
@@ -4845,79 +5737,101 @@
             "I^2*dI/dt",
             "I^3"
           ],
-          "bag_im_lambda_median": 0.20364,
-          "bag_im_lambda_q10": 0.14792,
-          "bag_prob_complex": 0.9833,
+          "bag_im_lambda_median": 0.20711,
+          "bag_im_lambda_q10": 0.12059,
+          "bag_prob_complex": 0.95,
           "bic_table": [
             {
-              "bic": -20.4486,
+              "bic": 0.8105,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 50.141652,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.8105,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 50.141652,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.8105,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 50.141652,
+              "threshold": 0.28
+            },
+            {
+              "bic": 3.7574,
               "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.716814,
-              "threshold": 0.28
-            },
-            {
-              "bic": -15.0207,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 29.279482,
-              "threshold": 0.14
-            },
-            {
-              "bic": -15.0207,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 29.279482,
-              "threshold": 0.28
-            },
-            {
-              "bic": -13.2628,
-              "k_params": 3,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.327233,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.274616,
               "threshold": 0.05
             },
             {
-              "bic": -13.2628,
-              "k_params": 3,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.327233,
+              "bic": 3.7574,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.274616,
               "threshold": 0.14
             },
             {
-              "bic": -11.8176,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 31.216617,
+              "bic": 7.5009,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.531141,
               "threshold": 0.0
+            },
+            {
+              "bic": 15.5621,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 68.915006,
+              "threshold": 0.05
+            },
+            {
+              "bic": 15.5621,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 68.915006,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
-            "1": 0.667,
-            "I": 0.633,
-            "I^2*dI/dt": 0.617,
-            "I^3": 0.867,
-            "dI/dt": 0.583
+            "1": 0.767,
+            "I": 0.767,
+            "I^2*dI/dt": 0.65,
+            "I^3": 0.95,
+            "dI/dt": 0.467
           },
           "linear_im_lambda": 0.21484,
           "linear_period_yr": 29.2462,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 50.0,
-          "neff_residual_shared": 50.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -20.4486,
-          "selected_library": "L3_VDP_HOPF",
+          "neff_residual_raw": 35.1891,
+          "neff_residual_shared": 35.1891,
+          "residual_rho1": 0.164,
+          "selected_bic": 0.8105,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
         "wwz": {
-          "coi_valid_fraction": 0.9608,
+          "coi_valid_fraction": 0.1961,
           "dominant_wwz_freq_cpy": 0.04,
-          "period_drift_p_value": 0.34,
-          "period_drift_slope_yr_per_yr": 0.16469,
-          "wwz_max": 23.5458
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": 0.90674,
+          "wwz_max": 80.6775
         }
       },
       "mean_se2": {
@@ -4994,6 +5908,7 @@
           "active_esindy_terms": [
             "1",
             "I",
+            "I^2*dI/dt",
             "I^3"
           ],
           "bag_im_lambda_median": 0.20711,
@@ -5001,65 +5916,87 @@
           "bag_prob_complex": 0.95,
           "bic_table": [
             {
-              "bic": -20.4486,
+              "bic": 0.8105,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 50.141652,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.8105,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 50.141652,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.8105,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L3_VDP_HOPF",
+              "rss": 50.141652,
+              "threshold": 0.28
+            },
+            {
+              "bic": 3.7574,
               "k_params": 1,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.716814,
-              "threshold": 0.28
-            },
-            {
-              "bic": -15.0207,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 29.279482,
-              "threshold": 0.14
-            },
-            {
-              "bic": -15.0207,
-              "k_params": 3,
-              "library": "L2_DUFFING",
-              "rss": 29.279482,
-              "threshold": 0.28
-            },
-            {
-              "bic": -13.2628,
-              "k_params": 3,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.327233,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.274616,
               "threshold": 0.05
             },
             {
-              "bic": -13.2628,
-              "k_params": 3,
-              "library": "L3_VDP_HOPF",
-              "rss": 30.327233,
+              "bic": 3.7574,
+              "k_params": 1,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.274616,
               "threshold": 0.14
             },
             {
-              "bic": -11.8176,
-              "k_params": 3,
-              "library": "L1_DAMPED_2ND",
-              "rss": 31.216617,
+              "bic": 7.5009,
+              "k_params": 2,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 49.531141,
               "threshold": 0.0
+            },
+            {
+              "bic": 15.5621,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 68.915006,
+              "threshold": 0.05
+            },
+            {
+              "bic": 15.5621,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 68.915006,
+              "threshold": 0.14
             }
           ],
           "identifiable_nonlinear": true,
           "inclusion_probabilities": {
             "1": 0.767,
-            "I": 0.733,
-            "I^2*dI/dt": 0.517,
-            "I^3": 0.883,
+            "I": 0.767,
+            "I^2*dI/dt": 0.65,
+            "I^3": 0.95,
             "dI/dt": 0.467
           },
           "linear_im_lambda": 0.21484,
           "linear_period_yr": 29.2462,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 50.0,
-          "neff_residual_shared": 50.0,
-          "residual_rho1": 0.0,
-          "selected_bic": -20.4486,
-          "selected_library": "L3_VDP_HOPF",
+          "neff_residual_raw": 35.1891,
+          "neff_residual_shared": 35.1891,
+          "residual_rho1": 0.164,
+          "selected_bic": 0.8105,
+          "selected_library": "L0_OU1D",
           "status": "OK"
         },
         "wsindy_complex_recovered": true,
@@ -5115,7 +6052,7 @@
           "hac_lags_used": 2,
           "horseshoe_detected": false,
           "lind_mehlum_two_poles": false,
-          "null_q95_gated_t": 1.812,
+          "null_q95_gated_t": 1.8775,
           "p_value": 1.0,
           "pole_asymmetry_index": 1.0,
           "t_hac": -0.6105,
@@ -5176,49 +6113,99 @@
             "I",
             "dI/dt"
           ],
-          "bag_im_lambda_median": 0.24809,
+          "bag_im_lambda_median": 0.21942,
           "bag_im_lambda_q10": 0.0,
           "bag_prob_complex": 0.8833,
           "bic_table": [
             {
-              "bic": 6.196,
+              "bic": 0.0043,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 24.004338,
+              "threshold": 0.05
+            },
+            {
+              "bic": 0.0043,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 24.004338,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0043,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 24.004338,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0043,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 24.004338,
+              "threshold": 0.28
+            },
+            {
+              "bic": 5.921,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 24.75938,
+              "proposed_library": "L0_OU1D",
+              "rss": 23.568857,
               "threshold": 0.0
             },
             {
-              "bic": 6.7568,
+              "bic": 14.8524,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 39.035953,
+              "threshold": 0.14
+            },
+            {
+              "bic": 17.2003,
+              "k_params": 2,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 37.708845,
+              "threshold": 0.05
+            },
+            {
+              "bic": 20.3876,
               "k_params": 3,
               "library": "L1_DAMPED_2ND",
-              "rss": 22.262004,
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 37.723358,
               "threshold": 0.0
             }
           ],
           "identifiable_nonlinear": false,
           "inclusion_probabilities": {
-            "1": 0.867,
-            "I": 0.983,
-            "dI/dt": 0.9
+            "1": 0.917,
+            "I": 0.95,
+            "dI/dt": 0.833
           },
           "linear_im_lambda": 0.21916,
           "linear_period_yr": 28.6688,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 25.0,
-          "neff_residual_shared": 25.0,
+          "neff_residual_raw": 24.0,
+          "neff_residual_shared": 24.0,
           "residual_rho1": 0.0,
-          "selected_bic": 6.196,
+          "selected_bic": 0.0043,
           "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },
         "wsindy_complex_recovered": false,
         "wwz": {
-          "coi_valid_fraction": 0.9231,
-          "dominant_wwz_freq_cpy": 0.08021,
-          "period_drift_p_value": 0.2867,
-          "period_drift_slope_yr_per_yr": 0.18457,
-          "wwz_max": 3.595
+          "coi_valid_fraction": 0.3846,
+          "dominant_wwz_freq_cpy": 0.07734,
+          "period_drift_p_value": 1.0,
+          "period_drift_slope_yr_per_yr": -0.14856,
+          "wwz_max": 3.0651
         }
       },
       "mean_se2": {
@@ -5245,7 +6232,7 @@
         "flags": {
           "below_detectability_frontier": false,
           "n_obs": 26,
-          "pessimistic_not_robust": true,
+          "pessimistic_not_robust": false,
           "span_yr": 50.0
         },
         "geometry": {
@@ -5290,7 +6277,7 @@
         "orbital_period_yr": 28.6688,
         "period_drift_detected": false,
         "period_ratio_gls_vs_ode": 2.2935,
-        "primary_verdict": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "primary_verdict": "NO_CICLO_SOBRE_FRONTERA",
         "wsindy": {
           "active_esindy_terms": [
             "1",
@@ -5302,17 +6289,67 @@
           "bag_prob_complex": 0.8833,
           "bic_table": [
             {
-              "bic": 6.196,
+              "bic": 0.0043,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 24.004338,
+              "threshold": 0.05
+            },
+            {
+              "bic": 0.0043,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 24.004338,
+              "threshold": 0.14
+            },
+            {
+              "bic": 0.0043,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L0_OU1D",
+              "rss": 24.004338,
+              "threshold": 0.28
+            },
+            {
+              "bic": 0.0043,
+              "k_params": 0,
+              "library": "L0_OU1D",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 24.004338,
+              "threshold": 0.28
+            },
+            {
+              "bic": 5.921,
               "k_params": 2,
               "library": "L0_OU1D",
-              "rss": 24.75938,
+              "proposed_library": "L0_OU1D",
+              "rss": 23.568857,
               "threshold": 0.0
             },
             {
-              "bic": 6.7568,
+              "bic": 14.8524,
+              "k_params": 1,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 39.035953,
+              "threshold": 0.14
+            },
+            {
+              "bic": 17.2003,
+              "k_params": 2,
+              "library": "L1_DAMPED_2ND",
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 37.708845,
+              "threshold": 0.05
+            },
+            {
+              "bic": 20.3876,
               "k_params": 3,
               "library": "L1_DAMPED_2ND",
-              "rss": 22.262004,
+              "proposed_library": "L1_DAMPED_2ND",
+              "rss": 37.723358,
               "threshold": 0.0
             }
           ],
@@ -5326,10 +6363,10 @@
           "linear_period_yr": 28.6688,
           "n_test_equations": 28,
           "neff_floor_applied": false,
-          "neff_residual_raw": 25.0,
-          "neff_residual_shared": 25.0,
+          "neff_residual_raw": 24.0,
+          "neff_residual_shared": 24.0,
           "residual_rho1": 0.0,
-          "selected_bic": 6.196,
+          "selected_bic": 0.0043,
           "selected_library": "L0_OU1D",
           "status": "WSINDY_SUBUMBRAL_N"
         },

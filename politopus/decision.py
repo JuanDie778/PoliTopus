@@ -29,7 +29,7 @@ def evaluate_series_decisions(
 
     # 1. Quiralidad 2D observada (H1b, aplicable a pares conjugados observados)
     chir_p = float(geom_res.get("chirality_2d_p_value", 1.0))
-    chirality_detected = bool(pair_mode == "conjugate_2d" and chir_p <= alpha)
+    chirality_detected = bool(pair_mode == "conjugate_2d" and chir_p <= float(cfg.chirality_alpha))
 
     # 2. Evaluación espectral primaria (umbral finito calibrado en modo cinemático 1D vs conjugado 2D)
     gls_p = float(gls_res.get("p_value", 1.0))
@@ -88,11 +88,13 @@ def evaluate_series_decisions(
 
     cycle_detected = bool(gls_sig and rotation_ok and complex_eigs_ok and concordant_period)
 
-    # 5. Curvatura de extremos H1c y deriva de período Q4
+    # 5. Curvatura de extremos H1c y deriva de período Q4 (condicionada estrictamente a cycle_detected)
     horseshoe_detected = bool(extremes_res.get("horseshoe_detected", False))
     drift_p = float(wwz_res.get("period_drift_p_value", 1.0))
     drift_slope = float(wwz_res.get("period_drift_slope_yr_per_yr", 0.0))
-    period_drift_detected = bool(drift_p <= alpha and abs(drift_slope) > 0.02)
+    period_drift_detected = bool(
+        cycle_detected and drift_p <= float(cfg.wwz_drift_alpha) and abs(drift_slope) > 0.035
+    )
 
     # 6. Etiqueta epistémica global ante potencia limitada / régimen pesimista (Q2 = A)
     if cycle_detected:

@@ -344,52 +344,244 @@ def _wwz_core_ridge(
     wwz_map = np.where(n_eff >= 4.0, np.maximum(wwz_raw, 0.0), 0.0)
     phase_map = np.arctan2(beta_stack[:, :, 2], beta_stack[:, :, 1])
 
-    ridge_periods = np.full(m_tau, np.nan, dtype=np.float64)
-    periods = 1.0 / freqs
-    for m_i in range(m_tau):
-        valid_f = coi_mask[m_i, :]
-        if int(np.sum(valid_f)) >= 3:
-            sub_w = np.where(valid_f, wwz_map[m_i, :], -1.0)
-            best_f_i = int(np.argmax(sub_w))
-            if sub_w[best_f_i] > 0.0:
-                ridge_periods[m_i] = float(periods[best_f_i])
-
+    ridge_periods = _extract_parabolic_ridge_periods_2d(wwz_map, coi_mask, freqs)
     return wwz_map, phase_map, coi_mask, ridge_periods
 
 
-def _ridge_weighted_slope_and_tstat(
-    taus: np.ndarray,
-    ridge_T: np.ndarray,
+def _extract_parabolic_ridge_periods_2d(
     wwz_map: np.ndarray,
     coi_mask: np.ndarray,
+    freqs: np.ndarray,
+) -> np.ndarray:
+    """
+    Extrae el período instantáneo `T*(tau_m)` con interpolación parabólica continua de 3 puntos
+    sobre el pico interior de `WWZ(tau_m, f)` dentro del COI, eliminando saltos discretos de rejilla.
+    """
+    m_tau, n_f = wwz_map.shape
+    df = float(freqs[1] - freqs[0]) if n_f > 1 else 0.0
+    ridge_periods = np.full(m_tau, np.nan, dtype=np.float64)
+
+    for m_i in range(m_tau):
+        valid_f = coi_mask[m_i, :]
+        if int(np.sum(valid_f)) < 3:
+            continue
+        sub_w = np.where(valid_f, wwz_map[m_i, :], -1.0)
+        k = int(np.argmax(sub_w))
+        if sub_w[k] <= 0.0:
+            continue
+        # Exigir pico interior genuino dentro del COI (evita truncamiento artificial contra el borde del cono)
+        if not (0 < k < (n_f - 1) and bool(valid_f[k - 1]) and bool(valid_f[k + 1])):
+            continue
+        ym = float(wwz_map[m_i, k - 1])
+        y0 = float(wwz_map[m_i, k])
+        yp = float(wwz_map[m_i, k + 1])
+        f_star = float(freqs[k])
+        denom = ym - 2.0 * y0 + yp
+        if denom < -1e-12:
+            delta = float(np.clip(0.5 * (ym - yp) / denom, -0.5, 0.5))
+            f_star = float(freqs[k]) + delta * df
+        ridge_periods[m_i] = 1.0 / max(f_star, 1e-6)
+
+    return ridge_periods
+
+
+def _extract_parabolic_ridge_periods_batch(
+    wwz_b: np.ndarray,
+    coi_mask: np.ndarray,
+    freqs: np.ndarray,
+) -> np.ndarray:
+    """Versión vectorizada exacta de `_extract_parabolic_ridge_periods_2d` sobre `(M_tau, F, B)` -> `(M_tau, B)`."""
+    m_tau, n_f, b_cnt = wwz_b.shape
+    df = float(freqs[1] - freqs[0]) if n_f > 1 else 0.0
+    ridge_b = np.full((m_tau, b_cnt), np.nan, dtype=np.float64)
+    if n_f < 3:
+        return ridge_b
+
+    valid_row = np.sum(coi_mask, axis=1) >= 3
+    if not bool(np.any(valid_row)):
+        return ridge_b
+
+    sub_w = np.where(coi_mask[:, :, None], wwz_b, -1.0)
+    k_idx = np.argmax(sub_w, axis=1)
+    k_clamped = np.clip(k_idx, 1, n_f - 2)
+
+    m_grid = np.arange(m_tau)[:, None]
+    b_grid = np.arange(b_cnt)[None, :]
+    y0 = wwz_b[m_grid, k_idx, b_grid]
+    ym = wwz_b[m_grid, k_clamped - 1, b_grid]
+    yp = wwz_b[m_grid, k_clamped + 1, b_grid]
+
+    ok = (
+        valid_row[:, None]
+        & (y0 > 0.0)
+        & (k_idx > 0)
+        & (k_idx < (n_f - 1))
+        & coi_mask[m_grid, k_clamped - 1]
+        & coi_mask[m_grid, k_clamped + 1]
+    )
+    denom = ym - 2.0 * y0 + yp
+    delta = np.where(
+        denom < -1e-12,
+        np.clip(0.5 * (ym - yp) / np.where(denom < -1e-12, denom, -1.0), -0.5, 0.5),
+        0.0,
+    )
+    f_star = freqs[k_idx] + delta * df
+    return np.where(ok, 1.0 / np.maximum(f_star, 1e-6), np.nan)
+
+
+def _ridge_hac_slope_and_tstat(
+    taus: np.ndarray,
+    ridge_T: np.ndarray,
 ) -> Tuple[float, float]:
     """
-    Pendiente `dT/dt` ponderada por potencia WWZ sobre la cresta y estadístico pivotal `t`:
-    en un chirp real la cresta desliza suavemente con bajo error residual, mientras que en
-    series estacionarias `E[dT/dt] = 0` o la cresta salta con alta varianza residual.
+    Pendiente OLS `dT/dt` sobre la cresta continua y estadístico pivotal `t_HAC` de Newey-West
+    (libre de inflación por `sqrt(peak_w)`, corregido con kernel Bartlett y piso HC0 positivo definido).
     """
     valid = np.isfinite(ridge_T)
     m_val = int(np.sum(valid))
-    if m_val < 5:
+    if m_val < 6:
         return (0.0, 0.0)
     tv = taus[valid]
     pv = ridge_T[valid]
-    peak_w = np.max(np.where(coi_mask[valid], wwz_map[valid], 0.0), axis=1)
-    w = np.maximum(peak_w, 0.1)
-    w = w / float(np.sum(w))
 
-    t_mean = float(np.sum(w * tv))
-    p_mean = float(np.sum(w * pv))
-    tc = tv - t_mean
-    pc = pv - p_mean
-    s_tt = max(float(np.sum(w * tc * tc)), 1e-12)
-    slope = float(np.sum(w * tc * pc) / s_tt)
+    tc = tv - float(np.mean(tv))
+    pc = pv - float(np.mean(pv))
+    s_tt = max(float(np.dot(tc, tc)), 1e-12)
+    slope = float(np.dot(tc, pc) / s_tt)
     resid = pc - slope * tc
-    dof = max(m_val - 2, 1)
-    s2 = max(float(np.sum(w * resid * resid)) / float(dof), 1e-8)
-    se_slope = math.sqrt(s2 / s_tt)
-    t_piv = (slope / se_slope) * math.sqrt(max(float(np.mean(peak_w)), 0.25))
-    return (slope, t_piv)
+
+    # Puntajes momento escalares u_m = (tc_m / s_tt) * resid_m -> Var_HAC(slope) = Var_HAC(sum u_m)
+    u_m = (tc / s_tt) * resid
+    var_white = float(np.dot(u_m, u_m))
+    lags = max(1, min(4, int(math.floor(0.25 * float(m_val)))))
+    var_hac = var_white
+    for lag in range(1, lags + 1):
+        w_b = 1.0 - float(lag) / float(lags + 1)
+        var_hac += 2.0 * w_b * float(np.dot(u_m[lag:], u_m[:-lag]))
+
+    var_pd = max(var_hac, 0.35 * var_white, 1e-16)
+    dof_scale = float(m_val) / max(float(m_val - 2), 1.0)
+    se_hac = math.sqrt(var_pd * dof_scale)
+    return (slope, slope / se_hac)
+
+
+def _stationary_harmonic_car2_irregular_surrogates(
+    t: np.ndarray,
+    x: np.ndarray,
+    w_obs: np.ndarray,
+    n_surrogates: int,
+    rng: np.random.Generator,
+    *,
+    dominant_freq_hint: Optional[float] = None,
+) -> np.ndarray:
+    """
+    Subrogados estacionarios en frecuencia (`E[dT/dt] == 0`) sobre mallas irregulares `t_years`:
+      1. Estima la componente oscilatoria estacionaria a frecuencia fija `w_0 = 2*pi*f_0` y
+         selecciona por verosimilitud exacta de Kalman 2D el ancho de banda lorentziano `gamma`
+         (cubriendo desde ciclos límite puros `gamma -> 0` hasta osciladores amortiguados `P1_DAMPED`).
+      2. Suma un fondo estocástico estacionario `overdamped_car2_batch` ajustado al residuo
+         de banda ancha `r_rem = x - proyeccion_armonica(x)`.
+    """
+    n = t.size
+    b_cnt = int(n_surrogates)
+    dt_arr = np.diff(t)
+    t_rel = t - float(t[0])
+
+    if dominant_freq_hint is not None and float(dominant_freq_hint) > 0.0:
+        f0 = float(dominant_freq_hint)
+    else:
+        b_gls = precompute_gls_basis(t, w_obs, nyquist_factor=0.55, oversample=6)
+        p_gls = gls_periodogram_batch(b_gls, x)
+        f0 = float(b_gls.freqs[int(np.argmax(p_gls))])
+
+    om0 = 2.0 * math.pi * f0
+    cos0 = np.cos(om0 * t_rel)
+    sin0 = np.sin(om0 * t_rel)
+    X_h = np.column_stack((np.ones(n, dtype=np.float64), cos0, sin0))
+    sw = np.sqrt(w_obs / max(float(np.mean(w_obs)), 1e-12))
+    beta_h, _, _, _ = np.linalg.lstsq(X_h * sw[:, None], x * sw, rcond=None)
+    h_fit = beta_h[1] * cos0 + beta_h[2] * sin0
+    r_rem = x - (beta_h[0] + h_fit)
+
+    # Seleccionar tasa de modulación de envolvente estacionaria zeta in {0.002, 0.04, 0.10, 0.22}
+    # mediante verosimilitud gaussiana 2D exacta de envolvente OU compleja sobre x
+    std_x = max(float(np.std(x, ddof=1)), 1e-8)
+    xn = x / std_x
+    best_nll = float("inf")
+    best_zeta = 0.04
+    best_meas = 0.10
+    for zeta_c in (0.002, 0.04, 0.10, 0.22):
+        gam = float(zeta_c) * om0
+        phi_e = np.exp(-gam * dt_arr)
+        q_e = np.maximum(1.0 - phi_e * phi_e, 1e-10)
+        for r_m in (0.02, 0.12, 0.35):
+            # Estado en marco rotante: x_i = cos0[i]*A_i + sin0[i]*B_i + eps_i, A,B ~ OU(gam) indep N(0, 1-r_m)
+            v_sig = 1.0 - r_m
+            m_a, m_b = 0.0, 0.0
+            p_aa, p_ab, p_bb = v_sig, 0.0, v_sig
+            q_sum = 0.0
+            ld_sum = 0.0
+            for i in range(n):
+                ci, si = float(cos0[i]), float(sin0[i])
+                hp0 = ci * p_aa + si * p_ab
+                hp1 = ci * p_ab + si * p_bb
+                f_v = max(ci * hp0 + si * hp1 + r_m, 1e-10)
+                inn = float(xn[i]) - (ci * m_a + si * m_b)
+                q_sum += (inn * inn) / f_v
+                ld_sum += math.log(f_v)
+                ka, kb = hp0 / f_v, hp1 / f_v
+                m_a += ka * inn
+                m_b += kb * inn
+                p_aa -= ka * hp0
+                p_ab -= ka * hp1
+                p_bb -= kb * hp1
+                if i < n - 1:
+                    pe = float(phi_e[i])
+                    pe2 = pe * pe
+                    qe_v = v_sig * float(q_e[i])
+                    m_a *= pe
+                    m_b *= pe
+                    p_aa = pe2 * p_aa + qe_v
+                    p_ab = pe2 * p_ab
+                    p_bb = pe2 * p_bb + qe_v
+            sc = max(q_sum / float(n), 1e-10)
+            nll = 0.5 * (float(n) * math.log(sc) + ld_sum + float(n))
+            if nll < best_nll:
+                best_nll = nll
+                best_zeta = float(zeta_c)
+                best_meas = float(r_m)
+
+    # Simular en bloque (N, B) el oscilador estacionario a frecuencia constante om0 + residuo CAR(2)
+    gam_opt = best_zeta * om0
+    phi_env = np.exp(-gam_opt * dt_arr)
+    sig_env = np.sqrt(np.maximum(1.0 - phi_env * phi_env, 0.0))
+
+    A_env = np.empty((n, b_cnt), dtype=np.float64)
+    B_env = np.empty((n, b_cnt), dtype=np.float64)
+    A_env[0, :] = rng.standard_normal(b_cnt)
+    B_env[0, :] = rng.standard_normal(b_cnt)
+    za = rng.standard_normal((n - 1, b_cnt))
+    zb = rng.standard_normal((n - 1, b_cnt))
+    for i in range(n - 1):
+        A_env[i + 1, :] = phi_env[i] * A_env[i, :] + sig_env[i] * za[i, :]
+        B_env[i + 1, :] = phi_env[i] * B_env[i, :] + sig_env[i] * zb[i, :]
+
+    osc_unit = cos0[:, None] * A_env + sin0[:, None] * B_env
+    var_h_emp = float(np.var(h_fit, ddof=1))
+    var_tot_emp = max(float(np.var(x, ddof=1)), 1e-12)
+    # Compartir energía entre modo estrecho constante y fondo CAR(2) del remanente
+    osc_target_std = math.sqrt(max(var_h_emp, (1.0 - best_meas) * var_tot_emp * 0.5))
+    osc_part = osc_target_std * (osc_unit / np.maximum(np.std(osc_unit, axis=0, keepdims=True), 1e-8))
+
+    if float(np.std(r_rem, ddof=1)) > 1e-8:
+        rem_surr, _ = overdamped_car2_batch(t, r_rem, b_cnt, rng)
+    else:
+        rem_surr = np.zeros((n, b_cnt), dtype=np.float64)
+
+    Y_raw = osc_part + rem_surr
+    Y_det = ols_detrend_batch(t, Y_raw)
+    Y_scaled = std_x * (Y_det / np.maximum(np.std(Y_det, axis=0, keepdims=True), 1e-8))
+    return np.ascontiguousarray(Y_scaled, dtype=np.float64)
 
 
 def compute_wwz_morlet(
@@ -397,17 +589,19 @@ def compute_wwz_morlet(
     values: np.ndarray,
     weights: Optional[np.ndarray] = None,
     *,
-    decay_c: float = 0.0125,
-    n_freqs: int = 40,
-    n_drift_surrogates: int = 99,
+    decay_c: float = 0.045,
+    n_freqs: int = 48,
+    n_drift_surrogates: int = 149,
     run_drift_test: bool = True,
+    dominant_freq_hint: Optional[float] = None,
     rng: Optional[np.random.Generator] = None,
 ) -> Dict[str, Any]:
     """
     Calcula la transformada WWZ Morlet sobre los instantes exactos `t_years`, extrae la
-    cresta `T_ridge(t)` dentro del COI y contrasta si existe deriva monótona de período `dT/dt`
-    significativa frente a subrogados de espectro estacionario (`IAAFT` si `CV_dt < 0.05`,
-    `CAR(2)` continuo si `CV_dt >= 0.05`).
+    cresta continua `T_ridge(t)` (interpolación parabólica dentro del COI) y contrasta con
+    estadístico pivotal `t_HAC` si existe deriva monótona de período `dT/dt` frente a subrogados
+    de frecuencia estacionaria (`IAAFT` si `CV_dt < 0.05`, oscilador estacionario + `CAR(2)` en
+    mallas irregulares `CV_dt >= 0.05`).
     """
     gen = np.random.default_rng(20261120) if rng is None else rng
     t = np.ascontiguousarray(t_years, dtype=np.float64)
@@ -422,22 +616,26 @@ def compute_wwz_morlet(
     span = max(float(t[-1] - t[0]), 1e-6)
     med_dt = max(float(np.median(np.diff(t))), 0.2)
     f_min = 2.0 / span
-    f_max = 1.0 / (2.0 * med_dt)
+    f_max = 0.55 / (2.0 * med_dt)
+    if f_max <= f_min * 1.20:
+        f_max = 1.0 / (2.0 * med_dt)
     if f_max <= f_min * 1.15:
         f_max = f_min * 2.0
     freqs = np.linspace(f_min, f_max, int(n_freqs), dtype=np.float64)
 
     wwz_map, phase_map, coi_mask, ridge_T = _wwz_core_ridge(t, x, w_obs, t, freqs, float(decay_c))
     valid_r = np.isfinite(ridge_T)
-    slope_obs, _ = _ridge_weighted_slope_and_tstat(t, ridge_T, wwz_map, coi_mask)
+    slope_obs, _ = _ridge_hac_slope_and_tstat(t, ridge_T)
 
     p_drift = 1.0
     if run_drift_test and int(np.sum(valid_r)) >= 6 and int(n_drift_surrogates) > 0:
         b_cnt = int(n_drift_surrogates)
         if check_grid_cv(t) < 0.05:
-            Y_surr = iaaft_batch(t, x, b_cnt, gen)
+            Y_surr = ols_detrend_batch(t, iaaft_batch(t, x, b_cnt, gen))
         else:
-            Y_surr, _ = overdamped_car2_batch(t, x, b_cnt, gen)
+            Y_surr = _stationary_harmonic_car2_irregular_surrogates(
+                t, x, w_obs, b_cnt, gen, dominant_freq_hint=dominant_freq_hint
+            )
 
         idx_valid = np.where(valid_r)[0]
         if idx_valid.size > 16:
@@ -447,11 +645,10 @@ def compute_wwz_morlet(
             idx_eval = idx_valid
         taus_sub = t[idx_eval]
 
-        w_map_o, _, coi_o, r_obs_sub = _wwz_core_ridge(t, x, w_obs, taus_sub, freqs, float(decay_c))
-        slope_sym, t_piv_obs = _ridge_weighted_slope_and_tstat(taus_sub, r_obs_sub, w_map_o, coi_o)
-        if abs(t_piv_obs) > 0.0:
-            # Precalcular operador WWZ sobre taus_sub UNA sola vez y evaluar las B réplicas en bloque
-            dt_s = t[None, None, :] - taus_sub[:, None, None]  # (Ms, 1, N)
+        _, _, coi_o, r_obs_sub = _wwz_core_ridge(t, x, w_obs, taus_sub, freqs, float(decay_c))
+        slope_sym, t_hac_obs = _ridge_hac_slope_and_tstat(taus_sub, r_obs_sub)
+        if abs(t_hac_obs) > 0.0:
+            dt_s = t[None, None, :] - taus_sub[:, None, None]
             om_s = (2.0 * math.pi * freqs)[None, :, None]
             env_s = w_obs[None, None, :] * np.exp(-float(decay_c) * (om_s * om_s) * (dt_s * dt_s))
             su_s = np.sum(env_s, axis=2)
@@ -467,38 +664,28 @@ def compute_wwz_morlet(
             S_sub[:, :, 1, 1] = np.sum(un_s * p2_s * p2_s, axis=2) + 1e-9
             S_sub[:, :, 1, 2] = S_sub[:, :, 2, 1] = np.sum(un_s * p2_s * p3_s, axis=2)
             S_sub[:, :, 2, 2] = np.sum(un_s * p3_s * p3_s, axis=2) + 1e-9
-            S_inv_sub = np.linalg.inv(S_sub)  # (Ms, F, 3, 3)
+            S_inv_sub = np.linalg.inv(S_sub)
 
-            # Proyectar simultáneamente Y_surr (N, B) -> (Ms, F, B)
             r1_b = np.einsum("mfn,nb->mfb", un_s, Y_surr)
             r2_b = np.einsum("mfn,nb->mfb", un_s * p2_s, Y_surr)
             r3_b = np.einsum("mfn,nb->mfb", un_s * p3_s, Y_surr)
             vy_b = np.maximum(np.einsum("mfn,nb->mfb", un_s, Y_surr * Y_surr) - r1_b * r1_b, 1e-15)
-            rhs_b = np.stack((r1_b, r2_b, r3_b), axis=2)  # (Ms, F, 3, B)
-            beta_b = np.einsum("mfij,mfjb->mfib", S_inv_sub, rhs_b)  # (Ms, F, 3, B)
+            rhs_b = np.stack((r1_b, r2_b, r3_b), axis=2)
+            beta_b = np.einsum("mfij,mfjb->mfib", S_inv_sub, rhs_b)
             sb_b = np.einsum("mfij,mfjb->mfib", S_sub, beta_b)
-            quad_bb = np.sum(beta_b * sb_b, axis=2)  # (Ms, F, B)
+            quad_bb = np.sum(beta_b * sb_b, axis=2)
             vmod_b = np.clip(quad_bb - r1_b * r1_b, 0.0, vy_b * (1.0 - 1e-9))
             wwz_b = np.where(
                 neff_s[:, :, None] >= 4.0,
                 np.maximum(((neff_s[:, :, None] - 3.0) * vmod_b) / (2.0 * np.maximum(vy_b - vmod_b, 1e-12)), 0.0),
                 0.0,
-            )  # (Ms, F, B)
+            )
 
-            periods_f = 1.0 / freqs
-            surr_tpiv = np.zeros(b_cnt, dtype=np.float64)
+            rb_batch = _extract_parabolic_ridge_periods_batch(wwz_b, coi_o, freqs)
+            surr_thac = np.zeros(b_cnt, dtype=np.float64)
             for b_i in range(b_cnt):
-                wb_i = wwz_b[:, :, b_i]
-                rb_i = np.full(taus_sub.size, np.nan, dtype=np.float64)
-                for m_i in range(taus_sub.size):
-                    vf = coi_o[m_i, :]
-                    if int(np.sum(vf)) >= 3:
-                        sw = np.where(vf, wb_i[m_i, :], -1.0)
-                        bf = int(np.argmax(sw))
-                        if sw[bf] > 0.0:
-                            rb_i[m_i] = float(periods_f[bf])
-                _, surr_tpiv[b_i] = _ridge_weighted_slope_and_tstat(taus_sub, rb_i, wb_i, coi_o)
-            p_drift = float((1 + int(np.sum(np.abs(surr_tpiv) >= abs(t_piv_obs)))) / float(b_cnt + 1))
+                _, surr_thac[b_i] = _ridge_hac_slope_and_tstat(taus_sub, rb_batch[:, b_i])
+            p_drift = float((1 + int(np.sum(np.abs(surr_thac) >= abs(t_hac_obs)))) / float(b_cnt + 1))
             slope_obs = slope_sym
 
     # Extraer fase instantánea en la frecuencia global dominante para sensibilidad de Kuramoto

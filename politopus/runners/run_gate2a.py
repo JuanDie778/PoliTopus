@@ -32,7 +32,10 @@ def render_oracle_markdown_report(payload: Dict[str, Any]) -> str:
         f"- **Veredicto global de especificidad nula (`FPR <= 0.05` en todas las celdas):** "
         f"`{'PASS' if summ['all_nulls_fpr_le_005'] else 'FAIL'}`",
         f"- **Máxima `FPR` de ciclo observada:** `{summ['max_cycle_fpr']:.4f}`",
+        f"- **Máxima `FPR` de quiralidad `H1b` (`conjugate_2d` reversible):** `{summ['max_chirality_fpr']:.4f}`",
         f"- **Máxima `FPR` de herradura `H1c` observada:** `{summ['max_horseshoe_fpr']:.4f}`",
+        f"- **Máxima `FPR` de deriva de período `WWZ` (nulos / `P1..P3` estacionarios):** "
+        f"`{summ['max_null_drift_fpr']:.4f}` / `{summ['max_stationary_osc_drift_fpr']:.4f}`",
         f"- **Máxima `FPR` de sincronización independiente `R(t)`:** `{summ['max_panel_independent_fpr']:.4f}`",
         "",
         "## 1. Los 6 Arquetipos de Malla (`S1_DEV` + Frontera Sintética)",
@@ -52,16 +55,26 @@ def render_oracle_markdown_report(payload: Dict[str, Any]) -> str:
             "",
             "## 2. Especificidad Anti-Slutsky-Yule por Celda Nula (`FPR <= 0.05`)",
             "",
-            "| Oráculo Nulo | Diseño | Régimen Ruido | `N_rep` | `FPR Ciclo` | `IC95% Ciclo` | `Tasa Quiralidad` | `FPR H1c` | Estado |",
-            "| :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | :--- |",
+            "| Oráculo Nulo | Diseño | Régimen Ruido | `N_rep` | `FPR Ciclo` | `IC95% Ciclo` | `FPR Quiralidad` | `FPR H1c` | `FPR Deriva T` | Estado |",
+            "| :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | ---: | :--- |",
         ]
     )
     for c in payload["null_cells"]:
-        ok = c["pass_cycle_fpr_le_005"] and c["pass_horseshoe_fpr_le_005"]
+        ok = (
+            c["pass_cycle_fpr_le_005"]
+            and c["pass_chirality_fpr_le_005"]
+            and c["pass_horseshoe_fpr_le_005"]
+            and c["pass_drift_fpr_le_005"]
+        )
+        chir_txt = (
+            f"`{c['chirality_fpr']:.4f}`"
+            if c["chirality_null_applicable"] and c["chirality_fpr"] is not None
+            else f"`N/A ({c['chirality_rate']:.4f})`"
+        )
         lines.append(
             f"| `{c['oracle_id']}` | `{c['design_id']}` | `{c['noise_regime']}` | {c['n_replicates']} | "
             f"`{c['cycle_fpr']:.4f}` | `[{c['cycle_fpr_ci95'][0]:.4f}, {c['cycle_fpr_ci95'][1]:.4f}]` | "
-            f"`{c['chirality_rate']:.4f}` | `{c['horseshoe_fpr']:.4f}` | `{'PASS' if ok else 'FAIL'}` |"
+            f"{chir_txt} | `{c['horseshoe_fpr']:.4f}` | `{c['drift_fpr']:.4f}` | `{'PASS' if ok else 'FAIL'}` |"
         )
 
     lines.extend(
@@ -69,33 +82,43 @@ def render_oracle_markdown_report(payload: Dict[str, Any]) -> str:
             "",
             "## 3. Sensibilidad en Oráculos con Verdad Analítica (`GSJS` vs `MEAN_SE2`)",
             "",
-            "| Oráculo Positivo | Diseño | Régimen Ruido | `Sens. Ciclo` | `IC95%` | `Sens. Quiralidad` | `Sens. H1c` | `Sens. Deriva T` | Error rel. mediano `T` |",
+            "| Oráculo Positivo | Diseño | Régimen Ruido | `Sens. Ciclo` | `IC95%` | `Sens. Quiralidad` | `Sens. H1c` | `Deriva T` | Error rel. mediano `T` |",
             "| :--- | :--- | :--- | ---: | :--- | ---: | ---: | ---: | ---: |",
         ]
     )
     for c in payload["positive_cells"]:
         err_txt = f"`{c['median_period_rel_error']:.4f}`" if c["median_period_rel_error"] is not None else "`N/A`"
+        dr_txt = (
+            f"`{c['period_drift_sensitivity']:.4f}` (FPR)"
+            if c.get("stationary_oscillator_drift_null")
+            else f"`{c['period_drift_sensitivity']:.4f}`"
+        )
         lines.append(
             f"| `{c['oracle_id']}` | `{c['design_id']}` | `{c['noise_regime']}` | "
             f"`{c['cycle_sensitivity']:.4f}` | `[{c['cycle_sens_ci95'][0]:.4f}, {c['cycle_sens_ci95'][1]:.4f}]` | "
             f"`{c['chirality_sensitivity']:.4f}` | `{c['horseshoe_sensitivity']:.4f}` | "
-            f"`{c['period_drift_sensitivity']:.4f}` | {err_txt} |"
+            f"{dr_txt} | {err_txt} |"
         )
 
     lines.extend(
         [
             "",
-            "## 4. Resumen de Robustez por Diseño y Régimen (`Q2 = A`)",
+            "## 4. Resumen de Robustez por Diseño y Régimen (`Q2 = A`, Ciclo Ref. `P1,P2,P3,P6` + `H1c` separado)",
             "",
-            "| Diseño | Régimen | Sensibilidad Media Ref. | Sensibilidad Mín. Ref. | Clasificación `Q2` |",
-            "| :--- | :--- | ---: | ---: | :--- |",
+            "| Diseño | Régimen | Sens. Media Ciclo Ref. | Sens. Mín. Ciclo Ref. | Sens. `H1c` (`P8`) | Clasificación `Q2` |",
+            "| :--- | :--- | ---: | ---: | ---: | :--- |",
         ]
     )
     for d_id, reg_map in summ["sensitivity_by_design_regime"].items():
         for reg_name, stats in reg_map.items():
+            h1c_txt = (
+                f"`{stats['h1c_horseshoe_sensitivity']:.4f}`"
+                if stats.get("h1c_horseshoe_sensitivity") is not None
+                else "`N/A`"
+            )
             lines.append(
                 f"| `{d_id}` | `{reg_name}` | `{stats['mean_sensitivity_ref']:.4f}` | "
-                f"`{stats['min_sensitivity_ref']:.4f}` | `{stats['pessimistic_flag']}` |"
+                f"`{stats['min_sensitivity_ref']:.4f}` | {h1c_txt} | `{stats['q2_classification']}` |"
             )
 
     lines.extend(
@@ -209,7 +232,8 @@ def main() -> None:
         s = res["summary"]
         print(
             f"[GATE 2A {mode.upper()}] all_nulls_pass={s['all_nulls_fpr_le_005']} "
-            f"max_cycle_fpr={s['max_cycle_fpr']} max_horse_fpr={s['max_horseshoe_fpr']} "
+            f"max_cycle_fpr={s['max_cycle_fpr']} max_chir_fpr={s['max_chirality_fpr']} "
+            f"max_horse_fpr={s['max_horseshoe_fpr']} max_drift_fpr={s['max_drift_fpr']} "
             f"max_panel_fpr={s['max_panel_independent_fpr']} sha256={res.get('_output_sha256', 'none')}"
         )
         if s["failing_null_cells"]:

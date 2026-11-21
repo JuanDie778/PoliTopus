@@ -84,9 +84,17 @@ def build_preregistro_v1_payload(
             "QUIRALIDAD_DETECTADA": {
                 "conditions_all_required": [
                     "pair_mode == 'conjugate_2d'",
-                    f"chirality_2d_p_value <= {conf.alpha_level} (B={conf.chirality_n_surrogates}) frente a OU 2D reversible con balance detallado exacto",
+                    f"chirality_2d_p_value <= {conf.chirality_alpha} (B={conf.chirality_n_surrogates}) frente a CAR(2) 2D reversible (car2_2d_reversible_batch) sobre modos propios ortogonales instantáneos tras ols_detrend_batch simétrico",
                 ],
                 "hypothesis": "H1b",
+            },
+            "DERIVA_PERIODO_DETECTADA": {
+                "conditions_all_required": [
+                    "cycle_detected == True (condicionado estrictamente a oscilación genuina H1a)",
+                    "cresta WWZ continua por interpolación parabólica de 3 puntos dentro del COI (N_eff >= 5)",
+                    f"|period_drift_slope_yr_per_yr| > 0.035 y period_drift_p_value <= {conf.wwz_drift_alpha} (B={conf.wwz_drift_n_surrogates}) con estadístico pivotal t_HAC de Newey-West frente a IAAFT (CV_dt < 0.05) o subrogados armónicos estacionarios + CAR(2) (CV_dt >= 0.05)",
+                ],
+                "hypothesis": "Manifiesto Q4",
             },
             "CURVATURA_EXTREMOS_DETECTADA": {
                 "conditions_all_required": [
@@ -176,7 +184,8 @@ def render_prereg_preview_markdown(payload: Dict[str, Any], draft_sha: str) -> s
         "## 2. Certificación de Compuerta 2",
         "",
         f"- **Especificidad nula (`FPR <= 0.05` en todas las celdas):** `{s_or['all_nulls_fpr_le_005']}` "
-        f"(máx ciclo `{s_or['max_cycle_fpr']:.4f}`, máx herradura `{s_or['max_horseshoe_fpr']:.4f}`, "
+        f"(máx ciclo `{s_or['max_cycle_fpr']:.4f}`, máx quiralidad `{s_or['max_chirality_fpr']:.4f}`, "
+        f"máx herradura `{s_or['max_horseshoe_fpr']:.4f}`, máx deriva `WWZ` `{s_or['max_drift_fpr']:.4f}`, "
         f"máx panel `{s_or['max_panel_independent_fpr']:.4f}`).",
         f"- **Estabilidad en `S1_DEV` (`16` tensores):** `{s_s1['n_stable_tensors']}/{s_s1['n_tensors_loaded']}` estables (`>= 0.80`), "
         f"`{s_s1['n_regime_concordant']}/{s_s1['n_tensors_loaded']}` concordantes entre `GSJS` y `MEAN_SE2`.",

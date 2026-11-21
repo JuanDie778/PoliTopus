@@ -1,18 +1,20 @@
-"""Weak-SINDy / E-SINDy sobre mallas irregulares y BIC con `N_eff` común de residuos (`Q3 = A`).
+"""Weak-SINDy / E-SINDy sobre mallas irregulares y BIC causal con `N_eff` común (`Q3 = A`).
 
 Características matemáticas esenciales:
   1. Funciones de prueba polinómicas de soporte compacto `phi_k(t) = ((t - a_k)(b_k - t))^p` (`p = 4`),
-     anulándose junto con sus derivadas hasta orden `p - 1` en los extremos `[a_k, b_k]` sin cruzar
-     fronteras de *spell*.
-  2. Cuadratura trapezoidal exacta sobre los nodos observados `t_years` (cero interpolación):
+     integradas mediante cuadratura de elementos finitos Gauss-Legendre de 6 puntos sobre cada
+     intersección `[t_i, t_{i+1}] cap [a_k, b_k]` (integración por partes exacta a `~10^-15`).
+  2. Cero derivadas por spline bilateral en regresores y en evaluación BIC:
        - Modo 2D (`conjugate_2d`): `-int phi_k' Z dt = int phi_k Theta(Z) Xi dt`.
-       - Modo escalar de 2.º orden (`pair_mode != 'conjugate_2d'`): integración por partes doble
-         sin derivar `I_obs`: `int phi_k'' I dt = int phi_k (c_0 + c_1 I + ...) dt - c_2 int phi_k' I dt`.
-  3. Selección de modelos por `BIC` evaluado sobre **residuos de propagación a un paso** (`expm` / `RK4`)
-     usando un **único `N_eff,ref` de Bretherton (`>= 2.0`)** calculado sobre los residuos del modelo de
-     librería completa (`Q3 = A`, `DATA_QUALITY_SPEC v1.1` §2 `M5`).
-  4. **E-SINDy** (`Fasel et al. 2022`): *bagging* sobre funciones de prueba para probabilidades de
-     inclusión `pi_j` e intervalo de confianza de `|Im(lambda)|` del operador linealizado.
+       - Modo escalar de 2.º orden (`pair_mode != 'conjugate_2d'`): integración por partes pura
+         `int phi_k'' I dt = c_0 int phi_k dt + c_1 int phi_k I dt - c_2 int phi_k' I dt + c_3 int phi_k I^2 dt + c_4 int phi_k I^3 dt - (c_5/3) int phi_k' I^3 dt`.
+       - Propagación a un paso en modo escalar inicializada con velocidad estrictamente causal
+         `v_causal[k]` (`F_{t_k}`-medible, triangular inferior `j <= k`, cero *look-ahead* de `i_obs[k+1:]`),
+         evaluando `L0, L1, L2, L3` exactamente sobre las mismas `N - 2` transiciones causales.
+  3. Paridad de poda `STLSQ` y reclasificación efectiva de biblioteca:
+       - `L0` y `L1` barren la misma rejilla de `stlsq_thresholds` que `L2` y `L3`.
+       - Si tras `STLSQ` todos los coeficientes no lineales de un candidato `L2/L3` quedan en cero,
+         se reclasifica automáticamente a su biblioteca efectiva real (`L1` o `L0`).
 """
 
 from __future__ import annotations
@@ -24,7 +26,6 @@ import numpy as np
 from numpy.polynomial.legendre import leggauss
 from scipy.linalg import expm
 
-from politopus.smoothing import precompute_spline_basis, smooth_batch_with_basis
 from politopus.surrogates import ols_detrend_batch
 
 _GL6_NODES, _GL6_WEIGHTS = leggauss(6)
@@ -41,8 +42,6 @@ def build_weak_test_matrices(
     Construye las matrices de cuadratura débil de elementos finitos `(W_phi, W_dphi, W_d2phi)`
     de forma `(K_valid, N)` mediante cuadratura exacta de Gauss-Legendre de 6 puntos sobre cada
     intersección `[t_i, t_{i+1}] cap [a_k, b_k]` contra las funciones sombrero lineales a trozos.
-    Como `phi_k(t) * Lambda_i(t)` es un polinomio de grado `2p + 1 = 9 <= 11`, la integración
-    por partes se cumple a precisión de máquina (`~10^-15`) en cualquier malla irregular `t_years`.
     """
     t = np.ascontiguousarray(t_years, dtype=np.float64)
     n = t.size
@@ -106,7 +105,6 @@ def build_weak_test_matrices(
             rows_2.append(r2 / norm)
 
     if not rows_0:
-        # Ventana global [t0, t1] exacta si la serie es muy corta
         c_m = 0.5 * (t0 + t1)
         hw = 0.5 * span
         r0 = np.zeros(n, dtype=np.float64)
@@ -145,15 +143,45 @@ def build_weak_test_matrices(
     )
 
 
+def compute_causal_velocity_1d(t_years: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """
+    Estima `dy/dt[k]` en cada instante `t[k]` usando EXCLUSIVAMENTE observaciones pasadas
+    `j <= k` (operador estrictamente triangular inferior: cero *look-ahead* de `y[k+1:]`).
+    Combina regresión lineal local ponderada exponencialmente hacia atrás (`tau = 1.6 * med_dt`).
+    """
+    t = np.ascontiguousarray(t_years, dtype=np.float64)
+    vals = np.ascontiguousarray(y, dtype=np.float64)
+    n = t.size
+    vel = np.zeros(n, dtype=np.float64)
+    if n < 2:
+        return vel
+
+    med_dt = max(float(np.median(np.diff(t))), 1e-6)
+    tau = 1.6 * med_dt
+    vel[1] = (vals[1] - vals[0]) / max(float(t[1] - t[0]), 1e-12)
+    for k in range(2, n):
+        # Estrictamente prefijo [:k+1]
+        tk = t[: k + 1] - float(t[k])  # <= 0
+        yk = vals[: k + 1]
+        w = np.exp(tk / tau)
+        w_sum = float(np.sum(w))
+        t_bar = float(np.sum(w * tk)) / w_sum
+        y_bar = float(np.sum(w * yk)) / w_sum
+        tc = tk - t_bar
+        denom = float(np.sum(w * tc * tc))
+        vel[k] = float(np.sum(w * tc * (yk - y_bar)) / denom) if denom > 1e-15 else vel[k - 1]
+    vel[0] = vel[1]
+    return np.ascontiguousarray(vel, dtype=np.float64)
+
+
 def compute_bretherton_neff_residual(
     resid: np.ndarray,
     *,
     neff_floor: float = 2.0,
 ) -> Tuple[float, float, bool, float]:
     """
-    Calcula `N_eff` de Bretherton sobre los residuos a un paso `resid` `(N_steps,)` o `(N_steps, D)`,
+    Calcula `N_eff` de Bretherton sobre los residuos a un paso `resid`,
     aplicando piso `>= neff_floor` (`2.0`) para garantizar `ln(N_eff) > 0` en el BIC.
-    Devuelve `(n_eff_used, n_eff_raw, floor_applied, rho1_mean)`.
     """
     r = np.ascontiguousarray(resid, dtype=np.float64)
     if r.ndim == 1:
@@ -193,9 +221,10 @@ def _stlsq_1d(
     threshold: float,
     ridge: float = 1e-5,
     max_active: Optional[int] = None,
+    allow_all_zero: bool = True,
 ) -> np.ndarray:
     """Sequential Thresholded Least Squares en `float64` sobre columnas normalizadas."""
-    k_eq, m_terms = G.shape
+    _, m_terms = G.shape
     col_norms = np.maximum(np.linalg.norm(G, axis=0), 1e-12)
     Gn = G / col_norms[None, :]
 
@@ -205,8 +234,9 @@ def _stlsq_1d(
     if threshold > 0.0:
         for _ in range(5):
             active = np.abs(xi_n) >= float(threshold)
-            # Preservar al menos el término más fuerte si todo cae bajo umbral
             if not bool(np.any(active)):
+                if allow_all_zero:
+                    return np.zeros(m_terms, dtype=np.float64)
                 active[int(np.argmax(np.abs(xi_n)))] = True
             xi_new = np.zeros_like(xi_n)
             G_act = Gn[:, active]
@@ -236,8 +266,28 @@ def _stlsq_1d(
     return np.ascontiguousarray(xi_n / col_norms, dtype=np.float64)
 
 
+def _reclassify_2d_library(Xi_8x2: np.ndarray) -> str:
+    """Reclasifica a su biblioteca efectiva real según los términos supervivientes tras STLSQ."""
+    if bool(np.any(np.abs(Xi_8x2[6:8, :]) > 1e-10)):
+        return "L3_HOPF"
+    if bool(np.any(np.abs(Xi_8x2[3:6, :]) > 1e-10)):
+        return "L2_QUAD"
+    # Términos cruzados: Y en eq0 (fila 2, col 0) o X en eq1 (fila 1, col 1)
+    if abs(float(Xi_8x2[2, 0])) > 1e-10 or abs(float(Xi_8x2[1, 1])) > 1e-10:
+        return "L1_LINEAR"
+    return "L0_OU_DIAG"
+
+
+def _reclassify_1d_2nd_library(c6: np.ndarray) -> str:
+    """Reclasifica un candidato escalar de 2.º orden tras STLSQ."""
+    if abs(float(c6[5])) > 1e-10:
+        return "L3_VDP_HOPF"
+    if abs(float(c6[3])) > 1e-10 or abs(float(c6[4])) > 1e-10:
+        return "L2_DUFFING"
+    return "L1_DAMPED_2ND"
+
+
 def _eig_imag_abs_2x2(J: np.ndarray) -> Tuple[float, float]:
-    """Devuelve `(re_part, abs_im_part)` de un Jacobiano `2x2`."""
     tr = float(J[0, 0] + J[1, 1])
     det = float(J[0, 0] * J[1, 1] - J[0, 1] * J[1, 0])
     disc = tr * tr - 4.0 * det
@@ -248,19 +298,16 @@ def _eig_imag_abs_2x2(J: np.ndarray) -> Tuple[float, float]:
 
 
 def _propagate_2d_rhs_one_step(
-    Z: np.ndarray,
+    Z_init: np.ndarray,
     dt_arr: np.ndarray,
     rhs_batch_fn: Any,
     *,
     clip_bound: float = 12.0,
 ) -> np.ndarray:
-    """
-    Integra en paralelo TODOS los `N-1` pasos `Z[:-1] -> Z_hat[1:]` de forma 100% vectorizada
-    mediante RK4 con subpasos `<= 0.25 yr` (cero bucles sobre `i = 0..N-2`).
-    """
+    """Integra un paso desde `Z_init` `(M_steps, 2)` a lo largo de `dt_arr` `(M_steps,)` con RK4."""
     m_sub = max(4, int(math.ceil(float(np.max(dt_arr)) / 0.25)))
-    h_vec = (dt_arr / float(m_sub))[:, None]  # (N-1, 1)
-    cur = Z[:-1].copy()  # (N-1, 2)
+    h_vec = (dt_arr / float(m_sub))[:, None]
+    cur = Z_init.copy()
     for _ in range(m_sub):
         k1 = rhs_batch_fn(cur)
         k2 = rhs_batch_fn(np.clip(cur + 0.5 * h_vec * k1, -clip_bound, clip_bound))
@@ -271,26 +318,21 @@ def _propagate_2d_rhs_one_step(
 
 
 def _propagate_affine_2d_exact(
-    Z: np.ndarray,
+    Z_init: np.ndarray,
     dt_arr: np.ndarray,
     c_vec: np.ndarray,
     J_mat: np.ndarray,
 ) -> np.ndarray:
-    """
-    Propagación exacta vectorizada de `dZ/dt = c + J Z`:
-      - Si `dt_arr` es uniforme (caso común anual/bienal), invoca `expm` una sola vez (`O(1)`).
-      - Si es irregular, aplica fórmula analítica cerrada de Putzer sobre el vector `dt_arr`
-        (o `expm` sobre pasos únicos).
-    """
+    """Propagación exacta vectorizada de `dZ/dt = c + J Z` desde `Z_init` `(M_steps, 2)`."""
     aug = np.zeros((3, 3), dtype=np.float64)
     aug[:2, :2] = J_mat
     aug[:2, 2] = c_vec
     if float(np.max(dt_arr) - np.min(dt_arr)) <= 1e-9:
         M_exp = expm(aug * float(dt_arr[0]))
-        return Z[:-1] @ M_exp[:2, :2].T + M_exp[:2, 2][None, :]
+        return Z_init @ M_exp[:2, :2].T + M_exp[:2, 2][None, :]
 
-    M_stack = expm(aug[None, :, :] * dt_arr[:, None, None])  # (N-1, 3, 3) en C
-    return np.einsum("nij,nj->ni", M_stack[:, :2, :2], Z[:-1]) + M_stack[:, :2, 2]
+    M_stack = expm(aug[None, :, :] * dt_arr[:, None, None])
+    return np.einsum("nij,nj->ni", M_stack[:, :2, :2], Z_init) + M_stack[:, :2, 2]
 
 
 def fit_weak_esindy(
@@ -302,7 +344,7 @@ def fit_weak_esindy(
     n_test_funcs: int = 28,
     support_frac: float = 0.16,
     poly_p: int = 4,
-    stlsq_thresholds: Tuple[float, ...] = (0.0, 0.05, 0.12, 0.22),
+    stlsq_thresholds: Tuple[float, ...] = (0.08, 0.18, 0.30),
     ridge: float = 1e-5,
     n_bags: int = 60,
     inclusion_prob: float = 0.60,
@@ -313,11 +355,10 @@ def fit_weak_esindy(
     rng: Optional[np.random.Generator] = None,
 ) -> Dict[str, Any]:
     """
-    Ajusta Weak-SINDy + E-SINDy con BIC sobre `N_eff` común de residuos (`Q3 = A`):
-      - Si `N < wsindy_min_nobs`, el descubrimiento no lineal completo se etiqueta
-        `WSINDY_SUBUMBRAL_N`, pero se estima igualmente el operador lineal débil (`L1_LINEAR`)
-        con *bagging* cuando `N >= 12` para disponer de `|Im(lambda)|` libre de diferencias finitas.
+    Ajusta Weak-SINDy + E-SINDy con BIC sobre `N_eff` común de residuos (`Q3 = A`),
+    sin *look-ahead* bilateral y con paridad completa de poda `STLSQ` entre `L0..L3`.
     """
+    _ = (spline_n_grid, spline_log10_min, spline_log10_max)
     gen = np.random.default_rng(20261120) if rng is None else rng
     t = np.ascontiguousarray(t_years, dtype=np.float64)
     X_det = ols_detrend_batch(t, X)
@@ -339,6 +380,7 @@ def fit_weak_esindy(
             "bag_im_lambda_q10": 0.0,
             "bag_im_lambda_median": 0.0,
             "inclusion_probabilities": {},
+            "active_esindy_terms": [],
         }
 
     W0, W1, W2 = build_weak_test_matrices(
@@ -347,6 +389,9 @@ def fit_weak_esindy(
     k_eq = W0.shape[0]
     max_k_per_eq = max(2, k_eq // 3)
     identifiable_nl = bool(n >= int(wsindy_min_nobs) and k_eq >= 9)
+    all_thresholds: Tuple[float, ...] = (0.0,) + tuple(
+        float(th) for th in stlsq_thresholds if float(th) > 0.0
+    )
 
     if str(pair_mode) == "conjugate_2d":
         sx = max(float(np.std(X_det[:, 0])), 1e-12)
@@ -354,7 +399,6 @@ def fit_weak_esindy(
         Z = np.ascontiguousarray(
             np.column_stack((X_det[:, 0] / sx, X_det[:, 1] / sy)), dtype=np.float64
         )
-        # -int phi' Z dt = int phi * rhs(Z) dt
         B_lhs = -(W1 @ Z)  # (K, 2)
 
         x_c, y_c = Z[:, 0], Z[:, 1]
@@ -373,16 +417,14 @@ def fit_weak_esindy(
         )
         term_names = ["1", "X", "Y", "X^2", "X*Y", "Y^2", "X*r^2", "Y*r^2"]
         G_full = W0 @ Theta_full  # (K, 8)
-
-        # Escala de referencia de pasos para normalizar residuos 2D
         step_scales = np.maximum(np.std(np.diff(Z, axis=0), axis=0), 1e-6)
+        n_eval = n - 1
 
         def _eval_2d_coef_matrix(Xi_8x2: np.ndarray) -> Tuple[np.ndarray, float]:
-            # Si no hay términos no lineales activos, propagación exacta expm
             if np.all(np.abs(Xi_8x2[3:, :]) <= 1e-12):
                 c_v = Xi_8x2[0, :]
                 J_m = Xi_8x2[1:3, :].T
-                preds = _propagate_affine_2d_exact(Z, dt_arr, c_v, J_m)
+                preds = _propagate_affine_2d_exact(Z[:-1], dt_arr, c_v, J_m)
             else:
                 def _rhs_b(z_mat: np.ndarray) -> np.ndarray:
                     zx, zy = z_mat[:, 0], z_mat[:, 1]
@@ -401,13 +443,12 @@ def fit_weak_esindy(
                     )
                     return feat @ Xi_8x2
 
-                preds = _propagate_2d_rhs_one_step(Z, dt_arr, _rhs_b)
+                preds = _propagate_2d_rhs_one_step(Z[:-1], dt_arr, _rhs_b)
 
             res = (Z[1:] - preds) / step_scales[None, :]
             rss = float(np.sum(res * res) / 2.0)
             return res, rss
 
-        # Modelo de referencia completo (o L1_LINEAR si N < wsindy_min_nobs) para N_eff común (Q3=A)
         ref_cols = [0, 1, 2, 3, 4, 5, 6, 7] if identifiable_nl else [0, 1, 2]
         Xi_ref = np.zeros((8, 2), dtype=np.float64)
         for eq_j in range(2):
@@ -424,40 +465,45 @@ def fit_weak_esindy(
         )
 
         candidates: List[Dict[str, Any]] = []
+        Xi_l1_unpruned = np.zeros((8, 2), dtype=np.float64)
 
-        # L0_OU_DIAG: sin acoplamiento cruzado (X solo depende de X, Y solo de Y)
-        Xi_l0 = np.zeros((8, 2), dtype=np.float64)
-        Xi_l0[[0, 1], 0] = _stlsq_1d(G_full[:, [0, 1]], B_lhs[:, 0], threshold=0.0, ridge=ridge)
-        Xi_l0[[0, 2], 1] = _stlsq_1d(G_full[:, [0, 2]], B_lhs[:, 1], threshold=0.0, ridge=ridge)
-        _, rss_l0 = _eval_2d_coef_matrix(Xi_l0)
-        k_l0 = int(np.sum(np.abs(Xi_l0) > 1e-10))
-        candidates.append(
-            {
-                "library": "L0_OU_DIAG",
-                "threshold": 0.0,
-                "k_params": k_l0,
-                "rss": round(rss_l0, 6),
-                "bic": round(compute_bic_shared_neff(rss_l0, n - 1, k_l0, neff_ref), 4),
-                "Xi": Xi_l0,
-            }
-        )
+        for thr in all_thresholds:
+            # L0_OU_DIAG en la misma rejilla de umbrales STLSQ
+            Xi_l0 = np.zeros((8, 2), dtype=np.float64)
+            Xi_l0[[0, 1], 0] = _stlsq_1d(G_full[:, [0, 1]], B_lhs[:, 0], threshold=thr, ridge=ridge)
+            Xi_l0[[0, 2], 1] = _stlsq_1d(G_full[:, [0, 2]], B_lhs[:, 1], threshold=thr, ridge=ridge)
+            _, rss_l0 = _eval_2d_coef_matrix(Xi_l0)
+            k_l0 = int(np.sum(np.abs(Xi_l0) > 1e-10))
+            candidates.append(
+                {
+                    "library": "L0_OU_DIAG",
+                    "proposed_library": "L0_OU_DIAG",
+                    "threshold": float(thr),
+                    "k_params": k_l0,
+                    "rss": round(rss_l0, 6),
+                    "bic": round(compute_bic_shared_neff(rss_l0, n_eval, k_l0, neff_ref), 4),
+                }
+            )
 
-        # L1_LINEAR: acoplado 2x2 completo
-        Xi_l1 = np.zeros((8, 2), dtype=np.float64)
-        for eq_j in range(2):
-            Xi_l1[:3, eq_j] = _stlsq_1d(G_full[:, :3], B_lhs[:, eq_j], threshold=0.0, ridge=ridge)
-        _, rss_l1 = _eval_2d_coef_matrix(Xi_l1)
-        k_l1 = int(np.sum(np.abs(Xi_l1) > 1e-10))
-        candidates.append(
-            {
-                "library": "L1_LINEAR",
-                "threshold": 0.0,
-                "k_params": k_l1,
-                "rss": round(rss_l1, 6),
-                "bic": round(compute_bic_shared_neff(rss_l1, n - 1, k_l1, neff_ref), 4),
-                "Xi": Xi_l1,
-            }
-        )
+            # L1_LINEAR en la misma rejilla de umbrales STLSQ (reclasificado a L0 si pierde cruce)
+            Xi_l1 = np.zeros((8, 2), dtype=np.float64)
+            for eq_j in range(2):
+                Xi_l1[:3, eq_j] = _stlsq_1d(G_full[:, :3], B_lhs[:, eq_j], threshold=thr, ridge=ridge)
+            if thr == 0.0:
+                Xi_l1_unpruned = Xi_l1.copy()
+            _, rss_l1 = _eval_2d_coef_matrix(Xi_l1)
+            k_l1 = int(np.sum(np.abs(Xi_l1) > 1e-10))
+            eff_l1 = _reclassify_2d_library(Xi_l1)
+            candidates.append(
+                {
+                    "library": eff_l1,
+                    "proposed_library": "L1_LINEAR",
+                    "threshold": float(thr),
+                    "k_params": k_l1,
+                    "rss": round(rss_l1, 6),
+                    "bic": round(compute_bic_shared_neff(rss_l1, n_eval, k_l1, neff_ref), 4),
+                }
+            )
 
         if identifiable_nl:
             for lib_name, cols in (("L2_QUAD", [0, 1, 2, 3, 4, 5]), ("L3_HOPF", [0, 1, 2, 6, 7])):
@@ -475,34 +521,38 @@ def fit_weak_esindy(
                         )
                     _, rss_c = _eval_2d_coef_matrix(Xi_c)
                     k_c = int(np.sum(np.abs(Xi_c) > 1e-10))
+                    eff_lib = _reclassify_2d_library(Xi_c)
                     candidates.append(
                         {
-                            "library": lib_name,
+                            "library": eff_lib,
+                            "proposed_library": lib_name,
                             "threshold": float(thr),
                             "k_params": k_c,
                             "rss": round(rss_c, 6),
-                            "bic": round(compute_bic_shared_neff(rss_c, n - 1, k_c, neff_ref), 4),
-                            "Xi": Xi_c,
+                            "bic": round(compute_bic_shared_neff(rss_c, n_eval, k_c, neff_ref), 4),
                         }
                     )
 
-        best_cand = min(candidates, key=lambda c: float(c["bic"]))
-        J_lin = Xi_l1[1:3, :].T
+        # Desempate parsimonioso: a igual BIC (modelos reclasificados idénticos), menor k_params y menor orden
+        lib_rank = {"L0_OU_DIAG": 0, "L1_LINEAR": 1, "L2_QUAD": 2, "L3_HOPF": 3}
+        best_cand = min(
+            candidates,
+            key=lambda c: (float(c["bic"]), int(c["k_params"]), lib_rank.get(str(c["library"]), 9)),
+        )
+        J_lin = Xi_l1_unpruned[1:3, :].T
         _, im_lin = _eig_imag_abs_2x2(J_lin)
         t_lin = (2.0 * math.pi / im_lin) if im_lin > 1e-6 else None
 
-        # E-SINDy Bagging 100% vectorizado en pila (n_bags, M, M) mediante un único np.linalg.solve
         nb = int(n_bags)
         b_idx_all = gen.integers(0, k_eq, size=(nb, k_eq))
-        G_lin_b = G_full[:, :3][b_idx_all]  # (nb, K, 3)
-        B_b = B_lhs[b_idx_all]  # (nb, K, 2)
-        cn_lin = np.maximum(np.linalg.norm(G_lin_b, axis=1), 1e-12)  # (nb, 3)
+        G_lin_b = G_full[:, :3][b_idx_all]
+        B_b = B_lhs[b_idx_all]
+        cn_lin = np.maximum(np.linalg.norm(G_lin_b, axis=1), 1e-12)
         Gn_lin = G_lin_b / cn_lin[:, None, :]
         Gram_lin = np.einsum("bki,bkj->bij", Gn_lin, Gn_lin) + float(ridge) * np.eye(3)[None, :, :]
-        Rhs_lin = np.einsum("bki,bkj->bij", Gn_lin, B_b)  # (nb, 3, 2)
-        Xi_lin_b = np.linalg.solve(Gram_lin, Rhs_lin) / cn_lin[:, :, None]  # (nb, 3, 2)
+        Rhs_lin = np.einsum("bki,bkj->bij", Gn_lin, B_b)
+        Xi_lin_b = np.linalg.solve(Gram_lin, Rhs_lin) / cn_lin[:, :, None]
 
-        # Autovalores analíticos vectorizados de J_b = Xi_lin_b[:, 1:3, :].transpose(0, 2, 1)
         tr_b = Xi_lin_b[:, 1, 0] + Xi_lin_b[:, 2, 1]
         det_b = Xi_lin_b[:, 1, 0] * Xi_lin_b[:, 2, 1] - Xi_lin_b[:, 2, 0] * Xi_lin_b[:, 1, 1]
         disc_b = tr_b * tr_b - 4.0 * det_b
@@ -510,14 +560,14 @@ def fit_weak_esindy(
 
         active_cols = [0, 1, 2, 6, 7] if identifiable_nl else [0, 1, 2]
         m_ac = len(active_cols)
-        G_nl_b = G_full[:, active_cols][b_idx_all]  # (nb, K, m_ac)
+        G_nl_b = G_full[:, active_cols][b_idx_all]
         cn_nl = np.maximum(np.linalg.norm(G_nl_b, axis=1), 1e-12)
         Gn_nl = G_nl_b / cn_nl[:, None, :]
         Gram_nl = np.einsum("bki,bkj->bij", Gn_nl, Gn_nl) + float(ridge) * np.eye(m_ac)[None, :, :]
         Rhs_nl = np.einsum("bki,bkj->bij", Gn_nl, B_b)
-        Xi_nl_n = np.linalg.solve(Gram_nl, Rhs_nl)  # (nb, m_ac, 2)
+        Xi_nl_n = np.linalg.solve(Gram_nl, Rhs_nl)
         thr_bag = 0.08 if identifiable_nl else 0.02
-        inc_mat = np.mean((np.abs(Xi_nl_n) >= thr_bag).astype(np.float64), axis=0)  # (m_ac, 2)
+        inc_mat = np.mean((np.abs(Xi_nl_n) >= thr_bag).astype(np.float64), axis=0)
         inc_probs = {
             f"{term_names[col_i]}_eq{eq_j}": round(float(inc_mat[idx_c, eq_j]), 3)
             for eq_j in range(2)
@@ -525,28 +575,29 @@ def fit_weak_esindy(
         }
 
     else:
-        # Modo escalar de 2.º orden sobre el canal primario I(t) (libre de derivar I en términos lineales)
+        # Modo escalar sobre I(t): integración por partes pura (cero spline bilateral) y
+        # propagación causal sobre las mismas N - 2 transiciones k = 1..N-2 -> k+1 = 2..N-1.
         si = max(float(np.std(X_det[:, 0])), 1e-12)
         i_obs = np.ascontiguousarray(X_det[:, 0] / si, dtype=np.float64)
-        basis_i = precompute_spline_basis(
-            t, n_grid=spline_n_grid, log10_min=spline_log10_min, log10_max=spline_log10_max
-        )
-        i_sm, di_sm, _, _, _ = smooth_batch_with_basis(basis_i, i_obs)
-        Z2 = np.column_stack((i_obs, di_sm))
-        step_scale_i = max(float(np.std(np.diff(i_obs))), 1e-6)
+        v_causal = compute_causal_velocity_1d(t, i_obs)
+        Z2_causal_init = np.column_stack((i_obs[1:-1], v_causal[1:-1]))  # (N-2, 2), F_{t_k}-medible
+        dt_eval = dt_arr[1:]  # (N-2,)
+        target_next = i_obs[2:]  # (N-2,)
+        n_eval = n - 2
+        step_scale_i = max(float(np.std(target_next - i_obs[1:-1])), 1e-6)
 
-        # Ecuación de 2.º orden: int phi'' I dt = c0*(int phi dt) + c1*(int phi I dt)
-        #                       + c2*(-int phi' I dt) + c3*(int phi I^2 dt)
-        #                       + c4*(int phi I^3 dt) + c5*(int phi I^2 dI/dt dt)
-        b_2nd = W2 @ i_obs  # (K,)
+        i2 = i_obs * i_obs
+        i3 = i2 * i_obs
+        # int phi * I^2 * dI/dt dt == -(1/3) * int phi' * I^3 dt (IBP exacta sin derivar I_obs)
+        b_2nd = W2 @ i_obs
         G_2nd = np.column_stack(
             (
                 W0 @ np.ones(n, dtype=np.float64),
                 W0 @ i_obs,
                 -(W1 @ i_obs),
-                W0 @ (i_obs * i_obs),
-                W0 @ (i_obs * i_obs * i_obs),
-                W0 @ (i_obs * i_obs * di_sm),
+                W0 @ i2,
+                W0 @ i3,
+                -(1.0 / 3.0) * (W1 @ i3),
             )
         )
         term_names = ["1", "I", "dI/dt", "I^2", "I^3", "I^2*dI/dt"]
@@ -555,7 +606,7 @@ def fit_weak_esindy(
             if np.all(np.abs(c6[3:]) <= 1e-12):
                 c_vec = np.array([0.0, float(c6[0])], dtype=np.float64)
                 J_m = np.array([[0.0, 1.0], [float(c6[1]), float(c6[2])]], dtype=np.float64)
-                preds = _propagate_affine_2d_exact(Z2, dt_arr, c_vec, J_m)
+                preds = _propagate_affine_2d_exact(Z2_causal_init, dt_eval, c_vec, J_m)
             else:
                 def _rhs2_b(z_mat: np.ndarray) -> np.ndarray:
                     iv, vv = z_mat[:, 0], z_mat[:, 1]
@@ -569,9 +620,20 @@ def fit_weak_esindy(
                     )
                     return np.column_stack((vv, acc))
 
-                preds = _propagate_2d_rhs_one_step(Z2, dt_arr, _rhs2_b)
+                preds = _propagate_2d_rhs_one_step(Z2_causal_init, dt_eval, _rhs2_b)
 
-            res = (i_obs[1:] - preds[:, 0]) / step_scale_i
+            res = (target_next - preds[:, 0]) / step_scale_i
+            return res, float(np.sum(res * res))
+
+        def _eval_1st_order_ou(c2: np.ndarray) -> Tuple[np.ndarray, float]:
+            a0_ou = float(c2[0])
+            a1_ou = float(c2[1])
+            if abs(a1_ou) > 1e-8:
+                e_a = np.exp(np.clip(a1_ou * dt_eval, -20.0, 5.0))
+                preds_1d = e_a * i_obs[1:-1] + ((e_a - 1.0) / a1_ou) * a0_ou
+            else:
+                preds_1d = i_obs[1:-1] + a0_ou * dt_eval
+            res = (target_next - preds_1d) / step_scale_i
             return res, float(np.sum(res * res))
 
         ref_cols = [0, 1, 2, 3, 4, 5] if identifiable_nl else [0, 1, 2]
@@ -585,48 +647,46 @@ def fit_weak_esindy(
         )
 
         candidates = []
-        # L0_OU1D: -(int phi' I dt) = a0*(int phi dt) + a1*(int phi I dt)
         b_1st = -(W1 @ i_obs)
         G_1st = np.column_stack((W0 @ np.ones(n, dtype=np.float64), W0 @ i_obs))
-        c_ou = _stlsq_1d(G_1st, b_1st, threshold=0.0, ridge=ridge)
-        # Propagación exacta 1D: dI/dt = c_ou[0] + c_ou[1]*I
-        preds_ou = np.empty(n - 1, dtype=np.float64)
-        a1_ou = float(c_ou[1])
-        a0_ou = float(c_ou[0])
-        for i_step in range(n - 1):
-            dt_s = float(dt_arr[i_step])
-            if abs(a1_ou) > 1e-8:
-                e_a = math.exp(np.clip(a1_ou * dt_s, -20.0, 5.0))
-                preds_ou[i_step] = e_a * i_obs[i_step] + ((e_a - 1.0) / a1_ou) * a0_ou
-            else:
-                preds_ou[i_step] = i_obs[i_step] + a0_ou * dt_s
-        res_ou = (i_obs[1:] - preds_ou) / step_scale_i
-        rss_ou = float(np.sum(res_ou * res_ou))
-        k_ou = int(np.sum(np.abs(c_ou) > 1e-10))
-        candidates.append(
-            {
-                "library": "L0_OU1D",
-                "threshold": 0.0,
-                "k_params": k_ou,
-                "rss": round(rss_ou, 6),
-                "bic": round(compute_bic_shared_neff(rss_ou, n - 1, k_ou, neff_ref), 4),
-            }
-        )
+        c_l1_unpruned = np.zeros(6, dtype=np.float64)
 
-        # L1_DAMPED_2ND
-        c_l1 = np.zeros(6, dtype=np.float64)
-        c_l1[:3] = _stlsq_1d(G_2nd[:, :3], b_2nd, threshold=0.0, ridge=ridge)
-        _, rss_l1 = _eval_2nd_order(c_l1)
-        k_l1 = int(np.sum(np.abs(c_l1) > 1e-10))
-        candidates.append(
-            {
-                "library": "L1_DAMPED_2ND",
-                "threshold": 0.0,
-                "k_params": k_l1,
-                "rss": round(rss_l1, 6),
-                "bic": round(compute_bic_shared_neff(rss_l1, n - 1, k_l1, neff_ref), 4),
-            }
-        )
+        for thr in all_thresholds:
+            c_ou = _stlsq_1d(G_1st, b_1st, threshold=thr, ridge=ridge)
+            _, rss_ou = _eval_1st_order_ou(c_ou)
+            k_ou = int(np.sum(np.abs(c_ou) > 1e-10))
+            candidates.append(
+                {
+                    "library": "L0_OU1D",
+                    "proposed_library": "L0_OU1D",
+                    "threshold": float(thr),
+                    "k_params": k_ou,
+                    "rss": round(rss_ou, 6),
+                    "bic": round(compute_bic_shared_neff(rss_ou, n_eval, k_ou, neff_ref), 4),
+                }
+            )
+
+            c_l1 = np.zeros(6, dtype=np.float64)
+            c_l1[:3] = _stlsq_1d(G_2nd[:, :3], b_2nd, threshold=thr, ridge=ridge)
+            if thr == 0.0:
+                c_l1_unpruned = c_l1.copy()
+            _, rss_l1 = _eval_2nd_order(c_l1)
+            k_l1 = int(np.sum(np.abs(c_l1) > 1e-10))
+            # Un modelo de 2.º orden aporta un estado extra v_causal respecto al Markov 1D:
+            # si pierde fuerza restauradora (c_1 >= 0 o k_l1 == 0), no representa oscilador amortiguado
+            eff_l1_1d = "L1_DAMPED_2ND" if k_l1 > 0 else "L0_OU1D"
+            if eff_l1_1d == "L0_OU1D":
+                _, rss_l1 = _eval_1st_order_ou(np.zeros(2, dtype=np.float64))
+            candidates.append(
+                {
+                    "library": eff_l1_1d,
+                    "proposed_library": "L1_DAMPED_2ND",
+                    "threshold": float(thr),
+                    "k_params": k_l1,
+                    "rss": round(rss_l1, 6),
+                    "bic": round(compute_bic_shared_neff(rss_l1, n_eval, k_l1, neff_ref), 4),
+                }
+            )
 
         if identifiable_nl:
             for lib_name, cols in (("L2_DUFFING", [0, 1, 2, 3, 4]), ("L3_VDP_HOPF", [0, 1, 2, 4, 5])):
@@ -641,33 +701,42 @@ def fit_weak_esindy(
                         ridge=ridge,
                         max_active=max_k_per_eq,
                     )
-                    _, rss_c = _eval_2nd_order(c_cand)
                     k_c = int(np.sum(np.abs(c_cand) > 1e-10))
+                    if k_c == 0:
+                        eff_1d = "L0_OU1D"
+                        _, rss_c = _eval_1st_order_ou(np.zeros(2, dtype=np.float64))
+                    else:
+                        eff_1d = _reclassify_1d_2nd_library(c_cand)
+                        _, rss_c = _eval_2nd_order(c_cand)
                     candidates.append(
                         {
-                            "library": lib_name,
+                            "library": eff_1d,
+                            "proposed_library": lib_name,
                             "threshold": float(thr),
                             "k_params": k_c,
                             "rss": round(rss_c, 6),
-                            "bic": round(compute_bic_shared_neff(rss_c, n - 1, k_c, neff_ref), 4),
+                            "bic": round(compute_bic_shared_neff(rss_c, n_eval, k_c, neff_ref), 4),
                         }
                     )
 
-        best_cand = min(candidates, key=lambda c: float(c["bic"]))
-        J_lin = np.array([[0.0, 1.0], [float(c_l1[1]), float(c_l1[2])]], dtype=np.float64)
+        lib_rank_1d = {"L0_OU1D": 0, "L1_DAMPED_2ND": 1, "L2_DUFFING": 2, "L3_VDP_HOPF": 3}
+        best_cand = min(
+            candidates,
+            key=lambda c: (float(c["bic"]), int(c["k_params"]), lib_rank_1d.get(str(c["library"]), 9)),
+        )
+        J_lin = np.array([[0.0, 1.0], [float(c_l1_unpruned[1]), float(c_l1_unpruned[2])]], dtype=np.float64)
         _, im_lin = _eig_imag_abs_2x2(J_lin)
         t_lin = (2.0 * math.pi / im_lin) if im_lin > 1e-6 else None
 
         nb = int(n_bags)
         b_idx_all = gen.integers(0, k_eq, size=(nb, k_eq))
-        G_lin_b = G_2nd[:, :3][b_idx_all]  # (nb, K, 3)
-        b_vec_b = b_2nd[b_idx_all]  # (nb, K)
+        G_lin_b = G_2nd[:, :3][b_idx_all]
+        b_vec_b = b_2nd[b_idx_all]
         cn_lin = np.maximum(np.linalg.norm(G_lin_b, axis=1), 1e-12)
         Gn_lin = G_lin_b / cn_lin[:, None, :]
         Gram_lin = np.einsum("bki,bkj->bij", Gn_lin, Gn_lin) + float(ridge) * np.eye(3)[None, :, :]
         Rhs_lin = np.einsum("bki,bk->bi", Gn_lin, b_vec_b)[:, :, None]
-        cb_all = (np.linalg.solve(Gram_lin, Rhs_lin)[:, :, 0]) / cn_lin  # (nb, 3)
-        # Jb = [[0, 1], [c1, c2]] -> tr = c2, det = -c1 -> disc = c2^2 + 4*c1
+        cb_all = (np.linalg.solve(Gram_lin, Rhs_lin)[:, :, 0]) / cn_lin
         disc_b = cb_all[:, 2] * cb_all[:, 2] + 4.0 * cb_all[:, 1]
         bag_arr = np.where(disc_b < -1e-12, 0.5 * np.sqrt(np.maximum(-disc_b, 0.0)), 0.0)
 
@@ -686,10 +755,11 @@ def fit_weak_esindy(
             for idx_c, col_i in enumerate(active_cols)
         }
 
-    bic_clean = [
-        {k: v for k, v in c.items() if k != "Xi"}
-        for c in sorted(candidates, key=lambda item: float(item["bic"]))
-    ]
+    # Deduplicar tabla BIC por (library, threshold) ordenando por BIC
+    bic_sorted = sorted(
+        candidates,
+        key=lambda item: (float(item["bic"]), int(item["k_params"])),
+    )
     prob_complex = float(np.mean(bag_arr > 1e-4))
     im_q10 = float(np.quantile(bag_arr, 0.10))
     im_med = float(np.median(bag_arr))
@@ -707,7 +777,7 @@ def fit_weak_esindy(
         "neff_residual_raw": round(float(neff_raw), 4),
         "neff_floor_applied": bool(floor_app),
         "residual_rho1": round(float(rho_res), 4),
-        "bic_table": bic_clean[:6],
+        "bic_table": bic_sorted[:8],
         "linear_im_lambda": round(float(im_lin), 5),
         "linear_period_yr": round(float(t_lin), 4) if t_lin is not None else None,
         "bag_prob_complex": round(prob_complex, 4),

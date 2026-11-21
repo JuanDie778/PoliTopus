@@ -310,6 +310,41 @@ def overdamped_car2_batch(
     }
 
 
+def car2_2d_reversible_batch(
+    t_years: np.ndarray,
+    X_2d: np.ndarray,
+    n_surrogates: int,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    """
+    Genera en bloque `(B, N, 2)` procesos 2D reversibles con suavidad `CAR(2)` sobreamortiguada:
+      1. Remueve deriva lineal OLS (`X_det`).
+      2. Diagonaliza la covarianza instantánea `Sigma_emp = V diag(w) V^T` para obtener dos
+         modos propios ortogonales e incorrelados `M_obs = X_det @ V`.
+      3. Simula `B` realizaciones independientes `overdamped_car2_batch` para cada modo propio
+         (capturando tanto rugosidad `OU(1)` como suavidad `AR(1)+MA/IRT` sin permitir oscilación)
+         y re-proyecta con `V` al plano `(X, Y)`.
+    Al ser estadísticamente independientes los dos modos propios estacionarios, el balance
+    detallado es exacto y la corriente de probabilidad / momento angular neto analítico es `L_z == 0`.
+    """
+    t = np.ascontiguousarray(t_years, dtype=np.float64)
+    X_det = ols_detrend_batch(t, X_2d)
+    n = t.size
+    b = int(n_surrogates)
+
+    cov_emp = np.cov(X_det.T, ddof=1) if n > 2 else np.eye(2, dtype=np.float64)
+    cov_emp = 0.5 * (cov_emp + cov_emp.T) + 1e-10 * np.eye(2, dtype=np.float64)
+    _, v_c = np.linalg.eigh(cov_emp)  # (2, 2) ortonormal
+
+    modes_obs = X_det @ v_c  # (N, 2)
+    m0_surr, _ = overdamped_car2_batch(t, modes_obs[:, 0], b, rng)  # (N, B)
+    m1_surr, _ = overdamped_car2_batch(t, modes_obs[:, 1], b, rng)  # (N, B)
+
+    modes_stack = np.stack((m0_surr, m1_surr), axis=0)  # (2, N, B)
+    out = np.einsum("jk,kib->bij", v_c, modes_stack)
+    return np.ascontiguousarray(out, dtype=np.float64)
+
+
 def ou_2d_reversible_batch(
     t_years: np.ndarray,
     X_2d: np.ndarray,

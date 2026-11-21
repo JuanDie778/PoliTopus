@@ -207,9 +207,11 @@ def execute_gate2c(
         ob = json.loads(oracle_json_path.read_text(encoding="utf-8"))
         sens_map = ob.get("summary", {}).get("sensitivity_by_design_regime", {})
         for d_id, r_map in sens_map.items():
-            if r_map.get("MEAN_SE2", {}).get("pessimistic_flag") == "NO_ROBUSTO_PESIMISTA":
+            m_cls = r_map.get("MEAN_SE2", {}).get("q2_classification") or r_map.get("MEAN_SE2", {}).get("pessimistic_flag")
+            if m_cls == "NO_ROBUSTO_PESIMISTA":
                 pess_not_robust_designs.add(d_id)
-            if not bool(r_map.get("GSJS", {}).get("passes_085", True)):
+            g_cls = r_map.get("GSJS", {}).get("q2_classification")
+            if g_cls == "BAJO_FRONTERA_GSJS" or not bool(r_map.get("GSJS", {}).get("passes_085", True)):
                 low_power_designs.add(d_id)
 
     perturbations = _build_perturbation_configs(base_cfg)
@@ -218,7 +220,7 @@ def execute_gate2c(
 
     for idx_t, ts in enumerate(tensors):
         design_id = _map_family_to_design_id(ts)
-        below_front = design_id in low_power_designs or ts.t_years.size < 18
+        below_front = (design_id in low_power_designs) if oracle_sha is not None else (ts.t_years.size < 18)
         pess_flag = design_id in pess_not_robust_designs
 
         seed_base = int(base_cfg.master_seed) + 1000 * (idx_t + 1)

@@ -89,26 +89,6 @@ def analyze_single_spell(
         rng=gen,
     )
 
-    if compute_wwz or run_wwz_drift:
-        wwz_res = compute_wwz_morlet(
-            t,
-            Xp[:, 0],
-            weights[:, 0],
-            decay_c=conf.wwz_decay_c,
-            n_freqs=conf.wwz_n_freqs,
-            n_drift_surrogates=conf.wwz_drift_n_surrogates if run_wwz_drift else 0,
-            run_drift_test=run_wwz_drift,
-            rng=gen,
-        )
-    else:
-        wwz_res = {
-            "wwz_max": 0.0,
-            "coi_valid_fraction": 0.0,
-            "period_drift_slope_yr_per_yr": 0.0,
-            "period_drift_p_value": 1.0,
-            "dominant_wwz_freq_cpy": float(gls_res["peak_freq_cpy"]),
-        }
-
     geom_res = evaluate_phase_geometry_and_chirality(
         t,
         Xp,
@@ -164,6 +144,44 @@ def analyze_single_spell(
             "vertex_ic": None,
             "hac_lags_used": 0,
         }
+
+    # Evaluar primero existencia de ciclo sin WWZ; si cycle_detected == True (o se pide run_wwz_drift),
+    # ejecutar a ciegas el contraste de deriva secular de período WWZ (cero atajos por oracle_id).
+    empty_wwz = {
+        "wwz_max": 0.0,
+        "coi_valid_fraction": 0.0,
+        "period_drift_slope_yr_per_yr": 0.0,
+        "period_drift_p_value": 1.0,
+        "dominant_wwz_freq_cpy": float(gls_res["peak_freq_cpy"]),
+    }
+    dec_pre = evaluate_series_decisions(
+        cfg=conf,
+        gls_res=gls_res,
+        wwz_res=empty_wwz,
+        geom_res=geom_res,
+        wsindy_res=wsindy_res,
+        extremes_res=extremes_res,
+        n_obs=int(t.size),
+        span_yr=float(t[-1] - t[0]),
+        pessimistic_not_robust=pessimistic_not_robust,
+        below_detectability_frontier=below_detectability_frontier,
+    )
+
+    do_drift_test = bool(run_wwz_drift and dec_pre["cycle_detected"])
+    if compute_wwz or do_drift_test:
+        wwz_res = compute_wwz_morlet(
+            t,
+            Xp[:, 0],
+            weights[:, 0],
+            decay_c=conf.wwz_decay_c,
+            n_freqs=conf.wwz_n_freqs,
+            n_drift_surrogates=conf.wwz_drift_n_surrogates if do_drift_test else 0,
+            run_drift_test=do_drift_test,
+            dominant_freq_hint=float(gls_res["peak_freq_cpy"]),
+            rng=gen,
+        )
+    else:
+        wwz_res = empty_wwz
 
     dec = evaluate_series_decisions(
         cfg=conf,
@@ -236,7 +254,6 @@ def analyze_oracle_sample(
     conf = cfg or Gate2Config()
     gen = _stateless_sample_rng(sample.X_obs, conf.master_seed) if rng is None else rng
     X_work = _apply_m6_logit_if_bounded(sample.X_obs, sample.truth.bounded_support)
-    run_drift = bool(sample.oracle_id == "P4_CHIRP")
 
     slices: Sequence[Tuple[int, int]] = sample.spell_slices or ((0, sample.t_years.size),)
     if len(slices) == 1:
@@ -248,8 +265,8 @@ def analyze_oracle_sample(
             pair_mode=sample.truth.pair_mode,
             noise_regime=sample.noise_regime,
             cfg=conf,
-            compute_wwz=run_drift,
-            run_wwz_drift=run_drift,
+            compute_wwz=False,
+            run_wwz_drift=True,
             rng=gen,
         )
 
@@ -264,8 +281,8 @@ def analyze_oracle_sample(
             pair_mode=sample.truth.pair_mode,
             noise_regime=sample.noise_regime,
             cfg=conf,
-            compute_wwz=run_drift,
-            run_wwz_drift=run_drift,
+            compute_wwz=False,
+            run_wwz_drift=True,
             rng=gen,
         )
         spell_outputs.append(sub_out)

@@ -24,6 +24,12 @@
       "scope": "Higiene estructural post-auditoria independiente (sin cambiar el punto operativo numerico)",
       "diagnosis": "La auditoria independiente detecto parametros desconectados en Gate2Config (spline_lambda_log10_min/max, esindy_inclusion_prob y umbrales de decision.py) y descripciones genericas alpha_level en seal_prereg.py.",
       "adjustment": "Conectar spline_lambda_log10_min/max=(-5.5,-0.5), active_esindy_terms y umbrales de rotacion/bagging en Gate2Config, sustituir perturbaciones esindy_pi por perturbaciones activas de ancho de banda GLS y bag_complex_prob en run_gate2c.py (10 perturbaciones activas), e interpolar exactamente los valores de Gate2Config en decision_rules de seal_prereg.py."
+    },
+    {
+      "iteration": 5,
+      "scope": "Correccion pre-sellado de 4 hallazgos de auditoria externa (oracles/ + politopus/)",
+      "diagnosis": "(1) Quiralidad H1b omitia ols_detrend_batch en subrogados 2D y usaba OU(1) rugoso en vez de CAR(2) reversible sobre modos propios, inflando chirality_fpr a 10%-17% en G3_BIENNIAL_22; (2) P8_HORSESHOE (oraculo H1c) contaminaba ref_oracles de potencia de ciclo H1a y q2_classification emitia ROBUSTO en GSJS < 0.85; (3) WSINDy _eval_2nd_order tenia ventaja de look-ahead via di_sm de spline bilateral frente a L0_OU1D y no reclasificaba candidatos L2/L3 podados a cero por STLSQ; (4) analyze_oracle_sample leia sample.oracle_id para correr WWZ drift y la cresta discreta WWZ sobre malla irregular inflaba drift_fpr en P1_DAMPED/P3_HOPF.",
+      "adjustment": "(1) Aplicar ols_detrend_batch simetrico + car2_2d_reversible_batch (chirality_alpha=0.022) y exigir chirality_fpr <= 0.05 en battery.py; (2) fijar ref_cycle_oracles={P1,P2,P3,P6}, reportar H1c por separado sobre P8_HORSESHOE y emitir BAJO_FRONTERA_GSJS cuando GSJS < 0.85; (3) eliminar splines bilaterales de wsindy.py usando compute_causal_velocity_1d triangular inferior, paridad de stlsq_thresholds en L0..L3 y reclasificacion efectiva de bibliotecas podadas (cycle_kinematic_gls_alpha=0.028); (4) eliminar todo acceso a oracle_id en politopus/ (blindado por AST), condicionar period_drift_detected a cycle_detected y |slope|>0.035, e implementar cresta WWZ parabolica interior al COI (decay_c=0.045 de Foster para series de 2-5 ciclos) + t_HAC Newey-West + subrogados armonicos estacionarios + CAR(2) (wwz_drift_alpha=0.017, B=199) verificando drift_fpr <= 0.05 en nulos y en P1..P3."
     }
   ]
 }

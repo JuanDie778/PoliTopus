@@ -19,7 +19,7 @@ import numpy as np
 
 from politopus.engine_bridge import evaluate_2d_topology_via_bridge
 from politopus.smoothing import precompute_spline_basis, smooth_batch_with_basis
-from politopus.surrogates import ols_detrend_batch, ou_2d_reversible_batch
+from politopus.surrogates import car2_2d_reversible_batch, ols_detrend_batch
 
 
 def compute_trapezoidal_lz_rate(t_years: np.ndarray, X_plane: np.ndarray) -> float:
@@ -161,19 +161,20 @@ def evaluate_phase_geometry_and_chirality(
     lz_trap_obs = compute_trapezoidal_lz_rate(t, planes["obs_plane"])
     lz_trap_conj = compute_trapezoidal_lz_rate(t, planes["conj_plane"])
 
-    # Contraste de quiralidad 2D (H1b) en (X, Y) frente a OU 2D con balance detallado exacto
+    # Contraste de quiralidad 2D (H1b) en (X, Y) frente a CAR(2) 2D reversible con tratamiento simétrico
     p_chirality = 1.0
     null_q95_lz = 0.0
     if int(n_chirality_surrogates) > 0 and str(pair_mode) == "conjugate_2d":
         b_cnt = int(n_chirality_surrogates)
-        surr_2d = ou_2d_reversible_batch(t, X, b_cnt, gen)  # (B, N, 2)
-        # Pasar todas las réplicas por el MISMO operador de suavizado con fixed_lambda de la serie
-        lam0, lam1 = planes["spline_lambdas"]
+        surr_2d = car2_2d_reversible_batch(t, X, b_cnt, gen)  # (B, N, 2)
+        # Detrend lineal OLS idéntico al aplicado sobre X antes de suavizar con GCV
+        s0_det = ols_detrend_batch(t, surr_2d[:, :, 0].T)  # (N, B)
+        s1_det = ols_detrend_batch(t, surr_2d[:, :, 1].T)  # (N, B)
         s0_mat, _, _, _, _ = smooth_batch_with_basis(
-            planes["basis_ch0"], surr_2d[:, :, 0].T, fixed_lambda=lam0
+            planes["basis_ch0"], s0_det, lambda_scale=lambda_scale
         )
         s1_mat, _, _, _, _ = smooth_batch_with_basis(
-            planes["basis_ch1"], surr_2d[:, :, 1].T, fixed_lambda=lam1
+            planes["basis_ch1"], s1_det, lambda_scale=lambda_scale
         )
         # Cómputo vectorizado de L_z_trap en las B réplicas
         span = max(float(t[-1] - t[0]), 1e-9)

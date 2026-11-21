@@ -16,9 +16,11 @@ class Gate2Config:
     config_version: str = "gate2_v1.0"
     master_seed: int = 20261120
     alpha_level: float = 0.05
-    cycle_kinematic_gls_alpha: float = 0.033  # calibrado en oracles/ para FPR simultáneo <= 0.05 en 86 celdas
+    cycle_kinematic_gls_alpha: float = 0.028  # calibrado en oracles/ para FPR simultáneo <= 0.05 en 86 celdas
+    chirality_alpha: float = 0.022  # calibrado en oracles/ para FPR simultáneo <= 0.05 en celdas conjugate_2d
     extremes_alpha: float = 0.020
     kuramoto_alpha: float = 0.025
+    wwz_drift_alpha: float = 0.017
     fdr_q_gate3: float = 0.05
 
     # Suavizado sobre t_years exacto (escala adimensional tau in [0, 1])
@@ -34,9 +36,9 @@ class Gate2Config:
     gls_daniell_half_bins: int = 4
     gls_bg_floor: float = 0.08
     gls_n_surrogates: int = 199
-    wwz_decay_c: float = 0.0125  # constante estándar de Foster (1996): 1 / (8 * pi^2) ~ 0.01266
+    wwz_decay_c: float = 0.045  # constante de Foster (1996, §4) para evolución secular en series de 2–5 ciclos
     wwz_n_freqs: int = 48
-    wwz_drift_n_surrogates: int = 149
+    wwz_drift_n_surrogates: int = 199
 
     # Geometría, rotación y quiralidad 2D
     chirality_n_surrogates: int = 199

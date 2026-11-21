@@ -11,20 +11,21 @@
     },
     "gate1_canonical_manifest_sha256": "3c31a0ff949e98ca0772efa82afcedef630f4ae7184c3ff07600cd10bd84169a",
     "git_commit_gate1_sealed": "6363175",
-    "oracle_battery_json_sha256": "6ac77965c60fadb4ef1472c4f8cea9fc10d66da8ab05772c2b0a29e114483959",
+    "oracle_battery_json_sha256": "682ac7c75503dc876efb547a7c3003d3d8430f24c006aba2fd02ebe3378ceba2",
     "redteam_gate2_json_sha256": "60747e6e005e35da20bc0b8195ce12b2511bb18c720a597d068ada790707b27f",
-    "s1dev_calibration_json_sha256": "ee4d90320034a693e22828002c94d7267b1185dbec1f8782c005b961cfc14503",
+    "s1dev_calibration_json_sha256": "72bded4522b5b49f788ee2a341542259021498f8feda557b88dcba01af541c63",
     "splits_manifest_sha256": "376d21503e5c4fe17301fe192dda6e895c2beffb4777b2970eebe0aca89bff9b"
   },
   "config": {
     "alpha_level": 0.05,
     "bag_complex_prob_conjugate": 0.85,
     "bag_complex_prob_kinematic": 0.75,
+    "chirality_alpha": 0.022,
     "chirality_n_surrogates": 199,
     "config_version": "gate2_v1.0",
     "conventional_eta_opt": 0.1,
     "conventional_eta_pes": 0.5,
-    "cycle_kinematic_gls_alpha": 0.033,
+    "cycle_kinematic_gls_alpha": 0.028,
     "esindy_inclusion_prob": 0.6,
     "esindy_n_bags": 60,
     "extremes_alpha": 0.02,
@@ -72,8 +73,9 @@
     ],
     "wsindy_support_frac": 0.16,
     "wsindy_test_poly_p": 4,
-    "wwz_decay_c": 0.0125,
-    "wwz_drift_n_surrogates": 149,
+    "wwz_decay_c": 0.045,
+    "wwz_drift_alpha": 0.017,
+    "wwz_drift_n_surrogates": 199,
     "wwz_n_freqs": 48
   },
   "decision_rules": {
@@ -86,7 +88,7 @@
     },
     "CICLO_DETECTADO": {
       "conditions_all_required": [
-        "gls_p_value <= 0.05 en conjugate_2d y gls_p_value <= 0.033 en modo cinemático 1D (REDFIT sobre Z(f)=-ln(1-P_GLS) suavizado Daniell frente a CAR(2) sobreamortiguado)",
+        "gls_p_value <= 0.05 en conjugate_2d y gls_p_value <= 0.028 en modo cinemático 1D (REDFIT sobre Z(f)=-ln(1-P_GLS) suavizado Daniell frente a CAR(2) sobreamortiguado)",
         "r_cycles_in_span >= 2.0",
         "rotación en el par conjugado natural: en conjugate_2d requiere QUIRALIDAD_DETECTADA, |L_z| > 0.05 y winding >= 1.15; en familias (I, P)/competition_2d evalúa (Ĩ, -dĨ/dt_norm) con |L_z| > 0.1 y winding >= 1.35 sin exigir área neta en (I, P)",
         "autovalores complejos robustos: cuantil 10% de |Im(lambda)| > 1e-4 y prob_complex >= 0.85 en conjugate_2d (>= 0.75 o J_raw Im > 1e-4 en modo cinemático)",
@@ -102,10 +104,18 @@
       ],
       "hypothesis": "H1c"
     },
+    "DERIVA_PERIODO_DETECTADA": {
+      "conditions_all_required": [
+        "cycle_detected == True (condicionado estrictamente a oscilación genuina H1a)",
+        "cresta WWZ continua por interpolación parabólica de 3 puntos dentro del COI (N_eff >= 5)",
+        "|period_drift_slope_yr_per_yr| > 0.035 y period_drift_p_value <= 0.017 (B=199) con estadístico pivotal t_HAC de Newey-West frente a IAAFT (CV_dt < 0.05) o subrogados armónicos estacionarios + CAR(2) (CV_dt >= 0.05)"
+      ],
+      "hypothesis": "Manifiesto Q4"
+    },
     "QUIRALIDAD_DETECTADA": {
       "conditions_all_required": [
         "pair_mode == 'conjugate_2d'",
-        "chirality_2d_p_value <= 0.05 (B=199) frente a OU 2D reversible con balance detallado exacto"
+        "chirality_2d_p_value <= 0.022 (B=199) frente a CAR(2) 2D reversible (car2_2d_reversible_batch) sobre modos propios ortogonales instantáneos tras ols_detrend_batch simétrico"
       ],
       "hypothesis": "H1b"
     },
@@ -154,92 +164,204 @@
   "oracle_validation_summary": {
     "all_nulls_fpr_le_005": true,
     "failing_null_cells": [],
-    "max_cycle_fpr": 0.04,
+    "max_chirality_fpr": 0.031,
+    "max_cycle_fpr": 0.031,
+    "max_drift_fpr": 0.019,
     "max_horseshoe_fpr": 0.03,
+    "max_null_drift_fpr": 0.001,
     "max_panel_independent_fpr": 0.029,
+    "max_stationary_osc_drift_fpr": 0.019,
     "sensitivity_by_design_regime": {
       "G1_ANNUAL_51": {
         "GSJS": {
-          "mean_sensitivity_ref": 0.8747,
-          "min_sensitivity_ref": 0.699,
+          "h1c_horseshoe_sensitivity": 0.997,
+          "mean_sensitivity_ref": 0.9225,
+          "min_sensitivity_ref": 0.89,
           "passes_085": true,
-          "pessimistic_flag": "ROBUSTO"
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         },
         "MEAN_SE2": {
-          "mean_sensitivity_ref": 0.3652,
-          "min_sensitivity_ref": 0.093,
+          "h1c_horseshoe_sensitivity": 0.108,
+          "mean_sensitivity_ref": 0.404,
+          "min_sensitivity_ref": 0.321,
           "passes_085": false,
-          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         }
       },
       "G2_BIENNIAL_26": {
         "GSJS": {
-          "mean_sensitivity_ref": 0.8513,
-          "min_sensitivity_ref": 0.651,
+          "h1c_horseshoe_sensitivity": 0.996,
+          "mean_sensitivity_ref": 0.9085,
+          "min_sensitivity_ref": 0.866,
           "passes_085": true,
-          "pessimistic_flag": "ROBUSTO"
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         },
         "MEAN_SE2": {
-          "mean_sensitivity_ref": 0.8367,
-          "min_sensitivity_ref": 0.635,
-          "passes_085": false,
-          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+          "h1c_horseshoe_sensitivity": 0.994,
+          "mean_sensitivity_ref": 0.8962,
+          "min_sensitivity_ref": 0.849,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         }
       },
       "G3_BIENNIAL_22": {
         "GSJS": {
-          "mean_sensitivity_ref": 0.8353,
-          "min_sensitivity_ref": 0.603,
-          "passes_085": false,
-          "pessimistic_flag": "ROBUSTO"
+          "h1c_horseshoe_sensitivity": 0.956,
+          "mean_sensitivity_ref": 0.898,
+          "min_sensitivity_ref": 0.846,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         },
         "MEAN_SE2": {
-          "mean_sensitivity_ref": 0.7142,
-          "min_sensitivity_ref": 0.308,
+          "h1c_horseshoe_sensitivity": 0.507,
+          "mean_sensitivity_ref": 0.8153,
+          "min_sensitivity_ref": 0.724,
           "passes_085": false,
-          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         }
       },
       "G4_ELECTORAL_16_MOD": {
         "GSJS": {
-          "mean_sensitivity_ref": 0.7662,
-          "min_sensitivity_ref": 0.556,
+          "h1c_horseshoe_sensitivity": 0.845,
+          "mean_sensitivity_ref": 0.7835,
+          "min_sensitivity_ref": 0.657,
           "passes_085": false,
-          "pessimistic_flag": "ROBUSTO"
+          "passes_h1c_085": false,
+          "pessimistic_flag": "BAJO_FRONTERA_GSJS",
+          "q2_classification": "BAJO_FRONTERA_GSJS",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         },
         "MEAN_SE2": {
-          "mean_sensitivity_ref": 0.3982,
-          "min_sensitivity_ref": 0.294,
+          "h1c_horseshoe_sensitivity": 0.282,
+          "mean_sensitivity_ref": 0.369,
+          "min_sensitivity_ref": 0.275,
           "passes_085": false,
-          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         }
       },
       "G5_ELECTORAL_14_HIGH": {
         "GSJS": {
-          "mean_sensitivity_ref": 0.5598,
-          "min_sensitivity_ref": 0.317,
+          "h1c_horseshoe_sensitivity": 0.747,
+          "mean_sensitivity_ref": 0.5548,
+          "min_sensitivity_ref": 0.397,
           "passes_085": false,
-          "pessimistic_flag": "ROBUSTO"
+          "passes_h1c_085": false,
+          "pessimistic_flag": "BAJO_FRONTERA_GSJS",
+          "q2_classification": "BAJO_FRONTERA_GSJS",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         },
         "MEAN_SE2": {
-          "mean_sensitivity_ref": 0.1773,
-          "min_sensitivity_ref": 0.119,
+          "h1c_horseshoe_sensitivity": 0.227,
+          "mean_sensitivity_ref": 0.1368,
+          "min_sensitivity_ref": 0.087,
           "passes_085": false,
-          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         }
       },
       "G6_SYNTH_IRREG_40": {
         "GSJS": {
-          "mean_sensitivity_ref": 0.8387,
-          "min_sensitivity_ref": 0.656,
-          "passes_085": false,
-          "pessimistic_flag": "ROBUSTO"
+          "h1c_horseshoe_sensitivity": 0.991,
+          "mean_sensitivity_ref": 0.8992,
+          "min_sensitivity_ref": 0.835,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         },
         "MEAN_SE2": {
-          "mean_sensitivity_ref": 0.7555,
-          "min_sensitivity_ref": 0.468,
+          "h1c_horseshoe_sensitivity": 0.585,
+          "mean_sensitivity_ref": 0.836,
+          "min_sensitivity_ref": 0.727,
           "passes_085": false,
-          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA"
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
         }
       }
     }

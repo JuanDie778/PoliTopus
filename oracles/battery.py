@@ -94,8 +94,16 @@ def _eval_null_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
     cyc_fp = 0
     chir_fp = 0
     horse_fp = 0
-    for rng in rngs:
+    drift_fp = 0
+    cell_pair_mode = design.pair_mode
+    chirality_null_applicable = False
+    for idx_r, rng in enumerate(rngs):
         smp = gen_fn(design, reg, rng)
+        if idx_r == 0:
+            cell_pair_mode = smp.truth.pair_mode
+            chirality_null_applicable = bool(
+                smp.truth.pair_mode == "conjugate_2d" and not smp.truth.has_true_chirality
+            )
         out = series_analyzer(smp)
         if bool(out.get("cycle_detected", False)):
             cyc_fp += 1
@@ -103,27 +111,39 @@ def _eval_null_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
             chir_fp += 1
         if bool(out.get("horseshoe_detected", False)):
             horse_fp += 1
+        if bool(out.get("period_drift_detected", False)):
+            drift_fp += 1
 
     fpr_cyc = cyc_fp / float(n_rep)
     ci_lo, ci_hi = clopper_pearson_ci(cyc_fp, n_rep)
+    chir_rate = chir_fp / float(n_rep)
     fpr_horse = horse_fp / float(n_rep)
     h_lo, h_hi = clopper_pearson_ci(horse_fp, n_rep)
+    fpr_drift = drift_fp / float(n_rep)
     return {
         "oracle_id": oracle_id,
         "design_id": design.design_id,
         "family_archetype": design.family_archetype,
+        "pair_mode": cell_pair_mode,
         "noise_regime": reg,
         "n_obs": design.n_obs,
         "n_replicates": n_rep,
         "cycle_fp_count": cyc_fp,
         "cycle_fpr": round(fpr_cyc, 4),
         "cycle_fpr_ci95": [round(ci_lo, 4), round(ci_hi, 4)],
-        "chirality_rate": round(chir_fp / float(n_rep), 4),
+        "chirality_null_applicable": chirality_null_applicable,
+        "chirality_fp_count": chir_fp if chirality_null_applicable else None,
+        "chirality_fpr": round(chir_rate, 4) if chirality_null_applicable else None,
+        "chirality_rate": round(chir_rate, 4),
         "horseshoe_fp_count": horse_fp,
         "horseshoe_fpr": round(fpr_horse, 4),
         "horseshoe_fpr_ci95": [round(h_lo, 4), round(h_hi, 4)],
+        "drift_fp_count": drift_fp,
+        "drift_fpr": round(fpr_drift, 4),
         "pass_cycle_fpr_le_005": bool(fpr_cyc <= 0.05),
+        "pass_chirality_fpr_le_005": bool((not chirality_null_applicable) or (chir_rate <= 0.05)),
         "pass_horseshoe_fpr_le_005": bool(fpr_horse <= 0.05),
+        "pass_drift_fpr_le_005": bool(fpr_drift <= 0.05),
     }
 
 
@@ -138,6 +158,7 @@ def _eval_pos_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
     horse_tp = 0
     drift_tp = 0
     period_rel_errs: List[float] = []
+    stationary_osc_null = oracle_id in {"P1_DAMPED", "P2_THERMOSTAT", "P3_HOPF"}
 
     for rng in rngs:
         smp = gen_fn(design, reg, rng)
@@ -156,6 +177,7 @@ def _eval_pos_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
 
     sens_cyc = cyc_tp / float(n_rep)
     s_lo, s_hi = clopper_pearson_ci(cyc_tp, n_rep)
+    drift_rate = drift_tp / float(n_rep)
     return {
         "oracle_id": oracle_id,
         "design_id": design.design_id,
@@ -168,7 +190,10 @@ def _eval_pos_cell_task(task: Tuple[Any, ...]) -> Dict[str, Any]:
         "cycle_sens_ci95": [round(s_lo, 4), round(s_hi, 4)],
         "chirality_sensitivity": round(chir_tp / float(n_rep), 4),
         "horseshoe_sensitivity": round(horse_tp / float(n_rep), 4),
-        "period_drift_sensitivity": round(drift_tp / float(n_rep), 4),
+        "period_drift_sensitivity": round(drift_rate, 4),
+        "stationary_oscillator_drift_null": stationary_osc_null,
+        "drift_fpr": round(drift_rate, 4) if stationary_osc_null else None,
+        "pass_stationary_drift_fpr_le_005": bool((not stationary_osc_null) or (drift_rate <= 0.05)),
         "median_period_rel_error": round(float(np.median(period_rel_errs)), 4) if period_rel_errs else None,
         "robust_ge_085": bool(sens_cyc >= 0.85),
     }
@@ -326,13 +351,38 @@ def run_oracle_battery(
             frontier_cells = list(ex.map(_eval_frontier_cell_task, front_tasks)) if front_tasks else []
 
     max_cycle_fpr = max((c["cycle_fpr"] for c in null_cells), default=0.0)
+    max_chir_fpr = max(
+        (c["chirality_fpr"] for c in null_cells if c["chirality_null_applicable"] and c["chirality_fpr"] is not None),
+        default=0.0,
+    )
     max_horse_fpr = max((c["horseshoe_fpr"] for c in null_cells), default=0.0)
+    max_null_drift_fpr = max((c["drift_fpr"] for c in null_cells), default=0.0)
+    max_stat_osc_drift_fpr = max(
+        (
+            c["drift_fpr"]
+            for c in positive_cells
+            if c["stationary_oscillator_drift_null"] and c["drift_fpr"] is not None
+        ),
+        default=0.0,
+    )
+    max_drift_fpr = max(float(max_null_drift_fpr), float(max_stat_osc_drift_fpr))
     max_panel_fpr = max((c["independent_null_fpr"] for c in panel_cells), default=0.0)
 
     failing_null_cells = [
-        f"{c['oracle_id']}|{c['design_id']}|{c['noise_regime']}(cyc={c['cycle_fpr']},horse={c['horseshoe_fpr']})"
+        f"{c['oracle_id']}|{c['design_id']}|{c['noise_regime']}"
+        f"(cyc={c['cycle_fpr']},chir={c['chirality_fpr']},horse={c['horseshoe_fpr']},drift={c['drift_fpr']})"
         for c in null_cells
-        if not (c["pass_cycle_fpr_le_005"] and c["pass_horseshoe_fpr_le_005"])
+        if not (
+            c["pass_cycle_fpr_le_005"]
+            and c["pass_chirality_fpr_le_005"]
+            and c["pass_horseshoe_fpr_le_005"]
+            and c["pass_drift_fpr_le_005"]
+        )
+    ]
+    failing_stat_drift_cells = [
+        f"{c['oracle_id']}_DRIFT_NULL|{c['design_id']}|{c['noise_regime']}(drift={c['drift_fpr']})"
+        for c in positive_cells
+        if not c["pass_stationary_drift_fpr_le_005"]
     ]
     failing_panel_nulls = [
         f"PANEL_INDEP|{c['design_id']}|{c['noise_regime']}({c['independent_null_fpr']})"
@@ -340,7 +390,7 @@ def run_oracle_battery(
         if not c["pass_independent_fpr_le_005"]
     ]
 
-    ref_oracles = {"P1_DAMPED", "P2_THERMOSTAT", "P3_HOPF", "P8_HORSESHOE"}
+    ref_oracles = {"P1_DAMPED", "P2_THERMOSTAT", "P3_HOPF", "P6_BOUNDED_LOGIT"}
     sens_by_design_regime: Dict[str, Dict[str, Any]] = {}
     for d in designs:
         sens_by_design_regime[d.design_id] = {}
@@ -350,27 +400,47 @@ def run_oracle_battery(
                 for c in positive_cells
                 if c["design_id"] == d.design_id and c["noise_regime"] == reg and c["oracle_id"] in ref_oracles
             ]
+            h1c_vals = [
+                c["horseshoe_sensitivity"]
+                for c in positive_cells
+                if c["design_id"] == d.design_id and c["noise_regime"] == reg and c["oracle_id"] == "P8_HORSESHOE"
+            ]
             mean_s = float(np.mean(vals)) if vals else 0.0
             min_s = float(np.min(vals)) if vals else 0.0
+            h1c_s = float(np.mean(h1c_vals)) if h1c_vals else None
+            passes_085 = bool(mean_s >= 0.85)
+            if passes_085:
+                q2_cls = "ROBUSTO"
+            elif reg == "GSJS":
+                q2_cls = "BAJO_FRONTERA_GSJS"
+            else:
+                q2_cls = "NO_ROBUSTO_PESIMISTA"
             sens_by_design_regime[d.design_id][reg] = {
+                "ref_cycle_oracles": sorted(ref_oracles),
                 "mean_sensitivity_ref": round(mean_s, 4),
                 "min_sensitivity_ref": round(min_s, 4),
-                "passes_085": bool(mean_s >= 0.85),
-                "pessimistic_flag": (
-                    "NO_ROBUSTO_PESIMISTA" if (reg == "MEAN_SE2" and mean_s < 0.85) else "ROBUSTO"
-                ),
+                "passes_085": passes_085,
+                "q2_classification": q2_cls,
+                "pessimistic_flag": q2_cls,
+                "h1c_horseshoe_sensitivity": round(h1c_s, 4) if h1c_s is not None else None,
+                "passes_h1c_085": bool(h1c_s >= 0.85) if h1c_s is not None else None,
             }
 
+    all_failing = failing_null_cells + failing_stat_drift_cells + failing_panel_nulls
     return {
         "n_replicates_per_cell": n_rep,
         "master_seed": int(master_seed),
         "designs": [d.to_summary_dict() for d in designs],
         "summary": {
             "max_cycle_fpr": round(float(max_cycle_fpr), 4),
+            "max_chirality_fpr": round(float(max_chir_fpr), 4),
             "max_horseshoe_fpr": round(float(max_horse_fpr), 4),
+            "max_null_drift_fpr": round(float(max_null_drift_fpr), 4),
+            "max_stationary_osc_drift_fpr": round(float(max_stat_osc_drift_fpr), 4),
+            "max_drift_fpr": round(float(max_drift_fpr), 4),
             "max_panel_independent_fpr": round(float(max_panel_fpr), 4),
-            "all_nulls_fpr_le_005": bool(len(failing_null_cells) == 0 and len(failing_panel_nulls) == 0),
-            "failing_null_cells": failing_null_cells + failing_panel_nulls,
+            "all_nulls_fpr_le_005": bool(len(all_failing) == 0),
+            "failing_null_cells": all_failing,
             "sensitivity_by_design_regime": sens_by_design_regime,
         },
         "null_cells": null_cells,

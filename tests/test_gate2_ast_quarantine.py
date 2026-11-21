@@ -126,7 +126,7 @@ def test_politopus_and_oracles_ast_quarantine_and_no_direct_np_load() -> None:
                         if (
                             len(node.args) >= 2
                             and isinstance(node.args[1], ast.Constant)
-                            and node.args[1].value in {"load", "read_parquet"}
+                            and node.args[1].value in {"load", "read_parquet", "oracle_id"}
                         ):
                             violations.append(f"{rel}:{node.lineno} getattr evasivo hacia '{node.args[1].value}'")
                     if fn.id == "load_for_gate":
@@ -142,6 +142,12 @@ def test_politopus_and_oracles_ast_quarantine_and_no_direct_np_load() -> None:
                             violations.append(
                                 f"{rel}:{node.lineno} load_for_gate debe recibir literal exacto 'G2'"
                             )
+
+            # 2b. Prohibición absoluta de atajos por '.oracle_id' dentro de politopus/
+            elif isinstance(node, ast.Attribute) and not is_oracle and node.attr == "oracle_id":
+                violations.append(
+                    f"{rel}:{node.lineno} lectura prohibida de '.oracle_id' en motor politopus/"
+                )
 
             # 3. Literales de rutas en cuarentena fuera de docstrings
             elif isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in doc_ids:
