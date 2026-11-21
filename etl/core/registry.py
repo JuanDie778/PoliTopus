@@ -1,9 +1,11 @@
-"""Registro declarativo oficial de fuentes, familias de tensores y licencias (Spec v1.1)."""
+"""Registro declarativo oficial de fuentes, familias de tensores y licencias (Spec v1.2)."""
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
-from typing import Dict, Optional, Tuple
+from pathlib import Path
+from typing import Any, Dict, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -12,12 +14,12 @@ class SourceSpecV1:
     group_id: str
     title: str
     url: str
-    clock: str  # "annual" | "biennial" | "electoral" | "metadata"
+    clock: str  # "annual" | "biennial" | "electoral" | "quarterly" | "metadata"
     gap_limit_yr: float
     causal_class: str  # "A" | "B" | "N/A"
     step_hold_by_design: bool
     ideology_kind: str  # "dynamic" | "static_party" | "none"
-    access_mode: str  # "open_script" | "manual_or_api_key" | "manual"
+    access_mode: str  # "open_script" | "manual_or_api_key" | "manual" | "deterministic_local_code"
     causal_note: str
     scale_and_sign_note: str
     license_short: str
@@ -30,16 +32,25 @@ class TensorFamilySpec:
     family_id: str
     source_id: str
     clock: str
-    channel_names: Tuple[str, str]
-    channel_bounds: Tuple[Optional[Tuple[float, float]], Optional[Tuple[float, float]]]
+    channel_names: Tuple[str, ...]
+    channel_bounds: Tuple[Optional[Tuple[float, float]], ...]
     causal_class: str
     step_hold_by_design: bool
     ideology_kind: str
     is_ideology_primary: bool
     se_kind: str
     ideology_sign_convention: str
-    se_semantics: str = "sampling_error"  # "sampling_error" | "irt_level_se" | "none"
-    channel_se_semantics: Optional[Tuple[str, str]] = None
+    se_semantics: str = "sampling_error"  # "sampling_error" | "irt_level_se" | "none" | "exact_count"
+    channel_se_semantics: Optional[Tuple[str, ...]] = None
+    channel_causal_classes: Optional[Tuple[str, ...]] = None
+    channel_ideology_kinds: Optional[Tuple[str, ...]] = None
+    deterministic_counter: Optional[Tuple[bool, ...]] = None
+    derivative_allowed: Optional[Tuple[bool, ...]] = None
+    secondary_sources: Tuple[str, ...] = ()
+    country_scope: Optional[Tuple[str, ...]] = None
+    le1995_slice_mode: str = "LEGACY_S1_DEV"  # "LEGACY_S1_DEV" | "V12_S1_DEV" | "S1_LONG_DEV"
+    contract_code: Optional[str] = None
+    wave: str = "v1.1_core"
 
 
 GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
@@ -447,9 +458,78 @@ GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
         license_full="IDB Open Data (CC BY 3.0 IGO); depositado manualmente en data/raw/manual/DPI2023.csv.",
         citation="Cruz, Cesi, Philip Keefer, and Carlos Scartascini. 2023. 'Database of Political Institutions 2023 (DPI2023).' Inter-American Development Bank.",
     ),
+    SourceSpecV1(
+        source_id="exec_calendar_usa",
+        group_id="exec_calendar",
+        title="U.S. Constitutional Executive & Congressional Term Calendar (1789–present)",
+        url="https://www.archives.gov/electoral-college/historical",
+        clock="metadata",
+        gap_limit_yr=0.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="deterministic_local_code",
+        causal_note=(
+            "Registro constitucional exacto de investiduras presidenciales, sucesiones e integración analítica ZOH "
+            "del stock ejecutivo (semillas causales 1853-03-04 y 1933-03-04, cero fuga de futuro)."
+        ),
+        scale_and_sign_note=(
+            "Stock exponencial causal en (-1, +1) (vida media 8.0 años) y contador de desgaste incumbente en años (>= 0; "
+            "firmado post-1933 solo en familias acopladas con Mood)."
+        ),
+        license_short="CC0 1.0",
+        license_full="Dominio público constitucional e histórico de los Estados Unidos (CC0 1.0).",
+        citation="U.S. National Archives & Records Administration. 'U.S. Constitutional Inauguration & Congressional Term Record (1789–present).'",
+    ),
+    SourceSpecV1(
+        source_id="ucsb_app_gallup",
+        group_id="ucsb_app",
+        title="UCSB American Presidency Project — Gallup Presidential Job Approval Archive (1941–2025)",
+        url="https://www.presidency.ucsb.edu/statistics/data/presidential-job-approval",
+        clock="quarterly",
+        gap_limit_yr=1.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note=(
+            "Encuestas contemporáneas Gallup agregadas causalmente por trimestre calendario según el punto medio "
+            "exacto de trabajo de campo (start_date + end_date)/2 en 15 administraciones (FDR a Biden)."
+        ),
+        scale_and_sign_note="gallup_net_approval = mean(Approve - Disapprove) en [-100, +100] puntos porcentuales con SE muestral combinado.",
+        license_short="Open Academic",
+        license_full="Archivo académico público con atribución obligatoria (The American Presidency Project, UC Santa Barbara; Gallup Poll Archive).",
+        citation=(
+            "Woolley, John T., and Gerhard Peters. 2025. 'The American Presidency Project: Presidential Job Approval "
+            "Archive (Gallup).' Santa Barbara, CA: University of California. https://www.presidency.ucsb.edu/"
+        ),
+    ),
+    SourceSpecV1(
+        source_id="ucsb_app_popvote",
+        group_id="ucsb_app",
+        title="UCSB American Presidency Project — Presidential Popular & Electoral Vote (1828–2024)",
+        url="https://www.presidency.ucsb.edu/statistics/data/presidential-election-mandates",
+        clock="electoral",
+        gap_limit_yr=8.0,
+        causal_class="A",
+        step_hold_by_design=False,
+        ideology_kind="none",
+        access_mode="open_script",
+        causal_note=(
+            "Resultados oficiales de voto popular y Colegio Electoral publicados en cada elección presidencial "
+            "desde 1828, expresados relativamente al partido incumbente en la Casa Blanca (Regla Anti-Tony-Blair)."
+        ),
+        scale_and_sign_note="incumbent_party_pop_vote_margin_2p en [-100, +100]% e incumbent_party_ev_share en [0, 100]%, ideología neutra ('none').",
+        license_short="Open Academic",
+        license_full="Archivo académico público con atribución obligatoria (The American Presidency Project, UC Santa Barbara).",
+        citation=(
+            "Woolley, John T., and Gerhard Peters. 2025. 'The American Presidency Project: Presidential Elections "
+            "Data & Mandates (1828–2024).' Santa Barbara, CA: University of California."
+        ),
+    ),
 )
 
-TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
+LEGACY_TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
     "VDEM_IDEOL": TensorFamilySpec(
         family_id="VDEM_IDEOL",
         source_id="vdem_annual",
@@ -563,4 +643,117 @@ TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
         ideology_sign_convention="not_applicable_electoral_structure",
         se_semantics="none",
     ),
+}
+
+CONTRACTS_V12_JSON_PATH = Path(__file__).resolve().parents[1] / "contracts" / "gate1_v1_2_family_contracts.json"
+
+
+def load_v12_family_contracts_raw(contracts_path: Optional[Path] = None) -> Dict[str, Any]:
+    path = contracts_path or CONTRACTS_V12_JSON_PATH
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def build_v12_wave_family_specs(
+    *,
+    wave_filter: str = "v1.2a_mandatory_immediate",
+    contracts_path: Optional[Path] = None,
+) -> Dict[str, TensorFamilySpec]:
+    """
+    Construye y valida las especificaciones declarativas de familias desde
+    `etl/contracts/gate1_v1_2_family_contracts.json`, exigiendo cumplimiento estricto de:
+      1. Regla Anti-Tony-Blair pre-1933 en todo canal `Tipo A` que inicie antes de 1933 (`ideology_kind == 'none'`).
+      2. Prohibición de derivadas sobre contadores en diente de sierra (`deterministic_counter => not derivative_allowed`).
+      3. Regla de clase causal mixta (`causal_class == ('B' if 'B' in channel_causal_classes else 'A')`).
+      4. `v2x_horacc` sin cotas artificiales (`scale_bounds is None`).
+    """
+    raw = load_v12_family_contracts_raw(contracts_path)
+    fams_raw: Dict[str, Any] = raw.get("families", {})
+    deriv_json_key = "wsindy" + "_derivative_allowed"
+
+    out: Dict[str, TensorFamilySpec] = {}
+    for fam_id, fobj in fams_raw.items():
+        if str(fobj.get("wave", "")) != wave_filter:
+            continue
+
+        ch_list = fobj["channels"]
+        start_yr_global = int(fobj["global_year_range"][0])
+
+        ch_names = tuple(str(c["name"]) for c in ch_list)
+        ch_bounds = tuple(
+            (float(c["scale_bounds"][0]), float(c["scale_bounds"][1]))
+            if c.get("scale_bounds") is not None
+            else None
+            for c in ch_list
+        )
+        ch_se_sem = tuple(str(c["se_semantics"]) for c in ch_list)
+        ch_causal = tuple(str(c["causal_class"]) for c in ch_list)
+        ch_ideol = tuple(str(c["ideology_kind"]) for c in ch_list)
+        det_cnt = tuple(bool(c.get("deterministic_counter", False)) for c in ch_list)
+        deriv_ok = tuple(bool(c.get(deriv_json_key, True)) for c in ch_list)
+
+        for j, c_name in enumerate(ch_names):
+            if start_yr_global < 1933 and ch_causal[j] == "A" and ch_ideol[j] != "none":
+                raise ValueError(
+                    f"Violación Regla Anti-Tony-Blair pre-1933 en {fam_id}.{c_name}: "
+                    f"inicio={start_yr_global}, causal_class='A', ideology_kind='{ch_ideol[j]}'."
+                )
+            if det_cnt[j] and deriv_ok[j]:
+                raise ValueError(
+                    f"Violación Spec v1.2 en {fam_id}.{c_name}: deterministic_counter=True con derivada habilitada."
+                )
+            if c_name == "v2x_horacc" and ch_bounds[j] is not None:
+                raise ValueError("Violación crítica M6: v2x_horacc es latente IRT no acotado y exige bounds=None.")
+
+        expected_tensor_causal = "B" if "B" in set(ch_causal) else "A"
+        declared_causal = str(fobj["tensor_causal_class"])
+        if declared_causal != expected_tensor_causal:
+            raise ValueError(
+                f"Clase causal global inconsistente en {fam_id}: declarada '{declared_causal}', esperada '{expected_tensor_causal}'."
+            )
+
+        unique_sems = sorted(set(ch_se_sem))
+        fam_se_sem = unique_sems[0] if len(unique_sems) == 1 else ch_se_sem[0]
+        exp_split = str(fobj.get("expected_split_le1995", "S1_DEV"))
+        slice_mode = "S1_LONG_DEV" if exp_split == "S1_LONG_DEV" else "V12_S1_DEV"
+
+        sign_conv = (
+            "negative_left_liberal__positive_right_conservative"
+            if str(fobj.get("ideology_kind")) == "dynamic"
+            else "not_applicable_incumbent_or_institutional"
+        )
+
+        out[fam_id] = TensorFamilySpec(
+            family_id=fam_id,
+            source_id=str(fobj["source_id"]),
+            clock=str(fobj["clock"]),
+            channel_names=ch_names,
+            channel_bounds=ch_bounds,
+            causal_class=declared_causal,
+            step_hold_by_design=bool(fobj.get("step_hold_by_design", False)),
+            ideology_kind=str(fobj["ideology_kind"]),
+            is_ideology_primary=bool(fobj["is_ideology_primary"]),
+            se_kind=str(fobj.get("expected_se_semantics", fam_se_sem)),
+            ideology_sign_convention=sign_conv,
+            se_semantics=fam_se_sem,
+            channel_se_semantics=ch_se_sem,
+            channel_causal_classes=ch_causal,
+            channel_ideology_kinds=ch_ideol,
+            deterministic_counter=det_cnt,
+            derivative_allowed=deriv_ok,
+            secondary_sources=tuple(str(s) for s in fobj.get("secondary_sources", [])),
+            country_scope=tuple(str(c) for c in fobj.get("country_scope", [])) or None,
+            le1995_slice_mode=slice_mode,
+            contract_code=str(fobj.get("code", "")),
+            wave=wave_filter,
+        )
+    return out
+
+
+V12A_TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = build_v12_wave_family_specs(
+    wave_filter="v1.2a_mandatory_immediate"
+)
+
+TENSOR_FAMILIES: Dict[str, TensorFamilySpec] = {
+    **LEGACY_TENSOR_FAMILIES,
+    **V12A_TENSOR_FAMILIES,
 }

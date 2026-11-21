@@ -1,11 +1,11 @@
-"""Universo de 48 países, asignación determinista de splits y cargador blindado con cuarentena (Spec v1.1 §5)."""
+"""Universo de 48 países, partición P1=Opción B y cargador blindado con cuarentena (Spec v1.2 §4–§5)."""
 
 from __future__ import annotations
 
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Dict, Sequence, Tuple
+from typing import Any, Dict, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -28,14 +28,25 @@ UNIVERSE_48: Tuple[str, ...] = WEST_22 + LATAM_18 + CEE_8
 CORE_40: Tuple[str, ...] = WEST_22 + LATAM_18
 
 S1_DEV_COUNTRIES: Tuple[str, ...] = ("USA", "GBR", "CRI", "SWE", "NLD", "DEU")
+S1_HIST_COUNTRIES: Tuple[str, ...] = ("USA",)
+S3_PRE1945_QUARANTINED_COUNTRIES: Tuple[str, ...] = ("GBR", "CRI", "SWE", "NLD", "DEU")
 S1_DEV_YEAR_MIN: int = 1945
 S1_DEV_YEAR_MAX: int = 1995
+S3_MODERN_HOLDOUT_MIN_YEAR: int = 1996
+
+OBSERVATION_SPLIT_LABELS: Tuple[str, ...] = (
+    "S1_HIST_DEV",
+    "S1_DEV",
+    "S2_OOS",
+    "S3_PRE1945_QUARANTINED",
+    "S3_MODERN_HOLDOUT",
+)
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 class QuarantineViolationError(PermissionError):
-    """Excepción lanzada cuando Gate 2 intenta acceder a datos en cuarentena (S2_OOS / S3_ERA / agregados)."""
+    """Excepción lanzada cuando Gate 2 intenta acceder a datos en cuarentena (S2_OOS / S3_* / agregados)."""
 
 
 def country_block(country_iso3: str) -> str:
@@ -51,16 +62,27 @@ def country_block(country_iso3: str) -> str:
 
 def classify_observation_split(country_iso3: str, year_ref: int) -> str:
     """
-    Regla determinista por observación `(ISO3, year_ref)` (Spec v1.0 §5):
-      - `year_ref < 1945` o `year_ref >= 1996` -> `S3_ERA` (para los 48 países sin excepción).
-      - `1945 <= year_ref <= 1995`:
-          • si `ISO3 in S1_DEV_COUNTRIES` -> `S1_DEV`
-          • en caso contrario -> `S2_OOS`.
+    Regla determinista por observación `(ISO3, year_ref)` bajo `P1 = Opción B` (Spec v1.2 §4):
+      1. `year_ref >= 1996` (48 países) -> `S3_MODERN_HOLDOUT`.
+      2. `year_ref < 1945`:
+         - `ISO3 == "USA"` -> `S1_HIST_DEV`
+         - `ISO3 in {GBR, CRI, SWE, NLD, DEU}` -> `S3_PRE1945_QUARANTINED`
+         - resto (42 países) -> `S2_OOS`.
+      3. `1945 <= year_ref <= 1995`:
+         - `ISO3 in S1_DEV_COUNTRIES` -> `S1_DEV`
+         - resto (42 países) -> `S2_OOS`.
     """
     yr = int(year_ref)
-    if yr < S1_DEV_YEAR_MIN or yr > S1_DEV_YEAR_MAX:
-        return "S3_ERA"
-    if str(country_iso3) in S1_DEV_COUNTRIES:
+    iso = str(country_iso3)
+    if yr >= S3_MODERN_HOLDOUT_MIN_YEAR:
+        return "S3_MODERN_HOLDOUT"
+    if yr < S1_DEV_YEAR_MIN:
+        if iso in S1_HIST_COUNTRIES:
+            return "S1_HIST_DEV"
+        if iso in S3_PRE1945_QUARANTINED_COUNTRIES:
+            return "S3_PRE1945_QUARANTINED"
+        return "S2_OOS"
+    if iso in S1_DEV_COUNTRIES:
         return "S1_DEV"
     return "S2_OOS"
 
@@ -72,20 +94,26 @@ def evaluate_tensor_quarantine(
     is_aggregate: bool = False,
     is_full_panel: bool = False,
     allow_gate2_slice: bool = False,
+    gate2_slice_mode: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Evalúa herencia estricta de cuarentena sobre un tensor:
-      - Solo recibe `split_visibility = "S1_DEV"` y `allowed_in_gate2 = True` cuando
-        `allow_gate2_slice = True` (exclusivo de `panels/s1_dev/`), no es agregado regional,
-        `country_iso3 in S1_DEV_COUNTRIES` y el `100%` de sus observaciones vive en `1945..1995`.
+    Evalúa herencia estricta de cuarentena sobre un tensor (Spec v1.2 §4):
+      - `gate2_slice_mode == "S1_DEV"` (o `allow_gate2_slice=True`): exclusivo de `panels/s1_dev/`,
+        requiere `ISO3 in S1_DEV_COUNTRIES` y `100%` de observaciones en `1945..1995`.
+      - `gate2_slice_mode == "S1_LONG_DEV"`: exclusivo de `panels/s1_long_dev/`,
+        requiere `ISO3 == "USA"` (`S1_HIST_COUNTRIES`) y `100%` de observaciones con `year_ref <= 1995`.
+      - Todo otro tensor (`by_country/`, `sensitivity_R2/`, `aggregates/`, `S2_OOS`, `S3_*`) recibe
+        `allowed_in_gate2 = False`.
     """
     y_arr = np.asarray(year_ref, dtype=np.int32)
-    counts = {"S1_DEV": 0, "S2_OOS": 0, "S3_ERA": 0}
+    counts = {lbl: 0 for lbl in OBSERVATION_SPLIT_LABELS}
+    iso = str(country_iso3)
+    eff_mode = gate2_slice_mode if gate2_slice_mode is not None else ("S1_DEV" if allow_gate2_slice else None)
 
     if is_aggregate or is_full_panel:
         for yr in y_arr:
-            if int(yr) < S1_DEV_YEAR_MIN or int(yr) > S1_DEV_YEAR_MAX:
-                counts["S3_ERA"] += 1
+            if int(yr) >= S3_MODERN_HOLDOUT_MIN_YEAR:
+                counts["S3_MODERN_HOLDOUT"] += 1
             else:
                 counts["S2_OOS"] += 1
         return {
@@ -96,54 +124,120 @@ def evaluate_tensor_quarantine(
         }
 
     for yr in y_arr:
-        sp = classify_observation_split(country_iso3, int(yr))
+        sp = classify_observation_split(iso, int(yr))
         counts[sp] += 1
 
-    pure_s1 = (
-        bool(allow_gate2_slice)
-        and str(country_iso3) in S1_DEV_COUNTRIES
-        and len(y_arr) > 0
-        and counts["S2_OOS"] == 0
-        and counts["S3_ERA"] == 0
+    n_tot = len(y_arr)
+    pure_s1_dev = (
+        eff_mode == "S1_DEV"
+        and iso in S1_DEV_COUNTRIES
+        and n_tot > 0
+        and counts["S1_DEV"] == n_tot
+    )
+    pure_s1_long = (
+        eff_mode == "S1_LONG_DEV"
+        and iso in S1_HIST_COUNTRIES
+        and n_tot > 0
+        and (counts["S1_HIST_DEV"] + counts["S1_DEV"]) == n_tot
     )
 
-    if pure_s1:
+    if pure_s1_dev:
         vis = "S1_DEV"
         gates = ["G1", "G2", "G3"]
-    elif str(country_iso3) not in S1_DEV_COUNTRIES:
-        vis = "S2_OOS" if counts["S3_ERA"] == 0 else "S2_OOS_AND_S3_ERA"
+        allow_g2 = True
+    elif pure_s1_long:
+        vis = "S1_LONG_DEV"
+        gates = ["G1", "G2", "G3"]
+        allow_g2 = True
+    elif iso not in S1_DEV_COUNTRIES:
+        if counts["S3_MODERN_HOLDOUT"] == 0:
+            vis = "S2_OOS"
+        elif counts["S2_OOS"] == 0:
+            vis = "S3_MODERN_HOLDOUT"
+        else:
+            vis = "S2_OOS_AND_S3_MODERN_HOLDOUT"
         gates = ["G1", "G3"]
-    elif not allow_gate2_slice and counts["S2_OOS"] == 0 and counts["S3_ERA"] == 0:
-        vis = "BY_COUNTRY_QUARANTINED_USE_S1_PANEL"
-        gates = ["G1", "G3"]
+        allow_g2 = False
     else:
-        vis = "S3_ERA" if counts["S1_DEV"] == 0 else "MIXED_S1_AND_S3_QUARANTINED"
+        allow_g2 = False
         gates = ["G1", "G3"]
+        if n_tot > 0 and counts["S1_DEV"] == n_tot:
+            vis = "BY_COUNTRY_QUARANTINED_USE_S1_PANEL"
+        elif n_tot > 0 and counts["S3_MODERN_HOLDOUT"] == n_tot:
+            vis = "S3_MODERN_HOLDOUT"
+        elif n_tot > 0 and counts["S3_PRE1945_QUARANTINED"] == n_tot:
+            vis = "S3_PRE1945_QUARANTINED"
+        elif n_tot > 0 and (counts["S1_HIST_DEV"] + counts["S1_DEV"]) == n_tot:
+            vis = "BY_COUNTRY_USA_LE1995_USE_S1_LONG_PANEL"
+        else:
+            vis = "MIXED_S1_AND_S3_QUARANTINED"
 
     return {
         "split_visibility": vis,
-        "allowed_in_gate2": bool(pure_s1),
+        "allowed_in_gate2": bool(allow_g2),
         "allowed_gates": gates,
         "obs_split_counts": counts,
     }
+
+
+def _infer_gate2_bucket(entry: Dict[str, Any]) -> str:
+    explicit = entry.get("gate2_bucket")
+    if explicit in {"s1_dev_legacy", "s1_dev_v12_ext", "s1_long_dev"}:
+        return str(explicit)
+    rel = str(entry.get("relpath", ""))
+    if "/panels/s1_long_dev/" in f"/{rel}":
+        return "s1_long_dev"
+    return "s1_dev_legacy"
 
 
 def write_splits_manifest_with_seal(
     manifest_path: Path,
     artifact_entries: Sequence[Dict[str, Any]],
 ) -> Tuple[Path, str]:
-    """Escribe `splits_manifest.json` en LF determinista y su sello `splits_manifest.sha256`."""
+    """Escribe `splits_manifest.json` (`gate1_splits_v1.2`) en LF determinista y su sello `.sha256`."""
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    quarantined = [e["relpath"] for e in artifact_entries if not e.get("allowed_in_gate2", False)]
-    s1_allowed = [e["relpath"] for e in artifact_entries if e.get("allowed_in_gate2", False)]
 
-    npz_entries = [e for e in artifact_entries if str(e["relpath"]).endswith(".npz")]
-    s1_npz_count = sum(1 for e in npz_entries if e.get("allowed_in_gate2", False))
-    quar_npz_count = sum(1 for e in npz_entries if not e.get("allowed_in_gate2", False))
+    quarantined = [e["relpath"] for e in artifact_entries if not e.get("allowed_in_gate2", False)]
+    g2_all = [e["relpath"] for e in artifact_entries if e.get("allowed_in_gate2", False)]
+
+    s1_legacy = [
+        e["relpath"]
+        for e in artifact_entries
+        if e.get("allowed_in_gate2", False) and _infer_gate2_bucket(e) == "s1_dev_legacy"
+    ]
+    s1_v12_ext = [
+        e["relpath"]
+        for e in artifact_entries
+        if e.get("allowed_in_gate2", False) and _infer_gate2_bucket(e) == "s1_dev_v12_ext"
+    ]
+    s1_long = [
+        e["relpath"]
+        for e in artifact_entries
+        if e.get("allowed_in_gate2", False) and _infer_gate2_bucket(e) == "s1_long_dev"
+    ]
+
+    s1_legacy_npz_n = sum(1 for r in s1_legacy if str(r).endswith(".npz"))
+    s1_v12_ext_npz_n = sum(1 for r in s1_v12_ext if str(r).endswith(".npz"))
+    s1_long_npz_n = sum(1 for r in s1_long if str(r).endswith(".npz"))
+    g2_all_npz_n = sum(1 for r in g2_all if str(r).endswith(".npz"))
+    quar_npz_n = sum(1 for r in quarantined if str(r).endswith(".npz"))
 
     payload = {
-        "manifest_version": "gate1_splits_v1.1",
+        "manifest_version": "gate1_splits_v1.2",
+        "partition_policy": {
+            "decision_id": "P1_Option_B",
+            "s1_dev_countries": list(S1_DEV_COUNTRIES),
+            "s1_hist_countries": list(S1_HIST_COUNTRIES),
+            "s3_pre1945_quarantined_countries": list(S3_PRE1945_QUARANTINED_COUNTRIES),
+            "s1_dev_year_bounds": [S1_DEV_YEAR_MIN, S1_DEV_YEAR_MAX],
+            "s3_modern_holdout_min_year": S3_MODERN_HOLDOUT_MIN_YEAR,
+            "gate2_loadable_panel_dirs": [
+                "data/canonical/panels/s1_dev/",
+                "data/canonical/panels/s1_long_dev/",
+            ],
+        },
         "s1_dev_countries": list(S1_DEV_COUNTRIES),
+        "s1_hist_countries": list(S1_HIST_COUNTRIES),
         "s1_dev_year_bounds": [S1_DEV_YEAR_MIN, S1_DEV_YEAR_MAX],
         "universe_counts": {
             "WEST_22": len(WEST_22),
@@ -151,9 +245,15 @@ def write_splits_manifest_with_seal(
             "CEE_8": len(CEE_8),
             "total": len(UNIVERSE_48),
         },
-        "s1_dev_tensor_count": s1_npz_count,
-        "quarantined_tensor_count": quar_npz_count,
-        "s1_dev_relpaths": sorted(s1_allowed),
+        "s1_dev_tensor_count": s1_legacy_npz_n,
+        "s1_dev_v12_ext_tensor_count": s1_v12_ext_npz_n,
+        "s1_long_dev_tensor_count": s1_long_npz_n,
+        "gate2_authorized_tensor_count": g2_all_npz_n,
+        "quarantined_tensor_count": quar_npz_n,
+        "s1_dev_relpaths": sorted(s1_legacy),
+        "s1_dev_v12_ext_relpaths": sorted(s1_v12_ext),
+        "s1_long_dev_relpaths": sorted(s1_long),
+        "gate2_authorized_relpaths": sorted(g2_all),
         "quarantined_relpaths": sorted(quarantined),
         "tensors": sorted(artifact_entries, key=lambda d: str(d["relpath"])),
     }
@@ -194,11 +294,10 @@ def load_for_gate(
 ) -> Dict[str, Any]:
     """
     Cargador oficial endurecido con bloqueo obligatorio por manifiesto sellado + inspección física:
-      - Soporta tanto tensores `.npz` como tablas de panel `.parquet`.
-      - En `G2`, `manifest_path` es **siempre obligatorio** (resolviendo automáticamente
-        `<repo>/data/canonical/splits_manifest.json` si no se pasa), cerrando cualquier bypass con `manifest_path=None`.
-      - Verifica `splits_manifest.sha256`, pertenencia por hash y por ruta canónica `panels/s1_dev*`,
-        `verdict != 'RECHAZADO'` e inspección física de cada fila (`ISO3 in S1_DEV_COUNTRIES` y `1945 <= year_ref <= 1995`).
+      - En `G2`, `manifest_path` es siempre obligatorio (resolviendo `<repo>/data/canonical/splits_manifest.json`).
+      - Autoriza exclusivamente `panels/s1_dev/` (`ISO3 in S1_DEV_COUNTRIES`, `1945 <= year_ref <= 1995`) y
+        `panels/s1_long_dev/` (`ISO3 == "USA"`, `year_ref <= 1995`) listados con SHA-256 válido en
+        `gate2_authorized_relpaths`.
     """
     gate_norm = str(gate).strip().upper()
     if gate_norm not in {"G1", "G2", "G3"}:
@@ -211,6 +310,9 @@ def load_for_gate(
     eff_manifest = manifest_path
     if gate_norm == "G2" and eff_manifest is None:
         eff_manifest = DEFAULT_REPO_ROOT / "data" / "canonical" / "splits_manifest.json"
+
+    in_s1_dev = False
+    in_s1_long = False
 
     if gate_norm == "G2":
         assert eff_manifest is not None
@@ -225,13 +327,19 @@ def load_for_gate(
                 f"Bloqueo G2: '{resolved_file}' está fuera de la raíz controlada '{eff_root}'."
             ) from exc
 
-        if rel not in set(manifest_data.get("s1_dev_relpaths", [])):
+        auth_set = set(
+            manifest_data.get("gate2_authorized_relpaths") or manifest_data.get("s1_dev_relpaths", [])
+        )
+        if rel not in auth_set:
             raise QuarantineViolationError(
-                f"Bloqueo G2: ruta '{rel}' no autorizada en s1_dev_relpaths."
+                f"Bloqueo G2: ruta '{rel}' no autorizada en gate2_authorized_relpaths."
             )
-        if "/panels/s1_dev" not in f"/{rel}":
+
+        in_s1_dev = "/panels/s1_dev/" in f"/{rel}"
+        in_s1_long = "/panels/s1_long_dev/" in f"/{rel}"
+        if not (in_s1_dev or in_s1_long):
             raise QuarantineViolationError(
-                f"Bloqueo G2: solo se permiten artefactos dentro de panels/s1_dev ('{rel}')."
+                f"Bloqueo G2: solo se permiten artefactos dentro de panels/s1_dev/ o panels/s1_long_dev/ ('{rel}')."
             )
 
         by_rel = {e["relpath"]: e for e in manifest_data.get("tensors", [])}
@@ -242,24 +350,34 @@ def load_for_gate(
                 f"Bloqueo G2: hash SHA-256 o permiso inválido para '{rel}'."
             )
 
-    # Soporte de tablas .parquet estratificadas
     if resolved_file.suffix.lower() == ".parquet":
         df_p = pd.read_parquet(resolved_file)
         if gate_norm == "G2":
             if df_p.empty:
                 raise QuarantineViolationError("Bloqueo G2: panel parquet vacío.")
-            bad_isos = set(df_p["country_iso3"].unique()) - set(S1_DEV_COUNTRIES)
-            if bad_isos:
-                raise QuarantineViolationError(f"Bloqueo G2 en parquet: países prohibidos {sorted(bad_isos)}.")
-            if bool(((df_p["year_ref"] < S1_DEV_YEAR_MIN) | (df_p["year_ref"] > S1_DEV_YEAR_MAX)).any()):
-                raise QuarantineViolationError("Bloqueo G2 en parquet: contiene años fuera de 1945..1995.")
+            if in_s1_long:
+                bad_isos = set(df_p["country_iso3"].unique()) - set(S1_HIST_COUNTRIES)
+                if bad_isos:
+                    raise QuarantineViolationError(
+                        f"Bloqueo G2 en parquet s1_long_dev: países prohibidos {sorted(bad_isos)} (solo USA permitido)."
+                    )
+                if bool((df_p["year_ref"] > S1_DEV_YEAR_MAX).any()):
+                    raise QuarantineViolationError(
+                        "Bloqueo G2 en parquet s1_long_dev: contiene años >= 1996 en cuarentena."
+                    )
+            else:
+                bad_isos = set(df_p["country_iso3"].unique()) - set(S1_DEV_COUNTRIES)
+                if bad_isos:
+                    raise QuarantineViolationError(f"Bloqueo G2 en parquet: países prohibidos {sorted(bad_isos)}.")
+                if bool(((df_p["year_ref"] < S1_DEV_YEAR_MIN) | (df_p["year_ref"] > S1_DEV_YEAR_MAX)).any()):
+                    raise QuarantineViolationError("Bloqueo G2 en parquet: contiene años fuera de 1945..1995.")
         return {"metadata": {"artifact_kind": "parquet", "rows": len(df_p)}, "dataframe": df_p}
 
     with np.load(resolved_file, allow_pickle=False) as raw_npz:
         arrays = {k: raw_npz[k] for k in raw_npz.files}
 
     if "metadata_json" not in arrays or "year_ref" not in arrays:
-        raise QuarantineViolationError(f"Tensor {resolved_file.name} incumple el contrato PoliStateTensor v1.0.")
+        raise QuarantineViolationError(f"Tensor {resolved_file.name} incumple el contrato PoliStateTensor v1.2.")
 
     meta = json.loads(str(arrays["metadata_json"].item()))
     verdict = meta.get("quality", {}).get("verdict")
@@ -278,19 +396,34 @@ def load_for_gate(
             raise QuarantineViolationError(
                 f"Bloqueo G2: los agregados regionales y paneles completos están en cuarentena ({resolved_file.name})."
             )
-        if iso not in S1_DEV_COUNTRIES:
-            raise QuarantineViolationError(
-                f"Bloqueo G2: el país '{iso}' pertenece a S2_OOS y está en cuarentena estricta."
-            )
-        if len(year_ref) == 0 or bool(np.any((year_ref < S1_DEV_YEAR_MIN) | (year_ref > S1_DEV_YEAR_MAX))):
-            bad_years = sorted({int(y) for y in year_ref if int(y) < S1_DEV_YEAR_MIN or int(y) > S1_DEV_YEAR_MAX})
-            raise QuarantineViolationError(
-                f"Bloqueo G2: '{resolved_file.name}' contiene años S3_ERA en cuarentena ({bad_years[:6]})."
-            )
-        if not bool(meta.get("allowed_in_gate2", False)) or meta.get("split_visibility") != "S1_DEV":
-            raise QuarantineViolationError(
-                f"Bloqueo G2: metadato split_visibility='{meta.get('split_visibility')}' no autoriza Gate 2."
-            )
+        if in_s1_long:
+            if iso not in S1_HIST_COUNTRIES:
+                raise QuarantineViolationError(
+                    f"Bloqueo G2 (P1=B): '{iso}' está prohibido en panels/s1_long_dev/ (exclusivo de USA)."
+                )
+            if len(year_ref) == 0 or bool(np.any(year_ref > S1_DEV_YEAR_MAX)):
+                bad_modern = sorted({int(y) for y in year_ref if int(y) > S1_DEV_YEAR_MAX})
+                raise QuarantineViolationError(
+                    f"Bloqueo G2: '{resolved_file.name}' contiene años S3_MODERN_HOLDOUT >= 1996 ({bad_modern[:6]})."
+                )
+            if not bool(meta.get("allowed_in_gate2", False)) or meta.get("split_visibility") != "S1_LONG_DEV":
+                raise QuarantineViolationError(
+                    f"Bloqueo G2: metadato split_visibility='{meta.get('split_visibility')}' inválido para s1_long_dev."
+                )
+        else:
+            if iso not in S1_DEV_COUNTRIES:
+                raise QuarantineViolationError(
+                    f"Bloqueo G2: el país '{iso}' pertenece a S2_OOS y está en cuarentena estricta."
+                )
+            if len(year_ref) == 0 or bool(np.any((year_ref < S1_DEV_YEAR_MIN) | (year_ref > S1_DEV_YEAR_MAX))):
+                bad_years = sorted({int(y) for y in year_ref if int(y) < S1_DEV_YEAR_MIN or int(y) > S1_DEV_YEAR_MAX})
+                raise QuarantineViolationError(
+                    f"Bloqueo G2: '{resolved_file.name}' contiene años fuera de 1945..1995 en cuarentena ({bad_years[:6]})."
+                )
+            if not bool(meta.get("allowed_in_gate2", False)) or meta.get("split_visibility") != "S1_DEV":
+                raise QuarantineViolationError(
+                    f"Bloqueo G2: metadato split_visibility='{meta.get('split_visibility')}' no autoriza Gate 2."
+                )
 
     return {
         "metadata": meta,

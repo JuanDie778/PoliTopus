@@ -11,6 +11,7 @@ GAP_LIMIT_BY_CLOCK: Dict[str, float] = {
     "annual": 3.0,
     "biennial": 6.0,
     "electoral": 8.0,
+    "quarterly": 1.0,
 }
 
 

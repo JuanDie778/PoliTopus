@@ -114,19 +114,25 @@ def collapse_joint_locf_v1(
 
 def m1_length_v1(t_years: np.ndarray, *, clock: str, t_ref_yr: float = 25.0) -> Dict[str, Any]:
     """
-    M1 v1.0:
-      - `ESPECTRAL`: `Span_yr >= 45.0` y (`N_obs >= 45` en anual | `N_obs >= 14` en electoral/bienal).
-      - `PANEL`: `Span_yr >= 25.0` y `N_obs >= 10`.
+    M1 v1.2:
+      - `ESPECTRAL`: `Span_yr >= 45.0` y (`N_obs >= 120` en quarterly | `N_obs >= 45` en annual | `N_obs >= 14` en biennial/electoral).
+      - `PANEL`: `Span_yr >= 25.0` y (`N_obs >= 40` en quarterly | `N_obs >= 10` en annual/biennial/electoral).
     """
     t = np.ascontiguousarray(t_years, dtype=np.float64)
     n_obs = int(len(t))
     span_yr = float(t[-1] - t[0]) if n_obs >= 2 else 0.0
     r_cycles = float(span_yr / max(t_ref_yr, 1e-12))
 
-    min_top_n = 45 if clock == "annual" else 14
+    if clock == "quarterly":
+        min_top_n, min_pan_n = 120, 40
+    elif clock == "annual":
+        min_top_n, min_pan_n = 45, 10
+    else:
+        min_top_n, min_pan_n = 14, 10
+
     if span_yr >= 45.0 and n_obs >= min_top_n:
         tier = "ESPECTRAL"
-    elif span_yr >= 25.0 and n_obs >= 10:
+    elif span_yr >= 25.0 and n_obs >= min_pan_n:
         tier = "PANEL"
     else:
         tier = "RECHAZADO"
@@ -136,6 +142,7 @@ def m1_length_v1(t_years: np.ndarray, *, clock: str, t_ref_yr: float = 25.0) -> 
         "span_yr": round(span_yr, 4),
         "r_cycles_25yr": round(r_cycles, 4),
         "min_top_tier_n": int(min_top_n),
+        "min_panel_n": int(min_pan_n),
         "m1_tier": tier,
     }
 
@@ -324,7 +331,12 @@ def m5_snr_neff_1d_v1(
 
     dense_clock = (clock in {"annual", "quarterly"}) or (mean_dt <= 1.05)
 
-    if se_semantics == "sampling_error" and len(finite_se) > 0:
+    if se_semantics == "exact_count":
+        var_noise = None
+        snr_db = None
+        snr_status = "EXACT_DETERMINISTIC"
+        snr_method = "exact_count"
+    elif se_semantics == "sampling_error" and len(finite_se) > 0:
         var_noise = float(np.mean(finite_se * finite_se))
         snr_db = round(10.0 * math.log10(max(var_total, 1e-12) / max(var_noise, 1e-12)), 3)
         snr_status = "EVALUATED"
@@ -443,6 +455,7 @@ def evaluate_spell_quality_v1(
     se_kind: str,
     se_semantics: str = "sampling_error",
     channel_se_semantics: Optional[Sequence[str]] = None,
+    channel_deterministic_counter: Optional[Sequence[bool]] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, np.ndarray]]:
     """
     Ejecuta M1–M6 v1.1 sobre un spell multicanal `(N, D)` incluyendo:
@@ -473,7 +486,14 @@ def evaluate_spell_quality_v1(
         round(compute_linear_artifact_ratio_1d(t_raw, x_orig[:, j]), 6)
         for j in range(x_orig.shape[1])
     ]
-    max_lin = max(lin_ratios) if lin_ratios else 0.0
+    eff_det_cnt = (
+        [bool(v) for v in channel_deterministic_counter]
+        if channel_deterministic_counter is not None
+        else [False] * x_orig.shape[1]
+    )
+    checked_lin = [lin_ratios[j] for j in range(x_orig.shape[1]) if not eff_det_cnt[j]]
+    max_lin = max(checked_lin) if checked_lin else 0.0
+    exempt_chs = [str(channel_names[j]) for j in range(x_orig.shape[1]) if eff_det_cnt[j]]
     post_flat = (
         [
             round(float(np.mean(np.abs(np.diff(x_clean[:, j])) <= 1e-12)), 4)
@@ -494,6 +514,7 @@ def evaluate_spell_quality_v1(
         "joint_flatline_ratio_raw": round(col["joint_flatline_ratio"], 4),
         "flatline_ratio_post_by_ch": post_flat,
         "linear_artifact_ratio_by_ch": lin_ratios,
+        "exempted_counter_channels": exempt_chs,
         "m3_pass": bool(max_lin <= 0.05),
     }
 
