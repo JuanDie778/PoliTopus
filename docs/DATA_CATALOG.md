@@ -33,6 +33,7 @@
 | `exec_calendar_usa` | `metadata` | `A` | `none` | `False` | `deterministic_local_code` | **deterministic_local_code** | 7,904 | `60cf72847816` | CC0 1.0 |
 | `ucsb_app_gallup` | `quarterly` | `A` | `none` | `False` | `open_script` | **cached_or_downloaded** | 1,966,286 | `5a056620590e` | Open Academic |
 | `ucsb_app_popvote` | `electoral` | `A` | `none` | `False` | `open_script` | **cached_or_downloaded** | 7,023,115 | `d716f0f17eea` | Open Academic |
+| `anes_cdf` | `biennial` | `A` | `dynamic` | `False` | `manual` | **ingested_manual** | 163,121,599 | `f800662bcad8` | ANES Academic ToU |
 
 ---
 
@@ -287,3 +288,14 @@
 - **Cita Académica Oficial:** Woolley, John T., and Gerhard Peters. 2025. 'The American Presidency Project: Presidential Elections Data & Mandates (1828–2024).' Santa Barbara, CA: University of California.
 - **Estado en Disco (`data/raw/`):** `cached_or_downloaded` (`data/raw/ucsb_app/ucsb_app_popvote_bundle.json`)
 - **Cobertura Extraída en Staging:** `1` países · `150` filas · años `1828–2024`
+
+### `anes_cdf` — ANES Time Series Cumulative Data File (1948–2024)
+- **URL / Origen:** https://electionstudies.org/data-center/anes-time-series-cumulative-data-file/
+- **Reloj y Brecha Máxima (`M2`):** `biennial` (`Gap_Limit = 6.0` años)
+- **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = dynamic` · `step_hold_by_design = False`
+- **Justificación Causal:** Encuestas nacionales contemporáneas pre/post-electorales (Tipo A puro, sin reescalamiento retrospectivo); ponderadas con VCF0009x (fallback VCF0009z solo en >=2012 multimodo) y error estándar efectivo de Kish.
+- **Orientación de Escala y Signo:** F10: termómetros partidistas en [-100, +100], autoubicación (VCF0803 - 4) en [-3, +3] y sorting |r| en [0, 1]; F10b: afecto neto sobre likes/dislikes (VCF0322) en [-10, +10] y fuerza partidista (VCF0305 - 1) en [0, 3].
+- **Licencia y Redistribución:** American National Election Studies (Stanford University / University of Michigan): uso académico abierto bajo registro; el microdato crudo se mantiene localmente en data/raw/manual/ (.gitignore).
+- **Cita Académica Oficial:** American National Election Studies. 2026. 'ANES Time Series Cumulative Data File [dataset and documentation].' February 5, 2026 version. www.electionstudies.org.
+- **Estado en Disco (`data/raw/`):** `ingested_manual` (`data/raw/manual/anes_timeseries_cdf_csv_20260205.csv`)
+- **Cobertura Extraída en Staging:** `1` países · `114` filas · años `1952–2024`

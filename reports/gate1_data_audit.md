@@ -1,18 +1,18 @@
-# Auditoría Empírica y Certificación de Cierre — `Gate 1 (Spec v1.2a — USA Gold-Standard Lab)`
+# Auditoría Empírica y Certificación de Cierre — `Gate 1 (Spec v1.2 — Oleadas USA v1.2a + v1.2b)`
 
 > **Fuente única de cifras:** `C:/Users/ussaa/Documents/Análisis y estudio de las tendencias políticas e ideológicas/reports/gate1_audit/gate1_data_audit.json` (SHA-256 spec `v1.2`: `4a4d2d376e090645…`).
 > **Guardarraíl anti-contaminación:** `0` cálculos de ciclos, espectros, momento angular, Fitzgibbon, Jacobianos ni ecuaciones diferenciales.
 
 ---
 
-## 1. Resumen Ejecutivo de Criterios de Salida (`Gate 1 — v1.2a`)
+## 1. Resumen Ejecutivo de Criterios de Salida (`Gate 1 — v1.2a + v1.2b`)
 
-1. **Fuentes independientes selladas con SHA-256:** `12` grupos activos (`ches, dpi, exec_calendar, maddison, parlgov, partyfacts, stimson, ucsb_app, vdem, voteview, vparty, wdi`).
-2. **Invariantes `PoliStateTensor v1.2` (`float64 C_CONTIGUOUS`, reloj único incluido `quarterly`, `0` degenerados, Anti-Tony-Blair pre-1933):** `370/370` tensores verificados (`100%`).
-3. **Oleada `USA v1.2a` completa (`F1–F9`):** `11/11` familias aceptadas en `USA <= 1995` con `0` fallos `M3`.
-4. **Cero regresiones en los `16` tensores `S1_DEV` legados + cierre `[P0]`:** `16/16` idénticos bit a bit en arrays (`s1_dev_16_bit_for_bit_array_identical = True`); `HUN / VPARTY_ELECTION` reclasificado a `CONSTRUCT_FAILED`; canales anuales en `irt_level_se_only`: `0`.
-5. **Licencias registradas en `docs/DATA_CATALOG.md`:** `24` fichas completas.
-6. **Partición `P1 = Opción B` y cuarentena sellada (`splits_manifest.sha256`):** `16` tensores `S1_DEV` legados + `2` `S1_DEV v1.2a` (`F4, F5`) + `9` `S1_LONG_DEV` (`USA <= 1995`), y `343` tensores blindados en cuarentena (`GBR/CRI/SWE/NLD/DEU <= 1944`, `42` países `S2_OOS`, `48` países `>= 1996`, agregados). Hash: `b49b199a246b2d16…`.
+1. **Fuentes independientes selladas con SHA-256:** `13` grupos activos (`anes, ches, dpi, exec_calendar, maddison, parlgov, partyfacts, stimson, ucsb_app, vdem, voteview, vparty, wdi`).
+2. **Invariantes `PoliStateTensor v1.2` (`float64 C_CONTIGUOUS`, reloj único incluido `quarterly`, `0` degenerados, Anti-Tony-Blair pre-1933):** `375/375` tensores verificados (`100%`).
+3. **Oleadas `USA v1.2a` (`11/11`) + `USA v1.2b` (`ANES CDF`):** `v1.2a = 11/11` aceptadas en `USA <= 1995` con `0` fallos `M3`; `v1.2b = 1` aceptada en `S1_DEV` (`F10b` `PANEL`, `1952–1994`, `N=17`; `F10` documentada `RECHAZADO` en `<= 1995` por `M1` y `ESPECTRAL` en cuarentena `1978–2024`).
+4. **Cero regresiones en `16` `S1_DEV` legados y `370` tensores `v1.2a` + cierre `[P0]`:** `16/16` legados idénticos bit a bit (`True`) y `370/370` tensores `v1.2a` idénticos bit a bit en arrays (`True`); `HUN / VPARTY_ELECTION` reclasificado a `CONSTRUCT_FAILED`; canales anuales en `irt_level_se_only`: `0`.
+5. **Licencias registradas en `docs/DATA_CATALOG.md`:** `25` fichas completas.
+6. **Partición `P1 = Opción B` y cuarentena sellada (`splits_manifest.sha256`):** `16` tensores `S1_DEV` legados + `3` `S1_DEV v1.2` (`F4, F5, F10b`) + `9` `S1_LONG_DEV` (`USA <= 1995`), y `347` tensores blindados en cuarentena. Hash: `963cb58b34c8197d…`.
 7. **Cumplimiento *Red Team* (`15` vectores) e idempotencia:** `15/15` ataques bloqueados (`PASS_ZERO_LEAKS`).
 
 ---
@@ -20,13 +20,15 @@
 ## 2. Cobertura por Familia de Tensor (`RC` Primario) y Desglose `M5 v1.2`
 
 - **Universo evaluado:** `48` países (`WEST_22 = 22`, `LATAM_18 = 18`, `CEE_8 = 8`).
-- **Distribución de veredictos `M1–M6` (`RC`):** `ESPECTRAL = 95` · `PANEL = 78` · `RECHAZADO = 148`.
-- **Sensibilidad `R2` serializada en `sensitivity_R2/`:** `150` tensores.
+- **Distribución de veredictos `M1–M6` (`RC`):** `ESPECTRAL = 97` · `PANEL = 78` · `RECHAZADO = 148`.
+- **Sensibilidad `R2` serializada en `sensitivity_R2/`:** `152` tensores.
 
 | Familia de Tensor | Reloj | `se_semantics` | `ESPECTRAL` | `PANEL` | `RECHAZADO` | Países Aceptados | Rango (`year_ref`) |
 | :--- | :---: | :---: | ---: | ---: | ---: | ---: | :---: |
 | `CHES_ELECTION` | `electoral` | `sampling_error` | 0 | 0 | 22 | 0 | `None–None` |
 | `PARLGOV_COMPETITION` | `electoral` | `none` | 20 | 7 | 12 | 25 | `1900–2023` |
+| `USA_ANES_AFFECT_BIENNIAL` | `biennial` | `sampling_error` | 1 | 0 | 0 | 1 | `1978–2024` |
+| `USA_ANES_PARTY_AFFECT_LIKES` | `biennial` | `sampling_error` | 1 | 0 | 0 | 1 | `1952–2004` |
 | `USA_EXEC_APPROVAL_QUARTERLY` | `quarterly` | `sampling_error` | 1 | 0 | 1 | 1 | `1945–2025` |
 | `USA_EXEC_COMPETITION_BIENNIAL` | `biennial` | `exact_count` | 1 | 0 | 0 | 1 | `1857–2025` |
 | `USA_HOUSE_POPVOTE_BIENNIAL` | `biennial` | `none` | 1 | 0 | 0 | 1 | `1900–2018` |
@@ -62,7 +64,7 @@
 | `gsjs_temporal` | 326 | Diferencias de 2.º orden `GSJS` en malla densa `annual` / `quarterly` (`V-Dem`, `Stimson`). |
 | `insufficient_n` | 17 | Tramo ultra-corto (`N < 4`, parche `P0-1`), rechazado simultáneamente por `M1`. |
 | `irt_level_se_only` | 90 | Reloj electoral grueso con `_sd` transversal IRT (`V-Party`); etiquetado `IRT_LEVEL_SE_ONLY`. |
-| `measurement_se` | 24 | `10·log10(Var(x) / mean(se²))` para errores muestrales reales (`Voteview`, `Gallup`, `CHES`, `MARPOR`). |
+| `measurement_se` | 30 | `10·log10(Var(x) / mean(se²))` para errores muestrales reales (`Voteview`, `Gallup`, `CHES`, `MARPOR`). |
 
 ### 2.2 Aceptación y Paridad de las 11 Familias `USA Gold-Standard Lab` (`Oleada v1.2a`, `<= 1995`)
 
@@ -79,6 +81,13 @@
 | `F7` | `USA_INST_EROSION_ANNUAL` | `annual` | `B` | `S1_LONG_DEV` | `1900–1995` | 96 | `95.00` | `0.0000` | `True` | **ESPECTRAL** | `EXACT_PARITY` |
 | `F8` | `USA_EXEC_APPROVAL_QUARTERLY` | `quarterly` | `A` | `S1_LONG_DEV` | `1945–1995` | 196 | `50.50` | `0.2045` | `True` | **ESPECTRAL** | `NEW_PHASE1B_VERIFIED` |
 | `F9` | `USA_PRES_ELECTION_INCUMBENCY` | `electoral` | `A` | `S1_LONG_DEV` | `1828–1992` | 42 | `164.00` | `0.0022` | `True` | **ESPECTRAL** | `NEW_PHASE1B_VERIFIED` |
+
+### 2.3 Aceptación de la `Oleada v1.2b` (`ANES CDF F10 / F10b` y Estado `F11 MARPOR`)
+
+| Código | Familia (`family_id`) | Reloj | Clase | Ventana `<= 1995` | `N_obs <= 1995` | `Span <= 1995 (y)` | Veredicto `<= 1995` | Veredicto Global (`RC`) | Nota |
+| :---: | :--- | :---: | :---: | :---: | ---: | ---: | :---: | :---: | :--- |
+| `F10` | `USA_ANES_AFFECT_BIENNIAL` | `biennial` | `A` | `1978–1994` | 9 | `16.00` | **RECHAZADO** | `ESPECTRAL` | Termómetros VCF0218/0224 inician en 1978 (N=9, Span=16.0y < 25.0y -> RECHAZADO por M1 en <=1995); ESPECTRAL global (1978–2024) en cuarentena G3. |
+| `F10b` | `USA_ANES_PARTY_AFFECT_LIKES` | `biennial` | `A` | `1952–1994` | 17 | `42.00` | **PANEL** | `ESPECTRAL` | Rebanada <=1995 aceptada en S1_DEV (likes/dislikes 1952–1994, 17 olas) + ESPECTRAL global en by_country/USA/. |
 
 ---
 
@@ -106,6 +115,7 @@
 | `USA_VDEM_IDEOL_S1DEV_S1` | `USA` | `VDEM_IDEOL` | `s1_dev_legacy` | `1945–1995` | 51 | `+8.15` | **ESPECTRAL** |
 | `USA_VDEM_INST_S1DEV_S1` | `USA` | `VDEM_INST` | `s1_dev_legacy` | `1945–1995` | 51 | `+8.15` | **ESPECTRAL** |
 | `USA_VOTEVIEW_HOUSE_S1DEV_S1` | `USA` | `VOTEVIEW_HOUSE` | `s1_dev_legacy` | `1945–1995` | 26 | `+12.06` | **ESPECTRAL** |
+| `USA_USA_ANES_PARTY_AFFECT_LIKES_S1DEV_S1` | `USA` | `USA_ANES_PARTY_AFFECT_LIKES` | `s1_dev_v12_ext` | `1952–1994` | 17 | `+12.01` | **PANEL** |
 | `USA_USA_MACRO_POLITY_ANNUAL_S1DEV_S1` | `USA` | `USA_MACRO_POLITY_ANNUAL` | `s1_dev_v12_ext` | `1952–1995` | 44 | `+9.19` | **PANEL** |
 | `USA_USA_MOOD_QUARTERLY_S1DEV_S1` | `USA` | `USA_MOOD_QUARTERLY` | `s1_dev_v12_ext` | `1958–1995` | 149 | `+12.12` | **PANEL** |
 
@@ -182,6 +192,8 @@
 | `F6.incumbent_wh_house_vote_margin_2p vs F1 elected-Congress seat margin (1900–1994)` | 48 | `+0.8501` | Validez convergente voto popular legislativo V-Party vs escaños Voteview deduplicados. |
 | `F8.gallup_net_approval vs F5.stimson_mood_qtr_lr (1958Q4–1995Q4)` | 146 | `-0.4343` | Diagnóstico trimestral no bloqueante (aprobación de desempeño != dirección ideológica). |
 | `F9.incumbent_party_pop_vote_margin_2p vs incumbent_wh_tenure_yr_pre_elec (1828–1992)` | 42 | `-0.3300` | Señal secular de desgaste ejecutivo ('cost of ruling') en 42 elecciones presidenciales <= 1992. |
+| `F10b.affective_polarization_likes vs F3a pole spread (rep_p90 - dem_p10) (1952–1994)` | 17 | `-0.2423` | Diagnóstico no bloqueante polarización afectiva ciudadana vs polarización de polos élite. |
+| `F10.mean_lr_selfplacement vs F4.stimson_mood_annual_lr (1978–1994)` | 9 | `+0.1855` | Diagnóstico no bloqueante autoubicación simbólica ANES vs Policy Mood operativo. |
 
 ### 5.2 Muestra de cruces convergentes representativos (incluyendo `HUN` tras `P0-2`)
 
@@ -216,21 +228,20 @@
 
 ---
 
-## 6. Auditoría *Red Team* (`15` Vectores) y Diff Criptográfico `v1.1 -> v1.2a`
+## 6. Auditoría *Red Team* (`15` Vectores) y Diffs Criptográficos (`v1.1 -> v1.2a -> v1.2b`)
 
 - **Vectores *Red Team* ejecutados:** `15` · **Ataques bloqueados:** `15` (`PASS_ZERO_LEAKS`).
 - **Resumen *Red Team*:** 100% de vectores adversariales (15/15) bloqueados con QuarantineViolationError (incluyendo V12 fila 1996 infiltrada, V13 GBR<=1944 en s1_long_dev, V14 S2_OOS<=1944 y V15 copia no manifestada).
-- **Invariancia bit a bit en arrays de los `16` tensores `S1_DEV` legados:** **`True`** (`16/16`).
-- **Tensores `.npz` comunes retenidos con arrays idénticos:** `337/337` (`modificados = 0`).
-- **Tensores `.npz` retirados respecto a `v1.1` (cierre `P0-2`):** `0` (`ninguno`).
-- **Tensores `.npz` nuevos añadidos en `v1.2a` (`USA F1–F9`):** `33`.
+- **Invariancia bit a bit en arrays de los `16` tensores `S1_DEV` legados (`vs v1.1`):** **`True`** (`16/16`).
+- **Diff `v1.1 -> actual`:** comunes con arrays idénticos `337/337` (`modificados = 0`, `retirados P0-2 = 0`, `añadidos = 38`).
+- **Invariancia bit a bit `v1.2a -> v1.2b` (`370` tensores `v1.2a`):** **`True`** (`370/370` idénticos, `modificados = 0`, `eliminados = 0`, `añadidos en v1.2b = 5`).
 
 ---
 
 ## 7. Limitaciones Documentadas y Notas de Traspaso a `Gate 2 v1.2`
 
-- Oleada `v1.2b` diferida limpiamente para no alterar el snapshot de cierre `v1.2a`: `ANES CDF` (`anes_timeseries_cdf_csv_20260205.csv` ya depositado en `data/raw/manual/`) entrará como oleada separada `F10` tras la auditoría diff `v1.1 -> v1.2a` del Data Steward; `MARPOR / MPDS` (`F11`) permanece pendiente de CSV manual o clave API.
-- En `USA_MACRO_POLITY_ANNUAL` (`F4`, `1952–1995`, `Span = 43.0y`, `N = 44`) y `USA_MOOD_QUARTERLY` (`F5`, `1958Q4–1995Q4`, `Span = 37.0y`, `N = 149`), las rebanadas `<= 1995` entran a `Gate 2 v1.2` estrictamente como `PANEL` intra-mandato (`N >= 28` suficiente para ecuaciones diferenciales), alcanzando `ESPECTRAL` (`72.0y` y `66.0y`) en `Gate 3`.
+- Oleada `v1.2b` (`ANES CDF`, `anes_timeseries_cdf_csv_20260205.csv`) integrada sin alterar un solo byte de los `370` tensores `v1.2a`: `F10` (`USA_ANES_AFFECT_BIENNIAL`, termómetros `1978–2024`) alcanza `ESPECTRAL` en `by_country/USA/` (cuarentena `G3`) mientras su rebanada `<= 1995` (`1978–1994`, `N = 9`, `Span = 16.0y`) queda documentada `RECHAZADO` por `M1`; el addendum `F10b` (`USA_ANES_PARTY_AFFECT_LIKES`, `1952–2004`) entra a `panels/s1_dev/` como `PANEL` (`1952–1994`, `N = 17`, `Span = 42.0y`, `ideology_kind = 'none'`). `F11` (`MARPOR / MPDS`) permanece pendiente de CSV manual o clave API.
+- En `USA_MACRO_POLITY_ANNUAL` (`F4`, `1952–1995`, `Span = 43.0y`, `N = 44`), `USA_MOOD_QUARTERLY` (`F5`, `1958Q4–1995Q4`, `Span = 37.0y`, `N = 149`) y `USA_ANES_PARTY_AFFECT_LIKES` (`F10b`, `1952–1994`, `Span = 42.0y`, `N = 17`), las rebanadas `<= 1995` entran a `Gate 2 v1.2` estrictamente como `PANEL`, alcanzando `ESPECTRAL` (`72.0y`, `66.0y` y `52.0y`) en `Gate 3`.
 - Guarda obligatoria de traspaso a `Gate 2 v1.2` (§8 del Pliego): todo canal con `deterministic_counter = True` lleva `wsindy_derivative_allowed = False` en `metadata_json` y queda prohibido en estimación de derivadas crudas (restringido a `CCF`, riesgo de alternancia Q4 y condicionamiento de régimen), usando en su lugar los stocks causales ZOH `exec_exp_stock_*_d8yr` y `bipartisan_exec_stock_d8yr`.
 - Regla Anti-Tony-Blair pre-1933 verificada: `F1`, `F6` y `F9` llevan `ideology_kind = 'none'` en todo el rango pre-*New Deal*; `F2b` (`USA_VOTEVIEW_TRIFECTA_BIENNIAL`) arranca en `C73` (`1933+`) con `0` reponderaciones silenciosas de presidencia.
-- Borrador `reports/gate2/preregistro_v1_draft.json` (`v1.1`) obsoleto tras `v1.2a`: `seal_prereg --seal` incorpora candado anti-deriva de anclas y **no** se sellará ningún prerregistro hasta recalibrar `Gate 2 v1.2`.
+- Ningún prerregistro sellado (`docs/PREREGISTRO_v1*.json` inexistentes): el cierre de `Gate 2 v1.2` emitirá únicamente el borrador en modo `--preview` protegido por autorización explícita de hash.

@@ -13562,5 +13562,101 @@
     "verdict": "ESPECTRAL",
     "year_end": 2024,
     "year_start": 1920
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 6.771,
+    "n_obs": 18,
+    "regime_rule": "RC",
+    "se_semantics": "sampling_error",
+    "span_yr": 46.0006,
+    "spell_id": "USA_USA_ANES_AFFECT_BIENNIAL_RC_S1",
+    "tensor_family": "USA_ANES_AFFECT_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2024,
+    "year_start": 1978
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 6.771,
+    "n_obs": 18,
+    "regime_rule": "R2",
+    "se_semantics": "sampling_error",
+    "span_yr": 46.0006,
+    "spell_id": "USA_USA_ANES_AFFECT_BIENNIAL_R2_S1",
+    "tensor_family": "USA_ANES_AFFECT_BIENNIAL",
+    "verdict": "ESPECTRAL",
+    "year_end": 2024,
+    "year_start": 1978
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 10.875,
+    "n_obs": 20,
+    "regime_rule": "RC",
+    "se_semantics": "sampling_error",
+    "span_yr": 52.0,
+    "spell_id": "USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1",
+    "tensor_family": "USA_ANES_PARTY_AFFECT_LIKES",
+    "verdict": "ESPECTRAL",
+    "year_end": 2004,
+    "year_start": 1952
+  },
+  {
+    "channel_snr_methods": [
+      "measurement_se",
+      "measurement_se",
+      "measurement_se"
+    ],
+    "clock_type": "biennial",
+    "country_iso3": "USA",
+    "degenerate_high_flatline": false,
+    "degenerate_zero_var": false,
+    "has_degenerate_channel": false,
+    "irt_level_se_only_flag": false,
+    "m1_tier": "ESPECTRAL",
+    "min_snr_db": 10.875,
+    "n_obs": 20,
+    "regime_rule": "R2",
+    "se_semantics": "sampling_error",
+    "span_yr": 52.0,
+    "spell_id": "USA_USA_ANES_PARTY_AFFECT_LIKES_R2_S1",
+    "tensor_family": "USA_ANES_PARTY_AFFECT_LIKES",
+    "verdict": "ESPECTRAL",
+    "year_end": 2004,
+    "year_start": 1952
   }
 ]

@@ -1,6 +1,8 @@
 {
-  "added_in_v12a_count": 33,
+  "added_in_v12a_count": 38,
   "added_in_v12a_relpaths": [
+    "data/canonical/by_country/USA/USA_USA_ANES_AFFECT_BIENNIAL_RC_S1.npz",
+    "data/canonical/by_country/USA/USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1.npz",
     "data/canonical/by_country/USA/USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2.npz",
     "data/canonical/by_country/USA/USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1.npz",
     "data/canonical/by_country/USA/USA_USA_HOUSE_POPVOTE_BIENNIAL_RC_S1.npz",
@@ -12,6 +14,8 @@
     "data/canonical/by_country/USA/USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1.npz",
     "data/canonical/by_country/USA/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1.npz",
     "data/canonical/by_country/USA/USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_RC_S1.npz",
+    "data/canonical/by_country/USA/sensitivity_R2/USA_USA_ANES_AFFECT_BIENNIAL_R2_S1.npz",
+    "data/canonical/by_country/USA/sensitivity_R2/USA_USA_ANES_PARTY_AFFECT_LIKES_R2_S1.npz",
     "data/canonical/by_country/USA/sensitivity_R2/USA_USA_EXEC_APPROVAL_QUARTERLY_R2_S2.npz",
     "data/canonical/by_country/USA/sensitivity_R2/USA_USA_EXEC_COMPETITION_BIENNIAL_R2_S1.npz",
     "data/canonical/by_country/USA/sensitivity_R2/USA_USA_HOUSE_POPVOTE_BIENNIAL_R2_S1.npz",
@@ -23,6 +27,7 @@
     "data/canonical/by_country/USA/sensitivity_R2/USA_USA_PRES_ELECTION_INCUMBENCY_R2_S1.npz",
     "data/canonical/by_country/USA/sensitivity_R2/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_R2_S1.npz",
     "data/canonical/by_country/USA/sensitivity_R2/USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_R2_S1.npz",
+    "data/canonical/panels/s1_dev/USA_USA_ANES_PARTY_AFFECT_LIKES_S1DEV_S1.npz",
     "data/canonical/panels/s1_dev/USA_USA_MACRO_POLITY_ANNUAL_S1DEV_S1.npz",
     "data/canonical/panels/s1_dev/USA_USA_MOOD_QUARTERLY_S1DEV_S1.npz",
     "data/canonical/panels/s1_long_dev/USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2.npz",
@@ -35,10 +40,15 @@
     "data/canonical/panels/s1_long_dev/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_S1LONG_S1.npz",
     "data/canonical/panels/s1_long_dev/USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_S1LONG_S1.npz"
   ],
+  "all_base_npz_bit_for_bit_array_identical": true,
+  "base_fingerprint_file": "v1_1_array_fingerprints.json",
+  "base_snapshot": "v1_1",
+  "base_total_npz": 337,
   "common_identical_arrays_count": 337,
   "common_modified_arrays": [],
   "common_modified_arrays_count": 0,
   "common_retained_npz_count": 337,
+  "current_total_npz": 375,
   "removed_from_v11_count": 0,
   "removed_from_v11_relpaths": [],
   "s1_dev_16_bit_for_bit_array_identical": true,
@@ -51,7 +61,7 @@
     "deterministic_counter",
     "wsindy_derivative_allowed"
   ],
-  "schema_version": "canonical_diff_v1_1_to_v1_2a_1.0",
+  "schema_version": "canonical_diff_1.1",
   "v11_total_npz": 337,
-  "v12a_total_npz": 370
+  "v12a_total_npz": 375
 }

@@ -319,6 +319,21 @@
       "url": "https://publications.iadb.org/en/database-political-institutions-2020-dpi2020"
     },
     {
+      "access_mode": "manual",
+      "bytes": 163121599,
+      "cache_reused": true,
+      "checked_at_utc": "2026-11-21T22:06:59Z",
+      "group_id": "anes",
+      "http_status": null,
+      "local_relpath": "data/raw/manual/anes_timeseries_cdf_csv_20260205.csv",
+      "note": "ANES CDF depositado manualmente (anes_timeseries_cdf_csv_20260205.csv) verificado con SHA-256.",
+      "sha256": "f800662bcad8f34103a7ebc2b6759c97bf5c8c9c596d094f0769331b5ecafe63",
+      "source_id": "anes_cdf",
+      "status": "ingested_manual",
+      "title": "ANES Time Series Cumulative Data File (1948–2024)",
+      "url": "https://electionstudies.org/data-center/anes-time-series-cumulative-data-file/"
+    },
+    {
       "bytes": 7904,
       "group_id": "exec_calendar",
       "local_relpath": "etl/connectors/exec_calendar.py",
