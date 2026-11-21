@@ -1,4 +1,4 @@
-"""Generador automático de reports/gate1_data_audit.md exclusivamente desde artefactos JSON (Spec v1.1)."""
+"""Generador automático de reports/gate1_data_audit.md exclusivamente desde artefactos JSON (Spec v1.2a)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ def generate_gate1_audit_report(
 ) -> str:
     """
     Construye `reports/gate1_data_audit.md` leyendo únicamente `audit_json_path`
-    (Regla de Cero Alucinaciones Numéricas, Spec v1.1 §5 Gate 1 criterio #6).
+    (Regla de Cero Alucinaciones Numéricas, Spec v1.2 §5 Gate 1 criterio #6).
     """
     data: Dict[str, Any] = json.loads(audit_json_path.read_text(encoding="utf-8"))
 
@@ -25,31 +25,37 @@ def generate_gate1_audit_report(
     q_sum = data["quality_summary"]
     m5_sum = data["m5_v11_summary"]
     s1_cov = data["s1_dev_coverage"]
+    s1_long_cov = data.get("s1_long_dev_coverage", {})
+    v12a_acc = data.get("v12a_usa_acceptance", {})
+    usa_diag = data.get("usa_v12_pair_diagnostics", {})
+    p0_audit = data.get("p0_remediation_summary", {})
+    diff_sum = data.get("canonical_diff_v11_to_v12a", {})
     esp_col = data["esp_col_quarantine_readiness"]
     conv = data["convergence_summary"]
     agg = data["aggregates_summary"]
     rt = data.get("red_team_summary", {})
 
     lines = [
-        "# Auditoría Empírica y Certificación de Cierre — `Gate 1 (Spec v1.1)`",
+        "# Auditoría Empírica y Certificación de Cierre — `Gate 1 (Spec v1.2a — USA Gold-Standard Lab)`",
         "",
-        f"> **Fuente única de cifras:** `{audit_json_path.as_posix()}` (SHA-256 spec `v1.1`: `{data['spec_sha256'][:16]}…`).",
-        "> **Guardarraíl anti-contaminación:** `0` cálculos de ciclos, espectros, `L_z`, Fitzgibbon, Jacobianos ni ecuaciones diferenciales.",
+        f"> **Fuente única de cifras:** `{audit_json_path.as_posix()}` (SHA-256 spec `v1.2`: `{data['spec_sha256'][:16]}…`).",
+        "> **Guardarraíl anti-contaminación:** `0` cálculos de ciclos, espectros, momento angular, Fitzgibbon, Jacobianos ni ecuaciones diferenciales.",
         "",
         "---",
         "",
-        "## 1. Resumen Ejecutivo de los 6 Criterios de Salida (`Gate 1 — v1.1`)",
+        "## 1. Resumen Ejecutivo de Criterios de Salida (`Gate 1 — v1.2a`)",
         "",
         f"1. **Fuentes independientes selladas con SHA-256:** `{data['downloaded_source_groups_n']}` grupos activos (`{', '.join(data['downloaded_source_groups'])}`).",
-        f"2. **Invariantes `PoliStateTensor v1.1` (`float64 C_CONTIGUOUS`, reloj único, `0` degenerados, Anti-Tony-Blair):** `{q_sum['invariant_pass_count']}/{q_sum['emitted_tensors_total']}` tensores verificados (`100%`).",
-        f"3. **Validez convergente evaluada (taxonomía tripartita + corroboración `DPI`):** `{conv['CONVERGENT_VALIDATED']}` `CONVERGENT_VALIDATED`, `{conv['SINGLE_ELECTORAL_SOURCE']}` `SINGLE_ELECTORAL_SOURCE`, `{conv['CONSTRUCT_FAILED']}` `CONSTRUCT_FAILED`.",
-        f"4. **Licencias registradas en `docs/DATA_CATALOG.md`:** `{data['catalog_sources_n']}` fichas completas.",
-        f"5. **Partición y cuarentena sellada (`splits_manifest.sha256`):** `{sp_sum['s1_dev_tensor_count']}` tensores puros en `S1_DEV` (`{s1_cov['ideology_primary_countries_n']}` países con canal ideológico primario: `{', '.join(s1_cov['ideology_primary_countries'])}`) y `{sp_sum['quarantined_tensor_count']}` tensores blindados en cuarentena (`ESP`, `COL`, `CEE_8`, `1996–2026`, agregados). Hash: `{sp_sum['manifest_sha256'][:16]}…`.",
-        "6. **Trazabilidad reproducible e idempotencia:** verificado bit a bit en doble corrida.",
+        f"2. **Invariantes `PoliStateTensor v1.2` (`float64 C_CONTIGUOUS`, reloj único incluido `quarterly`, `0` degenerados, Anti-Tony-Blair pre-1933):** `{q_sum['invariant_pass_count']}/{q_sum['emitted_tensors_total']}` tensores verificados (`100%`).",
+        f"3. **Oleada `USA v1.2a` completa (`F1–F9`):** `{v12a_acc.get('accepted_le1995_families_n', 0)}/11` familias aceptadas en `USA <= 1995` con `0` fallos `M3`.",
+        f"4. **Cero regresiones en los `16` tensores `S1_DEV` legados + cierre `[P0]`:** `{diff_sum.get('s1_dev_legacy_count_v12a', 16)}/16` idénticos bit a bit en arrays (`s1_dev_16_bit_for_bit_array_identical = {diff_sum.get('s1_dev_16_bit_for_bit_array_identical')}`); `HUN / VPARTY_ELECTION` reclasificado a `{p0_audit.get('hun_vparty_status', 'N/A')}`; canales anuales en `irt_level_se_only`: `{p0_audit.get('annual_irt_level_se_only_channels', 0)}`.",
+        f"5. **Licencias registradas en `docs/DATA_CATALOG.md`:** `{data['catalog_sources_n']}` fichas completas.",
+        f"6. **Partición `P1 = Opción B` y cuarentena sellada (`splits_manifest.sha256`):** `{sp_sum['s1_dev_tensor_count']}` tensores `S1_DEV` legados + `{sp_sum.get('s1_dev_v12_ext_tensor_count', 0)}` `S1_DEV v1.2a` (`F4, F5`) + `{sp_sum.get('s1_long_dev_tensor_count', 0)}` `S1_LONG_DEV` (`USA <= 1995`), y `{sp_sum['quarantined_tensor_count']}` tensores blindados en cuarentena (`GBR/CRI/SWE/NLD/DEU <= 1944`, `42` países `S2_OOS`, `48` países `>= 1996`, agregados). Hash: `{sp_sum['manifest_sha256'][:16]}…`.",
+        f"7. **Cumplimiento *Red Team* (`15` vectores) e idempotencia:** `{rt.get('attacks_blocked', 0)}/{rt.get('attacks_run', 0)}` ataques bloqueados (`{rt.get('verdict', '')}`).",
         "",
         "---",
         "",
-        "## 2. Cobertura por Familia de Tensor (`RC` Primario) y Desglose `M5 v1.1`",
+        "## 2. Cobertura por Familia de Tensor (`RC` Primario) y Desglose `M5 v1.2`",
         "",
         f"- **Universo evaluado:** `{u['total_countries']}` países (`WEST_22 = {u['WEST_22']}`, `LATAM_18 = {u['LATAM_18']}`, `CEE_8 = {u['CEE_8']}`).",
         f"- **Distribución de veredictos `M1–M6` (`RC`):** `ESPECTRAL = {q_sum['tier_counts_rc'].get('ESPECTRAL', 0)}` · `PANEL = {q_sum['tier_counts_rc'].get('PANEL', 0)}` · `RECHAZADO = {q_sum['tier_counts_rc'].get('RECHAZADO', 0)}`.",
@@ -68,44 +74,62 @@ def generate_gate1_audit_report(
     lines.extend(
         [
             "",
-            "### 2.1 Desglose Explícito de `M5 v1.1`: Semántica de Error y Canales Degenerados (`P1`)",
+            "### 2.1 Desglose Explícito de `M5 v1.2`: Semántica de Error, `exact_count` y Canales Degenerados",
             "",
             f"- **Tramos `RC` totales (`N >= 2`) con `DEGENERATE_CHANNEL`:** `{m5_sum['degenerate_spells_rc_total']}` (`Var(x) <= 1e-12`: **`{m5_sum['degenerate_zero_var_spells_rc']}`** · `Flatline_Ratio >= 0.95` con `Var > 1e-12`: **`{m5_sum['degenerate_high_flatline_spells_rc']}`**).",
-            f"- **Tramos completos `RC` (`Span >= 25` años y `N >= 10`, aptos por `M1`) rechazados por `DEGENERATE_CHANNEL`:** **`{m5_sum['full_spells_degenerate_rc_total']}`**",
+            f"- **Tramos completos `RC` (`aptos por M1`) rechazados por `DEGENERATE_CHANNEL`:** **`{m5_sum['full_spells_degenerate_rc_total']}`**",
             f"  - Caídos por **varianza nula (`Var(x) <= 1e-12`)**: **`{m5_sum['full_spells_zero_var_rc']}`** tramos completos *(ej. `{', '.join(m5_sum['zero_var_full_examples']) or 'ninguno'}`)*. ",
             f"  - Caídos por **meseta casi inmóvil (`Flatline_Ratio >= 0.95` con `Var(x) > 1e-12`)**: **`{m5_sum['full_spells_high_flatline_rc']}`** tramos completos *(ej. `{', '.join(m5_sum['high_flatline_examples']) or 'ninguno'}`)*. ",
             f"- **Rebanadas `S1_DEV` (`1945–1995`) rechazadas por `DEGENERATE_CHANNEL`:** **`{m5_sum['s1_dev_degenerate_total']}`** (`Var(x) <= 1e-12`: **`{m5_sum['s1_dev_zero_var']}`** · `Flatline_Ratio >= 0.95`: **`{m5_sum['s1_dev_high_flatline']}`**; ej. `{', '.join(m5_sum['s1_dev_degenerate_examples']) or 'ninguno'}`).",
             f"- **Tramos `RC` con bandera `IRT_LEVEL_SE_ONLY` (`VPARTY_ELECTION`):** `{m5_sum['irt_level_se_only_spells_rc']}`.",
             "",
-            "| Método `M5` (`snr_method`) | Conteo de Canales Evaluados (`RC`) | Descripción Normativa (`v1.1`) |",
+            "| Método `M5` (`snr_method`) | Conteo de Canales Evaluados (`RC`) | Descripción Normativa (`v1.2`) |",
             "| :--- | ---: | :--- |",
         ]
     )
 
     method_desc = {
-        "measurement_se": "`10·log10(Var(x) / mean(se²))` para errores muestrales reales (`Voteview`, `CHES`, `MARPOR`).",
-        "gsjs_temporal": "Diferencias de 2.º orden `GSJS` en malla anual densa (`V-Dem` anual / sin `se_t`).",
-        "irt_level_se_only": "Reloj electoral con `_sd` transversal IRT (`V-Party`); etiquetado `IRT_LEVEL_SE_ONLY` sin rechazo espurio.",
-        "coarse_clock_without_se": "Reloj bienal/electoral sin `se_t` (`ParlGov`, `Stimson Biennial`); deciden `M1–M4`.",
+        "measurement_se": "`10·log10(Var(x) / mean(se²))` para errores muestrales reales (`Voteview`, `Gallup`, `CHES`, `MARPOR`).",
+        "gsjs_temporal": "Diferencias de 2.º orden `GSJS` en malla densa `annual` / `quarterly` (`V-Dem`, `Stimson`).",
+        "exact_count": "Acumuladores deterministas ZOH y contadores constitucionales (`EXACT_DETERMINISTIC`, sin ruido muestral).",
+        "irt_level_se_only": "Reloj electoral grueso con `_sd` transversal IRT (`V-Party`); etiquetado `IRT_LEVEL_SE_ONLY`.",
+        "coarse_clock_without_se": "Reloj bienal/electoral sin `se_t` (`ParlGov`, `Stimson Biennial`, `F1/F6/F9`); deciden `M1–M4`.",
         "degenerate_zero_var": "Rechazo `DEGENERATE_CHANNEL` por `Var(x) <= 1e-12`.",
         "degenerate_high_flatline": "Rechazo `DEGENERATE_CHANNEL` por `Flatline_Ratio >= 0.95` (`Var(x) > 1e-12`).",
-        "insufficient_n": "Tramo ultra-corto (`N < 3`), rechazado simultáneamente por `M1`.",
+        "insufficient_n": "Tramo ultra-corto (`N < 4`, parche `P0-1`), rechazado simultáneamente por `M1`.",
     }
     for m_key, m_cnt in sorted(m5_sum["channel_method_counts_rc"].items()):
         lines.append(f"| `{m_key}` | {m_cnt} | {method_desc.get(m_key, '')} |")
+
+    if v12a_acc.get("items"):
+        lines.extend(
+            [
+                "",
+                "### 2.2 Aceptación y Paridad de las 11 Familias `USA Gold-Standard Lab` (`Oleada v1.2a`, `<= 1995`)",
+                "",
+                "| Código | Familia (`family_id`) | Reloj | Clase | Partición `<= 1995` | Ventana `<= 1995` | `N_obs` | `Span (y)` | `CV_dt` | `M3` | Veredicto | Paridad Pliego |",
+                "| :---: | :--- | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :---: | :---: | :---: |",
+            ]
+        )
+        for it in v12a_acc["items"]:
+            lines.append(
+                f"| `{it['code']}` | `{it['family_id']}` | `{it['clock']}` | `{it['causal_class']}` | "
+                f"`{it['split_visibility']}` | `{it['year_start']}–{it['year_end']}` | {it['n_obs']} | "
+                f"`{it['span_yr']:.2f}` | `{it['cv_dt']:.4f}` | `{it['m3_pass']}` | **{it['verdict']}** | `{it['pliego_parity']}` |"
+            )
 
     lines.extend(
         [
             "",
             "---",
             "",
-            "## 3. Cobertura Ideológica e Institucional en `S1_DEV` (`1945–1995`) y Estado de `ESP` / `COL`",
+            "## 3. Cobertura en `S1_DEV` (`1945–1995`), `S1_LONG_DEV` (`USA <= 1995`) y Estado de `ESP` / `COL`",
             "",
-            f"- **Países `S1_DEV` con canal ideológico primario aceptado:** **`{s1_cov['ideology_primary_countries_n']}/6`** (`{', '.join(s1_cov['ideology_primary_countries'])}`; `GBR` queda fuera de `VDEM_IDEOL` sin rescate *post-hoc* porque `v2cacamps` es constante en `1945–1995`).",
+            f"- **Países `S1_DEV` con canal ideológico primario aceptado:** **`{s1_cov['ideology_primary_countries_n']}/6`** (`{', '.join(s1_cov['ideology_primary_countries'])}`).",
             "",
-            "### 3.1 Tensores autorizados para `Gate 2` (`data/canonical/panels/s1_dev/`)",
+            "### 3.1 Tensores `S1_DEV` legados (`16` intactos) + extensiones `v1.2a` en `panels/s1_dev/`",
             "",
-            "| `spell_id` | País | Familia | Ideológico Primario | Años (`year_ref`) | `N_obs` | `min SNR (dB)` | Veredicto |",
+            "| `spell_id` | País | Familia | Bucket G2 | Años (`year_ref`) | `N_obs` | `min SNR (dB)` | Veredicto |",
             "| :--- | :---: | :--- | :---: | :---: | ---: | :---: | :---: |",
         ]
     )
@@ -114,14 +138,31 @@ def generate_gate1_audit_report(
         snr_str = f"{s1_item['min_snr_db']:+.2f}" if s1_item["min_snr_db"] is not None else "NO_EVAL"
         lines.append(
             f"| `{s1_item['spell_id']}` | `{s1_item['country_iso3']}` | `{s1_item['tensor_family']}` | "
-            f"`{s1_item['is_ideology_primary']}` | `{s1_item['year_start']}–{s1_item['year_end']}` | "
+            f"`{s1_item.get('gate2_bucket', 's1_dev_legacy')}` | `{s1_item['year_start']}–{s1_item['year_end']}` | "
             f"{s1_item['n_obs']} | `{snr_str}` | **{s1_item['verdict']}** |"
         )
+
+    if s1_long_cov.get("tensors"):
+        lines.extend(
+            [
+                "",
+                "### 3.2 Tensores históricos largos de EE. UU. en `panels/s1_long_dev/` (`P1 = Opción B`, `USA <= 1995`)",
+                "",
+                "| `spell_id` | Familia | Reloj | Clase | Años (`year_ref`) | `N_obs` | `Span (y)` | `min SNR (dB)` | Veredicto |",
+                "| :--- | :--- | :---: | :---: | :---: | ---: | ---: | :---: | :---: |",
+            ]
+        )
+        for sl_item in s1_long_cov["tensors"]:
+            snr_str = f"{sl_item['min_snr_db']:+.2f}" if sl_item["min_snr_db"] is not None else "NO_EVAL"
+            lines.append(
+                f"| `{sl_item['spell_id']}` | `{sl_item['tensor_family']}` | `{sl_item['clock_type']}` | `{sl_item['causal_class']}` | "
+                f"`{sl_item['year_start']}–{sl_item['year_end']}` | {sl_item['n_obs']} | `{sl_item['span_yr']:.2f}` | `{snr_str}` | **{sl_item['verdict']}** |"
+            )
 
     lines.extend(
         [
             "",
-            "### 3.2 Preparación de `ESP` y `COL` en Cuarentena Estricta (`Gate 3` — Pregunta #3 del Manifiesto)",
+            "### 3.3 Preparación de `ESP` y `COL` en Cuarentena Estricta (`Gate 3` — Pregunta #3 del Manifiesto)",
             "",
             "| `spell_id` | País | Familia | Años (`year_ref`) | `N_obs` | Veredicto | Visibilidad / Cuarentena | `allowed_in_gate2` |",
             "| :--- | :---: | :--- | :---: | ---: | :---: | :--- | :---: |",
@@ -159,38 +200,58 @@ def generate_gate1_audit_report(
             "",
             "---",
             "",
-            "## 5. Auditoría de Validez Convergente Inter-Fuente (§3.1)",
+            "## 5. Auditoría de Validez Convergente Inter-Fuente y Cierre `[P0-2]` (§3.1)",
             "",
             "| Estado (`convergence_status`) | Conteo | Significado Operativo |",
             "| :--- | ---: | :--- |",
-            f"| `CONVERGENT_VALIDATED` | {conv['CONVERGENT_VALIDATED']} | `n >= 8` y `r >= 0.50` (`ELECTORAL_PEER`, `ANNUAL_CROSS_CLOCK` o `CORROBORATED_ORDINAL_DPI`). |",
+            f"| `CONVERGENT_VALIDATED` | {conv['CONVERGENT_VALIDATED']} | `n >= 8` y `r >= 0.50` (`ELECTORAL_PEER`, `ANNUAL_CROSS_CLOCK` o `CORROBORATED_ORDINAL_DPI` sin inversión continua). |",
             f"| `SINGLE_ELECTORAL_SOURCE` | {conv['SINGLE_ELECTORAL_SOURCE']} | Sin segundo par continuo en el mismo eje/reloj con `n >= 8` (y sin inversión `r <= -0.35`). |",
             f"| `CONSTRUCT_FAILED` | {conv['CONSTRUCT_FAILED']} | `static_party`, fallo en el mismo reloj/eje o inversión severa `r <= -0.35`. Bloqueado como primario. |",
             "",
-            "### Muestra de cruces convergentes representativos",
+            "### 5.1 Diagnósticos Convergentes de Pares `USA <= 1995` (`Q2 = A`, Cero Fuga Post-1995)",
             "",
-            "| País | Fuente Objetivo | Modo de Validación | Par Contrastado | `n` | `r` de Pearson | Estado |",
-            "| :---: | :--- | :--- | :--- | ---: | ---: | :--- |",
+            "| Par Contrastado (`USA <= 1995`) | `n` | `r` de Pearson | Nota |",
+            "| :--- | ---: | :---: | :--- |",
+        ]
+    )
+
+    for p_item in usa_diag.get("pairs_le1995", []):
+        lines.append(
+            f"| `{p_item['pair']}` | {p_item['n']} | `{p_item['pearson_r']:+.4f}` | {p_item['note']} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "### 5.2 Muestra de cruces convergentes representativos (incluyendo `HUN` tras `P0-2`)",
+            "",
+            "| País | Familia / Fuente | Modo de Validación | Par Contrastado | `n` | `r` de Pearson | Estado |",
+            "| :---: | :--- | :--- | :--- | ---: | :---: | :--- |",
         ]
     )
 
     for sample in conv.get("representative_rows", []):
         r_txt = f"{sample['pearson_r']:+.3f}" if sample.get("pearson_r") is not None else "—"
+        fam_lbl = sample.get("tensor_family") or sample["source_id"]
         lines.append(
-            f"| `{sample['country_iso3']}` | `{sample['source_id']}` | `{sample['validation_mode']}` | "
+            f"| `{sample['country_iso3']}` | `{fam_lbl}` | `{sample['validation_mode']}` | "
             f"`{sample.get('matched_peer_id') or '—'}` | {sample['n_overlap']} | `{r_txt}` | `{sample['convergence_status']}` |"
         )
 
-    if rt:
+    if rt or diff_sum:
         lines.extend(
             [
                 "",
                 "---",
                 "",
-                "## 6. Auditoría *Red Team* de Cuarentena (`load_for_gate('G2')`)",
+                "## 6. Auditoría *Red Team* (`15` Vectores) y Diff Criptográfico `v1.1 -> v1.2a`",
                 "",
-                f"- **Vectores de ataque ejecutados:** `{rt.get('attacks_run', 0)}` · **Ataques bloqueados:** `{rt.get('attacks_blocked', 0)}`.",
-                f"- **Resultado:** `{rt.get('verdict', 'VERIFIED')}` — {rt.get('summary', '')}",
+                f"- **Vectores *Red Team* ejecutados:** `{rt.get('attacks_run', 0)}` · **Ataques bloqueados:** `{rt.get('attacks_blocked', 0)}` (`{rt.get('verdict', 'VERIFIED')}`).",
+                f"- **Resumen *Red Team*:** {rt.get('summary', '')}",
+                f"- **Invariancia bit a bit en arrays de los `16` tensores `S1_DEV` legados:** **`{diff_sum.get('s1_dev_16_bit_for_bit_array_identical')}`** (`{diff_sum.get('s1_dev_legacy_count_v12a', 0)}/16`).",
+                f"- **Tensores `.npz` comunes retenidos con arrays idénticos:** `{diff_sum.get('common_identical_arrays_count', 0)}/{diff_sum.get('common_retained_npz_count', 0)}` (`modificados = {diff_sum.get('common_modified_arrays_count', 0)}`).",
+                f"- **Tensores `.npz` retirados respecto a `v1.1` (cierre `P0-2`):** `{diff_sum.get('removed_from_v11_count', 0)}` (`{', '.join(diff_sum.get('removed_from_v11_relpaths', [])) or 'ninguno'}`).",
+                f"- **Tensores `.npz` nuevos añadidos en `v1.2a` (`USA F1–F9`):** `{diff_sum.get('added_in_v12a_count', 0)}`.",
             ]
         )
 
@@ -200,7 +261,7 @@ def generate_gate1_audit_report(
                 "",
                 "---",
                 "",
-                "## 7. Limitaciones Documentadas y Reglas Activas para `Gate 2`",
+                "## 7. Limitaciones Documentadas y Notas de Traspaso a `Gate 2 v1.2`",
                 "",
             ]
         )

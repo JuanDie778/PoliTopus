@@ -5,14 +5,15 @@ from __future__ import annotations
 import datetime as dt_mod
 import math
 from pathlib import Path
-from typing import Any, Dict, List, Sequence
+from typing import Any, Dict, List, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
 import pyreadr
 
+from etl.connectors.exec_calendar import wh_status_at_date
 from etl.core.io import fetch_open_url_cached
-from etl.core.timeaxis import parse_date_to_timeaxis
+from etl.core.timeaxis import parse_date_to_timeaxis, presidential_election_date
 
 VPARTY_RDATA_URL = "https://github.com/vdeminstitute/vdemdata/raw/master/data/vparty.RData"
 
@@ -138,3 +139,105 @@ def extract_vparty_long(
         .reset_index(drop=True)
     )
     return df
+
+
+def extract_usa_house_popvote_long(
+    project_root: Path,
+    countries: Sequence[str],
+) -> Tuple[pd.DataFrame, List[Dict[str, Any]]]:
+    """
+    Extrae `F6` (`USA_HOUSE_POPVOTE_BIENNIAL`, `1900–2018`, `Tipo A`, `ideology_kind='none'`):
+      Usa `v2pavote` de `vparty.RData` sin depender de `v2pariglef` (que inicia en 1970),
+      expresando el margen popular bipartidista relativo al partido incumbente en la Casa Blanca
+      en la fecha del comicio legislativo (cumplimiento estricto Regla Anti-Tony-Blair pre-1933).
+    """
+    if "USA" not in set(countries):
+        return pd.DataFrame(), []
+
+    vp_path = project_root / "data" / "raw" / "vparty" / "vparty.RData"
+    if not vp_path.exists():
+        return pd.DataFrame(), []
+
+    vp = list(pyreadr.read_r(str(vp_path)).values())[0]
+    sub = vp[vp["country_text_id"] == "USA"].copy()
+    if sub.empty:
+        return pd.DataFrame(), []
+
+    rows: List[Dict[str, Any]] = []
+    le1995_records: List[Dict[str, Any]] = []
+
+    for yr_val, grp in sorted(sub.groupby("year"), key=lambda kv: int(kv[0])):
+        yr = int(yr_val)
+        dem_rows = grp[grp["v2pashname"] == "Dem"]["v2pavote"].dropna()
+        rep_rows = grp[grp["v2pashname"] == "Rep"]["v2pavote"].dropna()
+        if dem_rows.empty or rep_rows.empty:
+            continue
+
+        dem_v = float(dem_rows.iloc[0])
+        rep_v = float(rep_rows.iloc[0])
+        tot_2p = dem_v + rep_v
+        if tot_2p <= 0.0:
+            continue
+
+        shares = pd.to_numeric(grp["v2pavote"], errors="coerce").dropna().to_numpy(dtype=np.float64) / 100.0
+        shares_pos = shares[shares > 0.0]
+        if len(shares_pos) < 2:
+            continue
+        enp_v = 1.0 / float(np.sum(shares_pos * shares_pos))
+
+        h_date = grp["historical_date"].dropna().iloc[0] if grp["historical_date"].notna().any() else None
+        if isinstance(h_date, dt_mod.datetime):
+            d_elec = h_date.date()
+        elif isinstance(h_date, dt_mod.date):
+            d_elec = h_date
+        elif isinstance(h_date, str) and len(h_date.strip()) >= 10:
+            d_elec = dt_mod.date.fromisoformat(h_date.strip()[:10])
+        else:
+            d_elec = presidential_election_date(yr)
+
+        t_yr, yr_ref, imp = parse_date_to_timeaxis(d_elec, fallback_year=yr)
+        wh_st = wh_status_at_date(d_elec)
+        wh_p = int(wh_st["party_code"])
+        inc_v = rep_v if wh_p == 200 else dem_v
+        opp_v = dem_v if wh_p == 200 else rep_v
+
+        inc_margin_2p = (inc_v - opp_v) / tot_2p
+        rep_minus_dem_2p = (rep_v - dem_v) / tot_2p
+
+        if yr_ref <= 1995:
+            le1995_records.append(
+                {
+                    "year_ref": int(yr_ref),
+                    "t_years": float(t_yr),
+                    "elected_congress": (yr - 1788) // 2 + 1,
+                    "wh_party_code_at_elec": wh_p,
+                    "incumbent_wh_house_vote_margin_2p": float(inc_margin_2p),
+                }
+            )
+
+        for v_name, v_val in (
+            ("incumbent_wh_house_vote_margin_2p", float(inc_margin_2p)),
+            ("bipartisan_rep_minus_dem_vote_margin_2p", float(rep_minus_dem_2p)),
+            ("enp_votes", float(enp_v)),
+        ):
+            rows.append(
+                {
+                    "country_iso3": "USA",
+                    "tensor_family": "USA_HOUSE_POPVOTE_BIENNIAL",
+                    "source_id": "vparty_election",
+                    "clock": "biennial",
+                    "variable": v_name,
+                    "year_ref": int(yr_ref),
+                    "t_years": float(t_yr),
+                    "value": v_val,
+                    "se": math.nan,
+                    "n_parties": int(len(shares_pos)),
+                    "date_imputed": bool(imp),
+                    "se_kind": "none",
+                }
+            )
+
+    df_out = pd.DataFrame(rows)
+    if not df_out.empty:
+        df_out = df_out.sort_values(["t_years", "variable"]).reset_index(drop=True)
+    return df_out, le1995_records

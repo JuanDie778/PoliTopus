@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import datetime as dt_mod
 import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import numpy as np
 import pandas as pd
 
+from etl.connectors.exec_calendar import integrate_wh_exp_stock_zoh, wh_status_at_date
 from etl.core.io import find_manual_files
-from etl.core.timeaxis import congress_start_timeaxis
+from etl.core.timeaxis import congress_start_timeaxis, quarter_midpoint_timeaxis
 
 
 def _discover_stimson_xlsx(project_root: Path) -> Optional[Path]:
@@ -171,3 +174,126 @@ def extract_stimson_mood_long(
         ),
     }
     return df_ann, df_thermo, meta
+
+
+def extract_stimson_v12a_long(
+    project_root: Path,
+    countries: Optional[Sequence[str]] = None,
+) -> Tuple[pd.DataFrame, Dict[str, Any]]:
+    """
+    Extrae las dos familias de opinión pública acopladas al calendario ejecutivo (`Oleada v1.2a`):
+      - `F4` (`USA_MACRO_POLITY_ANNUAL`, `1952–2024`, `annual`, Mixta `B, A, A`)
+      - `F5` (`USA_MOOD_QUARTERLY`, `1958Q4–2024Q4`, `quarterly`, Mixta `B, A, A`)
+    Filtra estrictamente filas numéricas con `pd.to_numeric(..., errors='coerce')` para descartar `'Average'`.
+    """
+    if countries is not None and "USA" not in set(countries):
+        return pd.DataFrame(), {"present": False}
+
+    xlsx_path = _discover_stimson_xlsx(project_root)
+    if xlsx_path is None or not xlsx_path.exists():
+        return pd.DataFrame(), {"present": False}
+
+    raw = pd.read_excel(xlsx_path, sheet_name="Data", header=None)
+    rows: List[Dict[str, Any]] = []
+
+    # --- F4: USA_MACRO_POLITY_ANNUAL (columnas 0 = Year, 1 = Annual Mood) ---
+    ann_yr_s = pd.to_numeric(raw.iloc[:, 0], errors="coerce")
+    ann_val_s = pd.to_numeric(raw.iloc[:, 1], errors="coerce")
+    mask_ann = ann_yr_s.notna() & ann_val_s.notna() & ann_yr_s.between(1900, 2100) & (ann_yr_s % 1.0 == 0.0)
+    ann_yrs = ann_yr_s[mask_ann].astype(int).to_numpy(dtype=np.int32)
+    ann_t = ann_yrs.astype(np.float64) + 0.5
+    ann_mood_lr = 50.0 - ann_val_s[mask_ann].to_numpy(dtype=np.float64)
+
+    if len(ann_yrs) > 0:
+        ann_stock = integrate_wh_exp_stock_zoh(ann_t, seed_date=dt_mod.date(1933, 3, 4), half_life_yr=8.0)
+        for idx_a, yr_val in enumerate(ann_yrs):
+            yr_i = int(yr_val)
+            st_wh = wh_status_at_date(dt_mod.date(yr_i, 7, 2))
+            sign_wh = -1.0 if int(st_wh["party_code"]) == 100 else 1.0
+            saw_val = float(st_wh["tenure_yr"]) * sign_wh
+            for v_name, v_val in (
+                ("stimson_mood_annual_lr", float(ann_mood_lr[idx_a])),
+                ("exec_exp_stock_d8yr", float(ann_stock[idx_a])),
+                ("exec_signed_tenure_sawtooth", float(saw_val)),
+            ):
+                rows.append(
+                    {
+                        "country_iso3": "USA",
+                        "tensor_family": "USA_MACRO_POLITY_ANNUAL",
+                        "source_id": "stimson_mood",
+                        "clock": "annual",
+                        "variable": v_name,
+                        "year_ref": yr_i,
+                        "t_years": float(ann_t[idx_a]),
+                        "value": v_val,
+                        "se": math.nan,
+                        "n_parties": 2,
+                        "date_imputed": True,
+                        "se_kind": "hybrid_none_and_exact_count",
+                    }
+                )
+
+    # --- F5: USA_MOOD_QUARTERLY (columnas 7 = Year, 8 = Quarter, 9 = Mood) ---
+    q_count = 0
+    q_le1995_series: List[Tuple[int, int, float, float]] = []
+    if raw.shape[1] >= 10:
+        q_yr_s = pd.to_numeric(raw.iloc[:, 7], errors="coerce")
+        q_num_s = pd.to_numeric(raw.iloc[:, 8], errors="coerce")
+        q_val_s = pd.to_numeric(raw.iloc[:, 9], errors="coerce")
+        mask_q = (
+            q_yr_s.notna()
+            & q_num_s.notna()
+            & q_val_s.notna()
+            & q_yr_s.between(1900, 2100)
+            & (q_yr_s % 1.0 == 0.0)
+            & q_num_s.between(1, 4)
+            & (q_num_s % 1.0 == 0.0)
+        )
+        q_yrs = q_yr_s[mask_q].astype(int).to_numpy(dtype=np.int32)
+        q_nums = q_num_s[mask_q].astype(int).to_numpy(dtype=np.int32)
+        q_mood_lr = 50.0 - q_val_s[mask_q].to_numpy(dtype=np.float64)
+        q_t = np.asarray([quarter_midpoint_timeaxis(int(y), int(q))[0] for y, q in zip(q_yrs, q_nums)], dtype=np.float64)
+
+        if len(q_yrs) > 0:
+            q_stock = integrate_wh_exp_stock_zoh(q_t, seed_date=dt_mod.date(1933, 3, 4), half_life_yr=8.0)
+            q_count = int(len(q_yrs))
+            for idx_q in range(len(q_yrs)):
+                yr_i = int(q_yrs[idx_q])
+                q_i = int(q_nums[idx_q])
+                d_mid = dt_mod.date(yr_i, q_i * 3 - 1, 15)
+                st_wh = wh_status_at_date(d_mid)
+                sign_wh = -1.0 if int(st_wh["party_code"]) == 100 else 1.0
+                saw_q = float(st_wh["tenure_yr"]) * sign_wh
+                if yr_i <= 1995:
+                    q_le1995_series.append((yr_i, q_i, float(q_t[idx_q]), float(q_mood_lr[idx_q])))
+                for v_name, v_val in (
+                    ("stimson_mood_qtr_lr", float(q_mood_lr[idx_q])),
+                    ("exec_exp_stock_qtr_d8yr", float(q_stock[idx_q])),
+                    ("exec_signed_tenure_qtr_sawtooth", float(saw_q)),
+                ):
+                    rows.append(
+                        {
+                            "country_iso3": "USA",
+                            "tensor_family": "USA_MOOD_QUARTERLY",
+                            "source_id": "stimson_mood",
+                            "clock": "quarterly",
+                            "variable": v_name,
+                            "year_ref": yr_i,
+                            "t_years": float(q_t[idx_q]),
+                            "value": v_val,
+                            "se": math.nan,
+                            "n_parties": 2,
+                            "date_imputed": False,
+                            "se_kind": "hybrid_none_and_exact_count",
+                        }
+                    )
+
+    df_out = pd.DataFrame(rows)
+    if not df_out.empty:
+        df_out = df_out.sort_values(["tensor_family", "t_years", "variable"]).reset_index(drop=True)
+    return df_out, {
+        "present": True,
+        "f4_annual_obs": int(len(ann_yrs)),
+        "f5_quarterly_obs": q_count,
+        "f5_mood_qtr_le1995": q_le1995_series,
+    }

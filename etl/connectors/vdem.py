@@ -152,6 +152,34 @@ def extract_vdem_long_and_lookups(
                 }
             )
 
+    # Familia 3 (Spec v1.2a F7): USA_INST_EROSION_ANNUAL (solo USA, ancla year + 0.5, v2x_horacc no acotada + v2x_libdem)
+    if "USA" in set(countries) and {"v2x_horacc", "v2x_libdem"}.issubset(sub.columns):
+        usa_erosion = sub[sub["country_text_id"] == "USA"].dropna(subset=["v2x_horacc", "v2x_libdem"]).sort_values("year_int")
+        for r in usa_erosion.itertuples(index=False):
+            yr = int(r.year_int)
+            t_mid = float(yr) + 0.5
+            lib_sd = getattr(r, "v2x_libdem_sd", math.nan)
+            for var_name, val, sd_val in (
+                ("v2x_horacc", float(r.v2x_horacc), math.nan),
+                ("v2x_libdem", float(r.v2x_libdem), float(lib_sd) if pd.notna(lib_sd) else math.nan),
+            ):
+                rows.append(
+                    {
+                        "country_iso3": "USA",
+                        "tensor_family": "USA_INST_EROSION_ANNUAL",
+                        "source_id": "vdem_annual",
+                        "clock": "annual",
+                        "variable": var_name,
+                        "year_ref": yr,
+                        "t_years": t_mid,
+                        "value": val,
+                        "se": sd_val,
+                        "n_parties": 2,
+                        "date_imputed": True,
+                        "se_kind": "hybrid_none_and_irt_level_se",
+                    }
+                )
+
     cb_rel = (
         str(cb[cb["tag"] == "v2x_polyarchy"]["datarelease"].iloc[0])
         if "datarelease" in cb.columns and len(cb[cb["tag"] == "v2x_polyarchy"])
