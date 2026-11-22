@@ -1,0 +1,130 @@
+{
+  "schema": "gate3_3b_emergent_hypotheses_v1.3.2",
+  "chamber": "3B_OPEN_DISCOVERY_AND_ANOMALIES",
+  "scope": "usa-only",
+  "stage_id": "STAGE1_USA_PILOT",
+  "mandatory_epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+  "source_scan_artifact": "reports/gate3_stage1_usa/chamber_3b/3b_emergence_scan.json",
+  "source_scan_sha256": "677c4d679c9950c1ee59dad3ad76d5795a8a95b20e0f880bfb266cb67fdc62ec",
+  "source_figure_artifact": "reports/gate3_stage1_usa/figures_3b/fig_3b_1_emergence_overview.svg",
+  "source_figure_sha256": "1b2e860ad6de926a9714add5558c92e3c33972af68d5dc45138bd76662167f6b",
+  "zero_3a_mutation_attestation": true,
+  "target_prereg_promotion": "docs/PREREGISTRO_v2.0_GLOBAL.json",
+  "emergent_hypotheses": [
+    {
+      "id": "H2-EMERG-1_PARITY_HOMOGENEOUS_THERMOSTATIC_CHIRALITY",
+      "epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "source_3b_modules": [
+        "module_3b6_w_f8_parity_exploration",
+        "module_3b1_cross_couplings.sawtooth_non_differential_ccf"
+      ],
+      "empirical_anchor_metrics": {
+        "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2",
+        "primary_cancelled_lz": -0.01487,
+        "primary_cancelled_chirality_p": 0.885,
+        "homogeneous_signed_approval_lz": 0.34269,
+        "homogeneous_signed_approval_chirality_p": 0.005,
+        "passes_q_exploratory_010": true,
+        "sawtooth_zero_lag_r": {
+          "USA_MACRO_POLITY_ANNUAL": -0.4179,
+          "USA_MOOD_QUARTERLY": -0.3923,
+          "USA_PRES_ELECTION_INCUMBENCY": -0.308,
+          "USA_EXEC_APPROVAL_QUARTERLY": -0.1933
+        }
+      },
+      "statement": "[HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS] En F8 (1945-2025, N=313), restaurar la homogeneidad de paridad partidista mediante (I_exec(t) * gallup_net_approval, exec_exp_stock_qtr_d8yr) eleva el momento angular desde el cero estructural P-par x P-impar (L_z = -0.01487, p = 0.885) hasta L_z = +0.34269 (p = 0.005, q <= 0.10), respaldado por correlaciones negativas consistentes frente al contador sawtooth sin derivadas (r_0 = -0.4179 en F4, -0.3923 en F5, -0.3080 en F9); se propone prerregistrar este operador paridad-homogéneo en PREREGISTRO_v2.0_GLOBAL.json frente a un nulo explícito N10_ZOH_ALTERNATION_INDEPENDENT.",
+      "proposed_stage2_test": "Contrastar L_z((I_gov(t) * Approval_t, D_exec_t)) > 0 en los Kits Nacionales de 4 Relojes (GBR, DEU, SWE, NLD, ESP, COL) exigiendo superación simultánea de CAR(2) 2D reversible y subrogados N10_ZOH con saltos discretos en alternancias de gabinete."
+    },
+    {
+      "id": "H2-EMERG-2_STAGGERED_CHAMBER_AND_ACCOUNTABILITY_LEAD_LAG",
+      "epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "source_3b_modules": [
+        "module_3b1_cross_couplings"
+      ],
+      "empirical_anchor_metrics": {
+        "house_vs_senate_dem_median": {
+          "max_abs_ccf": 0.83783,
+          "max_mi_nats": 0.47939,
+          "optimal_lag_steps": -1,
+          "q_exploratory": 0.070833
+        },
+        "house_bicameral_vs_legacy": {
+          "max_abs_ccf": 0.99244,
+          "max_mi_nats": 1.89996,
+          "optimal_lag_steps": 0,
+          "q_exploratory": 0.070833
+        },
+        "mood_annual_vs_thermostat_biennial": {
+          "max_abs_ccf": 0.94528,
+          "max_mi_nats": 0.95706,
+          "optimal_lag_steps": 0,
+          "q_exploratory": 0.070833
+        },
+        "horacc_vs_mood_annual": {
+          "max_abs_ccf": 0.5844,
+          "max_mi_nats": 0.17618,
+          "optimal_lag_steps": -1,
+          "q_exploratory": 0.085
+        }
+      },
+      "statement": "[HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS] El barrido multi-reloj sin interpolación (3B.1, 10 pares con q_exploratory <= 0.10) detecta un adelanto sistemático de 1 ciclo bienal de la mediana partidista de la Cámara Baja sobre el Senado escalonado (r = +0.83783, MI = 0.47939 nats, lag = -1, q_exp = 0.070833) y un acoplamiento entre rendición de cuentas horizontal y humor ciudadano anual (r = +0.58440, lag = -1, q_exp = 0.085000), proponiendo contrastar el retardo institucional de cámaras altas escalonadas en Stage 2.",
+      "proposed_stage2_test": "Evaluar el desfase direccional Cámara Baja -> Cámara Alta en democracias bicamerales de WEST_22 y LATAM_18 frente a subrogados CAR(2) bivariados."
+    },
+    {
+      "id": "H2-EMERG-3_EXOGENOUS_SHOCK_AFFECTIVE_AMPLIFICATION_ASYMMETRY",
+      "epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "source_3b_modules": [
+        "module_3b2_divided_gov_and_shocks"
+      ],
+      "empirical_anchor_metrics": {
+        "USA_ANES_AFFECT_BIENNIAL_shock_ratio": 2.5081,
+        "VDEM_IDEOL_shock_ratio": 2.3385,
+        "USA_THERMOSTAT_BIENNIAL_shock_ratio": 2.0204,
+        "USA_MACRO_POLITY_ANNUAL_shock_ratio": 1.8051,
+        "USA_ANES_PARTY_AFFECT_LIKES_shock_ratio": 1.6856,
+        "USA_INST_EROSION_ANNUAL_shock_ratio": 0.513,
+        "VPARTY_ELECTION_shock_ratio": 0.3312
+      },
+      "statement": "[HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS] Durante choques exógenos codificados (guerras, crisis sistémicas y pandemias en exog_shock_flag), la volatilidad de paso se duplica en las series de afecto y humor ciudadano (razón shock/calma = 2.5081 en F10, 2.0204 en Termostato, 1.8051 en F4 y 1.6856 en F10b) mientras se comprime por debajo de la unidad en índices institucionales y programáticos (0.5130 en F7, 0.3312 en V-Party), sugiriendo un régimen de difusión heterocedástica condicionada a crisis para Stage 2.",
+      "proposed_stage2_test": "Prerregistrar en PREREGISTRO_v2.0_GLOBAL.json un contraste de razón de volatilidad condicional sigma_shock / sigma_calm entre canales ciudadanos Tipo A y canales institucionales en los 47 países no-USA."
+    },
+    {
+      "id": "H2-EMERG-4_PUNCTUATED_REGIME_SHIFTS_AND_DIM2_COLLAPSE",
+      "epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "source_3b_modules": [
+        "module_3b4_pelt_bic_changepoints",
+        "module_3b3_dim1_dim2_realignment"
+      ],
+      "empirical_anchor_metrics": {
+        "n_series_passing_delta_bic_lt_neg6": 15,
+        "VDEM_IDEOL_delta_bic": -308.1386,
+        "VDEM_INST_delta_bic": -231.3277,
+        "USA_INST_EROSION_ANNUAL_delta_bic": -190.9015,
+        "USA_EXEC_APPROVAL_QUARTERLY_delta_bic": -115.2826,
+        "USA_PARTY_POLES_HOUSE_break_year": 1995,
+        "USA_ANES_AFFECT_BIENNIAL_break_year": 2004,
+        "senate_dim2_variance_share": 0.84122,
+        "house_dim2_variance_share": 0.83346
+      },
+      "statement": "[HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS] Quince de dieciocho series exhiben rupturas estructurales abruptas altamente significativas bajo PELT-BIC (Delta BIC = -308.1386 en VDEM_IDEOL, -190.9015 en F7 con corte 1973/1995/2006/2017, -115.2826 en F8 con corte 2004, -40.7052 en F3a con corte 1995 y -22.3185 en F10 con corte único 2004), indicando que la macro-dinámica estadounidense opera como equilibrios puntuados multi-régimen (OU por tramos) antes que como un ciclo límite armónico estacionario único.",
+      "proposed_stage2_test": "Incorporar en Stage 2 una comparación formal BIC entre osciladores armónicos estacionarios (L1_DAMPED_2ND) y procesos Ornstein-Uhlenbeck por tramos con puntos de cambio PELT."
+    },
+    {
+      "id": "H2-EMERG-5_TAIL_JUMP_INSTITUTIONAL_EROSION_AT_TRANSITIONS",
+      "epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "source_3b_modules": [
+        "module_3b5_outlier_dates"
+      ],
+      "empirical_anchor_metrics": {
+        "USA_INST_EROSION_ANNUAL_2025_z": -7.7878,
+        "VDEM_IDEOL_1933_z": -6.7351,
+        "USA_EXEC_APPROVAL_QUARTERLY_1953_z": 6.3625,
+        "VDEM_INST_2025_z": -6.1899,
+        "USA_PARTY_POLES_SENATE_1867_z": -5.0582,
+        "USA_PARTY_POLES_HOUSE_1861_z": 5.0035
+      },
+      "statement": "[HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS] El catálogo de velocidades extremas (3B.5, 16 episodios con |z_resid| >= 2.5) aisla a ciegas las grandes discontinuidades constitucionales de EE. UU. (1861 z = +5.0035, 1867 z = -5.0582, 1933 z = -6.7351, 1953 z = +6.3625) e identifica en year_ref = 2025 la mayor caída anómala de todo el registro en rendición de cuentas horizontal y democracia liberal (F7 z = -7.7878; VDEM_INST z = -6.1899), sugiriendo modelar la erosión institucional en Stage 2 como saltos de cola pesada sincronizados con transiciones ejecutivas.",
+      "proposed_stage2_test": "Contrastar en WEST_22, LATAM_18 y CEE_8 si las caídas extremas z_resid <= -3.5 en v2x_horacc/v2x_libdem se concentran en el año inaugural post-alternancia polarizada en vez de seguir una parábola continua H1c."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "gate3_3c_context_triangulation_v1.3.2",
+  "chamber": "3C_HISTORICAL_AND_BIBLIOGRAPHIC_TRIANGULATION",
+  "scope": "usa-only",
+  "stage_id": "STAGE1_USA_PILOT",
+  "verified_3a_receipt_sha256": "22d92c395346e0a952a7cf1b71321180267377b677bf0fe7c809e6c179857862",
+  "verified_3b_scan_sha256": "677c4d679c9950c1ee59dad3ad76d5795a8a95b20e0f880bfb266cb67fdc62ec",
+  "modifies_3a_or_3b_math": false,
+  "w_f8_parity_acknowledged": true,
+  "w_f8_parity_compliance_statement": "En cumplimiento estricto de SAFEGUARD-1 (W-F8-PARITY), los valores L_z = -0.01487 (p_BC = 0.904) en el plano primario de F8 y L_z = +0.00960 (p_BC = 0.815) en F1 se interpretan exclusivamente como ceros estructurales exactos por cancelación de paridad P-par x P-impar (figura en 8 de Lissajous 2:1 entre lunas de miel incumbentes y stock partidista acumulado), y jamás como ausencia de desgaste ejecutivo ni como refutación del termostato ciudadano.",
+  "entries": [
+    {
+      "target_id": "Q1_USA (Ciclo Estacionario Autónomo: REFUTADA, 0/13 BH-FDR)",
+      "question_ref": "Q1_USA",
+      "claimed_3a_verdict": "REFUTADA",
+      "empirical_summary_immutable": "0/13 familias elegibles confirman ciclo límite estacionario bajo BH-FDR q <= 0.05 en F1; señales sub-FDR en F2b trifecta (p_GLS = 0.0268, q_BH = 0.1742, cos_oos = +0.3270) y F5 humor trimestral (p_GLS = 0.0234, q_BH = 0.1742); ruptura de envolvente q99 en F7.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/2111666",
+          "title_or_description": "Wlezien, C. (1995). The Public as Thermostat: Dynamics of Preferences for Spending. American Journal of Political Science, 39(4), 981-1000."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/2082973",
+          "title_or_description": "Stimson, J. A., MacKuen, M. B., & Erikson, R. S. (1995). Dynamic Representation. American Political Science Review, 89(3), 543-565."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/1907241",
+          "title_or_description": "Slutsky, E. (1937). The Summation of Random Causes as the Source of Cyclic Processes. Econometrica, 5(2), 105-146."
+        },
+        {
+          "source_kind": "legislative_record_url",
+          "identifier_or_url": "https://voteview.com/data",
+          "title_or_description": "Voteview Congressional Roll-Call Votes Database (Lewis, Poole, Rosenthal et al., 1st-119th Congresses)."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Merrill, Grofman y Brunell (2008, APSR, DOI 10.1017/S0003055408080064) documentan oscilaciones espectrales de ~26-36 años en márgenes legislativos y presidenciales (consistentes con nuestra señal nominal pre-FDR en F2b p_GLS = 0.0268 y Termostato L_z = +0.24266, p = 0.055), argumentando que controles múltiples estrictos (m = 13) frente a nulos CAR(2) sobreamortiguados pueden perder potencia ante ciclos estocásticos fuertemente amortiguados.",
+        "Bajo W-F8-PARITY (SAFEGUARD-1), la ausencia de quiralidad neta en el plano primario de F8 (L_z = -0.01487) obedece por completo a la simetría P-par x P-impar y no contradice la retroalimentación termostática local de Wlezien (1995), la cual restaura el equilibrio ante perturbaciones sin exigir una órbita periódica autosostenida."
+      ]
+    },
+    {
+      "target_id": "Q4_USA (Aceleración Histórica Post-1996: REFUTADA, 0/5 F1_Q4)",
+      "question_ref": "Q4_USA",
+      "claimed_3a_verdict": "REFUTADA",
+      "empirical_summary_immutable": "Arm 4A vacío (0 ciclos confirmados en F1); Arm 4B.1 muestra signo positivo no significativo en riesgo de alternancia presidencial (F1 beta_era = +1.1826, p_BC = 0.082; F9 beta_era = +0.6509, p_BC = 0.198); Arm 4B.2 no halla aceleración del desgaste intra-mandato (F8 t_HAC = -0.182, F4 t_HAC = -1.3237, p_BC = 1.0).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1007/s11109-019-09539-8",
+          "title_or_description": "Donovan, K., Kellstedt, P. M., Key, E. M., & Lebo, M. J. (2020). Motivated Reasoning, Public Opinion, and Presidential Approval. Political Behavior, 42, 1201-1221."
+        },
+        {
+          "source_kind": "institutional_primary_url",
+          "identifier_or_url": "https://www.presidency.ucsb.edu/statistics/data/presidential-election-mandates",
+          "title_or_description": "UCSB The American Presidency Project — Presidential Election Mandates and Turnout Archive (1828-2024)."
+        },
+        {
+          "source_kind": "legislative_record_url",
+          "identifier_or_url": "https://history.house.gov/Institution/Party-Divisions/Party-Divisions/",
+          "title_or_description": "Office of the Historian, U.S. House of Representatives — Party Divisions of the House of Representatives (1789-Present)."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "La hipótesis de 'mayorías inseguras' y calcificación partidista (Lee 2016; Sides, Tausanovitch & Vavreck 2022) explica la divergencia entre Arm 4B.1 y Arm 4B.2: el razonamiento motivado congela suelos y techos de aprobación intra-mandato (aplanando Arm 4B.2), pero la paridad nacional 50-50 eleva la frecuencia de alternancias por márgenes mínimos (2016-2020-2024) sin aceleración del reloj ideológico subyacente.",
+        "Como explicación rival de potencia estadística finita, con solo N = 50 elecciones presidenciales desde 1828 (8 en 1996-2024 y 24 episodios totales en F9), la prueba exacta de permutación de episodios cloglog tiene potencia moderada para detectar incrementos reales del riesgo de derrota de incumbentes de 1 mandato (beta_era > 0 en ambos F1 y F9)."
+      ]
+    },
+    {
+      "target_id": "Q5_USA (Curvatura Simétrica de Extremos / Herradura: REFUTADA, 0/16 F3)",
+      "question_ref": "Q5_USA",
+      "claimed_3a_verdict": "REFUTADA",
+      "empirical_summary_immutable": "0/16 pruebas superan BH-FDR en F3; F10 (1978-2024: gamma = -0.23499, p_BC = 1.0) y F10b (1952-2004: gamma = +0.25161, p_BC = 0.303) no confirman curvatura en U; F3b Senado rep_p90_dim1 x -v2x_libdem da p_BC = 0.016 pero q_BH = 0.256.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1146/annurev-polisci-051117-073034",
+          "title_or_description": "Iyengar, S., Lelkes, Y., Levendusky, M., Malhotra, N., & Westwood, S. J. (2019). The Origins and Consequences of Affective Polarization in the United States. Annual Review of Political Science, 22, 129-146."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S1537592714003168",
+          "title_or_description": "Grossmann, M., & Hopkins, D. A. (2015). Ideological Republicans and Group Interest Democrats: The Asymmetry of American Party Politics. Perspectives on Politics, 13(1), 119-139."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "La literatura de polarización asimétrica (McCarty, Poole & Rosenthal 2016; Grossmann & Hopkins 2015) y de identidad social partidista (Iyengar et al. 2019) contradice el supuesto geométrico de herradura estacionaria: la hostilidad afectiva creció monótonamente desde 1978 mientras el autoubicamiento medio apenas varió, y la divergencia en el Congreso fue direccionalmente asimétrica (F3a signed_asymmetry = -0.78144).",
+        "En sentido contrario, teorías de clasificación a nivel individual advierten que promediar nacionalmente la ideología (mean_lr_selfplacement en F10) cancela colas opuestas en el electorado, y que la señal nominal pre-FDR en el Senado (F3b rep_p90_dim1 x -v2x_libdem, p_BC = 0.016 <= 0.020) apunta a tensión institucional no lineal diluida por la multiplicidad m = 16."
+      ]
+    },
+    {
+      "target_id": "H1d_USA (Sismógrafo Causal Walk-Forward Tipo A: 0/9 BH-FDR; F10b p_BC = 0.012, q_BH = 0.072)",
+      "question_ref": "H1d_USA",
+      "claimed_3a_verdict": "NO_CONFIRMADO_TRAS_BH_FDR",
+      "empirical_summary_immutable": "0/6 confirmados en CONTINUATION_S1_FULL y 0/3 en PRIMARY_BLIND post-1995 bajo q <= 0.05; señal cuasi-umbral en F10b (USA_ANES_PARTY_AFFECT_LIKES, 1952-2004) con tau_re_lambda_2d = +0.7436, p_BC = 0.012 y q_BH = 0.072.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1038/nature08227",
+          "title_or_description": "Scheffer, M., Bascompte, J., Brock, W. A., et al. (2009). Early-warning signals for critical transitions. Nature, 461(7260), 53-59."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/2647642",
+          "title_or_description": "Abramowitz, A. I., & Saunders, K. L. (1998). Ideological Realignment in the U.S. Electorate. The Journal of Politics, 60(3), 634-652."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1098/rsif.2012.0125",
+          "title_or_description": "Boettiger, C., & Hastings, A. (2012). Quantifying limits to detection of early warning for critical transitions. Journal of the Royal Society Interface, 9(75), 2527-2539."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "El ascenso de Re(lambda_max) en F10b (tau = +0.7436, p_BC = 0.012) antes del realineamiento de 1994 concuerda con el proceso secular de realineamiento ideológico y sureño documentado por Abramowitz y Saunders (1998) sobre las mismas encuestas ANES.",
+        "Sin embargo, Boettiger y Hastings (2012) demuestran que incrementos graduales de autocorrelación y pérdida de amortiguamiento en muestras cortas (G5_ELECTORAL_14_HIGH) pueden deberse a deriva secular no estacionaria de parámetros (nacionalización progresiva de identidades partidistas) sin una bifurcación crítica genuina, lo que concuerda con la ausencia de réplica en PRIMARY_BLIND post-1995 (q_BH = 0.694)."
+      ]
+    },
+    {
+      "target_id": "3B6_W_F8_PARITY (Par Exploratorio Paridad-Homogénea: L_z = +0.34269, p = 0.005)",
+      "question_ref": "CHAMBER_3B6",
+      "claimed_3a_verdict": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "empirical_summary_immutable": "En USA_EXEC_APPROVAL_QUARTERLY_RC_S2 (1945-2025, N = 313), multiplicar gallup_net_approval por el signo partidista presidencial I_exec(t) eleva L_z de -0.01487 (p = 0.885) a +0.34269 (p = 0.005, passes_q_exploratory_010 = True).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/1955610",
+          "title_or_description": "Mueller, J. E. (1970). Presidential Popularity from Truman to Johnson. American Political Science Review, 64(1), 18-34."
+        },
+        {
+          "source_kind": "institutional_primary_url",
+          "identifier_or_url": "https://www.presidency.ucsb.edu/statistics/data/presidential-job-approval",
+          "title_or_description": "UCSB The American Presidency Project — Presidential Job Approval Archive (Gallup 1941-2025)."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "La erosión sistemática de aprobación por 'coalición de minorías' (Mueller 1970) combinada con alternancias en la Casa Blanca genera un bucle antihorario genuino en coordenadas partidistas (la aprobación neta firmada lidera la acumulación de stock ejecutivo D_t).",
+        "Crítica rival obligatoria para Stage 2 (artefacto N10_ZOH): multiplicar cualquier curva positiva de luna de miel por una onda cuadrada I_exec(t) en {-1, +1} induce discontinuidades de signo exactamente sincronizadas con los cambios de pendiente de D_t; por tanto, su confirmación en PREREGISTRO_v2.0_GLOBAL.json exigirá superar un nulo N10_ZOH_ALTERNATION_INDEPENDENT además de CAR(2) 2D reversible."
+      ]
+    },
+    {
+      "target_id": "3B4_3B5_BREAKS_AND_2025_EROSION (Rupturas PELT-BIC y Anomalía 2025 en F7 z = -7.79)",
+      "question_ref": "CHAMBER_3B4_3B5",
+      "claimed_3a_verdict": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "empirical_summary_immutable": "PELT-BIC detecta rupturas en 15 series (F7 Delta BIC = -190.9015 en 1973/1995/2006/2017; F10 corte único 2004) y 3B.5 identifica el mayor outlier del corpus en year_ref = 2025 sobre F7 (z_resid = -7.7878) y VDEM_INST (z_resid = -6.1899), junto con 1861, 1867, 1933 y 1953.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S104909652300063X",
+          "title_or_description": "Little, A. T., & Meng, A. (2024). Measuring Democratic Backsliding. PS: Political Science & Politics, 57(2), 149-161."
+        },
+        {
+          "source_kind": "institutional_primary_url",
+          "identifier_or_url": "https://github.com/vdeminstitute/vdemdata",
+          "title_or_description": "Varieties of Democracy (V-Dem) Institute Official Dataset Repository (vdemdata v16, Coppedge et al.)."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Mientras las evaluaciones de expertos de V-Dem registran en 2025 una contracción abrupta sin precedentes en rendición de cuentas horizontal (v2x_horacc) y democracia liberal (v2x_libdem) que rompe la envolvente q99 pre-1995, Little y Meng (2024) advierten que los índices subjetivos de expertos (Tipo B con suavizado IRT retrospectivo) pueden amplificar cambios en umbrales de codificación y saliencia mediática frente a indicadores electorales objetivos (F1, F6, F9), los cuales permanecen dentro de su envolvente histórica q95 en 3A."
+      ]
+    }
+  ]
+}
