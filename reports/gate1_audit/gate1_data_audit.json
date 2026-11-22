@@ -381,7 +381,7 @@
     "v11_total_npz": 370,
     "v12a_total_npz": 375
   },
-  "canonical_manifest_sha256": "c3c30932cdd2b1a0180e2ec1d8b8048b7854ca2ca5f46c7af7f1c9515fd749b3",
+  "canonical_manifest_sha256": "6dd705a8c963620240d0c774db52f17cb8b0ce1c9337d9fd4973518344b266d3",
   "catalog_sources_n": 25,
   "convergence_summary": {
     "CONSTRUCT_FAILED": 35,
@@ -3573,7 +3573,7 @@
       }
     ]
   },
-  "spec_sha256": "4a4d2d376e090645082e37958625b855b1044c5ac37f5ec02ed78840d48d912e",
+  "spec_sha256": "2e022153bd5873c32fa64cd8ab9b1981766ea119b815c5730f4bb09e24d27944",
   "splits_summary": {
     "gate2_authorized_tensor_count": 28,
     "manifest_sha256": "963cb58b34c8197d3916d4b1c1f9799a1f0e143ce4a1a86f66be4df9c5d0505d",
@@ -3598,7 +3598,7 @@
     ],
     "s1_long_dev_tensor_count": 9
   },
-  "staging_manifest_sha256": "8166bf8a6ebe37a7dc82900d0653df31adbbe5d30c04bd048131cb9adbfdb108",
+  "staging_manifest_sha256": "2d37aee18ac05b8a6535786512e96be1d2f37ffdc1349a2ae75f6a6b16a12194",
   "universe": {
     "CEE_8": 8,
     "LATAM_18": 18,
@@ -3963,13 +3963,13 @@
       "filename": "anes_timeseries_cdf_csv_20260205.csv",
       "min_respondents_rule": 200,
       "pid7_mean_vcf0322": {
-        "1": 2.7826,
-        "2": 1.2467,
-        "3": 1.3381,
-        "4": 0.0377,
-        "5": -1.2142,
-        "6": -1.1404,
-        "7": -2.847
+        "1": 2.7347,
+        "2": 1.1961,
+        "3": 1.2707,
+        "4": 0.0268,
+        "5": -1.252,
+        "6": -1.1334,
+        "7": -2.8293
       },
       "present": true,
       "vcf0322_component_max_abs_diff": 0.0,

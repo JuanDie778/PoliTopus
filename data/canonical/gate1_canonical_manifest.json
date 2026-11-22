@@ -60,8 +60,8 @@
       "verdict": "ACCEPTED_PANEL_TABLE"
     }
   ],
-  "spec_sha256": "4a4d2d376e090645082e37958625b855b1044c5ac37f5ec02ed78840d48d912e",
-  "staging_manifest_sha256": "8166bf8a6ebe37a7dc82900d0653df31adbbe5d30c04bd048131cb9adbfdb108",
+  "spec_sha256": "2e022153bd5873c32fa64cd8ab9b1981766ea119b815c5730f4bb09e24d27944",
+  "staging_manifest_sha256": "2d37aee18ac05b8a6535786512e96be1d2f37ffdc1349a2ae75f6a6b16a12194",
   "tensor_count": 375,
   "tensors": [
     {

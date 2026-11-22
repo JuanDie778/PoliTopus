@@ -1,6 +1,6 @@
 # Auditoría Empírica y Certificación de Cierre — `Gate 1 (Spec v1.2 — Oleadas USA v1.2a + v1.2b)`
 
-> **Fuente única de cifras:** `C:/Users/ussaa/Documents/Análisis y estudio de las tendencias políticas e ideológicas/reports/gate1_audit/gate1_data_audit.json` (SHA-256 spec `v1.2`: `4a4d2d376e090645…`).
+> **Fuente única de cifras:** `C:/Users/ussaa/Documents/Análisis y estudio de las tendencias políticas e ideológicas/reports/gate1_audit/gate1_data_audit.json` (SHA-256 spec `v1.2`: `2e022153bd5873c3…`).
 > **Guardarraíl anti-contaminación:** `0` cálculos de ciclos, espectros, momento angular, Fitzgibbon, Jacobianos ni ecuaciones diferenciales.
 
 ---

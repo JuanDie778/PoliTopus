@@ -1,6 +1,6 @@
 {
   "addendum_v1_2b_relpath": "etl/contracts/gate1_v1_2b_addendum.json",
-  "addendum_v1_2b_sha256": "8522a0fe33dadb3b5569db6df72f5087954c103893b834c100265e64faf2a032",
+  "addendum_v1_2b_sha256": "f12445e5104299ca2d62776c995a76a052213cae28978428e4422500aaa16c50",
   "contracts_relpath": "etl/contracts/gate1_v1_2_family_contracts.json",
   "contracts_source_sha256": "76d6878031fb7588671a4e4b7089708d9b3e2613a5ff8d3e7eb3df92072c596d",
   "feasibility_json_sha256": "ce757604e2dfc80b95b039f0f7b41faf9fd08728bbf2ad84b5c7f046273c5a12",

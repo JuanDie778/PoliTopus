@@ -1,4 +1,4 @@
-# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.2a`)
+# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.2a + v1.2b`)
 
 > **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.2` §3.1 y §5).
 > **Cláusula ShareAlike (`CC BY-SA 4.0`):** Cualquier artefacto derivado público que integre series de **V-Dem / V-Party** o **ParlGov** debe distribuirse bajo licencia compatible `CC BY-SA 4.0` con atribución explícita.
@@ -261,7 +261,7 @@
 - **Reloj y Brecha Máxima (`M2`):** `metadata` (`Gap_Limit = 0.0` años)
 - **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = False`
 - **Justificación Causal:** Registro constitucional exacto de investiduras presidenciales, sucesiones e integración analítica ZOH del stock ejecutivo (semillas causales 1853-03-04 y 1933-03-04, cero fuga de futuro).
-- **Orientación de Escala y Signo:** Stock exponencial causal en (-1, +1) (vida media 8.0 años) y contador de desgaste incumbente en años (>= 0; firmado post-1933 solo en familias acopladas con Mood).
+- **Orientación de Escala y Signo:** Stock exponencial causal en (-1, +1) (vida media 8.0 años) y contador de desgaste incumbente en años: en F4 (exec_signed_tenure_sawtooth) y F5 (exec_signed_tenure_qtr_sawtooth) lleva signo partidista (-Dem / +Rep), mientras que en F8 (F8.exec_signed_tenure_qtr_sawtooth) almacena duración incumbente sin signo (>= 0, ideology_kind='none'), sin renombrar el canal para preservar los 370/370 hashes de v1.2a.
 - **Licencia y Redistribución:** Dominio público constitucional e histórico de los Estados Unidos (CC0 1.0).
 - **Cita Académica Oficial:** U.S. National Archives & Records Administration. 'U.S. Constitutional Inauguration & Congressional Term Record (1789–present).'
 - **Estado en Disco (`data/raw/`):** `deterministic_local_code` (`etl/connectors/exec_calendar.py`)
@@ -272,7 +272,7 @@
 - **Reloj y Brecha Máxima (`M2`):** `quarterly` (`Gap_Limit = 1.0` años)
 - **Clasificación Causal (`M4`) e Ideología:** `Tipo A` · `ideology_kind = none` · `step_hold_by_design = False`
 - **Justificación Causal:** Encuestas contemporáneas Gallup agregadas causalmente por trimestre calendario según el punto medio exacto de trabajo de campo (start_date + end_date)/2 en 15 administraciones (FDR a Biden).
-- **Orientación de Escala y Signo:** gallup_net_approval = mean(Approve - Disapprove) en [-100, +100] puntos porcentuales con SE muestral combinado.
+- **Orientación de Escala y Signo:** gallup_net_approval = mean(Approve - Disapprove) en [-100, +100] puntos porcentuales con SE muestral combinado; en F8 (USA_EXEC_APPROVAL_QUARTERLY), F8.exec_signed_tenure_qtr_sawtooth almacena duración incumbente sin signo (>= 0 años, ideology_kind='none', deterministic_counter=True, wsindy_derivative_allowed=False), sin renombrar el canal para mantener 370/370 hashes de v1.2a.
 - **Licencia y Redistribución:** Archivo académico público con atribución obligatoria (The American Presidency Project, UC Santa Barbara; Gallup Poll Archive).
 - **Cita Académica Oficial:** Woolley, John T., and Gerhard Peters. 2025. 'The American Presidency Project: Presidential Job Approval Archive (Gallup).' Santa Barbara, CA: University of California. https://www.presidency.ucsb.edu/
 - **Estado en Disco (`data/raw/`):** `cached_or_downloaded` (`data/raw/ucsb_app/ucsb_app_gallup_bundle.json`)

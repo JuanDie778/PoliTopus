@@ -474,8 +474,10 @@ GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
             "del stock ejecutivo (semillas causales 1853-03-04 y 1933-03-04, cero fuga de futuro)."
         ),
         scale_and_sign_note=(
-            "Stock exponencial causal en (-1, +1) (vida media 8.0 años) y contador de desgaste incumbente en años (>= 0; "
-            "firmado post-1933 solo en familias acopladas con Mood)."
+            "Stock exponencial causal en (-1, +1) (vida media 8.0 años) y contador de desgaste incumbente en años: "
+            "en F4 (exec_signed_tenure_sawtooth) y F5 (exec_signed_tenure_qtr_sawtooth) lleva signo partidista (-Dem / +Rep), "
+            "mientras que en F8 (F8.exec_signed_tenure_qtr_sawtooth) almacena duración incumbente sin signo (>= 0, ideology_kind='none'), "
+            "sin renombrar el canal para preservar los 370/370 hashes de v1.2a."
         ),
         license_short="CC0 1.0",
         license_full="Dominio público constitucional e histórico de los Estados Unidos (CC0 1.0).",
@@ -496,7 +498,12 @@ GATE1_SOURCES: Tuple[SourceSpecV1, ...] = (
             "Encuestas contemporáneas Gallup agregadas causalmente por trimestre calendario según el punto medio "
             "exacto de trabajo de campo (start_date + end_date)/2 en 15 administraciones (FDR a Biden)."
         ),
-        scale_and_sign_note="gallup_net_approval = mean(Approve - Disapprove) en [-100, +100] puntos porcentuales con SE muestral combinado.",
+        scale_and_sign_note=(
+            "gallup_net_approval = mean(Approve - Disapprove) en [-100, +100] puntos porcentuales con SE muestral combinado; "
+            "en F8 (USA_EXEC_APPROVAL_QUARTERLY), F8.exec_signed_tenure_qtr_sawtooth almacena duración incumbente sin signo "
+            "(>= 0 años, ideology_kind='none', deterministic_counter=True, wsindy_derivative_allowed=False), sin renombrar el canal "
+            "para mantener 370/370 hashes de v1.2a."
+        ),
         license_short="Open Academic",
         license_full="Archivo académico público con atribución obligatoria (The American Presidency Project, UC Santa Barbara; Gallup Poll Archive).",
         citation=(

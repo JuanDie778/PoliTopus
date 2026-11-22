@@ -153,20 +153,23 @@ def extract_anes_cdf_long(
     df = df[df["VCF0004"].notna() & df["VCF0004"].between(1948, 2100)].copy()
     df["year_int"] = df["VCF0004"].astype(int)
 
-    # Verificación empírica de semántica de VCF0322 por PID7 y contra componentes VCF0314..0319
-    valid_sem = df[df["VCF0322"].between(-10.0, 10.0) & df["VCF0301"].isin([1, 2, 3, 4, 5, 6, 7])]
+    # Verificación empírica de semántica de VCF0322 por PID7 y contra componentes VCF0314..0319 (Q2=A: estrictamente <= 1995)
+    df_le1995 = df[df["year_int"] <= 1995]
+    valid_sem = df_le1995[
+        df_le1995["VCF0322"].between(-10.0, 10.0) & df_le1995["VCF0301"].isin([1, 2, 3, 4, 5, 6, 7])
+    ]
     pid7_means: Dict[str, float] = {}
     for pid_val in range(1, 8):
         sub_p = valid_sem[valid_sem["VCF0301"] == pid_val]["VCF0322"]
         if len(sub_p) > 0:
             pid7_means[str(pid_val)] = round(float(sub_p.mean()), 4)
 
-    valid_comp = df[
-        df["VCF0322"].between(-10.0, 10.0)
-        & df["VCF0314"].between(0.0, 5.0)
-        & df["VCF0315"].between(0.0, 5.0)
-        & df["VCF0318"].between(0.0, 5.0)
-        & df["VCF0319"].between(0.0, 5.0)
+    valid_comp = df_le1995[
+        df_le1995["VCF0322"].between(-10.0, 10.0)
+        & df_le1995["VCF0314"].between(0.0, 5.0)
+        & df_le1995["VCF0315"].between(0.0, 5.0)
+        & df_le1995["VCF0318"].between(0.0, 5.0)
+        & df_le1995["VCF0319"].between(0.0, 5.0)
     ]
     if len(valid_comp) > 0:
         reconstructed = (valid_comp["VCF0314"] - valid_comp["VCF0315"]) - (
