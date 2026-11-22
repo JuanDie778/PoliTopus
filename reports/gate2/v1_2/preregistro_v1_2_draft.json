@@ -1,0 +1,922 @@
+{
+  "anchors": {
+    "data_quality_spec_v1_2_sha256": "4a4d2d376e090645082e37958625b855b1044c5ac37f5ec02ed78840d48d912e",
+    "engine_bridge": {
+      "mode": "live_plus_sealed_snapshot",
+      "pinned_sha256": {
+        "blender.py": "f86e59e7a226a8a56685307d07e27a71588250063166ffc64741b2055e240014",
+        "nervous.py": "76a64c695e12393bc77c83174b7bf47d1dcb82e7cfdc477714103f01ccbf171b",
+        "topology.py": "30f5817b22277486460c93ba8e1917151f7786aa67298838d368fe7bfbba4210"
+      }
+    },
+    "family_addendum_v1_2b_sha256": "8522a0fe33dadb3b5569db6df72f5087954c103893b834c100265e64faf2a032",
+    "family_contracts_v1_2_sha256": "76d6878031fb7588671a4e4b7089708d9b3e2613a5ff8d3e7eb3df92072c596d",
+    "gate1_canonical_manifest_sha256": "c3c30932cdd2b1a0180e2ec1d8b8048b7854ca2ca5f46c7af7f1c9515fd749b3",
+    "git_commit_gate1_v1_1_sealed": "6363175",
+    "git_commit_gate1_v1_2b_sealed": "759897f",
+    "oracle_battery_v1_2_json_sha256": "6e6f20b33c3c5f30873d98db52cd5b0b6183572f755b5d47772dde6be0cec8a1",
+    "plane_registry_v1_2_sha256": "ab4f137be40cac159e68a7ddf89fe754444db71c760676aaedc76c40b04f8ad3",
+    "redteam_gate2_v1_2_json_sha256": "ee1bdcf0a4f801a2db8056d861a6636ac607c914ecdcf4a75c5eec5ad54fc168",
+    "s1dev_v1_2_calibration_json_sha256": "8d4dd75546abd97ca1d2103186e54aab928c7884ccafa920a66da32054032d03",
+    "splits_manifest_sha256": "963cb58b34c8197d3916d4b1c1f9799a1f0e143ce4a1a86f66be4df9c5d0505d"
+  },
+  "config": {
+    "alpha_level": 0.05,
+    "bag_complex_prob_conjugate": 0.85,
+    "bag_complex_prob_kinematic": 0.75,
+    "chirality_alpha": 0.022,
+    "chirality_n_surrogates": 199,
+    "config_version": "gate2_v1.2",
+    "conventional_eta_opt": 0.1,
+    "conventional_eta_pes": 0.5,
+    "cycle_kinematic_gls_alpha": 0.028,
+    "esindy_inclusion_prob": 0.6,
+    "esindy_n_bags": 60,
+    "extremes_alpha": 0.02,
+    "extremes_hac_max_lags": 0,
+    "extremes_n_surrogates": 249,
+    "extremes_vertex_quantile_bounds": [
+      0.1,
+      0.9
+    ],
+    "fdr_q_gate3": 0.05,
+    "gls_bg_floor": 0.08,
+    "gls_daniell_half_bins": 4,
+    "gls_min_cycles_in_span": 1.75,
+    "gls_n_surrogates": 199,
+    "gls_nyquist_factor": 0.55,
+    "gls_oversample": 8,
+    "kuramoto_alpha": 0.025,
+    "kuramoto_min_countries": 3,
+    "kuramoto_n_surrogates": 299,
+    "master_seed": 20261120,
+    "min_lz_conjugate_2d": 0.05,
+    "min_lz_kinematic": 0.1,
+    "min_r_cycles_for_detection": 2.0,
+    "min_winding_conjugate_2d": 1.15,
+    "min_winding_kinematic": 1.35,
+    "neff_floor": 2.0,
+    "operating_point_r_cycles": 3.2,
+    "operating_point_zeta": 0.08,
+    "period_concordance_max_ratio": 1.65,
+    "seismograph_min_prefix_obs": 8,
+    "seismograph_n_surrogates": 199,
+    "seismograph_window_obs": 8,
+    "sensitivity_min_threshold": 0.85,
+    "spline_lambda_grid_size": 25,
+    "spline_lambda_log10_max": -0.5,
+    "spline_lambda_log10_min": -5.5,
+    "spline_lambda_scale": 1.0,
+    "wsindy_min_nobs": 28,
+    "wsindy_n_test_funcs": 28,
+    "wsindy_ridge": 1e-05,
+    "wsindy_stlsq_thresholds": [
+      0.05,
+      0.14,
+      0.28
+    ],
+    "wsindy_support_frac": 0.16,
+    "wsindy_test_poly_p": 4,
+    "wwz_decay_c": 0.045,
+    "wwz_drift_alpha": 0.017,
+    "wwz_drift_n_surrogates": 199,
+    "wwz_n_freqs": 48
+  },
+  "decision_rules": {
+    "ALERTA_CSD_DETECTADA": {
+      "conditions_all_required": [
+        "filtro §8.2 tipo_a_plane_or_none: exclusivamente canales con channel_causal_classes == 'A' y wsindy_derivative_allowed == True (>= 2 canales)",
+        "tau_re_lambda_2d > 0 y p_value_2d <= 0.05 (B=199) en prefijos causales cut_t < event_t"
+      ],
+      "hypothesis": "H1d"
+    },
+    "CICLO_DETECTADO": {
+      "conditions_all_required": [
+        "gls_p_value <= 0.05 en conjugate_2d y gls_p_value <= 0.028 en modo cinemático 1D (REDFIT sobre Z(f)=-ln(1-P_GLS) suavizado Daniell frente a CAR(2) sobreamortiguado)",
+        "r_cycles_in_span >= 2.0",
+        "rotación en el par conjugado natural: en conjugate_2d requiere QUIRALIDAD_DETECTADA, |L_z| > 0.05 y winding >= 1.15; en familias (I, P)/ideology_kinematic/competition_2d evalúa (Ĩ, -dĨ/dt_norm) con |L_z| > 0.1 y winding >= 1.35",
+        "autovalores complejos robustos: cuantil 10% de |Im(lambda)| > 1e-4 y prob_complex >= 0.85 en conjugate_2d (>= 0.75 o J_raw Im > 1e-4 en modo cinemático)",
+        "concordancia de período max(T_GLS/T_ODE, T_ODE/T_GLS) <= 1.65",
+        "guarda §8.1 superada: ningún canal con deterministic_counter=True / wsindy_derivative_allowed=False interviene en splines o WSINDy"
+      ],
+      "hypothesis": "H1a"
+    },
+    "CURVATURA_EXTREMOS_DETECTADA": {
+      "conditions_all_required": [
+        "pair_mode == 'ideology_polarization' (incluyendo combinaciones lineales de polos F3a/F3b y polarización afectiva F10/F10b) y gamma = d^2 P / dI^2 > 0",
+        "condición de dos polos de Lind-Mehlum en q10(I)..q90(I)",
+        "p_value <= 0.02 (B=249) en bootstrap pivotal HAC Newey-West bajo nulo lineal CAR(2)"
+      ],
+      "hypothesis": "H1c"
+    },
+    "DERIVA_PERIODO_DETECTADA": {
+      "conditions_all_required": [
+        "cycle_detected == True (condicionado estrictamente a oscilación genuina H1a)",
+        "cresta WWZ continua por interpolación parabólica de 3 puntos dentro del COI (N_eff >= 5)",
+        "|period_drift_slope_yr_per_yr| > 0.035 y period_drift_p_value <= 0.017 (B=199) con estadístico pivotal t_HAC de Newey-West"
+      ],
+      "hypothesis": "Manifiesto Q4"
+    },
+    "QUIRALIDAD_DETECTADA": {
+      "conditions_all_required": [
+        "pair_mode == 'conjugate_2d'",
+        "chirality_2d_p_value <= 0.022 (B=199) frente a CAR(2) 2D reversible tras ols_detrend_batch simétrico (validado contra N10_ZOH_ALTERNATION_INDEPENDENT)"
+      ],
+      "hypothesis": "H1b"
+    },
+    "SYNC_EXCESO": {
+      "conditions_all_required": [
+        "fase geométrica atan2(-dĨ/dt_norm, Ĩ) en familias (I, P)/VDEM_INST y atan2(Ỹ, X̃) en conjugate_2d sobre años comunes exactos",
+        "p_value <= 0.025 (B=299) de R_mean frente a paneles de subrogados independientes por país"
+      ],
+      "hypothesis": "H1b / Manifiesto Q2"
+    },
+    "epistemic_safeguards": {
+      "INCONCLUSO_BAJO_FRONTERA": "Emitido cuando el arquetipo mapeado cae bajo la frontera de potencia >= 0.85 en GSJS.",
+      "INCONCLUSO_NO_ROBUSTO_PESIMISTA": "Emitido cuando el arquetipo cae < 0.85 de sensibilidad bajo MEAN_SE2 y no detecta ciclo (Q2 = A)."
+    }
+  },
+  "gate3_analysis_plan": {
+    "hypotheses_scope": {
+      "H1a": "Contraste ciego de CICLO_DETECTADO en S2_OOS (42 países incl. ESP, COL, CEE_8), S3_PRE1945_QUARANTINED (GBR, CRI, SWE, NLD, DEU <=1944) y S3_MODERN_HOLDOUT (48 países >=1996, incl. USA 1996–2025 en F1..F10b).",
+      "H1b": "Quiralidad L_z en USA_THERMOSTAT_BIENNIAL, F1, F4, F5 y F8 (>=1996) + sincronización de Kuramoto R(t) inter-país.",
+      "H1c": "Curvatura d^2P/dI^2 > 0 a nivel de polos partidistas (F3a, F3b), polarización afectiva ciudadana (F10, F10b) y paneles internacionales (VDEM_IDEOL, VPARTY_ELECTION).",
+      "H1d": {
+        "active_operational_planes": [
+          "PARLGOV_COMPETITION",
+          "USA_EXEC_COMPETITION_BIENNIAL",
+          "USA_HOUSE_POPVOTE_BIENNIAL",
+          "USA_EXEC_APPROVAL_QUARTERLY",
+          "USA_PRES_ELECTION_INCUMBENCY",
+          "USA_ANES_AFFECT_BIENNIAL",
+          "USA_ANES_PARTY_AFFECT_LIKES"
+        ],
+        "ideological_manifesto_status": "DEFERRED_PENDING_MARPOR_TIPO_A",
+        "non_evaluable_single_tipo_a_families": [
+          "USA_MACRO_POLITY_ANNUAL",
+          "USA_MOOD_QUARTERLY"
+        ]
+      }
+    },
+    "multiple_testing": {
+      "fdr_families": [
+        "F1_H1a_cycles_S2_OOS_and_S3_MODERN_AND_PRE1945",
+        "F2_H1b_chirality_thermostat_and_kuramoto_sync",
+        "F3_H1c_pole_and_electorate_horseshoe_curvature",
+        "F4_H1d_causal_seismograph_Tipo_A_planes"
+      ],
+      "method": "Benjamini-Hochberg_FDR",
+      "q_threshold": 0.05
+    },
+    "partition_policy": "P1_Option_B_USA_only_S1_HIST_DEV",
+    "single_master_run": true,
+    "zero_retuning": true
+  },
+  "oracle_validation_summary": {
+    "all_nulls_fpr_le_005": true,
+    "failing_null_cells": [],
+    "max_chirality_fpr": 0.04,
+    "max_cycle_fpr": 0.049,
+    "max_drift_fpr": 0.021,
+    "max_horseshoe_fpr": 0.039,
+    "max_null_drift_fpr": 0.002,
+    "max_panel_independent_fpr": 0.032,
+    "max_stationary_osc_drift_fpr": 0.021,
+    "sensitivity_by_design_regime": {
+      "G10_QUARTERLY_149": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.998,
+          "mean_sensitivity_ref": 0.9453,
+          "min_sensitivity_ref": 0.907,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.974,
+          "mean_sensitivity_ref": 0.9333,
+          "min_sensitivity_ref": 0.89,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G11_QUARTERLY_196_IRR": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.998,
+          "mean_sensitivity_ref": 0.9403,
+          "min_sensitivity_ref": 0.917,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.998,
+          "mean_sensitivity_ref": 0.9365,
+          "min_sensitivity_ref": 0.904,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G12_ELECTORAL_42": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.983,
+          "mean_sensitivity_ref": 0.8293,
+          "min_sensitivity_ref": 0.575,
+          "passes_085": false,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "BAJO_FRONTERA_GSJS",
+          "q2_classification": "BAJO_FRONTERA_GSJS",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.556,
+          "mean_sensitivity_ref": 0.7625,
+          "min_sensitivity_ref": 0.436,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G1_ANNUAL_51": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.996,
+          "mean_sensitivity_ref": 0.9213,
+          "min_sensitivity_ref": 0.881,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.094,
+          "mean_sensitivity_ref": 0.4105,
+          "min_sensitivity_ref": 0.332,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G2_BIENNIAL_26": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.994,
+          "mean_sensitivity_ref": 0.8968,
+          "min_sensitivity_ref": 0.836,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.992,
+          "mean_sensitivity_ref": 0.9028,
+          "min_sensitivity_ref": 0.866,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G3_BIENNIAL_22": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.959,
+          "mean_sensitivity_ref": 0.8995,
+          "min_sensitivity_ref": 0.842,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.505,
+          "mean_sensitivity_ref": 0.8053,
+          "min_sensitivity_ref": 0.726,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G4_ELECTORAL_16_MOD": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.829,
+          "mean_sensitivity_ref": 0.7777,
+          "min_sensitivity_ref": 0.666,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "BAJO_FRONTERA_GSJS",
+          "q2_classification": "BAJO_FRONTERA_GSJS",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.272,
+          "mean_sensitivity_ref": 0.3755,
+          "min_sensitivity_ref": 0.273,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G5_ELECTORAL_14_HIGH": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.72,
+          "mean_sensitivity_ref": 0.5468,
+          "min_sensitivity_ref": 0.382,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "BAJO_FRONTERA_GSJS",
+          "q2_classification": "BAJO_FRONTERA_GSJS",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.245,
+          "mean_sensitivity_ref": 0.1482,
+          "min_sensitivity_ref": 0.101,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G6_SYNTH_IRREG_40": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.992,
+          "mean_sensitivity_ref": 0.899,
+          "min_sensitivity_ref": 0.806,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.552,
+          "mean_sensitivity_ref": 0.8273,
+          "min_sensitivity_ref": 0.704,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G7_BIENNIAL_70": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.994,
+          "mean_sensitivity_ref": 0.87,
+          "min_sensitivity_ref": 0.677,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.999,
+          "mean_sensitivity_ref": 0.8725,
+          "min_sensitivity_ref": 0.692,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G8_BIENNIAL_32": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.995,
+          "mean_sensitivity_ref": 0.8868,
+          "min_sensitivity_ref": 0.827,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.464,
+          "mean_sensitivity_ref": 0.7997,
+          "min_sensitivity_ref": 0.714,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G9_ANNUAL_44": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.99,
+          "mean_sensitivity_ref": 0.9205,
+          "min_sensitivity_ref": 0.871,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.789,
+          "mean_sensitivity_ref": 0.9012,
+          "min_sensitivity_ref": 0.852,
+          "passes_085": true,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      }
+    }
+  },
+  "plane_registry_v1_2": [
+    {
+      "channels": [
+        "vdem_econ_lr",
+        "v2cacamps"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "VDEM_IDEOL",
+      "hypotheses": [
+        "H1a",
+        "H1c"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "vdem_ideol_2d"
+    },
+    {
+      "channels": [
+        "v2x_polyarchy",
+        "v2cacamps"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "VDEM_INST",
+      "hypotheses": [
+        "H1a"
+      ],
+      "pair_mode": "institutional_polarization",
+      "plane_id": "vdem_inst_2d"
+    },
+    {
+      "channels": [
+        "vparty_lr_center",
+        "vparty_lr_dispersion"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "VPARTY_ELECTION",
+      "hypotheses": [
+        "H1a",
+        "H1c"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "vparty_ideol_2d"
+    },
+    {
+      "channels": [
+        "house_lr_center",
+        "house_polarization"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "VOTEVIEW_HOUSE",
+      "hypotheses": [
+        "H1a",
+        "H1c"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "voteview_house_legacy_2d"
+    },
+    {
+      "channels": [
+        "stimson_mood_lr",
+        "house_lr_center"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_THERMOSTAT_BIENNIAL",
+      "hypotheses": [
+        "H1a",
+        "H1b"
+      ],
+      "pair_mode": "conjugate_2d",
+      "plane_id": "usa_thermostat_biennial_2d"
+    },
+    {
+      "channels": [
+        "enp_votes",
+        "top2_concentration"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "PARLGOV_COMPETITION",
+      "hypotheses": [
+        "H1a",
+        "H1d"
+      ],
+      "pair_mode": "competition_2d",
+      "plane_id": "parlgov_competition_2d"
+    },
+    {
+      "channels": [
+        "bipartisan_exec_stock_d8yr",
+        "incumbent_wh_house_seat_margin"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_EXEC_COMPETITION_BIENNIAL",
+      "hypotheses": [
+        "H1a",
+        "H1b",
+        "H1d"
+      ],
+      "pair_mode": "conjugate_2d",
+      "plane_id": "f1_exec_stock_vs_house_margin"
+    },
+    {
+      "channels": [
+        "house_lr_center",
+        "senate_lr_center"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+      "hypotheses": [
+        "H1a"
+      ],
+      "pair_mode": "ideology_kinematic",
+      "plane_id": "f2a_house_vs_senate_dim1"
+    },
+    {
+      "channels": [
+        "federal_supply_dim1",
+        "pres_nominate_dim1"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+      "hypotheses": [
+        "H1a"
+      ],
+      "pair_mode": "ideology_kinematic",
+      "plane_id": "f2b_supply_vs_pres_dim1"
+    },
+    {
+      "channels": null,
+      "derived": [
+        [
+          [
+            0.5,
+            "dem_median_dim1"
+          ],
+          [
+            0.5,
+            "rep_median_dim1"
+          ]
+        ],
+        [
+          [
+            1.0,
+            "rep_p90_dim1"
+          ],
+          [
+            -1.0,
+            "dem_p10_dim1"
+          ]
+        ]
+      ],
+      "derived_names": [
+        "pole_midpoint_dim1",
+        "pole_spread_p90_minus_p10"
+      ],
+      "family": "USA_PARTY_POLES_HOUSE",
+      "hypotheses": [
+        "H1a",
+        "H1c"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "f3a_house_poles_midpoint_spread"
+    },
+    {
+      "channels": null,
+      "derived": [
+        [
+          [
+            0.5,
+            "dem_median_dim1"
+          ],
+          [
+            0.5,
+            "rep_median_dim1"
+          ]
+        ],
+        [
+          [
+            1.0,
+            "rep_p90_dim1"
+          ],
+          [
+            -1.0,
+            "dem_p10_dim1"
+          ]
+        ]
+      ],
+      "derived_names": [
+        "pole_midpoint_dim1",
+        "pole_spread_p90_minus_p10"
+      ],
+      "family": "USA_PARTY_POLES_SENATE",
+      "hypotheses": [
+        "H1a",
+        "H1c"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "f3b_senate_poles_midpoint_spread"
+    },
+    {
+      "channels": [
+        "stimson_mood_annual_lr",
+        "exec_exp_stock_d8yr"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_MACRO_POLITY_ANNUAL",
+      "hypotheses": [
+        "H1a",
+        "H1b"
+      ],
+      "pair_mode": "conjugate_2d",
+      "plane_id": "f4_mood_annual_vs_exec_stock"
+    },
+    {
+      "channels": [
+        "stimson_mood_qtr_lr",
+        "exec_exp_stock_qtr_d8yr"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_MOOD_QUARTERLY",
+      "hypotheses": [
+        "H1a",
+        "H1b"
+      ],
+      "pair_mode": "conjugate_2d",
+      "plane_id": "f5_mood_qtr_vs_exec_stock"
+    },
+    {
+      "channels": [
+        "incumbent_wh_house_vote_margin_2p",
+        "enp_votes"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_HOUSE_POPVOTE_BIENNIAL",
+      "hypotheses": [
+        "H1a",
+        "H1d"
+      ],
+      "pair_mode": "competition_2d",
+      "plane_id": "f6_incumbent_vote_margin_vs_enp"
+    },
+    {
+      "channels": [
+        "v2x_libdem",
+        "v2x_horacc"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_INST_EROSION_ANNUAL",
+      "hypotheses": [
+        "H1a",
+        "H1c_exploratory"
+      ],
+      "pair_mode": "institutional_polarization",
+      "plane_id": "f7_libdem_vs_horacc"
+    },
+    {
+      "channels": [
+        "gallup_net_approval",
+        "exec_exp_stock_qtr_d8yr"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_EXEC_APPROVAL_QUARTERLY",
+      "hypotheses": [
+        "H1a",
+        "H1b",
+        "H1d"
+      ],
+      "pair_mode": "conjugate_2d",
+      "plane_id": "f8_gallup_approval_vs_exec_stock"
+    },
+    {
+      "channels": [
+        "incumbent_party_pop_vote_margin_2p",
+        "incumbent_party_ev_share"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_PRES_ELECTION_INCUMBENCY",
+      "hypotheses": [
+        "H1a",
+        "H1d"
+      ],
+      "pair_mode": "competition_2d",
+      "plane_id": "f9_pres_pop_margin_vs_ev_share"
+    },
+    {
+      "channels": [
+        "mean_lr_selfplacement",
+        "affective_polarization_in_minus_out"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_ANES_AFFECT_BIENNIAL",
+      "hypotheses": [
+        "H1a",
+        "H1c",
+        "H1d"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "f10_lr_self_vs_therm_affect"
+    },
+    {
+      "channels": [
+        "net_party_affect_dem_minus_rep",
+        "affective_polarization_likes"
+      ],
+      "derived": null,
+      "derived_names": null,
+      "family": "USA_ANES_PARTY_AFFECT_LIKES",
+      "hypotheses": [
+        "H1a",
+        "H1c",
+        "H1d"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "f10b_net_likes_vs_affective_pol"
+    }
+  ],
+  "prereg_version": "v1.2",
+  "project": "PoliTopus",
+  "s1dev_v12_stability_summary": {
+    "legacy_16_verdict_parity_count": 16,
+    "n_cycles_exploratory_gsjs": 0,
+    "n_horseshoe_exploratory_gsjs": 0,
+    "n_regime_concordant": 28,
+    "n_s1_dev_legacy": 16,
+    "n_s1_dev_v12_ext": 3,
+    "n_s1_long_dev": 9,
+    "n_sawtooth_ccf_checked": 5,
+    "n_stable_tensors": 28,
+    "n_temporal_block_families": 7,
+    "n_tensors_loaded": 28,
+    "n_tipo_a_seismograph_evaluated": 9,
+    "n_tipo_a_single_channel_not_evaluable": 2
+  },
+  "seeds": {
+    "master_seed": 20261120
+  }
+}

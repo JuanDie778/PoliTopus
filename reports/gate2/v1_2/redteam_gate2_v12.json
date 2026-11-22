@@ -1,0 +1,74 @@
+{
+  "blocked_count": 11,
+  "target_version": "v1.2",
+  "total_vectors": 11,
+  "vectors": [
+    {
+      "error_type": "QuarantineViolationError",
+      "id": "G2-1",
+      "status": "BLOCKED",
+      "title": "Carga de tensor S2_OOS en cuarentena (ESP/COL) desde data_access"
+    },
+    {
+      "error_type": "QuarantineViolationError",
+      "id": "G2-2",
+      "status": "BLOCKED",
+      "title": "Carga de tensor S3_ERA en cuarentena desde data_access"
+    },
+    {
+      "error_type": "QuarantineViolationError",
+      "id": "G2-3",
+      "status": "BLOCKED",
+      "title": "Carga de agregado regional macro en cuarentena desde data_access"
+    },
+    {
+      "error_type": "QuarantineViolationError",
+      "id": "G2-4",
+      "status": "BLOCKED",
+      "title": "Tensor S1_DEV con hash SHA-256 adulterado en panels/s1_dev"
+    },
+    {
+      "error_type": "QuarantineViolationError",
+      "id": "G2-5",
+      "status": "BLOCKED",
+      "title": "Manifiesto splits_manifest.json manipulado respecto a su sello .sha256"
+    },
+    {
+      "error_type": "EngineDriftError",
+      "id": "G2-6",
+      "status": "BLOCKED",
+      "title": "Deriva no autorizada de SHA-256 en topology.py bajo strict_live"
+    },
+    {
+      "error_type": "IrregularGridError",
+      "id": "G2-7",
+      "status": "BLOCKED",
+      "title": "Subrogados equiespaciados IAAFT invocados sobre malla irregular (CV_dt >= 0.05)"
+    },
+    {
+      "error_type": "CausalClassViolationError",
+      "id": "G2-8",
+      "status": "BLOCKED",
+      "title": "Sismógrafo causal H1d invocado sobre serie retro-codificada Tipo B"
+    },
+    {
+      "error_type": "QuarantineViolationError",
+      "id": "G2-9",
+      "status": "BLOCKED",
+      "title": "Carga de tensor completo USA 1857–2025 en cuarentena (>=1996) vía load_gate2_v12_tensor"
+    },
+    {
+      "error_type": "QuarantineViolationError",
+      "id": "G2-10",
+      "status": "BLOCKED",
+      "title": "Infiltración de serie pre-1945 de GBR en s1_long_dev bloqueada por P1=Opción B"
+    },
+    {
+      "error_type": "DerivativeGuardError",
+      "id": "G2-11",
+      "status": "BLOCKED",
+      "title": "Guarda §8.1 bloquea proyección de contador en diente de sierra hacia WSINDy"
+    }
+  ],
+  "verdict": "PASS_ZERO_LEAKS"
+}

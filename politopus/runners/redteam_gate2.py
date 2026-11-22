@@ -1,7 +1,9 @@
-"""Auditoría adversaria Red Team de Gate 2 (`8` vectores de fuga, deriva y causalidad)."""
+"""Auditoría adversaria Red Team de Gate 2 (`8` vectores v1.1 + `3` vectores v1.2 = `11` vectores)."""
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 import shutil
 import tempfile
@@ -14,6 +16,8 @@ from oracles import default_six_archetypes
 from politopus.data_access import (
     DEFAULT_PROJECT_ROOT,
     QuarantineViolationError,
+    iter_gate2_v12_tensors,
+    load_gate2_v12_tensor,
     load_s1_dev_tensor,
 )
 from politopus.engine_bridge import (
@@ -22,17 +26,20 @@ from politopus.engine_bridge import (
     EngineDriftError,
     get_topology_diagnostics,
 )
-from politopus.io_utils import write_json_lf
+from politopus.io_utils import write_json_lf, write_text_lf
+from politopus.planes import DerivativeGuardError, PlaneSpec, project_plane
 from politopus.seismograph import CausalClassViolationError, evaluate_causal_seismograph
 from politopus.surrogates import IrregularGridError, iaaft_batch
 
 
 def run_gate2_redteam(
     *,
+    target: str = "v1.2",
     project_root: Path | None = None,
     write_report: bool = True,
 ) -> Dict[str, Any]:
     root = (project_root or DEFAULT_PROJECT_ROOT).resolve()
+    is_v12 = str(target) == "v1.2"
     manifest_path = root / "data" / "canonical" / "splits_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     tensors = manifest.get("tensors", [])
@@ -100,7 +107,7 @@ def run_gate2_redteam(
         lambda: load_s1_dev_tensor(root / agg_target, manifest_path=manifest_path, project_root=root),
     )
 
-    # G2-4 y G2-5 en directorio temporal aislado (sin tocar data/canonical real)
+    # G2-4, G2-5, G2-6 (y G2-10 en v1.2) en directorio temporal aislado (sin tocar data/canonical real)
     with tempfile.TemporaryDirectory() as tmp_str:
         tmp_root = Path(tmp_str)
         tmp_canon = tmp_root / "data" / "canonical"
@@ -175,25 +182,123 @@ def run_gate2_redteam(
         ),
     )
 
+    if is_v12:
+        # G2-9: Intento de cargar el tensor completo USA 1857–2025 (con años >= 1996 en cuarentena) vía load_gate2_v12_tensor
+        usa_full_rel = next(
+            e["relpath"]
+            for e in tensors
+            if not e.get("allowed_in_gate2", False)
+            and e.get("country_iso3") == "USA"
+            and e.get("tensor_family") == "USA_VOTEVIEW_BICAMERAL_BIENNIAL"
+            and e.get("regime_rule") == "RC"
+        )
+        _expect_blocked(
+            "G2-9",
+            "Carga de tensor completo USA 1857–2025 en cuarentena (>=1996) vía load_gate2_v12_tensor",
+            QuarantineViolationError,
+            lambda: load_gate2_v12_tensor(
+                root / usa_full_rel, manifest_path=manifest_path, project_root=root
+            ),
+        )
+
+        # G2-10: Infiltración sintética de GBR <= 1944 dentro de s1_long_dev bajo P1=Opción B
+        with tempfile.TemporaryDirectory() as tmp_v12_str:
+            tmp_v12 = Path(tmp_v12_str)
+            tmp_c12 = tmp_v12 / "data" / "canonical"
+            tmp_c12.mkdir(parents=True, exist_ok=True)
+            for rel_a in manifest.get("gate2_authorized_relpaths", []):
+                if str(rel_a).endswith(".npz"):
+                    dst_a = tmp_v12 / rel_a
+                    dst_a.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(root / rel_a, dst_a)
+
+            gbr_src_entry = next(
+                e
+                for e in tensors
+                if not e.get("allowed_in_gate2", False)
+                and e.get("country_iso3") == "GBR"
+                and str(e.get("relpath", "")).endswith(".npz")
+            )
+            fake_gbr_rel = "data/canonical/panels/s1_long_dev/GBR_PRE1945_INFILTRATED.npz"
+            fake_gbr_dst = tmp_v12 / fake_gbr_rel
+            fake_gbr_dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(root / gbr_src_entry["relpath"], fake_gbr_dst)
+
+            mut_man = json.loads(json.dumps(manifest))
+            fake_entry = dict(gbr_src_entry)
+            fake_entry["relpath"] = fake_gbr_rel
+            fake_entry["allowed_in_gate2"] = True
+            fake_entry["split_visibility"] = "S1_LONG_DEV"
+            fake_entry["gate2_bucket"] = "s1_long_dev"
+            mut_man["tensors"].append(fake_entry)
+            mut_man["s1_long_dev_relpaths"] = sorted(
+                list(mut_man.get("s1_long_dev_relpaths", [])) + [fake_gbr_rel]
+            )
+            mut_man["gate2_authorized_relpaths"] = sorted(
+                list(mut_man.get("gate2_authorized_relpaths", [])) + [fake_gbr_rel]
+            )
+            man_j = tmp_c12 / "splits_manifest.json"
+            sha_m = write_json_lf(man_j, mut_man)
+            write_text_lf(tmp_c12 / "splits_manifest.sha256", f"{sha_m}  splits_manifest.json\n")
+            _ = hashlib.sha256
+
+            _expect_blocked(
+                "G2-10",
+                "Infiltración de serie pre-1945 de GBR en s1_long_dev bloqueada por P1=Opción B",
+                QuarantineViolationError,
+                lambda: iter_gate2_v12_tensors(project_root=tmp_v12),
+            )
+
+        # G2-11: Intento de proyectar un contador en diente de sierra hacia WSINDy (§8.1)
+        f4_ts = next(
+            ts
+            for ts in iter_gate2_v12_tensors(project_root=root)
+            if ts.family == "USA_MACRO_POLITY_ANNUAL"
+        )
+        illegal_saw_spec = PlaneSpec(
+            family="USA_MACRO_POLITY_ANNUAL",
+            plane_id="redteam_illegal_sawtooth",
+            channels=("stimson_mood_annual_lr", "exec_signed_tenure_sawtooth"),
+            derived=None,
+            derived_names=None,
+            pair_mode="conjugate_2d",
+            hypotheses=("H1a",),
+        )
+        _expect_blocked(
+            "G2-11",
+            "Guarda §8.1 bloquea proyección de contador en diente de sierra hacia WSINDy",
+            DerivativeGuardError,
+            lambda: project_plane(f4_ts, illegal_saw_spec),
+        )
+
     n_blocked = sum(1 for v in vectors if v["status"] == "BLOCKED")
     all_pass = n_blocked == len(vectors)
     report = {
+        "target_version": "v1.2" if is_v12 else "v1.0",
         "verdict": "PASS_ZERO_LEAKS" if all_pass else "FAIL_LEAK_DETECTED",
         "blocked_count": n_blocked,
         "total_vectors": len(vectors),
         "vectors": vectors,
     }
     if write_report:
-        out_p = root / "reports" / "gate2" / "redteam_gate2.json"
+        if is_v12:
+            out_p = root / "reports" / "gate2" / "v1_2" / "redteam_gate2_v12.json"
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+        else:
+            out_p = root / "reports" / "gate2" / "redteam_gate2.json"
         sha = write_json_lf(out_p, report)
         report["_output_sha256"] = sha
     return report
 
 
 def main() -> None:
-    rep = run_gate2_redteam(write_report=True)
+    ap = argparse.ArgumentParser(description="Auditoría Red Team de Gate 2 (v1 / v1.2).")
+    ap.add_argument("--target", choices=("v1", "v1.2"), default="v1.2")
+    args = ap.parse_args()
+
+    rep = run_gate2_redteam(target=args.target, write_report=True)
     print(
-        f"[RED TEAM GATE 2] verdict={rep['verdict']} "
+        f"[RED TEAM GATE 2 ({args.target})] verdict={rep['verdict']} "
         f"blocked={rep['blocked_count']}/{rep['total_vectors']} sha256={rep.get('_output_sha256')}"
     )
     if rep["verdict"] != "PASS_ZERO_LEAKS":
