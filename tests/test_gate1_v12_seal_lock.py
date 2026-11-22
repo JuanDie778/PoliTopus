@@ -17,21 +17,31 @@ from politopus.runners.seal_prereg import (
     PreregSealError,
     seal_preregistro_v1,
     seal_preregistro_v12,
+    verify_preregistro_v12,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_preregistro_not_sealed_and_locks_block_unauthorized_seal() -> None:
+def test_preregistro_sealed_verified_and_locks_block_unauthorized_seal() -> None:
     import json
 
-    assert list((REPO_ROOT / "docs").glob("PREREGISTRO_v1*")) == []
+    assert not (REPO_ROOT / "docs" / "PREREGISTRO_v1.json").exists()
+    assert not (REPO_ROOT / "docs" / "PREREGISTRO_v1.sha256").exists()
+
+    sealed_json = REPO_ROOT / "docs" / "PREREGISTRO_v1.2_USA.json"
+    sealed_sha = REPO_ROOT / "docs" / "PREREGISTRO_v1.2_USA.sha256"
+    assert sealed_json.is_file() and sealed_sha.is_file()
+    ver = verify_preregistro_v12(project_root=REPO_ROOT)
+    assert ver["verified"] is True
+    assert ver["sha256"] == sha256_file(sealed_json)
 
     draft_json = REPO_ROOT / "reports" / "gate2" / "v1_2" / "preregistro_v1_2_usa_draft.json"
     draft_md = REPO_ROOT / "reports" / "gate2" / "v1_2" / "preregistro_v1_2_usa_draft.md"
     assert draft_json.is_file() and draft_md.is_file()
+    assert sha256_file(draft_json) == ver["sha256"]
 
-    payload = json.loads(draft_json.read_text(encoding="utf-8"))
+    payload = json.loads(sealed_json.read_text(encoding="utf-8"))
 
     # R-G2-2: 16 módulos politopus/*.py congelados con SHA-256
     fe = payload["anchors"]["frozen_engine_sha256"]
@@ -80,7 +90,7 @@ def test_preregistro_not_sealed_and_locks_block_unauthorized_seal() -> None:
     with pytest.raises(PreregSealError):
         seal_preregistro_v12(project_root=REPO_ROOT, authorize_draft_sha="0" * 64)
 
-    assert list((REPO_ROOT / "docs").glob("PREREGISTRO_v1*")) == []
+    assert verify_preregistro_v12(project_root=REPO_ROOT)["sha256"] == ver["sha256"]
 
 
 def test_gate2_redteam_v1_and_v12_plus_array_invariance() -> None:
