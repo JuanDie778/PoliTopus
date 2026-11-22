@@ -248,3 +248,204 @@ def compact_real_profiles_to_six_archetypes(
     )
 
     return [g1, g2, g3, g4, g5, g6]
+
+
+def default_twelve_archetypes_v12(seed: int = 20261120) -> List[GridDesign]:
+    """
+    Devuelve los 12 arquetipos representativos de malla `G1..G12` (`Gate 2 v1.2` §8.4)
+    cuando `oracles/` se invoca de forma autónoma sin perfiles inyectados.
+    """
+    base6 = default_six_archetypes(seed=seed)
+    rng = np.random.default_rng(seed + 1200)
+
+    g7_t = 1857.17 + np.arange(70, dtype=np.float64) * 2.0
+    g8_t = 1933.17 + np.arange(32, dtype=np.float64) * 2.0
+    g9_t = 1952.5 + np.arange(44, dtype=np.float64) * 1.0
+    g10_t = 1958.875 + np.arange(149, dtype=np.float64) * 0.25
+    g11_t = synthetic_irregular_grid(196, 0.259, 0.2045, start_year=1945.375, min_dt=0.25, rng=rng)
+    g12_t = 1828.84 + np.arange(42, dtype=np.float64) * 4.0
+
+    ext6 = [
+        GridDesign(
+            design_id="G7_BIENNIAL_70",
+            family_archetype="USA_CONGRESS_LONG_BIENNIAL",
+            clock_type="biennial",
+            t_years=g7_t,
+            eta_opt_by_ch=(0.0533, 0.1680),
+            eta_pes_by_ch=(0.0533, 0.1680),
+            pair_mode="ideology_polarization",
+            source_note="Arquetipo bienal secular 1857–1995 (N=70, Span=137.8 yr; F1, F2a, F3a, F3b).",
+        ),
+        GridDesign(
+            design_id="G8_BIENNIAL_32",
+            family_archetype="USA_TRIFECTA_POPVOTE_BIENNIAL",
+            clock_type="biennial",
+            t_years=g8_t,
+            eta_opt_by_ch=(0.0500, 0.1000),
+            eta_pes_by_ch=(0.5000, 0.5000),
+            pair_mode="ideology_kinematic",
+            source_note="Arquetipo bienal post-New Deal 1933–1995 (N=32, Span=61.8 yr; F2b y mapeo conservador F6).",
+        ),
+        GridDesign(
+            design_id="G9_ANNUAL_44",
+            family_archetype="USA_MACRO_POLITY_ANNUAL",
+            clock_type="annual",
+            t_years=g9_t,
+            eta_opt_by_ch=(0.1205, 0.0050),
+            eta_pes_by_ch=(0.5000, 0.0050),
+            pair_mode="conjugate_2d",
+            source_note="Arquetipo anual PANEL 1952–1995 (N=44, Span=43.0 yr; F4 Mood vs stock ZOH).",
+        ),
+        GridDesign(
+            design_id="G10_QUARTERLY_149",
+            family_archetype="USA_MOOD_QUARTERLY",
+            clock_type="quarterly",
+            t_years=g10_t,
+            eta_opt_by_ch=(0.0614, 0.0050),
+            eta_pes_by_ch=(0.5000, 0.0050),
+            pair_mode="conjugate_2d",
+            source_note="Arquetipo trimestral uniforme PANEL 1958Q4–1995Q4 (N=149, Span=37.0 yr; F5).",
+        ),
+        GridDesign(
+            design_id="G11_QUARTERLY_196_IRR",
+            family_archetype="USA_EXEC_APPROVAL_QUARTERLY",
+            clock_type="quarterly",
+            t_years=g11_t,
+            eta_opt_by_ch=(0.0199, 0.0050),
+            eta_pes_by_ch=(0.0199, 0.0050),
+            pair_mode="conjugate_2d",
+            source_note="Arquetipo trimestral irregular Gallup 1945–1995 (N=196, Span=50.5 yr, CV_dt=0.20; F8).",
+        ),
+        GridDesign(
+            design_id="G12_ELECTORAL_42",
+            family_archetype="USA_PRES_ELECTION_INCUMBENCY",
+            clock_type="electoral",
+            t_years=g12_t,
+            eta_opt_by_ch=(0.1000, 0.1000),
+            eta_pes_by_ch=(0.5000, 0.5000),
+            pair_mode="competition_2d",
+            source_note="Arquetipo electoral cuadrienal 1828–1992 (N=42, Span=164.0 yr; F9).",
+        ),
+    ]
+    return base6 + ext6
+
+
+def compact_real_profiles_to_twelve_archetypes_v12(
+    profiles: Sequence[Mapping[str, Any]],
+    *,
+    seed: int = 20261120,
+) -> List[GridDesign]:
+    """
+    Construye los 12 arquetipos `G1..G12` (`Gate 2 v1.2` §8.4) usando exclusivamente las mallas
+    `t_years` y cocientes de ruido `(eta_opt, eta_pes)` extraídos de `S1_DEV + S1_LONG_DEV`.
+    """
+    if not profiles:
+        return default_twelve_archetypes_v12(seed=seed)
+
+    base6 = compact_real_profiles_to_six_archetypes(profiles, seed=seed)
+    fallback12 = {d.design_id: d for d in default_twelve_archetypes_v12(seed=seed)}
+    by_id = {str(p["tensor_id"]): p for p in profiles}
+
+    def _safe_eta(p_obj: Mapping[str, Any] | None, key: str, idx: int, default_v: float) -> float:
+        if p_obj is None:
+            return float(default_v)
+        seq = p_obj.get(key)
+        if seq is None or idx >= len(seq) or seq[idx] is None or not np.isfinite(float(seq[idx])):
+            return float(default_v)
+        return float(seq[idx])
+
+    p_f2a = by_id.get("USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_S1LONG_S1")
+    p_f3a = by_id.get("USA_USA_PARTY_POLES_HOUSE_S1LONG_S1")
+    g7 = GridDesign(
+        design_id="G7_BIENNIAL_70",
+        family_archetype="USA_CONGRESS_LONG_BIENNIAL",
+        clock_type="biennial",
+        t_years=ensure_f64_c(p_f2a["t_years"]) if p_f2a else fallback12["G7_BIENNIAL_70"].t_years,
+        eta_opt_by_ch=(
+            _safe_eta(p_f2a, "eta_opt_by_ch", 0, 0.0533),
+            _safe_eta(p_f3a, "eta_opt_by_ch", 2, 0.1680),
+        ),
+        eta_pes_by_ch=(
+            _safe_eta(p_f2a, "eta_pes_by_ch", 0, 0.0533),
+            _safe_eta(p_f3a, "eta_pes_by_ch", 2, 0.1680),
+        ),
+        pair_mode="ideology_polarization",
+        source_note="Malla real F2a/F3a 1857–1995 (N=70, Span=137.84 yr; F1, F2a, F3a, F3b).",
+    )
+
+    p_f2b = by_id.get("USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_S1LONG_S1")
+    g8 = GridDesign(
+        design_id="G8_BIENNIAL_32",
+        family_archetype="USA_TRIFECTA_POPVOTE_BIENNIAL",
+        clock_type="biennial",
+        t_years=ensure_f64_c(p_f2b["t_years"]) if p_f2b else fallback12["G8_BIENNIAL_32"].t_years,
+        eta_opt_by_ch=(
+            _safe_eta(p_f2b, "eta_opt_by_ch", 0, 0.0500),
+            0.1000,
+        ),
+        eta_pes_by_ch=(0.5000, 0.5000),
+        pair_mode="ideology_kinematic",
+        source_note="Malla real F2b 1933–1995 (N=32, Span=61.84 yr; F2b y mapeo conservador F6).",
+    )
+
+    p_f4 = by_id.get("USA_USA_MACRO_POLITY_ANNUAL_S1DEV_S1")
+    g9 = GridDesign(
+        design_id="G9_ANNUAL_44",
+        family_archetype="USA_MACRO_POLITY_ANNUAL",
+        clock_type="annual",
+        t_years=ensure_f64_c(p_f4["t_years"]) if p_f4 else fallback12["G9_ANNUAL_44"].t_years,
+        eta_opt_by_ch=(
+            _safe_eta(p_f4, "eta_opt_by_ch", 0, 0.1205),
+            0.0050,
+        ),
+        eta_pes_by_ch=(0.5000, 0.0050),
+        pair_mode="conjugate_2d",
+        source_note="Malla real F4 1952–1995 (N=44, Span=43.0 yr; Mood anual vs stock ejecutivo ZOH).",
+    )
+
+    p_f5 = by_id.get("USA_USA_MOOD_QUARTERLY_S1DEV_S1")
+    g10 = GridDesign(
+        design_id="G10_QUARTERLY_149",
+        family_archetype="USA_MOOD_QUARTERLY",
+        clock_type="quarterly",
+        t_years=ensure_f64_c(p_f5["t_years"]) if p_f5 else fallback12["G10_QUARTERLY_149"].t_years,
+        eta_opt_by_ch=(
+            _safe_eta(p_f5, "eta_opt_by_ch", 0, 0.0614),
+            0.0050,
+        ),
+        eta_pes_by_ch=(0.5000, 0.0050),
+        pair_mode="conjugate_2d",
+        source_note="Malla real F5 1958Q4–1995Q4 (N=149, Span=37.0 yr; Mood trimestral vs stock ZOH).",
+    )
+
+    p_f8 = by_id.get("USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2")
+    g11 = GridDesign(
+        design_id="G11_QUARTERLY_196_IRR",
+        family_archetype="USA_EXEC_APPROVAL_QUARTERLY",
+        clock_type="quarterly",
+        t_years=ensure_f64_c(p_f8["t_years"]) if p_f8 else fallback12["G11_QUARTERLY_196_IRR"].t_years,
+        eta_opt_by_ch=(
+            _safe_eta(p_f8, "eta_opt_by_ch", 0, 0.0199),
+            0.0050,
+        ),
+        eta_pes_by_ch=(
+            _safe_eta(p_f8, "eta_pes_by_ch", 0, 0.0199),
+            0.0050,
+        ),
+        pair_mode="conjugate_2d",
+        source_note="Malla real F8 Gallup 1945Q3–1995Q4 (N=196, Span=50.5 yr, CV_dt=0.2045; aprobación vs stock ZOH).",
+    )
+
+    p_f9 = by_id.get("USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1")
+    g12 = GridDesign(
+        design_id="G12_ELECTORAL_42",
+        family_archetype="USA_PRES_ELECTION_INCUMBENCY",
+        clock_type="electoral",
+        t_years=ensure_f64_c(p_f9["t_years"]) if p_f9 else fallback12["G12_ELECTORAL_42"].t_years,
+        eta_opt_by_ch=(0.1000, 0.1000),
+        eta_pes_by_ch=(0.5000, 0.5000),
+        pair_mode="competition_2d",
+        source_note="Malla real F9 1828–1992 (N=42, Span=164.0 yr; elecciones presidenciales EE. UU.).",
+    )
+
+    return base6 + [g7, g8, g9, g10, g11, g12]

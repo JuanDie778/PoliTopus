@@ -372,6 +372,163 @@ def generate_n8_monotone_coupled(
     return OracleSample("N8_MONOTONE_COUPLED", design.design_id, regime, t, X_clean, X_obs, se_obs, truth)
 
 
+def generate_n9_step_irt(
+    design: GridDesign,
+    regime: str,
+    rng: np.random.Generator,
+    *,
+    jump_rate_per_yr: float = 0.11,
+    irt_tau_yr: float = 1.2,
+) -> OracleSample:
+    """
+    N9 (§8.4 Pliego USA): Proceso de saltos/mesetas de Poisson + suavizado IRT de codificadores
+    (`V-Dem` / `DPI`), con fuerza restauradora oscilatoria idénticamente nula (`Im(lambda) == 0`).
+    """
+    t = design.t_years
+    n = t.size
+    dt_fine = 0.10
+    burn_yr = 24.0
+    n_burn = max(10, int(round(burn_yr / dt_fine)))
+
+    X_clean = np.empty((n, 2), dtype=np.float64)
+    for j in range(2):
+        rate_j = float(jump_rate_per_yr) * (1.0 if j == 0 else 1.25)
+        tau_j = max(float(irt_tau_yr) * (1.0 if j == 0 else 0.85), 0.15)
+        plat = float(rng.standard_normal())
+        y_irt = plat
+
+        u_burn = rng.random(n_burn)
+        z_burn = rng.standard_normal(n_burn)
+        w_burn = rng.standard_normal(n_burn)
+        p_jump_b = 1.0 - math.exp(-rate_j * dt_fine)
+        alpha_b = 1.0 - math.exp(-dt_fine / tau_j)
+        for k in range(n_burn):
+            if u_burn[k] < p_jump_b:
+                plat = 0.50 * plat + math.sqrt(0.75) * float(z_burn[k])
+            y_irt = (1.0 - alpha_b) * y_irt + alpha_b * plat + 0.03 * math.sqrt(dt_fine) * float(w_burn[k])
+
+        X_clean[0, j] = y_irt
+        for i in range(n - 1):
+            span_i = float(t[i + 1] - t[i])
+            m_sub = max(2, int(math.ceil(span_i / dt_fine)))
+            h = span_i / float(m_sub)
+            p_jump = 1.0 - math.exp(-rate_j * h)
+            alpha_h = 1.0 - math.exp(-h / tau_j)
+            u_step = rng.random(m_sub)
+            z_step = rng.standard_normal(m_sub)
+            w_step = rng.standard_normal(m_sub)
+            for s in range(m_sub):
+                if u_step[s] < p_jump:
+                    plat = 0.50 * plat + math.sqrt(0.75) * float(z_step[s])
+                y_irt = (1.0 - alpha_h) * y_irt + alpha_h * plat + 0.03 * math.sqrt(h) * float(w_step[s])
+            X_clean[i + 1, j] = y_irt
+
+        sd = float(np.std(X_clean[:, j], ddof=1))
+        if sd > 1e-12:
+            X_clean[:, j] = (X_clean[:, j] - float(np.mean(X_clean[:, j]))) / sd
+
+    X_clean = ensure_f64_c(X_clean)
+    X_obs, se_obs = apply_dual_noise(X_clean, t, design=design, regime=regime, rng=rng)
+    truth = AnalyticalTruth(
+        oracle_id="N9_STEP_IRT",
+        is_null=True,
+        has_true_cycle=False,
+        has_true_chirality=False,
+        has_true_horseshoe=False,
+        true_eigenvalues_real=(-float(jump_rate_per_yr), -1.0 / float(irt_tau_yr)),
+        true_eigenvalues_imag=(0.0, 0.0),
+        pair_mode=design.pair_mode,
+        notes="Saltos de meseta Poisson + inercia IRT sin restauración oscilatoria.",
+    )
+    return OracleSample("N9_STEP_IRT", design.design_id, regime, t, X_clean, X_obs, se_obs, truth)
+
+
+def _integrate_poisson_zoh_stock_1d(
+    t_years: np.ndarray,
+    *,
+    turnover_hazard_per_yr: float,
+    half_life_yr: float,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    t = ensure_f64_c(t_years)
+    t_start = float(t[0]) - 32.0
+    t_end = float(t[-1]) + 0.1
+    gamma = math.log(2.0) / max(float(half_life_yr), 0.25)
+    mean_spell = 1.0 / max(float(turnover_hazard_per_yr), 1e-4)
+
+    switch_times = [t_start]
+    cur_t = t_start
+    while cur_t < t_end:
+        cur_t += float(rng.exponential(scale=mean_spell))
+        switch_times.append(cur_t)
+
+    party_sign = 1.0 if float(rng.random()) >= 0.5 else -1.0
+    d_val = 0.0
+    sw_idx = 0
+    prev_t = t_start
+
+    out = np.empty(t.size, dtype=np.float64)
+    for i in range(t.size):
+        target_t = float(t[i])
+        while sw_idx + 1 < len(switch_times) and switch_times[sw_idx + 1] <= target_t:
+            nxt_sw = switch_times[sw_idx + 1]
+            dt_seg = max(0.0, nxt_sw - prev_t)
+            d_val = party_sign + (d_val - party_sign) * math.exp(-gamma * dt_seg)
+            prev_t = nxt_sw
+            party_sign = -party_sign
+            sw_idx += 1
+        dt_rem = max(0.0, target_t - prev_t)
+        d_val = party_sign + (d_val - party_sign) * math.exp(-gamma * dt_rem)
+        prev_t = target_t
+        out[i] = d_val
+
+    sd = float(np.std(out, ddof=1))
+    if sd > 1e-12:
+        out = (out - float(np.mean(out))) / sd
+    return ensure_f64_c(out)
+
+
+def generate_n10_zoh_alternation_independent(
+    design: GridDesign,
+    regime: str,
+    rng: np.random.Generator,
+    *,
+    turnover_hazard_per_yr: float = 0.125,
+    stock_half_life_yr: float = 8.0,
+    opinion_theta: float = 0.28,
+) -> OracleSample:
+    """
+    N10 (Q3-A): Stock exponencial ZOH analítico impulsado por alternancias partidistas aleatorias
+    sin memoria (`hazard ~ 1/8 yr`) emparejado con un proceso de opinión `OU(1)` 100% independiente.
+    Verifica que la suavidad cuasi-oscilatoria del acumulador ZOH NO fabrique ciclos ni quiralidad
+    (`L_z`) espurios en F1, F4, F5 y F8.
+    """
+    t = design.t_years
+    opinion_ou = simulate_ou_1d_exact(t, float(opinion_theta), 1.0, rng)
+    zoh_stock = _integrate_poisson_zoh_stock_1d(
+        t,
+        turnover_hazard_per_yr=float(turnover_hazard_per_yr),
+        half_life_yr=float(stock_half_life_yr),
+        rng=rng,
+    )
+    X_clean = ensure_f64_c(np.column_stack((opinion_ou, zoh_stock)))
+    X_obs, se_obs = apply_dual_noise(X_clean, t, design=design, regime=regime, rng=rng)
+    gamma = math.log(2.0) / max(float(stock_half_life_yr), 0.25)
+    truth = AnalyticalTruth(
+        oracle_id="N10_ZOH_ALTERNATION_INDEPENDENT",
+        is_null=True,
+        has_true_cycle=False,
+        has_true_chirality=False,
+        has_true_horseshoe=False,
+        true_eigenvalues_real=(-float(opinion_theta), -gamma),
+        true_eigenvalues_imag=(0.0, 0.0),
+        true_lz_sign=0,
+        pair_mode="conjugate_2d",
+        notes="Opinión OU independiente + stock ZOH exacto con alternancias Poisson aleatorias (~8 yr).",
+    )
+    return OracleSample("N10_ZOH_ALTERNATION_INDEPENDENT", design.design_id, regime, t, X_clean, X_obs, se_obs, truth)
+
+
 BIVARIATE_NULL_GENERATORS: Dict[str, Callable[..., OracleSample]] = {
     "N1_AR1": generate_n1_ar1,
     "N2_AR1_SMOOTH": generate_n2_ar1_smooth,
@@ -380,4 +537,6 @@ BIVARIATE_NULL_GENERATORS: Dict[str, Callable[..., OracleSample]] = {
     "N5_OU2D_REV": generate_n5_ou2d_rev,
     "N6_OU2D_IRREV": generate_n6_ou2d_irrev,
     "N8_MONOTONE_COUPLED": generate_n8_monotone_coupled,
+    "N9_STEP_IRT": generate_n9_step_irt,
+    "N10_ZOH_ALTERNATION_INDEPENDENT": generate_n10_zoh_alternation_independent,
 }

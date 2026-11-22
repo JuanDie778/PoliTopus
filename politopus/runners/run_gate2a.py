@@ -14,9 +14,16 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from oracles.battery import benchmark_single_cell, run_oracle_battery
-from oracles.sampling import compact_real_profiles_to_six_archetypes
+from oracles.sampling import (
+    compact_real_profiles_to_six_archetypes,
+    compact_real_profiles_to_twelve_archetypes_v12,
+)
 from politopus.config import Gate2Config
-from politopus.data_access import DEFAULT_PROJECT_ROOT, extract_s1_dev_oracle_profiles
+from politopus.data_access import (
+    DEFAULT_PROJECT_ROOT,
+    extract_gate2_v12_oracle_profiles,
+    extract_s1_dev_oracle_profiles,
+)
 from politopus.io_utils import write_json_lf, write_text_lf
 from politopus.pipeline import analyze_oracle_panel, analyze_oracle_sample
 
@@ -38,7 +45,7 @@ def render_oracle_markdown_report(payload: Dict[str, Any]) -> str:
         f"`{summ['max_null_drift_fpr']:.4f}` / `{summ['max_stationary_osc_drift_fpr']:.4f}`",
         f"- **Máxima `FPR` de sincronización independiente `R(t)`:** `{summ['max_panel_independent_fpr']:.4f}`",
         "",
-        "## 1. Los 6 Arquetipos de Malla (`S1_DEV` + Frontera Sintética)",
+        f"## 1. Los {len(payload['designs'])} Arquetipos de Malla (`S1_DEV + S1_LONG_DEV` + Frontera Sintética)",
         "",
         "| Diseño | Familia | Reloj | `N_obs` | `Span_yr` | `mean(dt)` | `CV_dt` | `eta_opt` | `eta_pes` | Modo geométrico |",
         "| :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- | :--- | :--- |",
@@ -159,6 +166,7 @@ def render_oracle_markdown_report(payload: Dict[str, Any]) -> str:
 def execute_gate2a(
     *,
     mode: str = "full",
+    target: str = "v1.2",
     project_root: Path | None = None,
     cfg: Gate2Config | None = None,
     n_workers: int | None = None,
@@ -166,19 +174,63 @@ def execute_gate2a(
 ) -> Dict[str, Any]:
     root = (project_root or DEFAULT_PROJECT_ROOT).resolve()
     conf = cfg or Gate2Config()
-    profiles = extract_s1_dev_oracle_profiles(project_root=root)
-    designs = compact_real_profiles_to_six_archetypes(profiles, seed=conf.master_seed)
+    is_v12 = str(target) == "v1.2"
+
+    if is_v12:
+        profiles = extract_gate2_v12_oracle_profiles(project_root=root)
+        designs = compact_real_profiles_to_twelve_archetypes_v12(profiles, seed=conf.master_seed)
+    else:
+        profiles = extract_s1_dev_oracle_profiles(project_root=root)
+        designs = compact_real_profiles_to_six_archetypes(profiles, seed=conf.master_seed)
 
     s_fn = functools.partial(analyze_oracle_sample, cfg=conf)
     p_fn = functools.partial(analyze_oracle_panel, cfg=conf)
 
     if mode == "benchmark":
-        return benchmark_single_cell(designs[0], s_fn, n_replicates=100, seed=conf.master_seed)
+        if not is_v12:
+            return benchmark_single_cell(designs[0], s_fn, n_replicates=100, seed=conf.master_seed)
+        new_designs = [d for d in designs if d.design_id.startswith(("G7_", "G8_", "G9_", "G10_", "G11_", "G12_"))]
+        bench_cells: List[Dict[str, Any]] = []
+        total_sec = 0.0
+        max_ram_mb = 0.0
+        for d_new in new_designs:
+            b_n2 = benchmark_single_cell(d_new, s_fn, oracle_id="N2_AR1_SMOOTH", n_replicates=100, seed=conf.master_seed)
+            bench_cells.append(b_n2)
+            total_sec += float(b_n2["elapsed_sec"])
+            max_ram_mb = max(max_ram_mb, float(b_n2["peak_ram_mb"]))
+            if d_new.pair_mode == "conjugate_2d":
+                b_n10 = benchmark_single_cell(
+                    d_new, s_fn, oracle_id="N10_ZOH_ALTERNATION_INDEPENDENT", n_replicates=100, seed=conf.master_seed + 10
+                )
+                bench_cells.append(b_n10)
+                total_sec += float(b_n10["elapsed_sec"])
+                max_ram_mb = max(max_ram_mb, float(b_n10["peak_ram_mb"]))
+            else:
+                b_n9 = benchmark_single_cell(
+                    d_new, s_fn, oracle_id="N9_STEP_IRT", n_replicates=100, seed=conf.master_seed + 9
+                )
+                bench_cells.append(b_n9)
+                total_sec += float(b_n9["elapsed_sec"])
+                max_ram_mb = max(max_ram_mb, float(b_n9["peak_ram_mb"]))
+        bench_payload = {
+            "target": "v1.2",
+            "n_archetypes_benchmarked": len(new_designs),
+            "n_cells_benchmarked": len(bench_cells),
+            "total_elapsed_sec": round(total_sec, 4),
+            "max_peak_ram_mb": round(max_ram_mb, 3),
+            "cells": bench_cells,
+        }
+        if write_outputs:
+            out_dir_b = root / "reports" / "gate2" / "v1_2"
+            out_dir_b.mkdir(parents=True, exist_ok=True)
+            sha_b = write_json_lf(out_dir_b / "oracle_benchmark_v12.json", bench_payload)
+            bench_payload["_output_sha256"] = sha_b
+        return bench_payload
 
     eff_workers = (
         int(n_workers)
         if n_workers is not None
-        else max(1, min(12, (os.cpu_count() or 4) - 2))
+        else max(1, min(14, (os.cpu_count() or 4) - 2))
     )
     n_rep = 100 if mode == "quick" else 1000
     inc_front = mode == "full"
@@ -193,22 +245,39 @@ def execute_gate2a(
         include_frontier=inc_front,
         n_workers=eff_workers,
     )
+    battery_res["target_version"] = "v1.2" if is_v12 else "v1.0"
     battery_res["config"] = conf.to_canonical_dict()
 
     if write_outputs:
-        out_dir = root / "reports" / "gate2"
-        if mode == "quick":
-            json_path = out_dir / "oracle_battery_quick.json"
-            sha_json = write_json_lf(json_path, battery_res)
-            battery_res["_output_sha256"] = sha_json
+        if is_v12:
+            out_dir = root / "reports" / "gate2" / "v1_2"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            if mode == "quick":
+                json_path = out_dir / "oracle_battery_v12_quick.json"
+                sha_json = write_json_lf(json_path, battery_res)
+                battery_res["_output_sha256"] = sha_json
+            else:
+                json_path = out_dir / "oracle_battery_v12.json"
+                md_path = out_dir / "gate2_v12_oracle_report.md"
+                sha_json = write_json_lf(json_path, battery_res)
+                md_txt = render_oracle_markdown_report(battery_res)
+                sha_md = write_text_lf(md_path, md_txt)
+                battery_res["_output_sha256"] = sha_json
+                battery_res["_report_md_sha256"] = sha_md
         else:
-            json_path = out_dir / "oracle_battery.json"
-            md_path = out_dir / "gate2_oracle_report.md"
-            sha_json = write_json_lf(json_path, battery_res)
-            md_txt = render_oracle_markdown_report(battery_res)
-            sha_md = write_text_lf(md_path, md_txt)
-            battery_res["_output_sha256"] = sha_json
-            battery_res["_report_md_sha256"] = sha_md
+            out_dir = root / "reports" / "gate2"
+            if mode == "quick":
+                json_path = out_dir / "oracle_battery_quick.json"
+                sha_json = write_json_lf(json_path, battery_res)
+                battery_res["_output_sha256"] = sha_json
+            else:
+                json_path = out_dir / "oracle_battery.json"
+                md_path = out_dir / "gate2_oracle_report.md"
+                sha_json = write_json_lf(json_path, battery_res)
+                md_txt = render_oracle_markdown_report(battery_res)
+                sha_md = write_text_lf(md_path, md_txt)
+                battery_res["_output_sha256"] = sha_json
+                battery_res["_report_md_sha256"] = sha_md
 
     return battery_res
 
@@ -216,22 +285,34 @@ def execute_gate2a(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Gate 2A: Batería de oráculos sintéticos Anti-Slutsky-Yule.")
     grp = parser.add_mutually_exclusive_group()
-    grp.add_argument("--benchmark", action="store_true", help="Ejecuta benchmark 1 celda x 100 réplicas.")
+    grp.add_argument("--benchmark", action="store_true", help="Ejecuta benchmark 1 celda x 100 réplicas por arquetipo.")
     grp.add_argument("--quick", action="store_true", help="Ejecuta batería rápida (100 réplicas/celda).")
     grp.add_argument("--full", action="store_true", help="Ejecuta batería canónica (1,000 réplicas/celda).")
+    parser.add_argument("--target", choices=("v1", "v1.2"), default="v1.2", help="Conjunto de arquetipos destino.")
     args = parser.parse_args()
 
     mode = "benchmark" if args.benchmark else ("quick" if args.quick else "full")
-    res = execute_gate2a(mode=mode)
+    res = execute_gate2a(mode=mode, target=args.target)
     if mode == "benchmark":
-        print(
-            f"[BENCHMARK 1x100] cell={res['cell']} elapsed={res['elapsed_sec']}s "
-            f"({res['ms_per_replicate']} ms/rep) peak_ram={res['peak_ram_mb']} MB fpr={res['fpr_hat']}"
-        )
+        if "cells" in res:
+            print(
+                f"[BENCHMARK v1.2 1x100] cells={res['n_cells_benchmarked']} total_elapsed={res['total_elapsed_sec']}s "
+                f"max_peak_ram={res['max_peak_ram_mb']} MB"
+            )
+            for c in res["cells"]:
+                print(
+                    f"  - {c['cell']}: {c['elapsed_sec']}s ({c['ms_per_replicate']} ms/rep) "
+                    f"cyc_fpr={c['fpr_hat']} chir_fpr={c['chirality_fpr_hat']}"
+                )
+        else:
+            print(
+                f"[BENCHMARK 1x100] cell={res['cell']} elapsed={res['elapsed_sec']}s "
+                f"({res['ms_per_replicate']} ms/rep) peak_ram={res['peak_ram_mb']} MB fpr={res['fpr_hat']}"
+            )
     else:
         s = res["summary"]
         print(
-            f"[GATE 2A {mode.upper()}] all_nulls_pass={s['all_nulls_fpr_le_005']} "
+            f"[GATE 2A {args.target} {mode.upper()}] all_nulls_pass={s['all_nulls_fpr_le_005']} "
             f"max_cycle_fpr={s['max_cycle_fpr']} max_chir_fpr={s['max_chirality_fpr']} "
             f"max_horse_fpr={s['max_horseshoe_fpr']} max_drift_fpr={s['max_drift_fpr']} "
             f"max_panel_fpr={s['max_panel_independent_fpr']} sha256={res.get('_output_sha256', 'none')}"

@@ -13,7 +13,7 @@ class Gate2Config:
     Ningún módulo de `politopus/` emplea umbrales mágicos fuera de este contrato.
     """
 
-    config_version: str = "gate2_v1.0"
+    config_version: str = "gate2_v1.2"
     master_seed: int = 20261120
     alpha_level: float = 0.05
     cycle_kinematic_gls_alpha: float = 0.028  # calibrado en oracles/ para FPR simultáneo <= 0.05 en 86 celdas

@@ -45,43 +45,53 @@ def benchmark_single_cell(
     design: GridDesign,
     analyzer: SeriesAnalyzerFn,
     *,
+    oracle_id: str = "N2_AR1_SMOOTH",
     n_replicates: int = 100,
     seed: int = 20261120,
 ) -> Dict[str, Any]:
     """
-    Ejecuta el benchmark obligatorio `1 celda × 100 réplicas` sobre `N2_AR1_SMOOTH`
+    Ejecuta el benchmark obligatorio `1 celda × 100 réplicas` sobre `oracle_id`
     midiendo tiempo de pared real y memoria pico (`tracemalloc` en sub-muestra separada).
     """
     ss = np.random.SeedSequence([int(seed), 999999])
     child_seeds = ss.spawn(int(n_replicates))
+    gen_fn = BIVARIATE_NULL_GENERATORS[str(oracle_id)]
 
     t0 = time.perf_counter()
     fp_count = 0
+    chir_fp_count = 0
     for s_seq in child_seeds:
         rng = np.random.default_rng(s_seq)
-        sample = BIVARIATE_NULL_GENERATORS["N2_AR1_SMOOTH"](design, "GSJS", rng)
+        sample = gen_fn(design, "GSJS", rng)
         res = analyzer(sample)
         if bool(res.get("cycle_detected", False)):
             fp_count += 1
+        if bool(res.get("chirality_detected", False)):
+            chir_fp_count += 1
     elapsed_s = time.perf_counter() - t0
 
     tracemalloc.start()
     for s_seq in child_seeds[:5]:
         rng_m = np.random.default_rng(s_seq)
-        smp_m = BIVARIATE_NULL_GENERATORS["N2_AR1_SMOOTH"](design, "GSJS", rng_m)
+        smp_m = gen_fn(design, "GSJS", rng_m)
         _ = analyzer(smp_m)
     _, peak_bytes = tracemalloc.get_traced_memory()
     tracemalloc.stop()
 
     per_rep_ms = (elapsed_s * 1000.0) / max(int(n_replicates), 1)
     return {
-        "cell": f"N2_AR1_SMOOTH__{design.design_id}__GSJS",
+        "cell": f"{oracle_id}__{design.design_id}__GSJS",
+        "design_id": design.design_id,
+        "oracle_id": str(oracle_id),
+        "n_obs": int(design.n_obs),
         "n_replicates": int(n_replicates),
         "elapsed_sec": round(float(elapsed_s), 4),
         "ms_per_replicate": round(float(per_rep_ms), 3),
         "peak_ram_mb": round(float(peak_bytes) / (1024.0 * 1024.0), 3),
         "fp_count": int(fp_count),
         "fpr_hat": round(float(fp_count) / max(int(n_replicates), 1), 4),
+        "chirality_fp_count": int(chir_fp_count),
+        "chirality_fpr_hat": round(float(chir_fp_count) / max(int(n_replicates), 1), 4),
     }
 
 
@@ -304,7 +314,11 @@ def run_oracle_battery(
     for oracle_id in BIVARIATE_NULL_GENERATORS:
         for design in designs:
             active_regs = list(regimes)
-            if include_irt_stress and oracle_id in {"N1_AR1", "N2_AR1_SMOOTH"} and design.design_id == "G1_ANNUAL_51":
+            if (
+                include_irt_stress
+                and oracle_id in {"N1_AR1", "N2_AR1_SMOOTH", "N9_STEP_IRT"}
+                and design.design_id == "G1_ANNUAL_51"
+            ):
                 active_regs.append("MEAN_SE2_IRT_STRESS")
             for reg in active_regs:
                 null_tasks.append((oracle_id, design, reg, n_rep, master_seed, _next_idx(), series_analyzer))
@@ -327,8 +341,17 @@ def run_oracle_battery(
     if include_frontier:
         n_front = min(n_rep, 200)
         front_designs = [
-            d for d in designs
-            if d.design_id in {"G1_ANNUAL_51", "G2_BIENNIAL_26", "G4_ELECTORAL_16_MOD", "G6_SYNTH_IRREG_40"}
+            d
+            for d in designs
+            if d.design_id
+            in {
+                "G1_ANNUAL_51",
+                "G2_BIENNIAL_26",
+                "G4_ELECTORAL_16_MOD",
+                "G6_SYNTH_IRREG_40",
+                "G9_ANNUAL_44",
+                "G10_QUARTERLY_149",
+            }
         ]
         for design in front_designs:
             for r_cyc in (1.5, 2.2, 3.2, 4.2):

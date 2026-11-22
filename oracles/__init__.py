@@ -12,6 +12,8 @@ from oracles.nulls import (
     generate_n6_ou2d_irrev,
     generate_n7_common_driver,
     generate_n8_monotone_coupled,
+    generate_n9_step_irt,
+    generate_n10_zoh_alternation_independent,
 )
 from oracles.positives import (
     BIVARIATE_POSITIVE_GENERATORS,
@@ -26,7 +28,9 @@ from oracles.positives import (
 )
 from oracles.sampling import (
     compact_real_profiles_to_six_archetypes,
+    compact_real_profiles_to_twelve_archetypes_v12,
     default_six_archetypes,
+    default_twelve_archetypes_v12,
     synthetic_irregular_grid,
 )
 from oracles.truth import (
@@ -49,8 +53,11 @@ __all__ = [
     "benchmark_single_cell",
     "clopper_pearson_ci",
     "compact_real_profiles_to_six_archetypes",
+    "compact_real_profiles_to_twelve_archetypes_v12",
     "default_six_archetypes",
+    "default_twelve_archetypes_v12",
     "ensure_f64_c",
+    "generate_n10_zoh_alternation_independent",
     "generate_n1_ar1",
     "generate_n2_ar1_smooth",
     "generate_n3_rw_drift",
@@ -59,6 +66,7 @@ __all__ = [
     "generate_n6_ou2d_irrev",
     "generate_n7_common_driver",
     "generate_n8_monotone_coupled",
+    "generate_n9_step_irt",
     "generate_p1_damped",
     "generate_p2_thermostat",
     "generate_p3_hopf",
