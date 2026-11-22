@@ -1,14 +1,14 @@
 {
-  "schema_version": "gate3_contracts_v1.3.1",
+  "schema_version": "gate3_contracts_v1.3.2",
   "project": "PoliTopus",
-  "design_status": "APPROVED_BLIND_TWO_STAGE_THREE_CHAMBER_SYNCED_V1_2B_408AEDC",
+  "design_status": "APPROVED_BLIND_TWO_STAGE_THREE_CHAMBER_SYNCED_PREREG_EBC38CDA",
   "epistemic_blindness_attestation": {
     "data_directories_accessed": 0,
     "quarantined_tensors_inspected": 0,
     "hand_tuned_thresholds_post_gate2": 0
   },
   "approved_decisions": {
-    "D1_ex_ante_power_filtering": "A_independent_filter_gsjs_ge_085_underpowered_separate_registry",
+    "D1_ex_ante_power_filtering": "A_independent_filter_gsjs_ge_085_strictly_confined_to_F1_h1a_safeguard3",
     "D2_monte_carlo_resolution": "A_besag_clifford_two_stage_b999_to_b4999_if_p_le_005",
     "D3_h1c_q5_pooled_panel": "A_dual_hierarchical_country_and_usa_poles_plus_s2_oos_fe_panel",
     "D4_epistemic_pool_stratification": "A_separate_PRIMARY_BLIND_and_CONTINUATION_S1_FULL_fdr_pools",
@@ -18,6 +18,25 @@
     "D8_chamber_3b_screening": "A_q_exploratory_le_010_vs_car2_iaaft_plus_top5_descriptive_always_serialized",
     "D9_chamber_3c_triangulation_rigor": "A_dual_column_rival_explanations_plus_doi_and_verifiable_primary_urls",
     "D10_stage1_f10_anes_strategy": "A_v1_2b_anes_F10_and_F10b_sealed_active_F11_marpor_NOT_SEALED_IN_PREREG"
+  },
+  "interpretive_safeguards": {
+    "W-F8-PARITY": {
+      "id": "W-F8-PARITY",
+      "safeguard_ref": "SAFEGUARD-1",
+      "applies_to_families": [
+        "USA_EXEC_APPROVAL_QUARTERLY",
+        "USA_EXEC_COMPETITION_BIENNIAL"
+      ],
+      "plane_registry_v12_mutated": false,
+      "mathematical_mechanism": "Under partisan parity P: I_exec -> -I_exec, gallup_net_approval (A_t) is P-even (all presidents experience honeymoon + intra-term wear at 2*omega) while exec_exp_stock_qtr_d8yr (D_t) is P-odd (oscillating at omega). Consequently, the Green differential 1-form A_tilde dD_tilde - D_tilde dA_tilde is P-odd (2:1 Lissajous / figure-8 with opposite loop orientations under Dem vs Rep), giving exact structural cancellation E[L_z(A, D)] == 0.",
+      "mandatory_3a_3c_rule": "A verdict of NO_CICLO_SOBRE_FRONTERA or H1b rejection (chirality_2d_p_value > 0.022) in the primary plane of F8 (gallup_net_approval, exec_exp_stock_qtr_d8yr) — or in unified-government spans of F1 — is a structural symmetry zero (P-even x P-odd) and MUST NEVER be interpreted in Chamber 3A or Chamber 3C as absence of executive wear or refutation of the citizen thermostat. Executive wear is tested confirmatorily in Q4 Arm 4B.2 (against unsigned tenure_yr >= 0), local CSD in H1d-USA, and H1b chirality on parity-homogeneous pairs (USA_THERMOSTAT_BIENNIAL, F4, F5).",
+      "chamber_3b_exploratory_pair": {
+        "enabled": true,
+        "pair_expression": "(I_exec(t) * gallup_net_approval, exec_exp_stock_qtr_d8yr)",
+        "epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "stage2_promotion_target": "PREREGISTRO_v2.0_GLOBAL.json"
+      }
+    }
   },
   "stage_execution_contracts": {
     "STAGE1_USA_PILOT": {
@@ -44,6 +63,7 @@
         "data/canonical/by_country/USA/",
         "data/canonical/sensitivity_R2/by_country/USA/"
       ],
+      "sensitivity_r2_routing_rule": "Any tensor under data/canonical/by_country/USA/sensitivity_R2/ or with split_visibility == 'SENSITIVITY_R2_QUARANTINED' is routed exclusively to the R2 democratic sensitivity audit and never enters primary BH-FDR m.",
       "scope_lock_exception": "ScopeLockViolationError",
       "active_manifesto_questions": ["Q1_USA", "Q4_USA", "Q5_USA"],
       "active_hypotheses": ["H1a_USA", "H1b_USA", "H1c_USA", "H1d_USA"],
@@ -81,7 +101,8 @@
         "llm_agents_allowed": false,
         "output_subdir": "chamber_3a",
         "required_seal_file": "3a_execution_receipt.sha256",
-        "read_only_after_seal": true
+        "read_only_after_seal": true,
+        "mandatory_interpretive_clauses": ["W-F8-PARITY"]
       },
       "3B_OPEN_DISCOVERY_AND_ANOMALIES": {
         "requires_verified_seal": "chamber_3a/3a_execution_receipt.sha256",
@@ -94,7 +115,8 @@
           "3B2_DIVIDED_GOV_AND_EXOG_SHOCK_MODERATION",
           "3B3_DIM1_DIM2_SUBSPACE_ROTATION_AND_REALIGNMENT",
           "3B4_PELT_BIC_STRUCTURAL_CHANGE_POINTS",
-          "3B5_WSINDY_AND_ORBITAL_PHASE_OUTLIER_DATES"
+          "3B5_WSINDY_AND_ORBITAL_PHASE_OUTLIER_DATES",
+          "3B6_W_F8_PARITY_HOMOGENEOUS_PAIR_EXPLORATION"
         ],
         "screening_thresholds": {
           "q_exploratory_max_vs_car2_iaaft": 0.10,
@@ -133,14 +155,17 @@
         "anti_cherry_picking_schema": {
           "require_verifiable_identifier_or_url": true,
           "require_convergent_evidence": true,
-          "require_rival_explanations_and_contradictions": true
+          "require_rival_explanations_and_contradictions": true,
+          "enforce_w_f8_parity_clause": true
         }
       }
     }
   },
   "gate1_v1_2b_and_gate2_v1_2_verified_anchors": {
-    "gate1_v1_2b_git_commit": "759897f",
-    "gate2_v1_2_git_commit": "408aedc",
+    "gate1_v1_2b_git_commit": "7733a19",
+    "gate2_v1_2_git_commit": "8bf908c",
+    "prereg_v1_2_usa_seal_git_commit": "7ff4836",
+    "prereg_v1_2_usa_sha256": "ebc38cda8c043daa20706242bd796602ccd0bca0b65ad3ed0b367de07bfe22f7",
     "canonical_npz_total_count": 375,
     "active_wave": "v1.2b_anes",
     "splits_manifest_version": "gate1_splits_v1.2",
@@ -212,7 +237,7 @@
         "G11_QUARTERLY_196_IRR": {"mean_sensitivity_ref": 0.9403, "h1c_sensitivity": 0.9980, "q2_class": "ROBUSTO"},
         "G12_ELECTORAL_42": {"mean_sensitivity_ref": 0.8293, "h1c_sensitivity": 0.9830, "q2_class": "BAJO_FRONTERA_GSJS"}
       },
-      "g12_f9_routing_rule": "G12_ELECTORAL_42 (F9) achieved mean_sensitivity_ref = 0.8293 < 0.85 (BAJO_FRONTERA_GSJS in H1a under D1=A due to P2_THERMOSTAT = 0.5750 at 4-year electoral cadence); therefore F9 routes to underpowered_registry in BH-FDR Family F1 (H1a), while remaining primary in Q4 Arm 4B.1 (presidential turnover hazard, F1_Q4) and active in H1d-USA (F4)."
+      "safeguard3_d1a_confinement_rule": "SAFEGUARD-3: D1=A (< 0.85 GSJS mean_sensitivity_ref) routes F9 (G12_ELECTORAL_42 = 0.8293) and F10b (G5_ELECTORAL_14_HIGH = 0.5468) to underpowered_registry EXCLUSIVELY in BH-FDR Family F1 (H1a / Arm 4A), keeping F9 primary in Q4 Arm 4B.1 (F1_Q4) + active in H1d (F4), and keeping F10b active in F3 (H1c/Q5-USA) + F4 (H1d)."
     },
     "f8_empirical_grid_and_sign_override": {
       "family_id": "USA_EXEC_APPROVAL_QUARTERLY",
@@ -229,7 +254,8 @@
       ],
       "sawtooth_channel_name": "exec_signed_tenure_qtr_sawtooth",
       "sawtooth_actual_value_semantics": "UNSIGNED_NONNEGATIVE_TENURE_YR_GE_0",
-      "sawtooth_sign_contrast_note": "Unlike F4 and F5 (which carry -Dem / +Rep sign), F8 stores unsigned tenure_yr >= 0 aligned directly with incumbent-relative gallup_net_approval."
+      "sawtooth_sign_contrast_note": "Unlike F4 and F5 (which carry -Dem / +Rep sign), F8 stores unsigned tenure_yr >= 0 aligned directly with incumbent-relative gallup_net_approval.",
+      "interpretive_safeguard": "W-F8-PARITY"
     }
   },
   "gate2_v1_2_handoff_requirements": [
@@ -487,6 +513,7 @@
         "allowed_consumers": ["Q4_SURVIVAL_HAZARD_CORROBORATION", "CCF", "CHAMBER_3B"]
       },
       "construct_guard": "ANTI_TONY_BLAIR_PRE1933_NON_IDEOLOGICAL",
+      "interpretive_safeguard": "W-F8-PARITY",
       "fdr_memberships": ["F1", "F1_Q4_IF_SECULAR_CYCLE", "F2", "F4"],
       "manifesto_questions": ["Q1_USA", "Q4_USA", "H1d_USA"]
     },
@@ -709,6 +736,7 @@
         "sign_semantics": "UNSIGNED_NONNEGATIVE_TENURE_YR_GE_0",
         "allowed_consumers": ["Q4_APPROVAL_WEAR_PRIMARY_ARM4B2", "CCF", "CHAMBER_3B"]
       },
+      "interpretive_safeguard": "W-F8-PARITY",
       "fdr_memberships": ["F1", "F1_Q4", "F2", "F4"],
       "manifesto_questions": ["Q1_USA", "Q4_USA", "H1d_USA"]
     },
@@ -720,10 +748,12 @@
       "plane_id": "f9_pres_pop_margin_vs_ev_share",
       "design_archetype_id": "G12_ELECTORAL_42",
       "h1a_power_gate_d1a": {
+        "safeguard_ref": "SAFEGUARD-3",
         "mean_sensitivity_ref_gsjs": 0.8293,
         "threshold": 0.85,
         "status": "BAJO_FRONTERA_GSJS",
-        "routing_in_F1": "underpowered_registry",
+        "routing_in_F1_only": "underpowered_registry",
+        "exempt_active_fdr_families": ["F1_Q4", "F4"],
         "primary_active_role": "Q4_ARM_4B1_PRESIDENTIAL_HAZARD_AND_H1D_SEISMOGRAPH"
       },
       "clock_type": "electoral",
@@ -742,7 +772,7 @@
       },
       "construct_guard": "ANTI_TONY_BLAIR_PRE1933_NON_IDEOLOGICAL",
       "fdr_memberships": ["F1_UNDERPOWERED_REGISTRY_G12_08293", "F1_Q4", "F4"],
-      "manifesto_questions": ["Q1_USA_ DESCRIPTIVE_UNDERPOWERED_H1A", "Q4_USA", "H1d_USA"]
+      "manifesto_questions": ["Q1_USA_DESCRIPTIVE_UNDERPOWERED_H1A", "Q4_USA", "H1d_USA"]
     },
     "USA_ANES_AFFECT_BIENNIAL": {
       "code": "F10",
@@ -767,27 +797,35 @@
     },
     "USA_ANES_PARTY_AFFECT_LIKES": {
       "code": "F10b",
+      "safeguard_ref": "SAFEGUARD-2_AND_SAFEGUARD-3",
       "wave": "v1.2b_anes_sealed",
       "stage_availability": ["STAGE1_USA_PILOT"],
       "required_in_prereg": true,
       "plane_id": "f10b_net_likes_vs_affective_pol",
       "design_archetype_id": "G5_ELECTORAL_14_HIGH",
       "h1a_power_gate_d1a": {
+        "safeguard_ref": "SAFEGUARD-3",
         "mean_sensitivity_ref_gsjs": 0.5468,
         "threshold": 0.85,
         "status": "BAJO_FRONTERA_GSJS",
-        "routing_in_F1": "underpowered_registry",
+        "routing_in_F1_only": "underpowered_registry",
+        "exempt_active_fdr_families": ["F3", "F4"],
         "primary_active_role": "Q5_USA_HISTORICAL_AFFECTIVE_CONTRAST_1952_2004_AND_H1D"
       },
       "year_span_nominal": [1952, 2004],
-      "clock_type": "electoral",
+      "clock_type": "biennial",
       "expected_grid": "check_cv_at_runtime",
-      "n_channels": 2,
+      "n_channels": 3,
+      "all_channels": [
+        "net_party_affect_dem_minus_rep",
+        "affective_polarization_likes",
+        "partisan_strength_mean"
+      ],
       "primary_projection": ["net_party_affect_dem_minus_rep", "affective_polarization_likes"],
       "pair_mode": "ideology_polarization",
       "tensor_causal_class": "A",
-      "channel_causal_classes": ["A", "A"],
-      "wsindy_derivative_allowed": [true, true],
+      "channel_causal_classes": ["A", "A", "A"],
+      "wsindy_derivative_allowed": [true, true, true],
       "sawtooth_channel": null,
       "q5_usa_role": "HISTORICAL_POST_WWII_LIKES_DISLIKES_AFFECTIVE_CONTRAST_1952_2004",
       "fdr_memberships": ["F1_UNDERPOWERED_REGISTRY_G5_05468", "F3", "F4_IF_PREFIX_N_GE_8"],
@@ -872,21 +910,23 @@
     "q_threshold": 0.05,
     "ex_ante_independent_power_gate_d1a": {
       "enabled": true,
-      "applies_to_fdr_family": "F1_H1a_CYCLE_AND_ARM4A_WWZ",
+      "safeguard_ref": "SAFEGUARD-3",
+      "strictly_confined_to_fdr_families": ["F1"],
+      "exempt_active_fdr_families": ["F1_Q4", "F2", "F3", "F4"],
       "gsjs_sensitivity_min": 0.85,
       "oracle_reference_key": "mean_sensitivity_ref (P1, P2, P3, P6 under GSJS across G1_ANNUAL_51..G12_ELECTORAL_42)",
       "inputs_allowed": ["family", "clock_type", "n_obs", "span_yr", "cv_dt", "pair_mode"],
       "state_values_inspected": false,
-      "below_threshold_routing": "underpowered_registry_with_verdict_INCONCLUSO_BAJO_FRONTERA (includes G12_ELECTORAL_42 F9 = 0.8293, G4_ELECTORAL_16_MOD = 0.7777, G5_ELECTORAL_14_HIGH F10b = 0.5468 in F1, while preserving F9 as primary in Q4 Arm 4B.1 and F10/F10b as active in Q5-USA F3)"
+      "below_threshold_routing": "underpowered_registry_with_verdict_INCONCLUSO_BAJO_FRONTERA exclusively in F1 (H1a / Arm 4A), preserving F9 (G12=0.8293) as primary in Q4 Arm 4B.1 + active in F4 (H1d) and F10b (G5=0.5468) as active in F3 (H1c/Q5-USA) + F4 (H1d)"
     },
     "epistemic_pools_d4a": {
       "PRIMARY_BLIND": {
-        "stage1_contents": "Strictly prospective 1996-2026 USA phase alignment, post-1995 H1d walk-forward tests (fitted exclusively on <=1995), and untouched F10 (USA_ANES_AFFECT_BIENNIAL 1978-2024, 0 Gate 2 slices).",
+        "stage1_contents": "Strictly prospective 1996-2026 USA phase alignment (C_phase_OOS) and post-1995 H1d walk-forward prefixes fitted exclusively on <=1995 (synced with PREREGISTRO_v1.2_USA.json).",
         "stage2_contents": "42 S2_OOS countries + S3_PRE1945_QUARANTINED (5 non-USA S1 <=1944) + primary fixed regional aggregates + prospective 1996-2026 tests of non-USA S1 countries.",
         "contamination_from_gate2": "ZERO"
       },
       "CONTINUATION_S1_FULL": {
-        "stage1_contents": "Full continuous [t_0..2026] trajectories of USA families calibrated on <=1995 in Gate 2 (F1-F9, F10b 1952-2004, VDEM_IDEOL/INST, USA_THERMOSTAT_BIENNIAL).",
+        "stage1_contents": "Full continuous [t_0..2026] trajectories of the sealed USA families (F1..F9, VDEM_IDEOL, VDEM_INST, USA_THERMOSTAT_BIENNIAL, F10, F10b).",
         "stage2_contents": "Full continuous [t_0..2026] trajectories of the 5 non-USA S1 countries (GBR, CRI, SWE, NLD, DEU).",
         "contamination_from_gate2": "PARTIAL_PRE1996_CALIBRATED_SEPARATE_FDR"
       }
@@ -981,7 +1021,8 @@
         "PARTE_II_DESCUBRIMIENTO_DINAMICO_Y_ANOMALIAS_3B",
         "PARTE_III_TRIANGULACION_HISTORICA_Y_BIBLIOGRAFICA_3C"
       ],
-      "zero_hand_typed_3a_numbers": true
+      "zero_hand_typed_3a_numbers": true,
+      "mandatory_clauses": ["W-F8-PARITY"]
     }
   },
   "redteam_vectors": [

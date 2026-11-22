@@ -1,8 +1,8 @@
-# Plano de Ingeniería, Módulos y Orquestación Multi-Agente — `politopus/gate3/` (`v1.3.1`)
+# Plano de Ingeniería, Módulos y Orquestación Multi-Agente — `politopus/gate3/` (`v1.3.2`)
 
-> **Propósito:** Especificación ejecutable archivo por archivo para construir, certificar en seco (100% sobre datos sintéticos, `0` apertura de cuarentena en tests) y operar **`Gate 3 v1.3.1`** bajo su arquitectura de **Dos Etapas** (`Stage 1: USA Pilot` $\to$ `Stage 2: Global 47 Países`), **Tres Cámaras** (`3A Confirmatoria` $\to$ `3B Descubrimiento Abierto` $\to$ `3C Triangulación Externa`) y **Tres Carriles Paralelos**, sincronizada sin fricción con el código real de **`Gate 1 v1.2b`** (`commit 759897f`, `375` `.npz`, `28` `gate2_authorized_relpaths`, `active_wave = "v1.2b_anes"` con **`F10` + `F10b` ANES selladas**) y **`Gate 2 v1.2`** (`commit 408aedc`, `16` módulos congelados con `politopus/planes.py`, `PLANE_REGISTRY_V12`, `DerivativeGuardError`, `G1_ANNUAL_51 .. G12_ELECTORAL_42`, `N9_STEP_IRT` y `N10_ZOH_ALTERNATION_INDEPENDENT`).  
-> **Contratos Padre:** [`PLIEGO_GATE3_CONFIRMATORIO.md`](file:///c:/Users/ussaa/Documents/Análisis%20y%20estudio%20de%20las%20tendencias%20políticas%20e%20ideológicas/reports/gate3_design/PLIEGO_GATE3_CONFIRMATORIO.md) (`v1.3.1`) y [`gate3_contracts.json`](file:///c:/Users/ussaa/Documents/Análisis%20y%20estudio%20de%20las%20tendencias%20políticas%20e%20ideológicas/reports/gate3_design/gate3_contracts.json) (`gate3_contracts_v1.3.1`).  
-> **Decisiones Integradas:** `D1=A .. D10=A` (con los 3 micro-ajustes operativos) + sincronización exacta `408aedc`.
+> **Propósito:** Especificación ejecutable archivo por archivo para construir, certificar en seco (100% sobre datos sintéticos, `0` apertura de cuarentena en tests) y operar **`Gate 3 v1.3.2`** bajo su arquitectura de **Dos Etapas** (`Stage 1: USA Pilot` $\to$ `Stage 2: Global 47 Países`), **Tres Cámaras** (`3A Confirmatoria` $\to$ `3B Descubrimiento Abierto` $\to$ `3C Triangulación Externa`) y **Tres Carriles Paralelos**, sincronizada con **`Gate 1 v1.2b`** (`commit 7733a19`, `375` `.npz`, `28` `gate2_authorized_relpaths`, `F10b` `biennial` `D=3` `SAFEGUARD-2`), **`Gate 2 v1.2`** (`commit 8bf908c`, `16` módulos congelados) y el sello criptográfico **`docs/PREREGISTRO_v1.2_USA.json`** (`commit 7ff4836`, SHA-256 `ebc38cda…`), incluyendo **`SAFEGUARD-1` (`W-F8-PARITY`)** y **`SAFEGUARD-3` (confinamiento de `underpowered_registry` exclusivamente a `BH-FDR` `F1`)**.  
+> **Contratos Padre:** [`PLIEGO_GATE3_CONFIRMATORIO.md`](file:///c:/Users/ussaa/Documents/Análisis%20y%20estudio%20de%20las%20tendencias%20políticas%20e%20ideológicas/reports/gate3_design/PLIEGO_GATE3_CONFIRMATORIO.md) (`v1.3.2`) y [`gate3_contracts.json`](file:///c:/Users/ussaa/Documents/Análisis%20y%20estudio%20de%20las%20tendencias%20políticas%20e%20ideológicas/reports/gate3_design/gate3_contracts.json) (`gate3_contracts_v1.3.2`).  
+> **Decisiones Integradas:** `D1=A .. D10=A` + `SAFEGUARD-1..3` + sincronización exacta `7733a19` / `8bf908c` / `7ff4836`.
 
 ---
 
@@ -36,12 +36,13 @@ flowchart LR
 
 ---
 
-## §2. Ganchos Certificados en `politopus/` y `etl/` (`408aedc` + `R-G2-1..R-G2-7`)
+## §2. Ganchos Certificados en `politopus/` y `etl/` (`7733a19` / `8bf908c` / `7ff4836`)
 
 1. **`etl/core/splits.py::load_for_gate("G3", ...)`:** Valida `splits_manifest.sha256` (`gate1_splits_v1.2`), rechaza `verdict == "RECHAZADO"` y comprueba integridad SHA-256 sobre el universo de `375` `.npz` o `.parquet` (`panel_long_v1.2`).
-2. **`politopus/planes.py` (`408aedc`):** Provee el registro congelado `PLANE_REGISTRY_V12` (`19` planos incluyendo `F10` y `F10b`), `plane_registry_v12_sha256()`, `project_plane(ts, spec)` con guarda §8.1 **`DerivativeGuardError`**, filtro §8.2 **`tipo_a_plane_or_none(ts, spec)`** (`NO_EVALUABLE_SINGLE_TIPO_A_CHANNEL` en `F4`/`F5`) y helper no diferencial `compute_sawtooth_ccf_summary(ts)`.
-3. **`politopus/runners/seal_prereg.py` (`v1.2` con parche `R-G2-1..R-G2-7`):** Sella `anchors.frozen_engine_sha256` (**los `16` módulos `.py` núcleo de `politopus/`, incluyendo `politopus/planes.py`**), `plane_registry_v1_2`, `oracle_validation_summary` con las claves exactas `G1_ANNUAL_51 .. G12_ELECTORAL_42` y los nulos `N9_STEP_IRT` + `N10_ZOH_ALTERNATION_INDEPENDENT`, `monte_carlo_protocol`, `active_wave = "v1.2b_anes"` (`F10` + `F10b` selladas; `F11 MARPOR` = `NOT_SEALED_IN_PREREG`) y `stage_contract` (`stage_id = "STAGE1_USA_PILOT"`).
-4. **Guardarraíl AST (`tests/test_gate3_ast_io_isolation.py`):** Dentro de `politopus/gate3/`, **únicamente** `vault_loader.py` puede invocar `load_for_gate("G3", ...)`; el resto de módulos tiene prohibido por AST importar `np.load`, `pd.read_parquet` o acceder a `data/`.
+2. **`politopus/planes.py` (`8bf908c`):** Provee el registro congelado `PLANE_REGISTRY_V12` (`19` planos incluyendo `F10` y `F10b`), `plane_registry_v12_sha256()`, `project_plane(ts, spec)` con guarda §8.1 **`DerivativeGuardError`**, filtro §8.2 **`tipo_a_plane_or_none(ts, spec)`** (`NO_EVALUABLE_SINGLE_TIPO_A_CHANNEL` en `F4`/`F5`) y helper no diferencial `compute_sawtooth_ccf_summary(ts)`.
+3. **`politopus/runners/seal_prereg.py` (`7ff4836`, `ebc38cda…`):** Sella `anchors.frozen_engine_sha256` (**los `16` módulos `.py` núcleo de `politopus/`, incluyendo `politopus/planes.py`**), `plane_registry_v1_2`, `oracle_validation_summary` con las claves exactas `G1_ANNUAL_51 .. G12_ELECTORAL_42` y los nulos `N9_STEP_IRT` + `N10_ZOH_ALTERNATION_INDEPENDENT`, `monte_carlo_protocol`, `active_wave = "v1.2b_anes"` (`F10` + `F10b` selladas; `F11 MARPOR` = `NOT_SEALED_IN_PREREG`) y `stage_contract` (`stage_id = "STAGE1_USA_PILOT"`).
+4. **Tres Salvaguardas Integradas (`v1.3.2`):** `SAFEGUARD-1` (`W-F8-PARITY` en `3A`/`3C` + par homogéneo exploratorio en `3B`), `SAFEGUARD-2` (`F10b` `biennial`, `D=3`, `["A","A","A"]`) y `SAFEGUARD-3` (`power_filter.py` confina `underpowered_registry` exclusivamente a `BH-FDR` `F1`, manteniendo `F9` primario en `Q4 Arm 4B.1` y `F10b` activo en `F3`/`F4`).
+5. **Guardarraíl AST (`tests/test_gate3_ast_io_isolation.py`):** Dentro de `politopus/gate3/`, **únicamente** `vault_loader.py` puede invocar `load_for_gate("G3", ...)`; el resto de módulos tiene prohibido por AST importar `np.load`, `pd.read_parquet` o acceder a `data/`.
 
 ---
 
@@ -67,8 +68,8 @@ class ReportProvenanceError(Gate3IntegrityError): ...
 SawtoothDerivativeViolationError = DerivativeGuardError
 ```
 
-### 3.2 `politopus/gate3/contracts.py`
-Carga y cruza [`gate3_contracts.json`](file:///c:/Users/ussaa/Documents/Análisis%20y%20estudio%20de%20las%20tendencias%20políticas%20e%20ideológicas/reports/gate3_design/gate3_contracts.json) (`v1.3.1`) con `PLANE_REGISTRY_V12` y el prerregistro activo de la etapa.
+### 3.2 `politopus/gate3/contracts.py` y `politopus/gate3/power_filter.py`
+Carga y cruza [`gate3_contracts.json`](file:///c:/Users/ussaa/Documents/Análisis%20y%20estudio%20de%20las%20tendencias%20políticas%20e%20ideológicas/reports/gate3_design/gate3_contracts.json) (`v1.3.2`) con `PLANE_REGISTRY_V12` y el prerregistro activo de la etapa.
 - `load_gate3_contracts(project_root: Path) -> Gate3Contracts`
 - `resolve_family_projection(ts: PoliTensorND, contracts: Gate3Contracts)` — delega el plano primario 2D a `get_plane_spec_for_family(ts.family)` / `project_plane(ts, spec)` de `politopus.planes`, y expone además los selectores dedicados multi-canal de `Gate 3` para `Q4` (`F9`/`F1` hazard, `F8`/`F4`/`F5` desgaste) y `Q5` (`F3a`/`F3b` colas + `iqr_dim2`, `F3a/F3b × F7`, `VDEM_IDEOL × F7`).
 - `map_gate3_family_to_design_id(ts: PoliTensorND) -> str` — sincronizada con [`run_gate2c_v12.py` líneas 50–83](file:///c:/Users/ussaa/Documents/Análisis%20y%20estudio%20de%20las%20tendencias%20políticas%20e%20ideológicas/politopus/runners/run_gate2c_v12.py#L50-L83) (`G1_ANNUAL_51 .. G12_ELECTORAL_42`, añadiendo para `F10` `USA_ANES_AFFECT_BIENNIAL`: `G3_BIENNIAL_22` si `CV_dt < 0.05` y `N >= 20`, `G4_ELECTORAL_16_MOD` si `CV_dt < 0.28`, o `G5_ELECTORAL_14_HIGH` si `CV_dt >= 0.28`).
@@ -135,9 +136,12 @@ Validador estructural y criptográfico de la Cámara `3C` (`D9 = A` + Micro-Ajus
 - **`report_builder.py`:** Compila `INFORME_STAGE1_USA.md` (o `INFORME_STAGE2_GLOBAL.md`) en tres partes claramente delimitadas (**Parte I: Cámara `3A`**, **Parte II: Cámara `3B`**, **Parte III: Cámara `3C`**), aplicando `verify_report_numeric_provenance` sobre toda la Parte I (`0` cifras manuales).
 - **CLI `politopus/runners/run_gate3.py`:**
   ```python
-  # Argumentos principales:
+  # Argumentos principales (compatibles con certificación en seco y ejecución por cámara):
   #   --scope {usa-only,global}          Obligatorio (activa ScopeLockViolationError en usa-only).
-  #   --prereg-path PATH                 Opcional (defecto Stage 1: docs/PREREGISTRO_v1.2_USA.json con fallback seguro a PREREGISTRO_v1.2.json).
+  #   --prereg, --prereg-path PATH       Defecto Stage 1: docs/PREREGISTRO_v1.2_USA.json (fallback seguro a PREREGISTRO_v1.2.json).
+  #   --preflight-only                   Ejecuta únicamente preflight criptográfico (0 lectura de .npz/.parquet).
+  #   --redteam-only                     Ejecuta los 13 vectores G3-RT1..G3-RT13 en tmp_path sintético (0 datos reales).
+  #   --execute-master-run               Ejecuta la corrida maestra confirmatoria (3A + 3B-scan) sobre la bóveda autorizada.
   #   --chamber {preflight,redteam,3A,3B-scan,all-math,compile-report,verify-idempotency}
   #   --workers INT                      Defecto: 4 (semillas BLAKE2b deterministas).
   #   --max-ram-gb FLOAT                 Tope monitorizado RSS (defecto: 16.0).

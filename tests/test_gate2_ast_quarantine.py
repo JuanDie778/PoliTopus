@@ -67,6 +67,10 @@ def test_politopus_and_oracles_ast_quarantine_and_no_direct_np_load() -> None:
         rel = py_path.relative_to(repo_root).as_posix()
         is_oracle = rel.startswith("oracles/")
         is_data_access = rel == "politopus/data_access.py"
+        is_gate3 = rel.startswith("politopus/gate3/") or rel == "politopus/runners/run_gate3.py"
+        is_gate3_vault = rel == "politopus/gate3/vault_loader.py"
+        allowed_etl_gateway = is_gate3_vault if is_gate3 else is_data_access
+        expected_gate_literal = "G3" if is_gate3 else "G2"
 
         source = py_path.read_text(encoding="utf-8", errors="replace")
         tree = ast.parse(source, filename=str(py_path))
@@ -81,9 +85,9 @@ def test_politopus_and_oracles_ast_quarantine_and_no_direct_np_load() -> None:
                     if top in FORBIDDEN_MODULE_IMPORTS:
                         violations.append(f"{rel}:{node.lineno} import prohibido '{alias.name}'")
                     if alias.name == "etl" or alias.name.startswith("etl."):
-                        if not is_data_access:
+                        if not allowed_etl_gateway:
                             violations.append(
-                                f"{rel}:{node.lineno} import de 'etl' fuera de data_access.py ('{alias.name}')"
+                                f"{rel}:{node.lineno} import de 'etl' fuera de gateway autorizado ('{alias.name}')"
                             )
                     if is_oracle and (alias.name == "politopus" or alias.name.startswith("politopus.")):
                         violations.append(f"{rel}:{node.lineno} oracles/ importa politopus ('{alias.name}')")
@@ -99,14 +103,14 @@ def test_politopus_and_oracles_ast_quarantine_and_no_direct_np_load() -> None:
                             numpy_load_aliases.add(alias.asname or alias.name)
                             violations.append(f"{rel}:{node.lineno} from numpy import load prohibido")
                 if top == "etl":
-                    if not is_data_access or mod != "etl.core.splits":
+                    if not allowed_etl_gateway or mod != "etl.core.splits":
                         violations.append(
                             f"{rel}:{node.lineno} from-import de etl no autorizado ('{mod}')"
                         )
                 if is_oracle and top == "politopus":
                     violations.append(f"{rel}:{node.lineno} oracles/ importa politopus ('{mod}')")
 
-            # 2. Revisión de llamadas prohibidas y uso exclusivo de load_for_gate("G2", ...)
+            # 2. Revisión de llamadas prohibidas y uso exclusivo de load_for_gate("G2"/"G3", ...)
             elif isinstance(node, ast.Call):
                 fn = node.func
                 if isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name):
@@ -130,17 +134,17 @@ def test_politopus_and_oracles_ast_quarantine_and_no_direct_np_load() -> None:
                         ):
                             violations.append(f"{rel}:{node.lineno} getattr evasivo hacia '{node.args[1].value}'")
                     if fn.id == "load_for_gate":
-                        if not is_data_access:
+                        if not allowed_etl_gateway:
                             violations.append(
-                                f"{rel}:{node.lineno} load_for_gate llamado fuera de politopus/data_access.py"
+                                f"{rel}:{node.lineno} load_for_gate llamado fuera de gateway autorizado"
                             )
                         elif (
                             not node.args
                             or not isinstance(node.args[0], ast.Constant)
-                            or node.args[0].value != "G2"
+                            or node.args[0].value != expected_gate_literal
                         ):
                             violations.append(
-                                f"{rel}:{node.lineno} load_for_gate debe recibir literal exacto 'G2'"
+                                f"{rel}:{node.lineno} load_for_gate debe recibir literal exacto '{expected_gate_literal}'"
                             )
 
             # 2b. Prohibición absoluta de atajos por '.oracle_id' dentro de politopus/
@@ -149,8 +153,8 @@ def test_politopus_and_oracles_ast_quarantine_and_no_direct_np_load() -> None:
                     f"{rel}:{node.lineno} lectura prohibida de '.oracle_id' en motor politopus/"
                 )
 
-            # 3. Literales de rutas en cuarentena fuera de docstrings
-            elif isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in doc_ids:
+            # 3. Literales de rutas en cuarentena fuera de docstrings (exclusivo sobre motor y runners de Gate 2)
+            elif not is_gate3 and isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in doc_ids:
                 if rel == "politopus/runners/seal_prereg.py" and node.value == "allow_aggregates":
                     continue
                 low_s = node.value.lower()
