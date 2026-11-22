@@ -16,6 +16,7 @@ from politopus.runners.redteam_gate2 import run_gate2_redteam
 from politopus.runners.run_gate2c import execute_gate2c
 from politopus.runners.run_gate2c_v12 import execute_gate2c_v12
 from politopus.runners.seal_prereg import (
+    FROZEN_ENGINE_MODULES,
     PreregSealError,
     seal_preregistro_v1,
     seal_preregistro_v12,
@@ -83,7 +84,11 @@ def test_prereg_v12_seal_authorization_and_tamper_detection_in_isolated_tmp(tmp_
     (tmp_path / "docs").mkdir(parents=True)
     (tmp_path / "data" / "canonical").mkdir(parents=True)
     (tmp_path / "etl" / "contracts").mkdir(parents=True)
+    (tmp_path / "politopus").mkdir(parents=True)
     (tmp_path / "reports" / "gate2" / "v1_2").mkdir(parents=True)
+
+    for rel_mod in FROZEN_ENGINE_MODULES:
+        shutil.copy2(repo_root / rel_mod, tmp_path / rel_mod)
 
     shutil.copy2(repo_root / "docs" / "DATA_QUALITY_SPEC.md", tmp_path / "docs" / "DATA_QUALITY_SPEC.md")
     shutil.copy2(
@@ -143,9 +148,11 @@ def test_prereg_v12_seal_authorization_and_tamper_detection_in_isolated_tmp(tmp_
     with pytest.raises(PreregSealError, match="superseded by v1.2"):
         seal_preregistro_v1(project_root=tmp_path)
 
-    # 2. Preview genera borrador sin crear archivo en docs/
+    # 2. Preview genera borrador preregistro_v1_2_usa_draft.json + .md sin crear archivo en docs/
     draft = write_prereg_draft(project_root=tmp_path, target="v1.2")
-    assert not (tmp_path / "docs" / "PREREGISTRO_v1.2.json").exists()
+    assert Path(draft["draft_path"]).name == "preregistro_v1_2_usa_draft.json"
+    assert (tmp_path / "reports" / "gate2" / "v1_2" / "preregistro_v1_2_usa_draft.md").is_file()
+    assert list((tmp_path / "docs").glob("PREREGISTRO_v1*")) == []
 
     # 3. Sellado sin --authorize-draft-sha o con SHA erróneo falla
     with pytest.raises(PreregSealError, match="authorize-draft-sha"):
@@ -153,13 +160,25 @@ def test_prereg_v12_seal_authorization_and_tamper_detection_in_isolated_tmp(tmp_
     with pytest.raises(PreregSealError, match="authorize-draft-sha"):
         seal_preregistro_v12(project_root=tmp_path, authorize_draft_sha="f" * 64)
 
-    # 4. Con el SHA exacto del borrador, sella y verifica; adulterar 1 byte dispara PreregSealError
+    # 4. Con el SHA exacto del borrador, sella PREREGISTRO_v1.2_USA.json + .sha256 y verifica
     sealed = seal_preregistro_v12(project_root=tmp_path, authorize_draft_sha=draft["sha256"])
+    p_json = tmp_path / "docs" / "PREREGISTRO_v1.2_USA.json"
+    p_sha = tmp_path / "docs" / "PREREGISTRO_v1.2_USA.sha256"
+    assert p_json.is_file() and p_sha.is_file()
     ver = verify_preregistro_v12(project_root=tmp_path)
     assert ver["verified"] is True
     assert ver["sha256"] == sealed["sha256"]
 
-    p_json = tmp_path / "docs" / "PREREGISTRO_v1.2.json"
+    # 5. Adulterar 1 byte de un módulo matemático en politopus/*.py dispara PreregSealError
+    ws_copy = tmp_path / "politopus" / "wsindy.py"
+    orig_ws_bytes = ws_copy.read_bytes()
+    ws_copy.write_bytes(orig_ws_bytes + b"# drift\n")
+    with pytest.raises(PreregSealError, match="frozen_engine_sha256"):
+        verify_preregistro_v12(project_root=tmp_path)
+    ws_copy.write_bytes(orig_ws_bytes)
+    assert verify_preregistro_v12(project_root=tmp_path)["verified"] is True
+
+    # 6. Adulterar 1 byte de PREREGISTRO_v1.2_USA.json dispara PreregSealError
     p_json.write_bytes(p_json.read_bytes() + b" ")
     with pytest.raises(PreregSealError):
         verify_preregistro_v12(project_root=tmp_path)

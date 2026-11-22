@@ -1,12 +1,15 @@
-"""Construcción, previsualización (`--preview`) y candado de sellado de `PREREGISTRO_v1.2`.
+"""Construcción, previsualización (`--preview`) y candado de sellado de `PREREGISTRO_v1.2_USA` (`Stage 1: USA Pilot`).
 
-Garantías de bloqueo reforzadas:
+Garantías de bloqueo e integración `R-G2-1..R-G2-7` (`Gate 3 v1.3.0`):
   1. El sellado legado `v1` (`seal_preregistro_v1` / `--target v1 --seal`) queda **deshabilitado
      permanentemente** (`PreregSealError("v1 superseded by v1.2")`).
   2. `--target v1.2 --preview` genera únicamente el borrador en
-     `reports/gate2/v1_2/preregistro_v1_2_draft.json` + `.md`, sin crear ningún archivo en `docs/`.
+     `reports/gate2/v1_2/preregistro_v1_2_usa_draft.json` + `preregistro_v1_2_usa_draft.md`,
+     sin crear ningún archivo en `docs/`.
   3. `--target v1.2 --seal` exige obligatoriamente `--authorize-draft-sha <sha256_exacto>` que
-     coincida con el borrador vigente en disco y verifica cero deriva de todas las anclas.
+     coincida con el borrador vigente en disco y verifica cero deriva de todas las anclas
+     (incluyendo los 16 módulos `politopus/*.py` en `anchors.frozen_engine_sha256`), escribiendo
+     `docs/PREREGISTRO_v1.2_USA.json` + `docs/PREREGISTRO_v1.2_USA.sha256`.
 """
 
 from __future__ import annotations
@@ -14,7 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List, Optional, Tuple
 
 from politopus.config import Gate2Config
 from politopus.data_access import DEFAULT_PROJECT_ROOT
@@ -22,9 +25,70 @@ from politopus.engine_bridge import PINNED_SHA256
 from politopus.io_utils import sha256_file, write_json_lf, write_text_lf
 from politopus.planes import plane_registry_v12_canonical_list, plane_registry_v12_sha256
 
+FROZEN_ENGINE_MODULES: Tuple[str, ...] = (
+    "politopus/config.py",
+    "politopus/data_access.py",
+    "politopus/decision.py",
+    "politopus/engine_bridge.py",
+    "politopus/extremes.py",
+    "politopus/geometry.py",
+    "politopus/io_utils.py",
+    "politopus/noise.py",
+    "politopus/pipeline.py",
+    "politopus/planes.py",
+    "politopus/seismograph.py",
+    "politopus/smoothing.py",
+    "politopus/spectral.py",
+    "politopus/surrogates.py",
+    "politopus/sync.py",
+    "politopus/wsindy.py",
+)
+
+DRAFT_JSON_FILENAME = "preregistro_v1_2_usa_draft.json"
+DRAFT_MD_FILENAME = "preregistro_v1_2_usa_draft.md"
+SEALED_JSON_FILENAME = "PREREGISTRO_v1.2_USA.json"
+SEALED_SHA_FILENAME = "PREREGISTRO_v1.2_USA.sha256"
+FALLBACK_SEALED_JSON_FILENAME = "PREREGISTRO_v1.2.json"
+ALLOW_AGG_KEY = "allow_aggregates"
+
 
 class PreregSealError(RuntimeError):
     """Error de integridad, bloqueo permanente o falta de autorización al prerregistrar."""
+
+
+def _compute_frozen_engine_sha256(root: Path) -> Dict[str, str]:
+    engine_base = root if (root / "politopus").is_dir() else DEFAULT_PROJECT_ROOT.resolve()
+    out: Dict[str, str] = {}
+    for rel in FROZEN_ENGINE_MODULES:
+        mod_p = engine_base / rel
+        if not mod_p.is_file():
+            raise PreregSealError(
+                f"Módulo núcleo obligatorio ausente para anchors.frozen_engine_sha256: '{mod_p}'."
+            )
+        out[rel] = sha256_file(mod_p)
+    return out
+
+
+def _extract_sealed_families_from_splits(splits_data: Dict[str, Any]) -> Tuple[List[str], List[str]]:
+    tensors = splits_data.get("tensors", [])
+    sealed_all = sorted(
+        {
+            str(e["tensor_family"])
+            for e in tensors
+            if str(e.get("relpath", "")).endswith(".npz") and e.get("tensor_family")
+        }
+    )
+    sealed_usa_stage1 = sorted(
+        {
+            str(e["tensor_family"])
+            for e in tensors
+            if str(e.get("relpath", "")).endswith(".npz")
+            and e.get("country_iso3") == "USA"
+            and not bool(e.get("allowed_in_gate2", False))
+            and e.get("tensor_family")
+        }
+    )
+    return sealed_all, sealed_usa_stage1
 
 
 def build_preregistro_v1_payload(
@@ -104,6 +168,7 @@ def build_preregistro_v12_payload(
         if not req_p.is_file():
             raise PreregSealError(f"Artefacto obligatorio v1.2 ausente antes de prerregistrar: '{req_p}'.")
 
+    splits_data = json.loads(splits_path.read_text(encoding="utf-8"))
     oracle_data = json.loads(oracle_path.read_text(encoding="utf-8"))
     s1dev_data = json.loads(s1dev_path.read_text(encoding="utf-8"))
     rt_data = json.loads(rt_path.read_text(encoding="utf-8"))
@@ -116,12 +181,31 @@ def build_preregistro_v12_payload(
     if rt_data.get("verdict") != "PASS_ZERO_LEAKS" or int(rt_data.get("blocked_count", 0)) < 11:
         raise PreregSealError("Bloqueo de salida Gate 2 v1.2: Red Team v1.2 no está en PASS_ZERO_LEAKS (11/11).")
 
+    frozen_engine = _compute_frozen_engine_sha256(root)
+    sealed_families, usa_stage1_families = _extract_sealed_families_from_splits(splits_data)
+    planes_canonical = plane_registry_v12_canonical_list()
+
+    f10_sealed = "USA_ANES_AFFECT_BIENNIAL" in sealed_families
+    f10b_sealed = "USA_ANES_PARTY_AFFECT_LIKES" in sealed_families
+    f11_sealed = "USA_MARPOR_PLATFORMS" in sealed_families
+
     return {
-        "prereg_version": "v1.2",
+        "prereg_version": "v1.2_USA",
         "project": "PoliTopus",
+        "stage_contract": {
+            "stage_id": "STAGE1_USA_PILOT",
+            "cli_scope_required": "usa-only",
+            "allowed_countries": ["USA"],
+            ALLOW_AGG_KEY: False,
+            "allow_multicountry_parquets": False,
+            "active_questions": ["Q1_USA", "Q4_USA", "Q5_USA", "H1d_USA"],
+            "deferred_questions": ["Q2_GLOBAL", "Q3_ESP_COL"],
+            "three_chamber_sequence": ["3A", "3B", "3C"],
+        },
         "anchors": {
             "git_commit_gate1_v1_1_sealed": "6363175",
-            "git_commit_gate1_v1_2b_sealed": "759897f",
+            "git_commit_gate1_v1_2a_sealed": "5ddfb42",
+            "git_commit_gate1_v1_2b_sealed": "7733a19",
             "data_quality_spec_v1_2_sha256": sha256_file(spec_path),
             "splits_manifest_sha256": sha256_file(splits_path),
             "gate1_canonical_manifest_sha256": sha256_file(canon_path),
@@ -131,13 +215,14 @@ def build_preregistro_v12_payload(
             "oracle_battery_v1_2_json_sha256": sha256_file(oracle_path),
             "s1dev_v1_2_calibration_json_sha256": sha256_file(s1dev_path),
             "redteam_gate2_v1_2_json_sha256": sha256_file(rt_path),
+            "frozen_engine_sha256": frozen_engine,
             "engine_bridge": {
                 "mode": "live_plus_sealed_snapshot",
                 "pinned_sha256": dict(sorted(PINNED_SHA256.items())),
             },
         },
         "config": conf.to_canonical_dict(),
-        "plane_registry_v1_2": plane_registry_v12_canonical_list(),
+        "plane_registry_v1_2": planes_canonical,
         "decision_rules": {
             "CICLO_DETECTADO": {
                 "conditions_all_required": [
@@ -198,20 +283,94 @@ def build_preregistro_v12_payload(
             "zero_retuning": True,
             "single_master_run": True,
             "partition_policy": "P1_Option_B_USA_only_S1_HIST_DEV",
+            "monte_carlo_protocol": {
+                "mode": "besag_clifford_two_stage",
+                "b_base": 999,
+                "b_max": 4999,
+                "escalation_p_threshold": 0.05,
+                "escalation_max_hits_stage1": 49,
+                "min_resolvable_p": 0.0002,
+                "seed_derivation": "SeedSequence([master_seed, blake2b_u64(spell_id|noise_regime|test_id), stage_idx])",
+            },
+            "sealed_families": sealed_families,
+            "channel_projections_v1_2": planes_canonical,
+            "active_wave_and_pools": {
+                "active_wave": "v1.2b_anes",
+                "sealed_families": sealed_families,
+                "usa_stage1_sealed_families": usa_stage1_families,
+                "conditional_family_status": {
+                    "F10": {
+                        "family_id": "USA_ANES_AFFECT_BIENNIAL",
+                        "status": "SEALED_IN_PREREG" if f10_sealed else "NOT_SEALED_IN_PREREG",
+                    },
+                    "F10b": {
+                        "family_id": "USA_ANES_PARTY_AFFECT_LIKES",
+                        "status": "SEALED_IN_PREREG" if f10b_sealed else "NOT_SEALED_IN_PREREG",
+                    },
+                    "F11": {
+                        "family_id": "USA_MARPOR_PLATFORMS",
+                        "status": "SEALED_IN_PREREG" if f11_sealed else "NOT_SEALED_IN_PREREG",
+                    },
+                },
+                "epistemic_pools_d4": {
+                    "decision": "D4=A",
+                    "pools": ["PRIMARY_BLIND", "CONTINUATION_S1_FULL"],
+                    "PRIMARY_BLIND": {
+                        "stage1_usa": "Pruebas estrictamente prospectivas 1996–2026 en USA (alineación circular de fase OOS C_phase_OOS y prefijos causales H1d post-1995 sobre operadores ajustados exclusivamente en <=1995).",
+                        "stage2_global": "42 países S2_OOS + S3_PRE1945_QUARANTINED (GBR, CRI, SWE, NLD, DEU <=1944) + canastas macro-regionales fijas primarias + pruebas prospectivas 1996–2026 de los 5 países S1 no-USA.",
+                    },
+                    "CONTINUATION_S1_FULL": {
+                        "stage1_usa": "Trayectorias continuas completas [t_0..2026] de las familias selladas de USA (F1..F9, VDEM_IDEOL, VDEM_INST, USA_THERMOSTAT_BIENNIAL, F10, F10b).",
+                        "stage2_global": "Trayectorias continuas completas [t_0..2026] de los 5 países S1 no-USA (GBR, CRI, SWE, NLD, DEU).",
+                    },
+                    "exclude_gate2_authorized_slices_count": int(
+                        splits_data.get("gate2_authorized_tensor_count", 28)
+                    ),
+                },
+                "ex_ante_power_filter_d1": {
+                    "decision": "D1=A",
+                    "gsjs_sensitivity_min": 0.85,
+                    "state_values_inspected": False,
+                    "below_threshold_verdict": "INCONCLUSO_BAJO_FRONTERA",
+                    "routed_to": "underpowered_registry",
+                },
+                "h1c_q5_hierarchy_d3": {
+                    "decision": "D3=A",
+                    "stage1_usa": "Curvatura de dos polos Lind-Mehlum en polos partidistas (F3a, F3b), polarización afectiva ciudadana (F10, F10b), VDEM_IDEOL y cruces exactos year_ref con erosión institucional F7 (-v2x_horacc en R sin logit, -v2x_libdem) + índice de asimetría firmada A_signed.",
+                    "stage2_global": "Países individuales S2_OOS + Panel Agrupado S2_OOS con efectos fijos y tendencias lineales por país, errores Driscoll-Kraay y cluster block bootstrap.",
+                },
+                "q4_dual_arm_d5": {
+                    "decision": "D5=A",
+                    "fdr_subfamily": "F1_Q4",
+                    "arm_4a_wwz_drift": "Deriva secular WWZ dT/dt < -0.035 (q_BH <= 0.05) condicionada a Span_yr >= 75.0 y CICLO_CONFIRMADO_G3 == True (subrogados armónicos + CAR(2) irregulares cuando CV_dt >= 0.05).",
+                    "arm_4b_counter_hazard_and_wear": {
+                        "arm_4b1_turnover_hazard": "Modelo discreto cloglog/Weibull de alternancia en la Casa Blanca sobre F9 (1828–2024 primaria) y F1 (1857–2025 corroboración) con permutaciones exactas Besag-Clifford.",
+                        "arm_4b2_intramandate_wear": "Tasa de desgaste intra-mandato en F8 (gallup_net_approval sobre duración incumbente >= 0 sin signo, CV_dt=0.2045 irregular) y retroceso termostático en F4/F5 (sawtooth con signo -Dem/+Rep).",
+                    },
+                },
+            },
             "multiple_testing": {
                 "method": "Benjamini-Hochberg_FDR",
                 "q_threshold": conf.fdr_q_gate3,
                 "fdr_families": [
-                    "F1_H1a_cycles_S2_OOS_and_S3_MODERN_AND_PRE1945",
-                    "F2_H1b_chirality_thermostat_and_kuramoto_sync",
-                    "F3_H1c_pole_and_electorate_horseshoe_curvature",
-                    "F4_H1d_causal_seismograph_Tipo_A_planes",
+                    "F1",
+                    "F1_Q4",
+                    "F2",
+                    "F3",
+                    "F4",
                 ],
+                "fdr_family_descriptions": {
+                    "F1": "H1a ciclos (con compuertas estructurales congeladas de decision.py)",
+                    "F1_Q4": "Sub-familia jerárquica Q4 (D5=A: Arm 4A deriva WWZ dT/dt en ciclos >=75y + Arm 4B hazard F9/F1 y desgaste F8/F4/F5)",
+                    "F2": "H1b quiralidad L_z en pares conjugados + alineación prospectiva de fase (y en Stage 2 Kuramoto R(t)/Delta_R y espejo ESP-COL)",
+                    "F3": "H1c curvatura Lind-Mehlum en polos F3a/F3b, electorado ANES F10/F10b y cruces con F7 (y en Stage 2 panel FE S2_OOS D3=A)",
+                    "F4": "H1d sismógrafo causal walk-forward estrictamente sobre planos Tipo A",
+                },
             },
             "hypotheses_scope": {
-                "H1a": "Contraste ciego de CICLO_DETECTADO en S2_OOS (42 países incl. ESP, COL, CEE_8), S3_PRE1945_QUARANTINED (GBR, CRI, SWE, NLD, DEU <=1944) y S3_MODERN_HOLDOUT (48 países >=1996, incl. USA 1996–2025 en F1..F10b).",
-                "H1b": "Quiralidad L_z en USA_THERMOSTAT_BIENNIAL, F1, F4, F5 y F8 (>=1996) + sincronización de Kuramoto R(t) inter-país.",
-                "H1c": "Curvatura d^2P/dI^2 > 0 a nivel de polos partidistas (F3a, F3b), polarización afectiva ciudadana (F10, F10b) y paneles internacionales (VDEM_IDEOL, VPARTY_ELECTION).",
+                "H1a": "Contraste ciego de CICLO_DETECTADO en Stage 1 (USA 1828–2026 en F1..F10b, VDEM y Thermostat) y Stage 2 (42 países S2_OOS incl. ESP, COL, CEE_8 + 5 países S1 no-USA).",
+                "H1b": "Quiralidad L_z en USA_THERMOSTAT_BIENNIAL, F1, F4, F5 y F8 + alineación prospectiva >=1996 (sincronización global Kuramoto R(t) diferida a Stage 2).",
+                "H1c": "Curvatura d^2P/dI^2 > 0 a nivel de polos partidistas (F3a, F3b), polarización afectiva ciudadana (F10, F10b), erosión institucional (F7) y paneles internacionales en Stage 2.",
                 "H1d": {
                     "active_operational_planes": [
                         "PARLGOV_COMPETITION",
@@ -226,7 +385,7 @@ def build_preregistro_v12_payload(
                         "USA_MACRO_POLITY_ANNUAL",
                         "USA_MOOD_QUARTERLY",
                     ],
-                    "ideological_manifesto_status": "DEFERRED_PENDING_MARPOR_TIPO_A",
+                    "ideological_manifesto_status": "NOT_SEALED_IN_PREREG",
                 },
             },
         },
@@ -238,18 +397,31 @@ def build_preregistro_v12_payload(
 
 def render_prereg_v12_preview_markdown(payload: Dict[str, Any], draft_sha: str) -> str:
     anc = payload["anchors"]
+    sc = payload["stage_contract"]
+    g3 = payload["gate3_analysis_plan"]
+    mc = g3["monte_carlo_protocol"]
+    aw = g3["active_wave_and_pools"]
     s_or = payload["oracle_validation_summary"]
     s_s1 = payload["s1dev_v12_stability_summary"]
     lines = [
-        "# Borrador Pre-Sellado de `PREREGISTRO_v1.2` (Pendiente de Revisión y Autorización Humana)",
+        "# Borrador Pre-Sellado de `PREREGISTRO_v1.2_USA` (`Stage 1: USA Pilot` — Pendiente de Autorización Humana)",
         "",
-        f"- **Borrador JSON:** `reports/gate2/v1_2/preregistro_v1_2_draft.json` (`SHA-256 = {draft_sha}`)",
-        "- **Estado de `docs/PREREGISTRO_v1.2.json`:** **NO SELLADO** (`docs/PREREGISTRO_v1*.json` inexistentes).",
+        f"- **Borrador JSON:** `reports/gate2/v1_2/{DRAFT_JSON_FILENAME}` (`SHA-256 = {draft_sha}`)",
+        f"- **Estado de `docs/{SEALED_JSON_FILENAME}`:** **NO SELLADO** (`docs/PREREGISTRO_v1*.json` inexistentes).",
         "- **Estado de `PREREGISTRO_v1` legado:** **DESHABILITADO PERMANENTEMENTE** (`superseded by v1.2`).",
         "",
-        "## 1. Anclas Criptográficas Verificadas (`v1.2b + Gate 2 v1.2`)",
+        "## 1. Contrato de Etapa 1 (`stage_contract` — `R-G2-7`) y Oleada Activa (`R-G2-6`)",
+        "",
+        f"- `stage_id`: `{sc['stage_id']}` · `cli_scope_required`: `{sc['cli_scope_required']}` · `allowed_countries`: `{sc['allowed_countries']}` · `{ALLOW_AGG_KEY}`: `{sc[ALLOW_AGG_KEY]}`",
+        f"- `active_questions`: `{sc['active_questions']}` · `deferred_questions`: `{sc['deferred_questions']}`",
+        f"- `active_wave`: `{aw['active_wave']}` · `sealed_families` totales: `{len(aw['sealed_families'])}` (`USA Stage 1`: `{len(aw['usa_stage1_sealed_families'])}`)",
+        f"- Estado condicional `v1.2b`: `F10 = {aw['conditional_family_status']['F10']['status']}` · `F10b = {aw['conditional_family_status']['F10b']['status']}` · `F11 = {aw['conditional_family_status']['F11']['status']}`",
+        f"- Protocolo Monte Carlo (`R-G2-1`): `{mc['mode']}` (`B_1 = {mc['b_base']}` -> `B_2 = {mc['b_max']}` si `p_1 <= {mc['escalation_p_threshold']}` / `hits <= {mc['escalation_max_hits_stage1']}`, `p_min = {mc['min_resolvable_p']}`)",
+        "",
+        "## 2. Anclas Criptográficas Verificadas (`Gate 1 v1.2b + Gate 2 v1.2 + 16 Módulos Congelados`)",
         "",
         f"- `git_commit_gate1_v1_1_sealed`: `{anc['git_commit_gate1_v1_1_sealed']}`",
+        f"- `git_commit_gate1_v1_2a_sealed`: `{anc['git_commit_gate1_v1_2a_sealed']}`",
         f"- `git_commit_gate1_v1_2b_sealed`: `{anc['git_commit_gate1_v1_2b_sealed']}`",
         f"- `DATA_QUALITY_SPEC.md (v1.2)`: `{anc['data_quality_spec_v1_2_sha256']}`",
         f"- `splits_manifest.json`: `{anc['splits_manifest_sha256']}`",
@@ -260,8 +432,9 @@ def render_prereg_v12_preview_markdown(payload: Dict[str, Any], draft_sha: str) 
         f"- `oracle_battery_v12.json`: `{anc['oracle_battery_v1_2_json_sha256']}`",
         f"- `s1dev_v12_calibration.json`: `{anc['s1dev_v1_2_calibration_json_sha256']}`",
         f"- `redteam_gate2_v12.json`: `{anc['redteam_gate2_v1_2_json_sha256']}`",
+        f"- `frozen_engine_sha256` (`{len(anc['frozen_engine_sha256'])}` módulos `politopus/*.py`): verificados",
         "",
-        "## 2. Certificación `Gate 2 v1.2` (`12` Arquetipos + `N9_STEP_IRT` + `N10_ZOH`)",
+        "## 3. Certificación `Gate 2 v1.2` (`12` Arquetipos + `N9_STEP_IRT` + `N10_ZOH`)",
         "",
         f"- **Especificidad nula (`FPR <= 0.05` en todas las celdas):** `{s_or['all_nulls_fpr_le_005']}` "
         f"(máx ciclo `{s_or['max_cycle_fpr']:.4f}`, máx quiralidad `{s_or['max_chirality_fpr']:.4f}`, "
@@ -274,7 +447,7 @@ def render_prereg_v12_preview_markdown(payload: Dict[str, Any], draft_sha: str) 
         f"- **Planos `Tipo A` evaluados en `H1d`:** `{s_s1['n_tipo_a_seismograph_evaluated']}` "
         f"(`NO_EVALUABLE` por canal único: `{s_s1['n_tipo_a_single_channel_not_evaluable']}`).",
         "",
-        "## 3. Comando de Sellado Definitivo (Exclusivo Tras Aprobación Humana Explícita)",
+        "## 4. Comando de Sellado Definitivo (Exclusivo Tras Aprobación Humana Explícita)",
         "",
         "```powershell",
         f".venv\\Scripts\\python.exe -m politopus.runners.seal_prereg --target v1.2 --seal --authorize-draft-sha {draft_sha}",
@@ -295,11 +468,16 @@ def write_prereg_draft(
     payload = build_preregistro_v12_payload(project_root=root)
     out_dir = root / "reports" / "gate2" / "v1_2"
     out_dir.mkdir(parents=True, exist_ok=True)
-    draft_json = out_dir / "preregistro_v1_2_draft.json"
-    draft_md = out_dir / "preregistro_v1_2_preview.md"
+    draft_json = out_dir / DRAFT_JSON_FILENAME
+    draft_md = out_dir / DRAFT_MD_FILENAME
     sha_j = write_json_lf(draft_json, payload)
     write_text_lf(draft_md, render_prereg_v12_preview_markdown(payload, sha_j))
-    return {"mode": "preview_draft_v1_2", "draft_path": str(draft_json), "sha256": sha_j}
+    return {
+        "mode": "preview_draft_v1_2_usa",
+        "draft_path": str(draft_json),
+        "draft_md_path": str(draft_md),
+        "sha256": sha_j,
+    }
 
 
 def _assert_no_anchor_drift_vs_v12_draft(root: Path, draft_json: Path) -> None:
@@ -321,6 +499,9 @@ def _assert_no_anchor_drift_vs_v12_draft(root: Path, draft_json: Path) -> None:
             drifted.append(k)
     if anc.get("plane_registry_v1_2_sha256") != plane_registry_v12_sha256():
         drifted.append("plane_registry_v1_2_sha256")
+    cur_engine = _compute_frozen_engine_sha256(root)
+    if anc.get("frozen_engine_sha256") != cur_engine:
+        drifted.append("frozen_engine_sha256")
     if drifted:
         raise PreregSealError(
             f"Candado anti-deriva v1.2 activo: las anclas en disco difieren del borrador autorizado ({', '.join(drifted)})."
@@ -337,7 +518,7 @@ def seal_preregistro_v1(project_root: Path | None = None) -> Dict[str, Any]:
 
 def verify_preregistro_v1(project_root: Path | None = None) -> Dict[str, Any]:
     _ = project_root
-    raise PreregSealError("v1 superseded by v1.2: verifique PREREGISTRO_v1.2 tras su sellado autorizado.")
+    raise PreregSealError("v1 superseded by v1.2: verifique PREREGISTRO_v1.2_USA tras su sellado autorizado.")
 
 
 def seal_preregistro_v12(
@@ -346,43 +527,58 @@ def seal_preregistro_v12(
     authorize_draft_sha: str | None = None,
 ) -> Dict[str, Any]:
     root = (project_root or DEFAULT_PROJECT_ROOT).resolve()
-    draft_json = root / "reports" / "gate2" / "v1_2" / "preregistro_v1_2_draft.json"
+    draft_json = root / "reports" / "gate2" / "v1_2" / DRAFT_JSON_FILENAME
     if not draft_json.is_file():
         raise PreregSealError(
-            "No existe reports/gate2/v1_2/preregistro_v1_2_draft.json; ejecute primero --target v1.2 --preview."
+            f"No existe reports/gate2/v1_2/{DRAFT_JSON_FILENAME}; ejecute primero --target v1.2 --preview."
         )
     actual_draft_sha = sha256_file(draft_json)
     auth = (authorize_draft_sha or "").strip().lower()
     if not auth or len(auth) != 64 or auth != actual_draft_sha:
         raise PreregSealError(
-            "Bloqueo de prerregistro: --seal requiere --authorize-draft-sha exacto del borrador v1.2 vigente "
+            "Bloqueo de prerregistro: --seal requiere --authorize-draft-sha exacto del borrador v1.2_USA vigente "
             f"(esperado '{actual_draft_sha}', recibido '{authorize_draft_sha or ''}')."
         )
 
     _assert_no_anchor_drift_vs_v12_draft(root, draft_json)
     payload = build_preregistro_v12_payload(project_root=root)
-    target_json = root / "docs" / "PREREGISTRO_v1.2.json"
-    target_sha = root / "docs" / "PREREGISTRO_v1.2.sha256"
+    target_json = root / "docs" / SEALED_JSON_FILENAME
+    target_sha = root / "docs" / SEALED_SHA_FILENAME
     sha_hex = write_json_lf(target_json, payload)
-    write_text_lf(target_sha, f"{sha_hex}  PREREGISTRO_v1.2.json\n")
-    return {"mode": "sealed_v1_2", "prereg_path": str(target_json), "sha256": sha_hex}
+    write_text_lf(target_sha, f"{sha_hex}  {SEALED_JSON_FILENAME}\n")
+    return {"mode": "sealed_v1_2_usa", "prereg_path": str(target_json), "sha256": sha_hex}
 
 
-def verify_preregistro_v12(project_root: Path | None = None) -> Dict[str, Any]:
+def verify_preregistro_v12(
+    project_root: Path | None = None,
+    *,
+    prereg_path: Optional[Path] = None,
+) -> Dict[str, Any]:
     root = (project_root or DEFAULT_PROJECT_ROOT).resolve()
-    target_json = root / "docs" / "PREREGISTRO_v1.2.json"
-    target_sha = root / "docs" / "PREREGISTRO_v1.2.sha256"
+    if prereg_path is not None:
+        target_json = prereg_path.resolve()
+    else:
+        primary_p = root / "docs" / SEALED_JSON_FILENAME
+        fallback_p = root / "docs" / FALLBACK_SEALED_JSON_FILENAME
+        target_json = primary_p if primary_p.is_file() else fallback_p
+    target_sha = target_json.with_suffix(".sha256")
     if not target_json.is_file() or not target_sha.is_file():
-        raise PreregSealError("PREREGISTRO_v1.2.json o su archivo .sha256 no existen.")
+        raise PreregSealError(f"{target_json.name} o su archivo .sha256 no existen.")
 
     recorded = target_sha.read_text(encoding="utf-8").strip().split()[0]
     actual = sha256_file(target_json)
     if recorded != actual:
         raise PreregSealError(
-            f"Violación de sello SHA-256 en PREREGISTRO_v1.2.json: esperado {recorded}, actual {actual}."
+            f"Violación de sello SHA-256 en {target_json.name}: esperado {recorded}, actual {actual}."
         )
 
     data = json.loads(target_json.read_text(encoding="utf-8"))
+    sc = data.get("stage_contract", {})
+    if sc.get("stage_id") != "STAGE1_USA_PILOT":
+        raise PreregSealError(
+            f"stage_contract.stage_id inválido en {target_json.name}: {sc.get('stage_id')}."
+        )
+
     anc = data["anchors"]
     checks = {
         "data_quality_spec_v1_2_sha256": root / "docs" / "DATA_QUALITY_SPEC.md",
@@ -397,11 +593,16 @@ def verify_preregistro_v12(project_root: Path | None = None) -> Dict[str, Any]:
     if anc.get("plane_registry_v1_2_sha256") != plane_registry_v12_sha256():
         raise PreregSealError("Deriva detectada en plane_registry_v1_2_sha256.")
 
-    return {"verified": True, "sha256": actual}
+    expected_engine = anc.get("frozen_engine_sha256")
+    actual_engine = _compute_frozen_engine_sha256(root)
+    if expected_engine != actual_engine:
+        raise PreregSealError("Deriva detectada en anchors.frozen_engine_sha256 de politopus/*.py.")
+
+    return {"verified": True, "prereg_path": str(target_json), "sha256": actual}
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Previsualización o sellado autorizado de PREREGISTRO_v1.2.")
+    parser = argparse.ArgumentParser(description="Previsualización o sellado autorizado de PREREGISTRO_v1.2_USA.")
     parser.add_argument("--target", choices=("v1", "v1.2"), default="v1.2", help="Versión destino (v1 deshabilitado en --seal).")
     grp = parser.add_mutually_exclusive_group()
     grp.add_argument("--preview", action="store_true", help="Genera borrador sin sellar en docs/.")
@@ -421,13 +622,13 @@ def main() -> None:
 
     if args.seal:
         out = seal_preregistro_v12(authorize_draft_sha=args.authorize_draft_sha)
-        print(f"[PREREG v1.2 SEALED] {out['prereg_path']} sha256={out['sha256']}")
+        print(f"[PREREG v1.2_USA SEALED] {out['prereg_path']} sha256={out['sha256']}")
     elif args.verify:
         out = verify_preregistro_v12()
-        print(f"[PREREG v1.2 VERIFIED] sha256={out['sha256']}")
+        print(f"[PREREG v1.2_USA VERIFIED] {out['prereg_path']} sha256={out['sha256']}")
     else:
         out = write_prereg_draft(target="v1.2")
-        print(f"[PREREG v1.2 PREVIEW DRAFT] {out['draft_path']} sha256={out['sha256']}")
+        print(f"[PREREG v1.2_USA PREVIEW DRAFT] {out['draft_path']} sha256={out['sha256']}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "anchors": {
-    "data_quality_spec_v1_2_sha256": "4a4d2d376e090645082e37958625b855b1044c5ac37f5ec02ed78840d48d912e",
+    "data_quality_spec_v1_2_sha256": "2e022153bd5873c32fa64cd8ab9b1981766ea119b815c5730f4bb09e24d27944",
     "engine_bridge": {
       "mode": "live_plus_sealed_snapshot",
       "pinned_sha256": {
@@ -9,11 +9,30 @@
         "topology.py": "30f5817b22277486460c93ba8e1917151f7786aa67298838d368fe7bfbba4210"
       }
     },
-    "family_addendum_v1_2b_sha256": "8522a0fe33dadb3b5569db6df72f5087954c103893b834c100265e64faf2a032",
+    "family_addendum_v1_2b_sha256": "f12445e5104299ca2d62776c995a76a052213cae28978428e4422500aaa16c50",
     "family_contracts_v1_2_sha256": "76d6878031fb7588671a4e4b7089708d9b3e2613a5ff8d3e7eb3df92072c596d",
-    "gate1_canonical_manifest_sha256": "c3c30932cdd2b1a0180e2ec1d8b8048b7854ca2ca5f46c7af7f1c9515fd749b3",
+    "frozen_engine_sha256": {
+      "politopus/config.py": "c06d84db277a5d570e7f5aecfc7025cda0ef1507d71fe5ad659865aa36718155",
+      "politopus/data_access.py": "f3583369df7f7d4c1ddc0f3fe0ef77a8e4be2d82aa00de1572cff4bfdb9d9439",
+      "politopus/decision.py": "643b3c039c98db2a9505360f0ffc43902033ef0de8a331a92f25beda121f9491",
+      "politopus/engine_bridge.py": "4eb359dfe381d95027c7b62bf149e26790f1c4b63b6861cc039e5c1720f78182",
+      "politopus/extremes.py": "9b4b0a5622f716a3395f86631c46db11874e31225254a9120f11fe540cb3ea70",
+      "politopus/geometry.py": "8f40c3be394d31b5944aa9340e7bcb4dd273d6b5b44a0a5fb8ec2b5c880e4de6",
+      "politopus/io_utils.py": "0064c8d33d8849f0afa64b4c5ef13d52e7129c1547e33b1f4cd2969bdcf7e995",
+      "politopus/noise.py": "2387475714fba8df529cc82fd8c69ceb6d2bff260c6ef83efab8eda801ecc0b4",
+      "politopus/pipeline.py": "42e008a03c71e0b7104b29995131c404bd7ac6ba772c6058b66fddb18dbe5724",
+      "politopus/planes.py": "780ef70b6502067194cceb727c3a7bbf1cba4f20c085e70a7c3b00003e7d6b7a",
+      "politopus/seismograph.py": "3b657b915825c5a65715dc19cdb67afd77792c626bd264d4cfdb5cd5a52f5103",
+      "politopus/smoothing.py": "446cabef0008b8379709054d500ae57f87cf42b5fa5ee2bb25ee68aa859fd325",
+      "politopus/spectral.py": "51abea632c09cc36b3bf2fd4ded462902d189c6e3ef786ffa774b3b661ddd687",
+      "politopus/surrogates.py": "c9cf3baf0da70a8466aa789f31b1fbe0572cebcdabbf3711aa81a4749d24af85",
+      "politopus/sync.py": "4802258d57e8223037ecc8201ea4391d0986b4284dea6d0723aaf8e01d504fa0",
+      "politopus/wsindy.py": "2f9414e6d36b8ff43a84175405fba01fb7b01da5b2f9763a48b288530800abf1"
+    },
+    "gate1_canonical_manifest_sha256": "6dd705a8c963620240d0c774db52f17cb8b0ce1c9337d9fd4973518344b266d3",
     "git_commit_gate1_v1_1_sealed": "6363175",
-    "git_commit_gate1_v1_2b_sealed": "759897f",
+    "git_commit_gate1_v1_2a_sealed": "5ddfb42",
+    "git_commit_gate1_v1_2b_sealed": "7733a19",
     "oracle_battery_v1_2_json_sha256": "6e6f20b33c3c5f30873d98db52cd5b0b6183572f755b5d47772dde6be0cec8a1",
     "plane_registry_v1_2_sha256": "ab4f137be40cac159e68a7ddf89fe754444db71c760676aaedc76c40b04f8ad3",
     "redteam_gate2_v1_2_json_sha256": "ee1bdcf0a4f801a2db8056d861a6636ac607c914ecdcf4a75c5eec5ad54fc168",
@@ -137,10 +156,435 @@
     }
   },
   "gate3_analysis_plan": {
+    "active_wave_and_pools": {
+      "active_wave": "v1.2b_anes",
+      "conditional_family_status": {
+        "F10": {
+          "family_id": "USA_ANES_AFFECT_BIENNIAL",
+          "status": "SEALED_IN_PREREG"
+        },
+        "F10b": {
+          "family_id": "USA_ANES_PARTY_AFFECT_LIKES",
+          "status": "SEALED_IN_PREREG"
+        },
+        "F11": {
+          "family_id": "USA_MARPOR_PLATFORMS",
+          "status": "NOT_SEALED_IN_PREREG"
+        }
+      },
+      "epistemic_pools_d4": {
+        "CONTINUATION_S1_FULL": {
+          "stage1_usa": "Trayectorias continuas completas [t_0..2026] de las familias selladas de USA (F1..F9, VDEM_IDEOL, VDEM_INST, USA_THERMOSTAT_BIENNIAL, F10, F10b).",
+          "stage2_global": "Trayectorias continuas completas [t_0..2026] de los 5 países S1 no-USA (GBR, CRI, SWE, NLD, DEU)."
+        },
+        "PRIMARY_BLIND": {
+          "stage1_usa": "Pruebas estrictamente prospectivas 1996–2026 en USA (alineación circular de fase OOS C_phase_OOS y prefijos causales H1d post-1995 sobre operadores ajustados exclusivamente en <=1995).",
+          "stage2_global": "42 países S2_OOS + S3_PRE1945_QUARANTINED (GBR, CRI, SWE, NLD, DEU <=1944) + canastas macro-regionales fijas primarias + pruebas prospectivas 1996–2026 de los 5 países S1 no-USA."
+        },
+        "decision": "D4=A",
+        "exclude_gate2_authorized_slices_count": 28,
+        "pools": [
+          "PRIMARY_BLIND",
+          "CONTINUATION_S1_FULL"
+        ]
+      },
+      "ex_ante_power_filter_d1": {
+        "below_threshold_verdict": "INCONCLUSO_BAJO_FRONTERA",
+        "decision": "D1=A",
+        "gsjs_sensitivity_min": 0.85,
+        "routed_to": "underpowered_registry",
+        "state_values_inspected": false
+      },
+      "h1c_q5_hierarchy_d3": {
+        "decision": "D3=A",
+        "stage1_usa": "Curvatura de dos polos Lind-Mehlum en polos partidistas (F3a, F3b), polarización afectiva ciudadana (F10, F10b), VDEM_IDEOL y cruces exactos year_ref con erosión institucional F7 (-v2x_horacc en R sin logit, -v2x_libdem) + índice de asimetría firmada A_signed.",
+        "stage2_global": "Países individuales S2_OOS + Panel Agrupado S2_OOS con efectos fijos y tendencias lineales por país, errores Driscoll-Kraay y cluster block bootstrap."
+      },
+      "q4_dual_arm_d5": {
+        "arm_4a_wwz_drift": "Deriva secular WWZ dT/dt < -0.035 (q_BH <= 0.05) condicionada a Span_yr >= 75.0 y CICLO_CONFIRMADO_G3 == True (subrogados armónicos + CAR(2) irregulares cuando CV_dt >= 0.05).",
+        "arm_4b_counter_hazard_and_wear": {
+          "arm_4b1_turnover_hazard": "Modelo discreto cloglog/Weibull de alternancia en la Casa Blanca sobre F9 (1828–2024 primaria) y F1 (1857–2025 corroboración) con permutaciones exactas Besag-Clifford.",
+          "arm_4b2_intramandate_wear": "Tasa de desgaste intra-mandato en F8 (gallup_net_approval sobre duración incumbente >= 0 sin signo, CV_dt=0.2045 irregular) y retroceso termostático en F4/F5 (sawtooth con signo -Dem/+Rep)."
+        },
+        "decision": "D5=A",
+        "fdr_subfamily": "F1_Q4"
+      },
+      "sealed_families": [
+        "PARLGOV_COMPETITION",
+        "USA_ANES_AFFECT_BIENNIAL",
+        "USA_ANES_PARTY_AFFECT_LIKES",
+        "USA_EXEC_APPROVAL_QUARTERLY",
+        "USA_EXEC_COMPETITION_BIENNIAL",
+        "USA_HOUSE_POPVOTE_BIENNIAL",
+        "USA_INST_EROSION_ANNUAL",
+        "USA_MACRO_POLITY_ANNUAL",
+        "USA_MOOD_QUARTERLY",
+        "USA_PARTY_POLES_HOUSE",
+        "USA_PARTY_POLES_SENATE",
+        "USA_PRES_ELECTION_INCUMBENCY",
+        "USA_THERMOSTAT_BIENNIAL",
+        "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "VDEM_IDEOL",
+        "VDEM_INST",
+        "VOTEVIEW_HOUSE",
+        "VPARTY_ELECTION"
+      ],
+      "usa_stage1_sealed_families": [
+        "USA_ANES_AFFECT_BIENNIAL",
+        "USA_ANES_PARTY_AFFECT_LIKES",
+        "USA_EXEC_APPROVAL_QUARTERLY",
+        "USA_EXEC_COMPETITION_BIENNIAL",
+        "USA_HOUSE_POPVOTE_BIENNIAL",
+        "USA_INST_EROSION_ANNUAL",
+        "USA_MACRO_POLITY_ANNUAL",
+        "USA_MOOD_QUARTERLY",
+        "USA_PARTY_POLES_HOUSE",
+        "USA_PARTY_POLES_SENATE",
+        "USA_PRES_ELECTION_INCUMBENCY",
+        "USA_THERMOSTAT_BIENNIAL",
+        "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "VDEM_IDEOL",
+        "VDEM_INST",
+        "VOTEVIEW_HOUSE",
+        "VPARTY_ELECTION"
+      ]
+    },
+    "channel_projections_v1_2": [
+      {
+        "channels": [
+          "vdem_econ_lr",
+          "v2cacamps"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "VDEM_IDEOL",
+        "hypotheses": [
+          "H1a",
+          "H1c"
+        ],
+        "pair_mode": "ideology_polarization",
+        "plane_id": "vdem_ideol_2d"
+      },
+      {
+        "channels": [
+          "v2x_polyarchy",
+          "v2cacamps"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "VDEM_INST",
+        "hypotheses": [
+          "H1a"
+        ],
+        "pair_mode": "institutional_polarization",
+        "plane_id": "vdem_inst_2d"
+      },
+      {
+        "channels": [
+          "vparty_lr_center",
+          "vparty_lr_dispersion"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "VPARTY_ELECTION",
+        "hypotheses": [
+          "H1a",
+          "H1c"
+        ],
+        "pair_mode": "ideology_polarization",
+        "plane_id": "vparty_ideol_2d"
+      },
+      {
+        "channels": [
+          "house_lr_center",
+          "house_polarization"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "VOTEVIEW_HOUSE",
+        "hypotheses": [
+          "H1a",
+          "H1c"
+        ],
+        "pair_mode": "ideology_polarization",
+        "plane_id": "voteview_house_legacy_2d"
+      },
+      {
+        "channels": [
+          "stimson_mood_lr",
+          "house_lr_center"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_THERMOSTAT_BIENNIAL",
+        "hypotheses": [
+          "H1a",
+          "H1b"
+        ],
+        "pair_mode": "conjugate_2d",
+        "plane_id": "usa_thermostat_biennial_2d"
+      },
+      {
+        "channels": [
+          "enp_votes",
+          "top2_concentration"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "PARLGOV_COMPETITION",
+        "hypotheses": [
+          "H1a",
+          "H1d"
+        ],
+        "pair_mode": "competition_2d",
+        "plane_id": "parlgov_competition_2d"
+      },
+      {
+        "channels": [
+          "bipartisan_exec_stock_d8yr",
+          "incumbent_wh_house_seat_margin"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_EXEC_COMPETITION_BIENNIAL",
+        "hypotheses": [
+          "H1a",
+          "H1b",
+          "H1d"
+        ],
+        "pair_mode": "conjugate_2d",
+        "plane_id": "f1_exec_stock_vs_house_margin"
+      },
+      {
+        "channels": [
+          "house_lr_center",
+          "senate_lr_center"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "hypotheses": [
+          "H1a"
+        ],
+        "pair_mode": "ideology_kinematic",
+        "plane_id": "f2a_house_vs_senate_dim1"
+      },
+      {
+        "channels": [
+          "federal_supply_dim1",
+          "pres_nominate_dim1"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "hypotheses": [
+          "H1a"
+        ],
+        "pair_mode": "ideology_kinematic",
+        "plane_id": "f2b_supply_vs_pres_dim1"
+      },
+      {
+        "channels": null,
+        "derived": [
+          [
+            [
+              0.5,
+              "dem_median_dim1"
+            ],
+            [
+              0.5,
+              "rep_median_dim1"
+            ]
+          ],
+          [
+            [
+              1.0,
+              "rep_p90_dim1"
+            ],
+            [
+              -1.0,
+              "dem_p10_dim1"
+            ]
+          ]
+        ],
+        "derived_names": [
+          "pole_midpoint_dim1",
+          "pole_spread_p90_minus_p10"
+        ],
+        "family": "USA_PARTY_POLES_HOUSE",
+        "hypotheses": [
+          "H1a",
+          "H1c"
+        ],
+        "pair_mode": "ideology_polarization",
+        "plane_id": "f3a_house_poles_midpoint_spread"
+      },
+      {
+        "channels": null,
+        "derived": [
+          [
+            [
+              0.5,
+              "dem_median_dim1"
+            ],
+            [
+              0.5,
+              "rep_median_dim1"
+            ]
+          ],
+          [
+            [
+              1.0,
+              "rep_p90_dim1"
+            ],
+            [
+              -1.0,
+              "dem_p10_dim1"
+            ]
+          ]
+        ],
+        "derived_names": [
+          "pole_midpoint_dim1",
+          "pole_spread_p90_minus_p10"
+        ],
+        "family": "USA_PARTY_POLES_SENATE",
+        "hypotheses": [
+          "H1a",
+          "H1c"
+        ],
+        "pair_mode": "ideology_polarization",
+        "plane_id": "f3b_senate_poles_midpoint_spread"
+      },
+      {
+        "channels": [
+          "stimson_mood_annual_lr",
+          "exec_exp_stock_d8yr"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_MACRO_POLITY_ANNUAL",
+        "hypotheses": [
+          "H1a",
+          "H1b"
+        ],
+        "pair_mode": "conjugate_2d",
+        "plane_id": "f4_mood_annual_vs_exec_stock"
+      },
+      {
+        "channels": [
+          "stimson_mood_qtr_lr",
+          "exec_exp_stock_qtr_d8yr"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_MOOD_QUARTERLY",
+        "hypotheses": [
+          "H1a",
+          "H1b"
+        ],
+        "pair_mode": "conjugate_2d",
+        "plane_id": "f5_mood_qtr_vs_exec_stock"
+      },
+      {
+        "channels": [
+          "incumbent_wh_house_vote_margin_2p",
+          "enp_votes"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_HOUSE_POPVOTE_BIENNIAL",
+        "hypotheses": [
+          "H1a",
+          "H1d"
+        ],
+        "pair_mode": "competition_2d",
+        "plane_id": "f6_incumbent_vote_margin_vs_enp"
+      },
+      {
+        "channels": [
+          "v2x_libdem",
+          "v2x_horacc"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_INST_EROSION_ANNUAL",
+        "hypotheses": [
+          "H1a",
+          "H1c_exploratory"
+        ],
+        "pair_mode": "institutional_polarization",
+        "plane_id": "f7_libdem_vs_horacc"
+      },
+      {
+        "channels": [
+          "gallup_net_approval",
+          "exec_exp_stock_qtr_d8yr"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_EXEC_APPROVAL_QUARTERLY",
+        "hypotheses": [
+          "H1a",
+          "H1b",
+          "H1d"
+        ],
+        "pair_mode": "conjugate_2d",
+        "plane_id": "f8_gallup_approval_vs_exec_stock"
+      },
+      {
+        "channels": [
+          "incumbent_party_pop_vote_margin_2p",
+          "incumbent_party_ev_share"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_PRES_ELECTION_INCUMBENCY",
+        "hypotheses": [
+          "H1a",
+          "H1d"
+        ],
+        "pair_mode": "competition_2d",
+        "plane_id": "f9_pres_pop_margin_vs_ev_share"
+      },
+      {
+        "channels": [
+          "mean_lr_selfplacement",
+          "affective_polarization_in_minus_out"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_ANES_AFFECT_BIENNIAL",
+        "hypotheses": [
+          "H1a",
+          "H1c",
+          "H1d"
+        ],
+        "pair_mode": "ideology_polarization",
+        "plane_id": "f10_lr_self_vs_therm_affect"
+      },
+      {
+        "channels": [
+          "net_party_affect_dem_minus_rep",
+          "affective_polarization_likes"
+        ],
+        "derived": null,
+        "derived_names": null,
+        "family": "USA_ANES_PARTY_AFFECT_LIKES",
+        "hypotheses": [
+          "H1a",
+          "H1c",
+          "H1d"
+        ],
+        "pair_mode": "ideology_polarization",
+        "plane_id": "f10b_net_likes_vs_affective_pol"
+      }
+    ],
     "hypotheses_scope": {
-      "H1a": "Contraste ciego de CICLO_DETECTADO en S2_OOS (42 países incl. ESP, COL, CEE_8), S3_PRE1945_QUARANTINED (GBR, CRI, SWE, NLD, DEU <=1944) y S3_MODERN_HOLDOUT (48 países >=1996, incl. USA 1996–2025 en F1..F10b).",
-      "H1b": "Quiralidad L_z en USA_THERMOSTAT_BIENNIAL, F1, F4, F5 y F8 (>=1996) + sincronización de Kuramoto R(t) inter-país.",
-      "H1c": "Curvatura d^2P/dI^2 > 0 a nivel de polos partidistas (F3a, F3b), polarización afectiva ciudadana (F10, F10b) y paneles internacionales (VDEM_IDEOL, VPARTY_ELECTION).",
+      "H1a": "Contraste ciego de CICLO_DETECTADO en Stage 1 (USA 1828–2026 en F1..F10b, VDEM y Thermostat) y Stage 2 (42 países S2_OOS incl. ESP, COL, CEE_8 + 5 países S1 no-USA).",
+      "H1b": "Quiralidad L_z en USA_THERMOSTAT_BIENNIAL, F1, F4, F5 y F8 + alineación prospectiva >=1996 (sincronización global Kuramoto R(t) diferida a Stage 2).",
+      "H1c": "Curvatura d^2P/dI^2 > 0 a nivel de polos partidistas (F3a, F3b), polarización afectiva ciudadana (F10, F10b), erosión institucional (F7) y paneles internacionales en Stage 2.",
       "H1d": {
         "active_operational_planes": [
           "PARLGOV_COMPETITION",
@@ -151,24 +595,62 @@
           "USA_ANES_AFFECT_BIENNIAL",
           "USA_ANES_PARTY_AFFECT_LIKES"
         ],
-        "ideological_manifesto_status": "DEFERRED_PENDING_MARPOR_TIPO_A",
+        "ideological_manifesto_status": "NOT_SEALED_IN_PREREG",
         "non_evaluable_single_tipo_a_families": [
           "USA_MACRO_POLITY_ANNUAL",
           "USA_MOOD_QUARTERLY"
         ]
       }
     },
+    "monte_carlo_protocol": {
+      "b_base": 999,
+      "b_max": 4999,
+      "escalation_max_hits_stage1": 49,
+      "escalation_p_threshold": 0.05,
+      "min_resolvable_p": 0.0002,
+      "mode": "besag_clifford_two_stage",
+      "seed_derivation": "SeedSequence([master_seed, blake2b_u64(spell_id|noise_regime|test_id), stage_idx])"
+    },
     "multiple_testing": {
       "fdr_families": [
-        "F1_H1a_cycles_S2_OOS_and_S3_MODERN_AND_PRE1945",
-        "F2_H1b_chirality_thermostat_and_kuramoto_sync",
-        "F3_H1c_pole_and_electorate_horseshoe_curvature",
-        "F4_H1d_causal_seismograph_Tipo_A_planes"
+        "F1",
+        "F1_Q4",
+        "F2",
+        "F3",
+        "F4"
       ],
+      "fdr_family_descriptions": {
+        "F1": "H1a ciclos (con compuertas estructurales congeladas de decision.py)",
+        "F1_Q4": "Sub-familia jerárquica Q4 (D5=A: Arm 4A deriva WWZ dT/dt en ciclos >=75y + Arm 4B hazard F9/F1 y desgaste F8/F4/F5)",
+        "F2": "H1b quiralidad L_z en pares conjugados + alineación prospectiva de fase (y en Stage 2 Kuramoto R(t)/Delta_R y espejo ESP-COL)",
+        "F3": "H1c curvatura Lind-Mehlum en polos F3a/F3b, electorado ANES F10/F10b y cruces con F7 (y en Stage 2 panel FE S2_OOS D3=A)",
+        "F4": "H1d sismógrafo causal walk-forward estrictamente sobre planos Tipo A"
+      },
       "method": "Benjamini-Hochberg_FDR",
       "q_threshold": 0.05
     },
     "partition_policy": "P1_Option_B_USA_only_S1_HIST_DEV",
+    "sealed_families": [
+      "PARLGOV_COMPETITION",
+      "USA_ANES_AFFECT_BIENNIAL",
+      "USA_ANES_PARTY_AFFECT_LIKES",
+      "USA_EXEC_APPROVAL_QUARTERLY",
+      "USA_EXEC_COMPETITION_BIENNIAL",
+      "USA_HOUSE_POPVOTE_BIENNIAL",
+      "USA_INST_EROSION_ANNUAL",
+      "USA_MACRO_POLITY_ANNUAL",
+      "USA_MOOD_QUARTERLY",
+      "USA_PARTY_POLES_HOUSE",
+      "USA_PARTY_POLES_SENATE",
+      "USA_PRES_ELECTION_INCUMBENCY",
+      "USA_THERMOSTAT_BIENNIAL",
+      "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+      "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+      "VDEM_IDEOL",
+      "VDEM_INST",
+      "VOTEVIEW_HOUSE",
+      "VPARTY_ELECTION"
+    ],
     "single_master_run": true,
     "zero_retuning": true
   },
@@ -899,7 +1381,7 @@
       "plane_id": "f10b_net_likes_vs_affective_pol"
     }
   ],
-  "prereg_version": "v1.2",
+  "prereg_version": "v1.2_USA",
   "project": "PoliTopus",
   "s1dev_v12_stability_summary": {
     "legacy_16_verdict_parity_count": 16,
@@ -918,5 +1400,29 @@
   },
   "seeds": {
     "master_seed": 20261120
+  },
+  "stage_contract": {
+    "active_questions": [
+      "Q1_USA",
+      "Q4_USA",
+      "Q5_USA",
+      "H1d_USA"
+    ],
+    "allow_aggregates": false,
+    "allow_multicountry_parquets": false,
+    "allowed_countries": [
+      "USA"
+    ],
+    "cli_scope_required": "usa-only",
+    "deferred_questions": [
+      "Q2_GLOBAL",
+      "Q3_ESP_COL"
+    ],
+    "stage_id": "STAGE1_USA_PILOT",
+    "three_chamber_sequence": [
+      "3A",
+      "3B",
+      "3C"
+    ]
   }
 }
