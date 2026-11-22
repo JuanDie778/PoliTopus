@@ -1,0 +1,1425 @@
+{
+  "generated_at_utc": "2026-11-20T20:53:10Z",
+  "local_v1_2a_families": {
+    "F1": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "bipartisan_exec_stock_d8yr": {
+          "boundary_mass": 0.0143,
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.8125,
+          "mean": 0.1623,
+          "min": -0.7123,
+          "n_eff_raw": 3.055,
+          "n_eff_used": 3.055,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.9164,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "snr_status": "EXACT_DETERMINISTIC",
+          "std": 0.3947,
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_house_seat_margin": {
+          "boundary_mass": 0.0,
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.5782,
+          "mean": 0.0778,
+          "min": -0.4579,
+          "n_eff_raw": 50.652,
+          "n_eff_used": 50.652,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.1604,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "snr_status": "NO_EVALUABLE",
+          "std": 0.2366,
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_senate_seat_margin": {
+          "boundary_mass": 0.0,
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0145,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.7273,
+          "mean": 0.1553,
+          "min": -0.3,
+          "n_eff_raw": 16.321,
+          "n_eff_used": 16.321,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.6218,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "snr_status": "NO_EVALUABLE",
+          "std": 0.2203,
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_tenure_yr": {
+          "boundary_mass": null,
+          "causal_class": "A",
+          "deterministic_counter": true,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.3235,
+          "logit_applied": false,
+          "max": 22.0,
+          "mean": 5.7742,
+          "min": 0.0,
+          "n_eff_raw": 17.703,
+          "n_eff_used": 17.703,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.5963,
+          "scale_bounds": null,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "snr_status": "EXACT_DETERMINISTIC",
+          "std": 5.5117,
+          "wsindy_derivative_allowed": false
+        }
+      },
+      "clock": "biennial",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1857,
+        1995
+      ],
+      "extra": {
+        "anti_tony_blair_pre1933_compliant": true,
+        "max_abs_seat_margin_shift_from_dedup": 0.0274,
+        "wh_party_transitions_c35_c104": 14
+      },
+      "family_id": "USA_EXEC_COMPETITION_BIENNIAL",
+      "global_year_range_level1": [
+        1857,
+        2025
+      ],
+      "m1": {
+        "m1_tier": "ESPECTRAL",
+        "min_espectral_n": 14,
+        "min_panel_n": 10,
+        "n_obs": 70,
+        "r_cycles_25yr": 5.5134,
+        "span_yr": 137.8356
+      },
+      "m2": {
+        "clock": "biennial",
+        "cv_dt": 0.0098,
+        "gap_limit_yr": 6.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 2.0,
+        "mean_dt_yr": 1.9976
+      },
+      "n_obs_le1995": 70,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "ESPECTRAL",
+      "span_yr_le1995": 137.8356,
+      "tensor_causal_class": "A"
+    },
+    "F2a": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "house_center_dim2": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.1917,
+          "mean": 0.0165,
+          "min": -0.1592,
+          "n_eff_raw": 4.48,
+          "n_eff_used": 4.48,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.8797,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 11.214,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.088,
+          "wsindy_derivative_allowed": true
+        },
+        "house_lr_center": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.1813,
+          "mean": 0.002,
+          "min": -0.1367,
+          "n_eff_raw": 22.456,
+          "n_eff_used": 22.456,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.5142,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 12.733,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.085,
+          "wsindy_derivative_allowed": true
+        },
+        "senate_center_dim2": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.2124,
+          "mean": -0.0124,
+          "min": -0.2197,
+          "n_eff_raw": 3.028,
+          "n_eff_used": 3.028,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.9171,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 5.936,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.1064,
+          "wsindy_derivative_allowed": true
+        },
+        "senate_lr_center": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.168,
+          "mean": 0.0035,
+          "min": -0.1882,
+          "n_eff_raw": 7.089,
+          "n_eff_used": 7.089,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.8161,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 7.101,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0886,
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1857,
+        1995
+      ],
+      "extra": {
+        "corr_house_dim1_vs_nokken_poole": 0.9978,
+        "corr_senate_dim1_vs_nokken_poole": 0.9922
+      },
+      "family_id": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+      "global_year_range_level1": [
+        1857,
+        2025
+      ],
+      "m1": {
+        "m1_tier": "ESPECTRAL",
+        "min_espectral_n": 14,
+        "min_panel_n": 10,
+        "n_obs": 70,
+        "r_cycles_25yr": 5.5134,
+        "span_yr": 137.8356
+      },
+      "m2": {
+        "clock": "biennial",
+        "cv_dt": 0.0098,
+        "gap_limit_yr": 6.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 2.0,
+        "mean_dt_yr": 1.9976
+      },
+      "n_obs_le1995": 70,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "ESPECTRAL",
+      "span_yr_le1995": 137.8356,
+      "tensor_causal_class": "B"
+    },
+    "F2b": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "federal_supply_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.3448,
+          "mean": -0.0228,
+          "min": -0.3043,
+          "n_eff_raw": 11.366,
+          "n_eff_used": 11.366,
+          "n_obs": 32,
+          "passes_m3": true,
+          "rho1_detrended": 0.4758,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 27.324,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.2414,
+          "wsindy_derivative_allowed": true
+        },
+        "house_lr_center": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.0592,
+          "mean": -0.053,
+          "min": -0.1367,
+          "n_eff_raw": 12.157,
+          "n_eff_used": 12.157,
+          "n_obs": 32,
+          "passes_m3": true,
+          "rho1_detrended": 0.4494,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 7.864,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0472,
+          "wsindy_derivative_allowed": true
+        },
+        "pres_nominate_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.6774,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.692,
+          "mean": -0.001,
+          "min": -0.504,
+          "n_eff_raw": 11.506,
+          "n_eff_used": 11.506,
+          "n_obs": 32,
+          "passes_m3": true,
+          "rho1_detrended": 0.4711,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "snr_status": "NO_EVALUABLE",
+          "std": 0.4736,
+          "wsindy_derivative_allowed": true
+        },
+        "senate_lr_center": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.0628,
+          "mean": -0.036,
+          "min": -0.1365,
+          "n_eff_raw": 6.671,
+          "n_eff_used": 6.671,
+          "n_obs": 32,
+          "passes_m3": true,
+          "rho1_detrended": 0.655,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 3.644,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0562,
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1933,
+        1995
+      ],
+      "extra": {
+        "missing_presidents_c73_c104": 0,
+        "zero_silent_reweighting_confirmed": true
+      },
+      "family_id": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+      "global_year_range_level1": [
+        1933,
+        2025
+      ],
+      "m1": {
+        "m1_tier": "ESPECTRAL",
+        "min_espectral_n": 14,
+        "min_panel_n": 10,
+        "n_obs": 32,
+        "r_cycles_25yr": 2.4734,
+        "span_yr": 61.8356
+      },
+      "m2": {
+        "clock": "biennial",
+        "cv_dt": 0.0146,
+        "gap_limit_yr": 6.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 2.0,
+        "mean_dt_yr": 1.9947
+      },
+      "n_obs_le1995": 32,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "ESPECTRAL",
+      "span_yr_le1995": 61.8356,
+      "tensor_causal_class": "B"
+    },
+    "F3a": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "dem_iqr_dim2": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.978,
+          "mean": 0.6749,
+          "min": 0.355,
+          "n_eff_raw": 7.026,
+          "n_eff_used": 7.026,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.8176,
+          "scale_bounds": [
+            0.0,
+            2.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 7.798,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.1448,
+          "wsindy_derivative_allowed": true
+        },
+        "dem_median_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": -0.219,
+          "mean": -0.3238,
+          "min": -0.437,
+          "n_eff_raw": 11.772,
+          "n_eff_used": 11.772,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.7121,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 10.31,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0489,
+          "wsindy_derivative_allowed": true
+        },
+        "dem_p10_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.029,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": -0.412,
+          "mean": -0.5024,
+          "min": -0.6826,
+          "n_eff_raw": 21.627,
+          "n_eff_used": 21.627,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.5279,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 5.959,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0404,
+          "wsindy_derivative_allowed": true
+        },
+        "rep_iqr_dim2": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.7562,
+          "mean": 0.5046,
+          "min": 0.3415,
+          "n_eff_raw": 7.758,
+          "n_eff_used": 7.758,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.8005,
+          "scale_bounds": [
+            0.0,
+            2.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 7.292,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.1086,
+          "wsindy_derivative_allowed": true
+        },
+        "rep_median_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0145,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.444,
+          "mean": 0.3445,
+          "min": 0.239,
+          "n_eff_raw": 1.114,
+          "n_eff_used": 2.0,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.9687,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 15.378,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0647,
+          "wsindy_derivative_allowed": true
+        },
+        "rep_p90_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0145,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.5856,
+          "mean": 0.4919,
+          "min": 0.3958,
+          "n_eff_raw": 2.45,
+          "n_eff_used": 2.45,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.9324,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 10.517,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0505,
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1857,
+        1995
+      ],
+      "extra": {},
+      "family_id": "USA_PARTY_POLES_HOUSE",
+      "global_year_range_level1": [
+        1857,
+        2025
+      ],
+      "m1": {
+        "m1_tier": "ESPECTRAL",
+        "min_espectral_n": 14,
+        "min_panel_n": 10,
+        "n_obs": 70,
+        "r_cycles_25yr": 5.5134,
+        "span_yr": 137.8356
+      },
+      "m2": {
+        "clock": "biennial",
+        "cv_dt": 0.0098,
+        "gap_limit_yr": 6.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 2.0,
+        "mean_dt_yr": 1.9976
+      },
+      "n_obs_le1995": 70,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "ESPECTRAL",
+      "span_yr_le1995": 137.8356,
+      "tensor_causal_class": "B"
+    },
+    "F3b": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "dem_iqr_dim2": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.029,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.89,
+          "mean": 0.5749,
+          "min": 0.276,
+          "n_eff_raw": 15.426,
+          "n_eff_used": 15.426,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.6389,
+          "scale_bounds": [
+            0.0,
+            2.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 2.905,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.1467,
+          "wsindy_derivative_allowed": true
+        },
+        "dem_median_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.029,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0147,
+          "logit_applied": false,
+          "max": -0.187,
+          "mean": -0.3279,
+          "min": -0.491,
+          "n_eff_raw": 5.193,
+          "n_eff_used": 5.193,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.8619,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 7.918,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0812,
+          "wsindy_derivative_allowed": true
+        },
+        "dem_p10_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0435,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": -0.392,
+          "mean": -0.5029,
+          "min": -0.7845,
+          "n_eff_raw": 9.07,
+          "n_eff_used": 9.07,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.7706,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 5.428,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0832,
+          "wsindy_derivative_allowed": true
+        },
+        "rep_iqr_dim2": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0145,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 1.071,
+          "mean": 0.6259,
+          "min": 0.234,
+          "n_eff_raw": 6.124,
+          "n_eff_used": 6.124,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.8391,
+          "scale_bounds": [
+            0.0,
+            2.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 2.948,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.1685,
+          "wsindy_derivative_allowed": true
+        },
+        "rep_median_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0725,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0147,
+          "logit_applied": false,
+          "max": 0.433,
+          "mean": 0.3163,
+          "min": 0.2185,
+          "n_eff_raw": 1.795,
+          "n_eff_used": 2.0,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.95,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 6.743,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.0645,
+          "wsindy_derivative_allowed": true
+        },
+        "rep_p90_dim1": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.087,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0147,
+          "logit_applied": false,
+          "max": 0.6194,
+          "mean": 0.4864,
+          "min": 0.3205,
+          "n_eff_raw": 3.694,
+          "n_eff_used": 3.694,
+          "n_obs": 70,
+          "passes_m3": true,
+          "rho1_detrended": 0.8997,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "sampling_error",
+          "snr_db": 6.132,
+          "snr_method": "measurement_se",
+          "snr_status": "EVALUATED",
+          "std": 0.082,
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1857,
+        1995
+      ],
+      "extra": {},
+      "family_id": "USA_PARTY_POLES_SENATE",
+      "global_year_range_level1": [
+        1857,
+        2025
+      ],
+      "m1": {
+        "m1_tier": "ESPECTRAL",
+        "min_espectral_n": 14,
+        "min_panel_n": 10,
+        "n_obs": 70,
+        "r_cycles_25yr": 5.5134,
+        "span_yr": 137.8356
+      },
+      "m2": {
+        "clock": "biennial",
+        "cv_dt": 0.0098,
+        "gap_limit_yr": 6.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 2.0,
+        "mean_dt_yr": 1.9976
+      },
+      "n_obs_le1995": 70,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "ESPECTRAL",
+      "span_yr_le1995": 137.8356,
+      "tensor_causal_class": "B"
+    },
+    "F4": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "exec_exp_stock_d8yr": {
+          "boundary_mass": 0.0227,
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.5919,
+          "mean": -0.0032,
+          "min": -0.8127,
+          "n_eff_raw": 2.362,
+          "n_eff_used": 2.362,
+          "n_obs": 44,
+          "passes_m3": true,
+          "rho1_detrended": 0.8981,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "snr_status": "EXACT_DETERMINISTIC",
+          "std": 0.3496,
+          "wsindy_derivative_allowed": true
+        },
+        "exec_signed_tenure_sawtooth": {
+          "boundary_mass": null,
+          "causal_class": "A",
+          "deterministic_counter": true,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.2619,
+          "logit_applied": false,
+          "max": 11.4479,
+          "mean": 1.6246,
+          "min": -19.3301,
+          "n_eff_raw": 10.315,
+          "n_eff_used": 10.315,
+          "n_obs": 44,
+          "passes_m3": true,
+          "rho1_detrended": 0.6202,
+          "scale_bounds": null,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "snr_status": "EXACT_DETERMINISTIC",
+          "std": 5.6099,
+          "wsindy_derivative_allowed": false
+        },
+        "stimson_mood_annual_lr": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": -3.898,
+          "mean": -14.139,
+          "min": -22.777,
+          "n_eff_raw": 5.644,
+          "n_eff_used": 5.644,
+          "n_obs": 44,
+          "passes_m3": true,
+          "rho1_detrended": 0.7726,
+          "scale_bounds": [
+            -50.0,
+            50.0
+          ],
+          "se_semantics": "none",
+          "snr_db": 9.19,
+          "snr_method": "gsjs_temporal",
+          "snr_status": "EVALUATED",
+          "std": 4.7954,
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "annual",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1952,
+        1995
+      ],
+      "extra": {
+        "ccf_mood_t_vs_exp_stock_t_plus_6": 0.4715,
+        "ccf_mood_t_vs_sawtooth_t_plus_6": 0.5803,
+        "note_gate2_tier": "Span 43.0y (< 45.0y) => PANEL en <=1995 con N=44>=28 apto WSINDy; ESPECTRAL (72.0y) en rango completo Gate 3.",
+        "phase_chirality_mood_vs_exp_stock": {
+          "frac_steps_ccw_pos": 0.5116,
+          "n_steps": 43,
+          "signed_area_05_sum": -3.9536,
+          "total_lz_sum": -7.9072
+        }
+      },
+      "family_id": "USA_MACRO_POLITY_ANNUAL",
+      "global_year_range_level1": [
+        1952,
+        2024
+      ],
+      "m1": {
+        "m1_tier": "PANEL",
+        "min_espectral_n": 45,
+        "min_panel_n": 10,
+        "n_obs": 44,
+        "r_cycles_25yr": 1.72,
+        "span_yr": 43.0
+      },
+      "m2": {
+        "clock": "annual",
+        "cv_dt": 0.0,
+        "gap_limit_yr": 3.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 1.0,
+        "mean_dt_yr": 1.0
+      },
+      "n_obs_le1995": 44,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "PANEL",
+      "span_yr_le1995": 43.0,
+      "tensor_causal_class": "B"
+    },
+    "F5": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "exec_exp_stock_qtr_d8yr": {
+          "boundary_mass": 0.0,
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.605,
+          "mean": 0.086,
+          "min": -0.4469,
+          "n_eff_raw": 1.505,
+          "n_eff_used": 2.0,
+          "n_obs": 149,
+          "passes_m3": true,
+          "rho1_detrended": 0.9931,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "snr_status": "EXACT_DETERMINISTIC",
+          "std": 0.284,
+          "wsindy_derivative_allowed": true
+        },
+        "exec_signed_tenure_qtr_sawtooth": {
+          "boundary_mass": null,
+          "causal_class": "A",
+          "deterministic_counter": true,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.3741,
+          "logit_applied": false,
+          "max": 11.8195,
+          "mean": 2.0016,
+          "min": -7.8195,
+          "n_eff_raw": 4.484,
+          "n_eff_used": 4.484,
+          "n_obs": 149,
+          "passes_m3": true,
+          "rho1_detrended": 0.9416,
+          "scale_bounds": null,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "snr_status": "EXACT_DETERMINISTIC",
+          "std": 4.8964,
+          "wsindy_derivative_allowed": false
+        },
+        "stimson_mood_qtr_lr": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": -2.035,
+          "mean": -13.0341,
+          "min": -26.428,
+          "n_eff_raw": 8.466,
+          "n_eff_used": 8.466,
+          "n_obs": 149,
+          "passes_m3": true,
+          "rho1_detrended": 0.8925,
+          "scale_bounds": [
+            -50.0,
+            50.0
+          ],
+          "se_semantics": "none",
+          "snr_db": 12.115,
+          "snr_method": "gsjs_temporal",
+          "snr_status": "EVALUATED",
+          "std": 5.0018,
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "quarterly",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1958,
+        1995
+      ],
+      "extra": {
+        "ccf_mood_t_vs_exp_stock_t_plus_24q": 0.5381,
+        "note_gate2_tier": "PANEL intra-mandato en <=1995 (1958Q4–1995Q4, Span 37.0y < 45y, N=149>=40); ESPECTRAL en rango completo Gate 3 (1958Q4–2024Q4, 66.0y).",
+        "phase_chirality_mood_vs_exp_stock": {
+          "frac_steps_ccw_pos": 0.473,
+          "n_steps": 148,
+          "signed_area_05_sum": -3.0383,
+          "total_lz_sum": -6.0766
+        }
+      },
+      "family_id": "USA_MOOD_QUARTERLY",
+      "global_year_range_level1": [
+        1958,
+        2024
+      ],
+      "m1": {
+        "m1_tier": "PANEL",
+        "min_espectral_n": 120,
+        "min_panel_n": 40,
+        "n_obs": 149,
+        "r_cycles_25yr": 1.48,
+        "span_yr": 37.0
+      },
+      "m2": {
+        "clock": "quarterly",
+        "cv_dt": 0.0,
+        "gap_limit_yr": 1.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 0.25,
+        "mean_dt_yr": 0.25
+      },
+      "n_obs_le1995": 149,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "PANEL",
+      "span_yr_le1995": 37.0,
+      "tensor_causal_class": "B"
+    },
+    "F6": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "bipartisan_rep_minus_dem_vote_margin_2p": {
+          "boundary_mass": 0.0,
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.2396,
+          "mean": -0.0057,
+          "min": -0.1741,
+          "n_eff_raw": 23.566,
+          "n_eff_used": 23.566,
+          "n_obs": 48,
+          "passes_m3": true,
+          "rho1_detrended": 0.3414,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "snr_status": "NO_EVALUABLE",
+          "std": 0.103,
+          "wsindy_derivative_allowed": true
+        },
+        "enp_votes": {
+          "boundary_mass": null,
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 3.5263,
+          "mean": 2.1563,
+          "min": 1.9666,
+          "n_eff_raw": 17.227,
+          "n_eff_used": 17.227,
+          "n_obs": 48,
+          "passes_m3": true,
+          "rho1_detrended": 0.4718,
+          "scale_bounds": null,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "snr_status": "NO_EVALUABLE",
+          "std": 0.2443,
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_house_vote_margin_2p": {
+          "boundary_mass": 0.0,
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_applied": false,
+          "max": 0.1741,
+          "mean": -0.0052,
+          "min": -0.2396,
+          "n_eff_raw": 25.829,
+          "n_eff_used": 25.829,
+          "n_obs": 48,
+          "passes_m3": true,
+          "rho1_detrended": 0.3003,
+          "scale_bounds": [
+            -1.0,
+            1.0
+          ],
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "snr_status": "NO_EVALUABLE",
+          "std": 0.103,
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1900,
+        1994
+      ],
+      "extra": {
+        "anti_tony_blair_pre1933_compliant": true,
+        "convergent_n": 48,
+        "convergent_r_incumbent_vote_vs_elected_congress_seat_margin": 0.8501
+      },
+      "family_id": "USA_HOUSE_POPVOTE_BIENNIAL",
+      "global_year_range_level1": [
+        1900,
+        2018
+      ],
+      "m1": {
+        "m1_tier": "ESPECTRAL",
+        "min_espectral_n": 14,
+        "min_panel_n": 10,
+        "n_obs": 48,
+        "r_cycles_25yr": 3.76,
+        "span_yr": 94.0
+      },
+      "m2": {
+        "clock": "biennial",
+        "cv_dt": 0.0002,
+        "gap_limit_yr": 6.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 2.0004,
+        "mean_dt_yr": 2.0
+      },
+      "n_obs_le1995": 48,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "ESPECTRAL",
+      "span_yr_le1995": 94.0,
+      "tensor_causal_class": "A"
+    },
+    "F7": {
+      "all_m3_pass": true,
+      "any_channel_snr_below_0db": false,
+      "channels": {
+        "v2x_horacc": {
+          "boundary_mass": null,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0316,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0213,
+          "logit_applied": false,
+          "max": 1.751,
+          "mean": 1.3914,
+          "min": 1.215,
+          "n_eff_raw": 6.597,
+          "n_eff_used": 6.597,
+          "n_obs": 96,
+          "passes_m3": true,
+          "rho1_detrended": 0.8714,
+          "scale_bounds": null,
+          "se_semantics": "none",
+          "snr_db": 15.827,
+          "snr_method": "gsjs_temporal",
+          "snr_status": "EVALUATED",
+          "std": 0.1535,
+          "wsindy_derivative_allowed": true
+        },
+        "v2x_libdem": {
+          "boundary_mass": 0.0,
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.1263,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0213,
+          "logit_applied": false,
+          "max": 0.809,
+          "mean": 0.5413,
+          "min": 0.358,
+          "n_eff_raw": 1.553,
+          "n_eff_used": 2.0,
+          "n_obs": 96,
+          "passes_m3": true,
+          "rho1_detrended": 0.9682,
+          "scale_bounds": [
+            0.0,
+            1.0
+          ],
+          "se_semantics": "irt_level_se",
+          "snr_db": 28.284,
+          "snr_method": "gsjs_temporal",
+          "snr_status": "EVALUATED",
+          "std": 0.1514,
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "annual",
+      "country_iso3": "USA",
+      "eval_window_le1995": [
+        1900,
+        1995
+      ],
+      "extra": {
+        "v2x_horacc_unbounded_warning": "v2x_horacc es latente IRT en R (>1.0 en USA); NO aplicar Smithson-Verkuilen [0,1].",
+        "v2x_libdem_starts_year_level1": 1789
+      },
+      "family_id": "USA_INST_EROSION_ANNUAL",
+      "global_year_range_level1": [
+        1900,
+        2025
+      ],
+      "m1": {
+        "m1_tier": "ESPECTRAL",
+        "min_espectral_n": 45,
+        "min_panel_n": 10,
+        "n_obs": 96,
+        "r_cycles_25yr": 3.8,
+        "span_yr": 95.0
+      },
+      "m2": {
+        "clock": "annual",
+        "cv_dt": 0.0,
+        "gap_limit_yr": 3.0,
+        "grid_class": "uniform",
+        "m2_gap_pass": true,
+        "max_gap_yr": 1.0,
+        "mean_dt_yr": 1.0
+      },
+      "n_obs_le1995": 96,
+      "passes_wsindy_n28": true,
+      "projected_verdict_le1995": "ESPECTRAL",
+      "span_yr_le1995": 95.0,
+      "tensor_causal_class": "B"
+    }
+  },
+  "no_inspection_attestation_sha256": {
+    "data/canonical/splits_manifest.json": "376d21503e5c4fe17301fe192dda6e895c2beffb4777b2970eebe0aca89bff9b",
+    "data/raw/gate1_raw_manifest.json": "82ace7579391bb04f041d3af55fe32839f549bad19d7924d810108c6d71637e2",
+    "docs/DATA_QUALITY_SPEC.md": "1eaacf8cfd06fab51b0ef2338cf6ad541bb92e3ffdd97d74e0c566d6352ffa20",
+    "reports/data_steward/scripts/run_eda_s1_dev.py": "fae012dd23d15ba72bed2c5c954c4d3be6944d5c10596bcd552ab9f5e9ec96b3",
+    "reports/data_steward/scripts/run_level1_audit.py": "596be33e21fba24b9388ae9574139c0dc024f5aeb52b554402baab107d620052",
+    "reports/data_steward/scripts/run_usa_gold_lab_audit.py": "6f779a1724fd2b217b7735a9479c385dd920a1b573a5ffa23cd66f2b8e6decdc"
+  },
+  "open_phase1b_verification": {
+    "ucsb_app_approval_http200_slugs": [
+      "franklin-d-roosevelt-public-approval",
+      "harry-s-truman-public-approval",
+      "dwight-d-eisenhower-public-approval",
+      "john-f-kennedy-public-approval",
+      "lyndon-b-johnson-public-approval",
+      "richard-m-nixon-public-approval",
+      "gerald-r-ford-public-approval",
+      "jimmy-carter-public-approval",
+      "ronald-reagan-public-approval",
+      "george-bush-public-approval",
+      "william-j-clinton-public-approval",
+      "george-w-bush-public-approval",
+      "barack-obama-public-approval",
+      "donald-j-trump-public-approval",
+      "joseph-r-biden-public-approval"
+    ],
+    "ucsb_app_mandates_url": "https://www.presidency.ucsb.edu/statistics/data/presidential-election-mandates"
+  },
+  "quarantine_policy": {
+    "p1_choice": "Option_B_USA_only_S1_HIST_DEV",
+    "s3_modern_holdout_min_year": 1996,
+    "s3_pre1945_quarantined_countries": [
+      "GBR",
+      "CRI",
+      "SWE",
+      "NLD",
+      "DEU"
+    ],
+    "substantive_country": "USA",
+    "substantive_max_year": 1995,
+    "zero_s2_oos_or_post1995_values_inspected": true
+  },
+  "schema_version": "pliego_v1_2_feasibility_1.0",
+  "voteview_dedup_and_presidency_audit": {
+    "house_c35_c104_dedup_min_med_max": [
+      150,
+      430,
+      437
+    ],
+    "house_c35_c104_raw_min_med_max": [
+      161,
+      439,
+      455
+    ],
+    "house_c70_c104_dedup_min_med_max": [
+      422,
+      434,
+      437
+    ],
+    "house_c70_c104_raw_min_med_max": [
+      434,
+      443,
+      455
+    ],
+    "president_missing_dim1_c35_c104": [
+      40,
+      45,
+      46,
+      71,
+      72
+    ],
+    "president_missing_dim1_c73_c104": [],
+    "president_present_c73_c104_count": 32,
+    "senate_c35_c104_dedup_min_med_max": [
+      43,
+      95,
+      100
+    ],
+    "senate_c35_c104_raw_min_med_max": [
+      45,
+      100,
+      111
+    ],
+    "senate_c70_c104_dedup_min_med_max": [
+      92,
+      98,
+      100
+    ],
+    "senate_c70_c104_raw_min_med_max": [
+      98,
+      102,
+      110
+    ]
+  }
+}

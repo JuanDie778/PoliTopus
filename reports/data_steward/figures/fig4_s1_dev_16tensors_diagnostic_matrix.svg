@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1280" height="620" fill="#ffffff"/>
+<text x="35" y="32" font-size="18" font-weight="700" fill="#0f172a">Fig. 4 — Matriz Diagnóstica Completa de los 16 Tensores S1_DEV (Gate 1 v1.1)</text>
+<text x="35" y="53" font-size="12" fill="#475569">Comparación directa de tamaño muestral (N_obs), saltos reales (N_saltos ch0/ch1), grados de libertad (N_eff), Flatline % y Kurtosis de derivadas (Raw → Weak W5)</text>
+<rect x="30" y="66" width="1220" height="24" fill="#e2e8f0" rx="3"/>
+<text x="35" y="82" font-size="11" font-weight="700" fill="#0f172a">spell_id</text>
+<text x="345" y="82" font-size="11" font-weight="700" fill="#0f172a">Veredicto</text>
+<text x="425" y="82" font-size="11" font-weight="700" fill="#0f172a">N_obs</text>
+<text x="505" y="82" font-size="11" font-weight="700" fill="#0f172a">N_eff_raw</text>
+<text x="600" y="82" font-size="11" font-weight="700" fill="#0f172a">Flat ch0/ch1</text>
+<text x="695" y="82" font-size="11" font-weight="700" fill="#0f172a">Saltos ch0/ch1</text>
+<text x="795" y="82" font-size="11" font-weight="700" fill="#0f172a">Kurt ch0 (Raw→W5)</text>
+<text x="925" y="82" font-size="11" font-weight="700" fill="#0f172a">Kurt ch1 (Raw→W5)</text>
+<text x="1075" y="82" font-size="11" font-weight="700" fill="#0f172a">Top3 E% ch0</text>
+<text x="1185" y="82" font-size="11" font-weight="700" fill="#0f172a">Shocks</text>
+<text x="35" y="112" font-size="10.5" font-weight="700" fill="#0f172a">CRI_VDEM_IDEOL_S3</text>
+<text x="345" y="112" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="112" font-size="10.5" font-weight="400" fill="#0f172a">46</text>
+<text x="505" y="112" font-size="10.5" font-weight="400" fill="#0f172a">1.60</text>
+<text x="600" y="112" font-size="10.5" font-weight="400" fill="#dc2626">91% / 89%</text>
+<text x="695" y="112" font-size="10.5" font-weight="400" fill="#0f172a">4 / 5</text>
+<text x="795" y="112" font-size="10.5" font-weight="400" fill="#0f172a">10.33 → -1.05</text>
+<text x="925" y="112" font-size="10.5" font-weight="400" fill="#0f172a">16.22 → 0.658</text>
+<text x="1075" y="112" font-size="10.5" font-weight="400" fill="#0f172a">90.4%</text>
+<text x="1185" y="112" font-size="10.5" font-weight="400" fill="#0f172a">4 (4)</text>
+<rect x="30" y="126" width="1220" height="26" fill="#f8fafc"/>
+<text x="35" y="142" font-size="10.5" font-weight="700" fill="#0f172a">CRI_VDEM_INST_S3</text>
+<text x="345" y="142" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="142" font-size="10.5" font-weight="400" fill="#0f172a">46</text>
+<text x="505" y="142" font-size="10.5" font-weight="400" fill="#0f172a">1.63</text>
+<text x="600" y="142" font-size="10.5" font-weight="400" fill="#dc2626">40% / 89%</text>
+<text x="695" y="142" font-size="10.5" font-weight="400" fill="#0f172a">27 / 5</text>
+<text x="795" y="142" font-size="10.5" font-weight="400" fill="#0f172a">8.11 → 0.387</text>
+<text x="925" y="142" font-size="10.5" font-weight="400" fill="#0f172a">16.22 → 0.658</text>
+<text x="1075" y="142" font-size="10.5" font-weight="400" fill="#0f172a">85.2%</text>
+<text x="1185" y="142" font-size="10.5" font-weight="400" fill="#0f172a">4 (4)</text>
+<text x="35" y="172" font-size="10.5" font-weight="700" fill="#0f172a">DEU_PARLGOV_COMPETITION_S2</text>
+<text x="345" y="172" font-size="10.5" font-weight="700" fill="#d97706">PANEL</text>
+<text x="425" y="172" font-size="10.5" font-weight="400" fill="#0f172a">13</text>
+<text x="505" y="172" font-size="10.5" font-weight="400" fill="#0f172a">1.90</text>
+<text x="600" y="172" font-size="10.5" font-weight="400" fill="#0f172a">0% / 0%</text>
+<text x="695" y="172" font-size="10.5" font-weight="400" fill="#0f172a">12 / 12</text>
+<text x="795" y="172" font-size="10.5" font-weight="400" fill="#0f172a">2.05 → -1.39</text>
+<text x="925" y="172" font-size="10.5" font-weight="400" fill="#0f172a">-0.09 → -1.69</text>
+<text x="1075" y="172" font-size="10.5" font-weight="400" fill="#0f172a">91.3%</text>
+<text x="1185" y="172" font-size="10.5" font-weight="400" fill="#0f172a">0 (0)</text>
+<rect x="30" y="186" width="1220" height="26" fill="#f8fafc"/>
+<text x="35" y="202" font-size="10.5" font-weight="700" fill="#0f172a">DEU_VDEM_IDEOL_S2</text>
+<text x="345" y="202" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="202" font-size="10.5" font-weight="400" fill="#0f172a">47</text>
+<text x="505" y="202" font-size="10.5" font-weight="400" fill="#0f172a">2.96</text>
+<text x="600" y="202" font-size="10.5" font-weight="400" fill="#dc2626">91% / 76%</text>
+<text x="695" y="202" font-size="10.5" font-weight="400" fill="#0f172a">4 / 11</text>
+<text x="795" y="202" font-size="10.5" font-weight="400" fill="#0f172a">21.23 → 12.78</text>
+<text x="925" y="202" font-size="10.5" font-weight="400" fill="#0f172a">24.48 → 0.357</text>
+<text x="1075" y="202" font-size="10.5" font-weight="400" fill="#0f172a">99.2%</text>
+<text x="1185" y="202" font-size="10.5" font-weight="400" fill="#0f172a">0 (0)</text>
+<text x="35" y="232" font-size="10.5" font-weight="700" fill="#0f172a">DEU_VDEM_INST_S2</text>
+<text x="345" y="232" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="232" font-size="10.5" font-weight="400" fill="#0f172a">47</text>
+<text x="505" y="232" font-size="10.5" font-weight="400" fill="#0f172a">2.96</text>
+<text x="600" y="232" font-size="10.5" font-weight="400" fill="#dc2626">41% / 76%</text>
+<text x="695" y="232" font-size="10.5" font-weight="400" fill="#0f172a">27 / 11</text>
+<text x="795" y="232" font-size="10.5" font-weight="400" fill="#0f172a">5.41 → 0.956</text>
+<text x="925" y="232" font-size="10.5" font-weight="400" fill="#0f172a">24.48 → 0.357</text>
+<text x="1075" y="232" font-size="10.5" font-weight="400" fill="#0f172a">67.9%</text>
+<text x="1185" y="232" font-size="10.5" font-weight="400" fill="#0f172a">0 (0)</text>
+<rect x="30" y="246" width="1220" height="26" fill="#f8fafc"/>
+<text x="35" y="262" font-size="10.5" font-weight="700" fill="#0f172a">GBR_PARLGOV_COMPETITION_S2</text>
+<text x="345" y="262" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="262" font-size="10.5" font-weight="400" fill="#0f172a">14</text>
+<text x="505" y="262" font-size="10.5" font-weight="400" fill="#0f172a">14.00</text>
+<text x="600" y="262" font-size="10.5" font-weight="400" fill="#0f172a">0% / 0%</text>
+<text x="695" y="262" font-size="10.5" font-weight="400" fill="#0f172a">13 / 13</text>
+<text x="795" y="262" font-size="10.5" font-weight="400" fill="#0f172a">-0.294 → 0.697</text>
+<text x="925" y="262" font-size="10.5" font-weight="400" fill="#0f172a">0.298 → 0.559</text>
+<text x="1075" y="262" font-size="10.5" font-weight="400" fill="#0f172a">71.9%</text>
+<text x="1185" y="262" font-size="10.5" font-weight="400" fill="#0f172a">8 (8)</text>
+<text x="35" y="292" font-size="10.5" font-weight="700" fill="#0f172a">NLD_PARLGOV_COMPETITION_S2</text>
+<text x="345" y="292" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="292" font-size="10.5" font-weight="400" fill="#0f172a">15</text>
+<text x="505" y="292" font-size="10.5" font-weight="400" fill="#0f172a">5.72</text>
+<text x="600" y="292" font-size="10.5" font-weight="400" fill="#0f172a">0% / 0%</text>
+<text x="695" y="292" font-size="10.5" font-weight="400" fill="#0f172a">14 / 14</text>
+<text x="795" y="292" font-size="10.5" font-weight="400" fill="#0f172a">1.47 → -0.718</text>
+<text x="925" y="292" font-size="10.5" font-weight="400" fill="#0f172a">0.672 → -1.38</text>
+<text x="1075" y="292" font-size="10.5" font-weight="400" fill="#0f172a">80.0%</text>
+<text x="1185" y="292" font-size="10.5" font-weight="400" fill="#0f172a">1 (1)</text>
+<rect x="30" y="306" width="1220" height="26" fill="#f8fafc"/>
+<text x="35" y="322" font-size="10.5" font-weight="700" fill="#0f172a">NLD_VDEM_IDEOL_S2</text>
+<text x="345" y="322" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="322" font-size="10.5" font-weight="400" fill="#0f172a">50</text>
+<text x="505" y="322" font-size="10.5" font-weight="400" fill="#0f172a">4.22</text>
+<text x="600" y="322" font-size="10.5" font-weight="400" fill="#dc2626">90% / 90%</text>
+<text x="695" y="322" font-size="10.5" font-weight="400" fill="#0f172a">5 / 5</text>
+<text x="795" y="322" font-size="10.5" font-weight="400" fill="#0f172a">33.65 → 1.85</text>
+<text x="925" y="322" font-size="10.5" font-weight="400" fill="#0f172a">12.07 → -0.116</text>
+<text x="1075" y="322" font-size="10.5" font-weight="400" fill="#0f172a">97.7%</text>
+<text x="1185" y="322" font-size="10.5" font-weight="400" fill="#0f172a">1 (1)</text>
+<text x="35" y="352" font-size="10.5" font-weight="700" fill="#0f172a">NLD_VDEM_INST_S2</text>
+<text x="345" y="352" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="352" font-size="10.5" font-weight="400" fill="#0f172a">50</text>
+<text x="505" y="352" font-size="10.5" font-weight="400" fill="#0f172a">4.32</text>
+<text x="600" y="352" font-size="10.5" font-weight="400" fill="#dc2626">39% / 90%</text>
+<text x="695" y="352" font-size="10.5" font-weight="400" fill="#0f172a">30 / 5</text>
+<text x="795" y="352" font-size="10.5" font-weight="400" fill="#0f172a">41.09 → -0.336</text>
+<text x="925" y="352" font-size="10.5" font-weight="400" fill="#0f172a">12.07 → -0.116</text>
+<text x="1075" y="352" font-size="10.5" font-weight="400" fill="#0f172a">98.6%</text>
+<text x="1185" y="352" font-size="10.5" font-weight="400" fill="#0f172a">1 (1)</text>
+<rect x="30" y="366" width="1220" height="26" fill="#f8fafc"/>
+<text x="35" y="382" font-size="10.5" font-weight="700" fill="#0f172a">SWE_PARLGOV_COMPETITION_S1</text>
+<text x="345" y="382" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="382" font-size="10.5" font-weight="400" fill="#0f172a">16</text>
+<text x="505" y="382" font-size="10.5" font-weight="400" fill="#0f172a">15.12</text>
+<text x="600" y="382" font-size="10.5" font-weight="400" fill="#0f172a">0% / 0%</text>
+<text x="695" y="382" font-size="10.5" font-weight="400" fill="#0f172a">15 / 15</text>
+<text x="795" y="382" font-size="10.5" font-weight="400" fill="#0f172a">2.12 → 2.23</text>
+<text x="925" y="382" font-size="10.5" font-weight="400" fill="#0f172a">0.099 → -1.43</text>
+<text x="1075" y="382" font-size="10.5" font-weight="400" fill="#0f172a">83.4%</text>
+<text x="1185" y="382" font-size="10.5" font-weight="400" fill="#0f172a">0 (0)</text>
+<text x="35" y="412" font-size="10.5" font-weight="700" fill="#0f172a">SWE_VDEM_IDEOL_S1</text>
+<text x="345" y="412" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="412" font-size="10.5" font-weight="400" fill="#0f172a">51</text>
+<text x="505" y="412" font-size="10.5" font-weight="400" fill="#0f172a">3.55</text>
+<text x="600" y="412" font-size="10.5" font-weight="400" fill="#dc2626">82% / 86%</text>
+<text x="695" y="412" font-size="10.5" font-weight="400" fill="#0f172a">9 / 7</text>
+<text x="795" y="412" font-size="10.5" font-weight="400" fill="#0f172a">10.97 → -0.811</text>
+<text x="925" y="412" font-size="10.5" font-weight="400" fill="#0f172a">20.44 → 6.48</text>
+<text x="1075" y="412" font-size="10.5" font-weight="400" fill="#0f172a">80.0%</text>
+<text x="1185" y="412" font-size="10.5" font-weight="400" fill="#0f172a">2 (2)</text>
+<rect x="30" y="426" width="1220" height="26" fill="#f8fafc"/>
+<text x="35" y="442" font-size="10.5" font-weight="700" fill="#0f172a">SWE_VDEM_INST_S1</text>
+<text x="345" y="442" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="442" font-size="10.5" font-weight="400" fill="#0f172a">51</text>
+<text x="505" y="442" font-size="10.5" font-weight="400" fill="#0f172a">3.55</text>
+<text x="600" y="442" font-size="10.5" font-weight="400" fill="#dc2626">58% / 86%</text>
+<text x="695" y="442" font-size="10.5" font-weight="400" fill="#0f172a">21 / 7</text>
+<text x="795" y="442" font-size="10.5" font-weight="400" fill="#0f172a">26.37 → 2.86</text>
+<text x="925" y="442" font-size="10.5" font-weight="400" fill="#0f172a">20.44 → 6.48</text>
+<text x="1075" y="442" font-size="10.5" font-weight="400" fill="#0f172a">99.4%</text>
+<text x="1185" y="442" font-size="10.5" font-weight="400" fill="#0f172a">2 (2)</text>
+<text x="35" y="472" font-size="10.5" font-weight="700" fill="#0f172a">USA_USA_THERMOSTAT_BIENNIAL_S1</text>
+<text x="345" y="472" font-size="10.5" font-weight="700" fill="#d97706">PANEL</text>
+<text x="425" y="472" font-size="10.5" font-weight="400" fill="#0f172a">22</text>
+<text x="505" y="472" font-size="10.5" font-weight="400" fill="#0f172a">4.18</text>
+<text x="600" y="472" font-size="10.5" font-weight="400" fill="#0f172a">0% / 0%</text>
+<text x="695" y="472" font-size="10.5" font-weight="400" fill="#0f172a">21 / 21</text>
+<text x="795" y="472" font-size="10.5" font-weight="400" fill="#0f172a">-0.231 → -1.27</text>
+<text x="925" y="472" font-size="10.5" font-weight="400" fill="#0f172a">-0.48 → -0.418</text>
+<text x="1075" y="472" font-size="10.5" font-weight="400" fill="#0f172a">54.6%</text>
+<text x="1185" y="472" font-size="10.5" font-weight="400" fill="#0f172a">5 (5)</text>
+<rect x="30" y="486" width="1220" height="26" fill="#f8fafc"/>
+<text x="35" y="502" font-size="10.5" font-weight="700" fill="#0f172a">USA_VDEM_IDEOL_S1</text>
+<text x="345" y="502" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="502" font-size="10.5" font-weight="400" fill="#0f172a">51</text>
+<text x="505" y="502" font-size="10.5" font-weight="400" fill="#0f172a">1.93</text>
+<text x="600" y="502" font-size="10.5" font-weight="400" fill="#dc2626">90% / 58%</text>
+<text x="695" y="502" font-size="10.5" font-weight="400" fill="#0f172a">5 / 21</text>
+<text x="795" y="502" font-size="10.5" font-weight="400" fill="#0f172a">17.68 → 0.398</text>
+<text x="925" y="502" font-size="10.5" font-weight="400" fill="#0f172a">3.34 → -0.705</text>
+<text x="1075" y="502" font-size="10.5" font-weight="400" fill="#0f172a">93.3%</text>
+<text x="1185" y="502" font-size="10.5" font-weight="400" fill="#0f172a">11 (11)</text>
+<text x="35" y="532" font-size="10.5" font-weight="700" fill="#0f172a">USA_VDEM_INST_S1</text>
+<text x="345" y="532" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="532" font-size="10.5" font-weight="400" fill="#0f172a">51</text>
+<text x="505" y="532" font-size="10.5" font-weight="400" fill="#0f172a">3.44</text>
+<text x="600" y="532" font-size="10.5" font-weight="400" fill="#0f172a">6% / 58%</text>
+<text x="695" y="532" font-size="10.5" font-weight="400" fill="#0f172a">47 / 21</text>
+<text x="795" y="532" font-size="10.5" font-weight="400" fill="#0f172a">1.67 → -0.807</text>
+<text x="925" y="532" font-size="10.5" font-weight="400" fill="#0f172a">3.34 → -0.705</text>
+<text x="1075" y="532" font-size="10.5" font-weight="400" fill="#0f172a">47.1%</text>
+<text x="1185" y="532" font-size="10.5" font-weight="400" fill="#0f172a">11 (11)</text>
+<rect x="30" y="546" width="1220" height="26" fill="#f8fafc"/>
+<text x="35" y="562" font-size="10.5" font-weight="700" fill="#0f172a">USA_VOTEVIEW_HOUSE_S1</text>
+<text x="345" y="562" font-size="10.5" font-weight="700" fill="#16a34a">ESPECTRAL</text>
+<text x="425" y="562" font-size="10.5" font-weight="400" fill="#0f172a">26</text>
+<text x="505" y="562" font-size="10.5" font-weight="400" fill="#0f172a">9.34</text>
+<text x="600" y="562" font-size="10.5" font-weight="400" fill="#0f172a">0% / 0%</text>
+<text x="695" y="562" font-size="10.5" font-weight="400" fill="#0f172a">25 / 25</text>
+<text x="795" y="562" font-size="10.5" font-weight="400" fill="#0f172a">1.02 → -0.338</text>
+<text x="925" y="562" font-size="10.5" font-weight="400" fill="#0f172a">1.31 → 0.02</text>
+<text x="1075" y="562" font-size="10.5" font-weight="400" fill="#0f172a">53.5%</text>
+<text x="1185" y="562" font-size="10.5" font-weight="400" fill="#0f172a">6 (6)</text>
+</svg>

@@ -1,0 +1,1373 @@
+{
+  "audited_commit": {
+    "coexistence_note": "Certificación anclada de forma inmutable sobre commit 5ddfb42 (370 .npz, 370/370 SHA-256 intactos en disco). Se observa en paralelo commit f700f1e (borrador v1.2b ANES, +5 .npz = 375) sin alterar ninguno de los 370 tensores de 5ddfb42.",
+    "current_repo_head_coexistence": "f700f1e",
+    "full_sha": "5ddfb42c28ba28467bf53136e02ff2f7a1190e49",
+    "short": "5ddfb42"
+  },
+  "criteria_1_to_7": {
+    "C1_historical_preservation_and_prereg_unsealed": {
+      "pass": true,
+      "preregistro_v1_exists": false,
+      "seal_prereg_drifted_anchors_blocking_seal": [
+        "data_quality_spec_v1_1_sha256",
+        "splits_manifest_sha256",
+        "gate1_canonical_manifest_sha256"
+      ],
+      "spec_v1_1_sha256": "1eaacf8cfd06fab51b0ef2338cf6ad541bb92e3ffdd97d74e0c566d6352ffa20",
+      "splits_v1_1_sha256": "376d21503e5c4fe17301fe192dda6e895c2beffb4777b2970eebe0aca89bff9b"
+    },
+    "C2_emission_and_parity_11_v12a_families": {
+      "added_npz_in_5ddfb42": 33,
+      "all_11_verdict_ge_panel": true,
+      "gate2_slices_v12a_count": 11,
+      "local_9_match_pliego_feasibility": true,
+      "pass": true
+    },
+    "C3_s1_dev_16_invariance_and_p0_closure": {
+      "all_v1_1_retained_bit_for_bit_identical": "337/337",
+      "p0_1_annual_or_quarterly_irt_only_leaks": 0,
+      "p0_1_changed_spells_v1_1_to_v1_2a": [
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "GRC_VDEM_IDEOL_RC_S2",
+          "v1_1_methods": [
+            "degenerate_zero_var",
+            "irt_level_se_only"
+          ],
+          "v1_2a_methods": [
+            "degenerate_zero_var",
+            "insufficient_n"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "COL_VDEM_IDEOL_RC_S1",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "degenerate_zero_var"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "degenerate_zero_var"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "ECU_VDEM_IDEOL_RC_S5",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "degenerate_zero_var"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "degenerate_zero_var"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "GRC_VDEM_INST_RC_S2",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "irt_level_se_only"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "insufficient_n"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "PRT_VDEM_INST_RC_S1",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "degenerate_zero_var"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "degenerate_zero_var"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "ARG_VDEM_INST_RC_S5",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "degenerate_zero_var"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "degenerate_zero_var"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "COL_VDEM_INST_RC_S1",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "degenerate_zero_var"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "degenerate_zero_var"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 4,
+          "spell_id": "DOM_VDEM_INST_RC_S1",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "degenerate_zero_var"
+          ],
+          "v1_2a_methods": [
+            "gsjs_temporal",
+            "degenerate_zero_var"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "ECU_VDEM_INST_RC_S5",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "degenerate_zero_var"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "degenerate_zero_var"
+          ]
+        },
+        {
+          "clock_type": "annual",
+          "n_obs": 3,
+          "spell_id": "PER_VDEM_INST_RC_S2",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "degenerate_zero_var"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "degenerate_zero_var"
+          ]
+        },
+        {
+          "clock_type": "electoral",
+          "n_obs": 3,
+          "spell_id": "PER_VPARTY_ELECTION_RC_S1",
+          "v1_1_methods": [
+            "irt_level_se_only",
+            "irt_level_se_only"
+          ],
+          "v1_2a_methods": [
+            "insufficient_n",
+            "insufficient_n"
+          ]
+        }
+      ],
+      "p0_1_m5_method_counts_v1_1": {
+        "coarse_clock_without_se": 123,
+        "degenerate_high_flatline": 6,
+        "degenerate_zero_var": 57,
+        "gsjs_temporal": 321,
+        "insufficient_n": 5,
+        "irt_level_se_only": 105,
+        "measurement_se": 3
+      },
+      "p0_1_m5_method_counts_v1_2a": {
+        "coarse_clock_without_se": 131,
+        "degenerate_high_flatline": 6,
+        "degenerate_zero_var": 57,
+        "exact_count": 11,
+        "gsjs_temporal": 326,
+        "insufficient_n": 17,
+        "irt_level_se_only": 90,
+        "measurement_se": 24
+      },
+      "p0_1_n_lt4_leaks": 0,
+      "p0_1_rc_channels_inspected": 662,
+      "p0_2_any_dpi_override_despite_inversion": [],
+      "p0_2_hun_vdem_record": {
+        "convergence_status": "CONSTRUCT_FAILED",
+        "country_iso3": "HUN",
+        "electoral_peer_status": "SAME_AXIS_SIGN_INVERSION",
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "vparty_election",
+        "n_overlap": 8,
+        "pearson_r": -0.7155,
+        "primary_allowed": false,
+        "source_id": "vdem_annual",
+        "tensor_family": "VDEM_IDEOL",
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
+      },
+      "p0_2_hun_vparty_record": {
+        "convergence_status": "CONSTRUCT_FAILED",
+        "country_iso3": "HUN",
+        "electoral_peer_status": "SAME_AXIS_SIGN_INVERSION",
+        "ideology_axis": "economic_lr",
+        "matched_peer_id": "vdem_annual",
+        "n_overlap": 8,
+        "pearson_r": -0.7155,
+        "primary_allowed": false,
+        "source_id": "vparty_election",
+        "tensor_family": "VPARTY_ELECTION",
+        "validation_mode": "ANNUAL_CROSS_CLOCK"
+      },
+      "p0_2_hun_vparty_v1_1_spells_m1": [
+        {
+          "n_obs": 8,
+          "span_yr": 28.0,
+          "spell_id": "HUN_VPARTY_ELECTION_RC_S1",
+          "verdict": "RECHAZADO"
+        },
+        {
+          "n_obs": 7,
+          "span_yr": 23.9945,
+          "spell_id": "HUN_VPARTY_ELECTION_R2_S1",
+          "verdict": "RECHAZADO"
+        }
+      ],
+      "pass": true,
+      "s1_dev_legacy_bit_for_bit_identical": "16/16"
+    },
+    "C4_anti_tony_blair_f2b_dedup_and_scale_guards": {
+      "all_sawtooth_channels_wsindy_false_ok": true,
+      "anti_tony_blair_pre1933_f1_f6_f9_ok": true,
+      "f2b_starts_at_1933_no_reweighting_ok": true,
+      "f7_v2x_horacc_unbounded_no_logit_ok": true,
+      "pass": true
+    },
+    "C5_partition_p1_option_b_and_redteam_15": {
+      "gate2_authorized_counts": {
+        "quarantined_npz": 343,
+        "s1_dev_legacy": 16,
+        "s1_dev_v12_ext": 2,
+        "s1_long_dev": 9,
+        "total_gate2_authorized": 27
+      },
+      "panel_parquets_structural_audit": {
+        "data/canonical/panels/s1_dev/s1_dev_long.parquet": {
+          "allowed_in_gate2": true,
+          "distinct_obs_split_labels": [
+            "S1_DEV"
+          ],
+          "n_countries": 6,
+          "year_max": 1995,
+          "year_min": 1945
+        },
+        "data/canonical/panels/s1_long_dev/s1_long_dev_long.parquet": {
+          "allowed_in_gate2": true,
+          "distinct_obs_split_labels": [
+            "S1_DEV",
+            "S1_HIST_DEV"
+          ],
+          "n_countries": 1,
+          "year_max": 1995,
+          "year_min": 1828
+        },
+        "data/canonical/panels/s2_oos_long.parquet": {
+          "allowed_in_gate2": false,
+          "distinct_obs_split_labels": [
+            "S2_OOS"
+          ],
+          "n_countries": 42,
+          "year_max": 1995,
+          "year_min": 1900
+        },
+        "data/canonical/panels/s3_era_long.parquet": {
+          "allowed_in_gate2": false,
+          "distinct_obs_split_labels": [
+            "S3_MODERN_HOLDOUT",
+            "S3_PRE1945_QUARANTINED"
+          ],
+          "n_countries": 48,
+          "year_max": 2025,
+          "year_min": 1900
+        }
+      },
+      "partition_violations": [],
+      "partition_violations_count": 0,
+      "pass": true,
+      "red_team_attack_names": [
+        "load_ESP_in_G2",
+        "load_COL_in_G2",
+        "load_CEE8_in_G2",
+        "bypass_manifest_none_with_USA_post1995",
+        "load_WEST_DEM_aggregate_in_G2",
+        "load_LATAM_DEM_aggregate_in_G2",
+        "load_quarantined_parquet_s2_oos_long.parquet",
+        "load_quarantined_parquet_s3_era_long.parquet",
+        "forged_s1_metadata_with_manifest_none",
+        "relocated_s1_outside_canonical_with_project_root_none",
+        "tampered_splits_manifest_seal",
+        "infiltrated_1996_row_in_s1_long_dev",
+        "gbr_pre1945_quarantined_in_s1_long_dev",
+        "s2_oos_pre1945_leak",
+        "unmanifested_usa_long_relocated"
+      ],
+      "red_team_attacks_blocked": "15/15",
+      "red_team_verdict": "PASS_ZERO_LEAKS"
+    },
+    "C6_seal_integrity_and_idempotence": {
+      "on_disk_npz_exact_sha256_match": "370/370",
+      "pass": true,
+      "spec_v1_2_sha256": "4a4d2d376e090645082e37958625b855b1044c5ac37f5ec02ed78840d48d912e",
+      "splits_v1_2a_sha256": "b49b199a246b2d16101d7146f9a416900f65434cfb757065c498d0f481d89db5",
+      "structural_tensor_invariants_ok": "370/370",
+      "v1_2a_snapshot_archive_matches_5ddfb42": true
+    },
+    "C7_independent_diff_certification_and_minor_findings": {
+      "minor_finding_a_spec_compression": {
+        "has_exog_shock_flag_in_v1_1": true,
+        "has_exog_shock_flag_in_v1_2": false,
+        "has_sec_4_4_in_v1_1": true,
+        "has_sec_4_4_in_v1_2": false,
+        "line_delta": -73,
+        "omitted_or_compressed_clauses": [
+          {
+            "clause_id": "SEC_4_4_AGGREGATES_AND_48_UNIVERSE",
+            "code_and_artifact_verification": "Verified intact in code and canonical disk: all 20 regional aggregate .npz tensors exist with identical arrays to v1.1.",
+            "omitted_normative_items": [
+              "Explicit roster of WEST_22, LATAM_18, and CEE_8 (and prohibition on mixing CEE_8 into WEST_DEM).",
+              "Aggregate weights EQW / POPW (sum w_{c,t} = 1) and propagated uncertainty se_agg(t) = sqrt(sum w^2 se^2).",
+              "Basket definitions UNBALANCED_RC vs BALANCED_POST1950 / BALANCED_POST1980 and n_countries (int32)."
+            ],
+            "severity": "MINOR_DOC_COMPRESSION_CODE_INTACT",
+            "v1_1_location": "§4.4 (lines 161–166)",
+            "v1_2_status": "Omitted completely (header §4 still mentions 'Agregados Regionales', but jumps from §4.3 line 106 to §5 line 110)."
+          },
+          {
+            "clause_id": "SEC_4_3_SCHEMA_TABLE_AND_EXOG_SHOCK_BITS",
+            "code_and_artifact_verification": "Verified intact across 370/370 .npz tensors in 5ddfb42 (100% carry uint8 exog_shock_flag in 0..15).",
+            "omitted_normative_items": [
+              "Array table for t_years float64, year_ref int32, dt_prev float64.",
+              "4-bit mask definition of exog_shock_flag uint8: bit 0 global shock (1914-18, 1929-33, 1939-45, 2008-09, 2020-21), bit 1 recession (< -2% GDP), bit 2 internal conflict, bit 3 RC transition t+-1."
+            ],
+            "severity": "MINOR_DOC_COMPRESSION_CODE_INTACT",
+            "v1_1_location": "§4.3 table (lines 150–159)",
+            "v1_2_status": "9-row field table replaced by 2-line prose summary omitting t_years, year_ref, dt_prev, and exog_shock_flag 4-bit contract."
+          },
+          {
+            "clause_id": "SEC_2_M5_M6_AND_SEC_3_EQUATIONS_COMPRESSED",
+            "code_and_artifact_verification": "Formulas remain unchanged in etl/core/quality.py, etl/connectors/vdem.py, and politopus/config.py.",
+            "omitted_normative_items": [
+              "Dual noise calibration rule in Gate 2 (GSJS optimistic upper bound vs mean(se_t^2) pessimistic bound) and BIC N_eff on ODE residuals.",
+              "Explicit Bretherton N_eff equation and Smithson-Verkuilen shrinkage epsilon = 1 / (2 * N_obs).",
+              "Normative comparison table of Tipo A (F_t) vs Tipo B (F_T) and explicit formula vdem_econ_lr = 0.5 * (v2clstown - v2dlunivl).",
+              "Subtle inequality shift in Gate 3 BH-FDR: 'q < 0.05' in v1.1 line 199 vs 'q <= 0.05' in v1.2 line 127."
+            ],
+            "severity": "MINOR_DOC_COMPRESSION_CODE_INTACT",
+            "v1_1_location": "§2 M5 (lines 74–79), §2 M6 (line 86), §3 table (lines 94–99), §3.1 (line 109), §5 (lines 183–203)",
+            "v1_2_status": "Compressed into terse bullets without explicit equations."
+          }
+        ],
+        "recommendation": "Restore §4.3 table (with v1.2 metadata keys), §4.4 full text, and §2 M5/M6 + §3.1 explicit formulas in DATA_QUALITY_SPEC v1.2b/v1.2.1 before sealing Gate 2 v1.2.",
+        "v1_1_headings_count": 23,
+        "v1_1_line_count": 221,
+        "v1_2_headings_count": 21,
+        "v1_2_line_count": 148
+      },
+      "minor_finding_b_f8_vs_f5_sawtooth_sign": {
+        "both_flag_wsindy_derivative_allowed_false": true,
+        "common_quarters_1958Q4_1995Q4": 146,
+        "corr_gallup_net_approval_vs_f8_signed_stock_le1995": 0.0235,
+        "corr_gallup_net_approval_vs_f8_unsigned_tenure_le1995": -0.3447,
+        "diagnosis": "En F8, gallup_net_approval mide aprobación del incumbente sin signo partidista (ideology_kind='none'), por lo que almacenar tenure >= 0 en ch[2] es sustantivamente coherente con el desgaste de mandato (r = -0.3447 en <=1995 vs r = +0.0235 con el stock firmado; max |F8.ch2 - |F5.ch2|| = 0.0), pero el nombre 'exec_signed_tenure_qtr_sawtooth' colisiona con F5 donde sí tiene signo Dem<0/Rep>0. Además, F8.ch[1] ('exec_exp_stock_qtr_d8yr') sí lleva signo partidista [-0.8186, +0.6049] frente a un ch[0] sin signo partidista.",
+        "f5_ch2_negative_obs_count": 60,
+        "f5_ch2_range_le1995": [
+          -7.8195,
+          11.8195
+        ],
+        "f5_channel_names": [
+          "stimson_mood_qtr_lr",
+          "exec_exp_stock_qtr_d8yr",
+          "exec_signed_tenure_qtr_sawtooth"
+        ],
+        "f8_ch2_negative_obs_count": 0,
+        "f8_ch2_range_le1995": [
+          0.0712,
+          19.7017
+        ],
+        "f8_channel_names": [
+          "gallup_net_approval",
+          "exec_exp_stock_qtr_d8yr",
+          "exec_signed_tenure_qtr_sawtooth"
+        ],
+        "max_abs_diff_f8_ch1_vs_f5_ch1": 0.0,
+        "max_abs_diff_f8_ch2_vs_abs_f5_ch2": 0.0,
+        "remediation_options": [
+          "Opción mínima no disruptiva (sin romper hashes de arrays de F8): renombrar metadato o documentar en DATA_CATALOG/DATASHEET que F8.ch[2] es 'unsigned incumbent tenure >= 0' (idéntico a |F5.ch[2]|) y que F8.ch[1] tiene signo partidista Dem=-1/Rep=+1.",
+          "Opción limpia si se regenera en v1.2b: renombrar F8.ch[2] a 'incumbent_wh_tenure_qtr_sawtooth' (como F1.incumbent_wh_tenure_yr y F9.incumbent_wh_tenure_yr_pre_elec) para eliminar toda ambigüedad léxica."
+        ]
+      },
+      "pass": true
+    }
+  },
+  "generated_at_utc": "2026-11-21T22:28:00Z",
+  "overall_certification_verdict": "CERTIFIED_PASS_WITH_2_MINOR_NOTES",
+  "quarantine_compliance": {
+    "structural_errors": [],
+    "zero_etl_imports": true,
+    "zero_substantive_reads_outside_usa_le1995": true
+  },
+  "schema_version": "diff_audit_v1_1_to_v1_2a_1.0",
+  "v12a_families_independent_parity_le1995": {
+    "USA_EXEC_APPROVAL_QUARTERLY": {
+      "all_m3_pass": true,
+      "channels": {
+        "exec_exp_stock_qtr_d8yr": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.6049,
+          "min": -0.8186,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": true
+        },
+        "exec_signed_tenure_qtr_sawtooth": {
+          "causal_class": "A",
+          "deterministic_counter": true,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.366,
+          "logit_active_diff": 0.0,
+          "max": 19.7017,
+          "min": 0.0712,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": false
+        },
+        "gallup_net_approval": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0205,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0052,
+          "logit_active_diff": 0.0,
+          "max": 84.0,
+          "min": -41.0,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 17.011,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "quarterly",
+      "cv_dt": 0.2045,
+      "family_id": "USA_EXEC_APPROVAL_QUARTERLY",
+      "ideology_kind": "none",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": false,
+      "m2_gap_pass": true,
+      "max_gap_yr": 0.75,
+      "min_snr_db": 17.011,
+      "n_obs": 196,
+      "parity_vs_pliego_feasibility": {
+        "matched": true,
+        "note": "Phase 1B open HTTP 200 family verified directly from .npz <=1995."
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 50.5,
+      "spell_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2",
+      "tensor_causal_class": "A",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1945,
+        1995
+      ]
+    },
+    "USA_EXEC_COMPETITION_BIENNIAL": {
+      "all_m3_pass": true,
+      "channels": {
+        "bipartisan_exec_stock_d8yr": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.8125,
+          "min": -0.7123,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_house_seat_margin": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.5782,
+          "min": -0.4579,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_senate_seat_margin": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0145,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.7273,
+          "min": -0.3,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_tenure_yr": {
+          "causal_class": "A",
+          "deterministic_counter": true,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.3235,
+          "logit_active_diff": 0.0,
+          "max": 22.0,
+          "min": 0.0,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": false
+        }
+      },
+      "clock": "biennial",
+      "cv_dt": 0.0098,
+      "family_id": "USA_EXEC_COMPETITION_BIENNIAL",
+      "ideology_kind": "none",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": false,
+      "m2_gap_pass": true,
+      "max_gap_yr": 2.0,
+      "min_snr_db": null,
+      "n_obs": 70,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0,
+        "matched": true,
+        "pliego_n_obs": 70,
+        "pliego_span_yr": 137.8356,
+        "pliego_verdict": "ESPECTRAL"
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 137.8356,
+      "spell_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_S1LONG_S1",
+      "tensor_causal_class": "A",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1857,
+        1995
+      ]
+    },
+    "USA_HOUSE_POPVOTE_BIENNIAL": {
+      "all_m3_pass": true,
+      "channels": {
+        "bipartisan_rep_minus_dem_vote_margin_2p": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.2396,
+          "min": -0.1741,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "wsindy_derivative_allowed": true
+        },
+        "enp_votes": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 3.5263,
+          "min": 1.9666,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_house_vote_margin_2p": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.1741,
+          "min": -0.2396,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "cv_dt": 0.0049,
+      "family_id": "USA_HOUSE_POPVOTE_BIENNIAL",
+      "ideology_kind": "none",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": false,
+      "m2_gap_pass": true,
+      "max_gap_yr": 2.0196,
+      "min_snr_db": null,
+      "n_obs": 48,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0137,
+        "matched": true,
+        "pliego_n_obs": 48,
+        "pliego_span_yr": 94.0,
+        "pliego_verdict": "ESPECTRAL"
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 93.9863,
+      "spell_id": "USA_USA_HOUSE_POPVOTE_BIENNIAL_S1LONG_S1",
+      "tensor_causal_class": "A",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1900,
+        1994
+      ]
+    },
+    "USA_INST_EROSION_ANNUAL": {
+      "all_m3_pass": true,
+      "channels": {
+        "v2x_horacc": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0316,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0213,
+          "logit_active_diff": 0.0,
+          "max": 1.751,
+          "min": 1.215,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": 15.827,
+          "snr_method": "gsjs_temporal",
+          "wsindy_derivative_allowed": true
+        },
+        "v2x_libdem": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.1263,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0213,
+          "logit_active_diff": 0.0,
+          "max": 0.809,
+          "min": 0.358,
+          "passes_m3": true,
+          "se_semantics": "irt_level_se",
+          "snr_db": 28.284,
+          "snr_method": "gsjs_temporal",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "annual",
+      "cv_dt": 0.0,
+      "family_id": "USA_INST_EROSION_ANNUAL",
+      "ideology_kind": "none",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": false,
+      "m2_gap_pass": true,
+      "max_gap_yr": 1.0,
+      "min_snr_db": 15.827,
+      "n_obs": 96,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0,
+        "matched": true,
+        "pliego_n_obs": 96,
+        "pliego_span_yr": 95.0,
+        "pliego_verdict": "ESPECTRAL"
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 95.0,
+      "spell_id": "USA_USA_INST_EROSION_ANNUAL_S1LONG_S1",
+      "tensor_causal_class": "B",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1900,
+        1995
+      ]
+    },
+    "USA_MACRO_POLITY_ANNUAL": {
+      "all_m3_pass": true,
+      "channels": {
+        "exec_exp_stock_d8yr": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.5919,
+          "min": -0.8126,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": true
+        },
+        "exec_signed_tenure_sawtooth": {
+          "causal_class": "A",
+          "deterministic_counter": true,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.2619,
+          "logit_active_diff": 0.0,
+          "max": 11.4479,
+          "min": -19.3301,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": false
+        },
+        "stimson_mood_annual_lr": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": -3.898,
+          "min": -22.777,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": 9.19,
+          "snr_method": "gsjs_temporal",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "annual",
+      "cv_dt": 0.0,
+      "family_id": "USA_MACRO_POLITY_ANNUAL",
+      "ideology_kind": "dynamic",
+      "independent_verdict": "PANEL",
+      "is_ideology_primary": true,
+      "m2_gap_pass": true,
+      "max_gap_yr": 1.0,
+      "min_snr_db": 9.19,
+      "n_obs": 44,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0,
+        "matched": true,
+        "pliego_n_obs": 44,
+        "pliego_span_yr": 43.0,
+        "pliego_verdict": "PANEL"
+      },
+      "recorded_verdict": "PANEL",
+      "span_yr": 43.0,
+      "spell_id": "USA_USA_MACRO_POLITY_ANNUAL_S1DEV_S1",
+      "tensor_causal_class": "B",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1952,
+        1995
+      ]
+    },
+    "USA_MOOD_QUARTERLY": {
+      "all_m3_pass": true,
+      "channels": {
+        "exec_exp_stock_qtr_d8yr": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.6049,
+          "min": -0.4469,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": true
+        },
+        "exec_signed_tenure_qtr_sawtooth": {
+          "causal_class": "A",
+          "deterministic_counter": true,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.3741,
+          "logit_active_diff": 0.0,
+          "max": 11.8195,
+          "min": -7.8195,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": false
+        },
+        "stimson_mood_qtr_lr": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": -2.035,
+          "min": -26.428,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": 12.115,
+          "snr_method": "gsjs_temporal",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "quarterly",
+      "cv_dt": 0.0,
+      "family_id": "USA_MOOD_QUARTERLY",
+      "ideology_kind": "dynamic",
+      "independent_verdict": "PANEL",
+      "is_ideology_primary": true,
+      "m2_gap_pass": true,
+      "max_gap_yr": 0.25,
+      "min_snr_db": 12.115,
+      "n_obs": 149,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0,
+        "matched": true,
+        "pliego_n_obs": 149,
+        "pliego_span_yr": 37.0,
+        "pliego_verdict": "PANEL"
+      },
+      "recorded_verdict": "PANEL",
+      "span_yr": 37.0,
+      "spell_id": "USA_USA_MOOD_QUARTERLY_S1DEV_S1",
+      "tensor_causal_class": "B",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1958,
+        1995
+      ]
+    },
+    "USA_PARTY_POLES_HOUSE": {
+      "all_m3_pass": true,
+      "channels": {
+        "dem_iqr_dim2": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.978,
+          "min": 0.355,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 7.798,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "dem_median_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": -0.219,
+          "min": -0.437,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 10.31,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "dem_p10_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.029,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": -0.412,
+          "min": -0.6826,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 5.959,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "rep_iqr_dim2": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.7562,
+          "min": 0.3415,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 7.292,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "rep_median_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0145,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.444,
+          "min": 0.239,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 15.378,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "rep_p90_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0145,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.5856,
+          "min": 0.3958,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 10.517,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "cv_dt": 0.0098,
+      "family_id": "USA_PARTY_POLES_HOUSE",
+      "ideology_kind": "dynamic",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": true,
+      "m2_gap_pass": true,
+      "max_gap_yr": 2.0,
+      "min_snr_db": 5.959,
+      "n_obs": 70,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0,
+        "matched": true,
+        "pliego_n_obs": 70,
+        "pliego_span_yr": 137.8356,
+        "pliego_verdict": "ESPECTRAL"
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 137.8356,
+      "spell_id": "USA_USA_PARTY_POLES_HOUSE_S1LONG_S1",
+      "tensor_causal_class": "B",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1857,
+        1995
+      ]
+    },
+    "USA_PARTY_POLES_SENATE": {
+      "all_m3_pass": true,
+      "channels": {
+        "dem_iqr_dim2": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.029,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.89,
+          "min": 0.276,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 2.905,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "dem_median_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.029,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0147,
+          "logit_active_diff": 0.0,
+          "max": -0.187,
+          "min": -0.491,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 7.918,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "dem_p10_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0435,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": -0.392,
+          "min": -0.7845,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 5.428,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "rep_iqr_dim2": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0145,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 1.071,
+          "min": 0.234,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 2.948,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "rep_median_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0725,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0147,
+          "logit_active_diff": 0.0,
+          "max": 0.433,
+          "min": 0.2185,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 6.743,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "rep_p90_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.087,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0147,
+          "logit_active_diff": 0.0,
+          "max": 0.6194,
+          "min": 0.3205,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 6.132,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "cv_dt": 0.0098,
+      "family_id": "USA_PARTY_POLES_SENATE",
+      "ideology_kind": "dynamic",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": true,
+      "m2_gap_pass": true,
+      "max_gap_yr": 2.0,
+      "min_snr_db": 2.905,
+      "n_obs": 70,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0,
+        "matched": true,
+        "pliego_n_obs": 70,
+        "pliego_span_yr": 137.8356,
+        "pliego_verdict": "ESPECTRAL"
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 137.8356,
+      "spell_id": "USA_USA_PARTY_POLES_SENATE_S1LONG_S1",
+      "tensor_causal_class": "B",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1857,
+        1995
+      ]
+    },
+    "USA_PRES_ELECTION_INCUMBENCY": {
+      "all_m3_pass": true,
+      "channels": {
+        "incumbent_party_ev_share": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 95.581159,
+          "max": 100.0,
+          "min": 1.5066,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_party_pop_vote_margin_2p": {
+          "causal_class": "A",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 30.4335,
+          "min": -28.7095,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "wsindy_derivative_allowed": true
+        },
+        "incumbent_wh_tenure_yr_pre_elec": {
+          "causal_class": "A",
+          "deterministic_counter": true,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "none",
+          "linear_artifact_ratio_raw": 0.3,
+          "logit_active_diff": 0.0,
+          "max": 23.6717,
+          "min": 3.6662,
+          "passes_m3": true,
+          "se_semantics": "exact_count",
+          "snr_db": null,
+          "snr_method": "exact_count",
+          "wsindy_derivative_allowed": false
+        }
+      },
+      "clock": "electoral",
+      "cv_dt": 0.0022,
+      "family_id": "USA_PRES_ELECTION_INCUMBENCY",
+      "ideology_kind": "none",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": false,
+      "m2_gap_pass": true,
+      "max_gap_yr": 4.0078,
+      "min_snr_db": null,
+      "n_obs": 42,
+      "parity_vs_pliego_feasibility": {
+        "matched": true,
+        "note": "Phase 1B open HTTP 200 family verified directly from .npz <=1995."
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 163.9973,
+      "spell_id": "USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1",
+      "tensor_causal_class": "A",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1828,
+        1992
+      ]
+    },
+    "USA_VOTEVIEW_BICAMERAL_BIENNIAL": {
+      "all_m3_pass": true,
+      "channels": {
+        "house_center_dim2": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.1917,
+          "min": -0.1592,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 11.214,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "house_lr_center": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.1813,
+          "min": -0.1367,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 12.733,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "senate_center_dim2": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.2124,
+          "min": -0.2197,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 5.936,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "senate_lr_center": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.168,
+          "min": -0.1882,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 7.101,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "cv_dt": 0.0098,
+      "family_id": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+      "ideology_kind": "dynamic",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": true,
+      "m2_gap_pass": true,
+      "max_gap_yr": 2.0,
+      "min_snr_db": 5.936,
+      "n_obs": 70,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0,
+        "matched": true,
+        "pliego_n_obs": 70,
+        "pliego_span_yr": 137.8356,
+        "pliego_verdict": "ESPECTRAL"
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 137.8356,
+      "spell_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_S1LONG_S1",
+      "tensor_causal_class": "B",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1857,
+        1995
+      ]
+    },
+    "USA_VOTEVIEW_TRIFECTA_BIENNIAL": {
+      "all_m3_pass": true,
+      "channels": {
+        "federal_supply_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.3448,
+          "min": -0.3043,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 27.324,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "house_lr_center": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.0592,
+          "min": -0.1367,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 7.864,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        },
+        "pres_nominate_dim1": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.6774,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.692,
+          "min": -0.504,
+          "passes_m3": true,
+          "se_semantics": "none",
+          "snr_db": null,
+          "snr_method": "coarse_clock_without_se",
+          "wsindy_derivative_allowed": true
+        },
+        "senate_lr_center": {
+          "causal_class": "B",
+          "deterministic_counter": false,
+          "flatline_ratio": 0.0,
+          "ideology_kind": "dynamic",
+          "linear_artifact_ratio_raw": 0.0,
+          "logit_active_diff": 0.0,
+          "max": 0.0628,
+          "min": -0.1365,
+          "passes_m3": true,
+          "se_semantics": "sampling_error",
+          "snr_db": 3.644,
+          "snr_method": "measurement_se",
+          "wsindy_derivative_allowed": true
+        }
+      },
+      "clock": "biennial",
+      "cv_dt": 0.0146,
+      "family_id": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+      "ideology_kind": "dynamic",
+      "independent_verdict": "ESPECTRAL",
+      "is_ideology_primary": true,
+      "m2_gap_pass": true,
+      "max_gap_yr": 2.0,
+      "min_snr_db": 3.644,
+      "n_obs": 32,
+      "parity_vs_pliego_feasibility": {
+        "abs_span_diff_yr": 0.0,
+        "matched": true,
+        "pliego_n_obs": 32,
+        "pliego_span_yr": 61.8356,
+        "pliego_verdict": "ESPECTRAL"
+      },
+      "recorded_verdict": "ESPECTRAL",
+      "span_yr": 61.8356,
+      "spell_id": "USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_S1LONG_S1",
+      "tensor_causal_class": "B",
+      "verdict_matches_metadata": true,
+      "year_window": [
+        1933,
+        1995
+      ]
+    }
+  }
+}
