@@ -24,7 +24,7 @@ from politopus.io_utils import sha256_file, write_json_lf, write_text_lf
 from politopus.runners.run_gate3 import run_cli
 from politopus.runners.seal_prereg import FROZEN_ENGINE_MODULES
 from politopus.seismograph import _compute_prefix_trajectories
-from politopus.engine_bridge import get_topology_diagnostics
+from politopus.engine_bridge import _CACHED_BRIDGE, get_topology_diagnostics
 
 
 def _build_rich_oracle_usa_sandbox(tmp_root: Path, repo_root: Path) -> Path:
@@ -364,8 +364,9 @@ def test_end_to_end_stage1_usa_chambers_3a_3b_3c_and_worker_determinism(tmp_path
     out_w1 = tmp_path / "out_w1"
     out_w4 = tmp_path / "out_w4"
 
-    # 1. Cámara 3A con workers=1 vs workers=4 -> paridad bit a bit exacta
+    # 1. Cámara 3A con workers=1 vs workers=4 (con caché fría _CACHED_BRIDGE vacía) -> paridad bit a bit exacta
     res_w1 = execute_chamber_3a(ctx, output_dir=out_w1, workers=1)
+    _CACHED_BRIDGE.clear()
     res_w4 = execute_chamber_3a(ctx, output_dir=out_w4, workers=4)
     assert res_w1["receipt"]["artifact_sha256"] == res_w4["receipt"]["artifact_sha256"]
     assert res_w1["receipt"]["figure_sha256"] == res_w4["receipt"]["figure_sha256"]

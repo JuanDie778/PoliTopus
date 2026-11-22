@@ -20,6 +20,7 @@ import numpy as np
 from politopus.config import Gate2Config
 from politopus.data_access import PoliSeries, PoliTensorND
 from politopus.decision import evaluate_series_decisions
+from politopus.engine_bridge import get_topology_diagnostics
 from politopus.gate3.continuation import (
     assert_not_isolated_modern_holdout_slice,
     evaluate_prospective_continuation_1996,
@@ -380,6 +381,8 @@ def execute_chamber_3a(
             for ts in bundle.primary_rc_tensors
         ]
     else:
+        # Pre-calentar en el hilo principal la caché aislada de KineTopus para evitar carrera en sys.modules
+        _ = get_topology_diagnostics(mode="auto")
         with ThreadPoolExecutor(max_workers=n_workers) as pool_exec:
             futs = [
                 pool_exec.submit(
