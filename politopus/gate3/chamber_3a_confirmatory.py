@@ -164,30 +164,26 @@ def _evaluate_single_primary_tensor(
         )
         bc_chir_p = bc_chir.p_bc
 
-    # Evaluar compuertas estructurales de H1a con los p-valores Besag-Clifford
+    # Evaluar reglas compuestas exactas de H1a con p-valores Besag-Clifford y alfas calibrados de Gate2Config
     gls_for_dec = dict(res_gsjs["gls"])
     gls_for_dec["p_value"] = bc_gls.p_bc
-    # Para comprobar únicamente las compuertas estructurales no-GLS en F1, fijamos p_value=0.001 sintético
-    gls_struct_probe = dict(gls_for_dec)
-    gls_struct_probe["p_value"] = 0.001
-    geom_for_dec = {
-        "pair_mode": ps.pair_mode,
-        "lz_trap_conjugate": res_gsjs["geometry"]["lz_trap_conjugate"],
-        "lz_trap_observed_xy": res_gsjs["geometry"]["lz_trap_observed_xy"],
-        "chirality_2d_p_value": bc_chir_p if bc_chir_p is not None else 1.0,
-        "conjugate_topology": {
-            "conic_type": res_gsjs["geometry"]["conic_type_conjugate"],
-            "sampson_residual": res_gsjs["geometry"]["sampson_residual_conjugate"],
-            "winding_turns": res_gsjs["geometry"]["winding_turns_conjugate"],
-            "jacobian": {"phase_regime": res_gsjs["geometry"]["poincare_regime_conjugate"]},
-        },
-        "spline_df_eff": res_gsjs["geometry"]["spline_df_eff"],
-    }
+    geom_full = evaluate_phase_geometry_and_chirality(
+        ps.t_years,
+        ps.X,
+        pair_mode=ps.pair_mode,
+        weights=w_gsjs,
+        lambda_scale=cfg.spline_lambda_scale,
+        spline_n_grid=cfg.spline_lambda_grid_size,
+        spline_log10_min=cfg.spline_lambda_log10_min,
+        spline_log10_max=cfg.spline_lambda_log10_max,
+        n_chirality_surrogates=0,
+    )
+    geom_full["chirality_2d_p_value"] = bc_chir_p if bc_chir_p is not None else 1.0
     dec_struct = evaluate_series_decisions(
         cfg=cfg,
-        gls_res=gls_struct_probe,
+        gls_res=gls_for_dec,
         wwz_res=res_gsjs["wwz"],
-        geom_res=geom_for_dec,
+        geom_res=geom_full,
         wsindy_res=res_gsjs["wsindy"],
         extremes_res=res_gsjs["extremes"],
         n_obs=int(ps.t_years.size),
@@ -250,10 +246,10 @@ def _evaluate_single_primary_tensor(
                 **bc_seis.payload,
             }
 
-        # Prefijo prospectivo puro sobre ventana moderna >= 1996 si tiene suficientes puntos
+        # Prefijo prospectivo puro sobre ventana moderna >= 1996 (todos los cortes caen en year_ref >= 1996)
         post_idx = np.where(ps_a.year_ref >= 1996)[0]
         if post_idx.size >= int(cfg.seismograph_min_prefix_obs) + 3:
-            s_p0 = max(0, int(post_idx[0]) - int(cfg.seismograph_window_obs))
+            s_p0 = max(0, int(post_idx[0]) - int(cfg.seismograph_window_obs) + 1)
             t_mod = ps_a.t_years[s_p0:]
             X_mod = ps_a.X[s_p0:]
             shk_mod = ps_a.exog_shock_flag[s_p0:]
@@ -441,6 +437,8 @@ def execute_chamber_3a(
 
         if rec["p_chirality_bc"] is not None and fam != "VOTEVIEW_HOUSE":
             pow_f2 = evaluate_power_eligibility(des_id, "F2", ctx.prereg)
+            lz_obs = float(rec["gsjs"]["geometry"]["lz_trap_observed_xy"])
+            p_chir_val = float(rec["p_chirality_bc"])
             fdr_entries_f1_f2_f4.append(
                 HypothesisEntry(
                     hypothesis_uid=f"F2::{pool_full}::CHIRALITY::{ts_id}",
@@ -449,8 +447,11 @@ def execute_chamber_3a(
                     spell_id=ts_id,
                     family_name=fam,
                     test_label="H1B_CHIRALITY_2D",
-                    p_value_gsjs=float(rec["p_chirality_bc"]),
-                    structural_gates_passed_gsjs=bool(abs(float(rec["gsjs"]["geometry"]["lz_trap_observed_xy"])) >= ctx.cfg.min_lz_conjugate_2d),
+                    p_value_gsjs=p_chir_val,
+                    structural_gates_passed_gsjs=bool(
+                        abs(lz_obs) >= float(ctx.cfg.min_lz_conjugate_2d)
+                        and p_chir_val <= float(ctx.cfg.chirality_alpha)
+                    ),
                     confirmed_mean_se2=bool(rec["mean_se2"]["chirality_detected"]),
                     power=pow_f2,
                     extra={"lz_trap_obs": rec["gsjs"]["geometry"]["lz_trap_observed_xy"]},
@@ -558,7 +559,12 @@ def execute_chamber_3a(
         scope=ctx.scope, projected_series=projected_all, cfg=ctx.cfg,
         b_base=b_base, b_max=b_max, escalation_p_threshold=esc_thr,
     )
-    v_q4 = resolve_manifesto_q4_verdict(scope=ctx.scope, q4_arms=q4_arms, fdr_ledger=fdr_ledger)
+    v_q4 = resolve_manifesto_q4_verdict(
+        scope=ctx.scope,
+        q4_arms=q4_arms,
+        fdr_ledger=fdr_ledger,
+        wwz_drift_alpha=float(ctx.cfg.wwz_drift_alpha),
+    )
     v_q5 = resolve_manifesto_q5_verdict(scope=ctx.scope, q5_records=q5_records, fdr_ledger=fdr_ledger)
 
     fig_hashes = render_stage_3a_svgs(

@@ -96,7 +96,7 @@ def evaluate_manifesto_q2(
         escalation_p_threshold=escalation_p_threshold,
         eval_fn=_eval_sync,
     )
-    verdict = "CONFIRMADA" if bc.p_bc <= 0.05 else "REFUTADA"
+    verdict = "CONFIRMADA" if bc.p_bc <= float(cfg.kuramoto_alpha) else "REFUTADA"
     return {
         "question_id": "Q2_GLOBAL",
         "status": "EXECUTED_CONFIRMATORY",

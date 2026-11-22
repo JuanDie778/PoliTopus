@@ -7,16 +7,24 @@ import math
 from pathlib import Path
 import shutil
 import numpy as np
+import pytest
 
-from oracles.nulls import simulate_linear_sde_2d_exact
-from politopus.gate3.chamber_3a_confirmatory import execute_chamber_3a
+from politopus.config import Gate2Config
+from politopus.gate3 import chamber_3a_confirmatory as c3a_mod
+from politopus.gate3.chamber_3a_confirmatory import _evaluate_single_primary_tensor, execute_chamber_3a
 from politopus.gate3.chamber_3b_discovery import EMERGENT_LABEL, execute_chamber_3b_scan
+from politopus.gate3.fdr import HypothesisEntry, build_fdr_ledger
+from politopus.gate3.monte_carlo import BesagCliffordResult
+from politopus.gate3.power_filter import evaluate_power_eligibility
 from politopus.gate3.preflight import run_gate3_preflight
 from politopus.gate3.redteam_gate3 import _write_synthetic_npz
 from politopus.gate3.report_builder import compile_stage_report
+from politopus.gate3.vault_loader import load_single_gate3_tensor
 from politopus.io_utils import sha256_file, write_json_lf, write_text_lf
 from politopus.runners.run_gate3 import run_cli
 from politopus.runners.seal_prereg import FROZEN_ENGINE_MODULES
+from politopus.seismograph import _compute_prefix_trajectories
+from politopus.engine_bridge import get_topology_diagnostics
 
 
 def _build_rich_oracle_usa_sandbox(tmp_root: Path, repo_root: Path) -> Path:
@@ -54,12 +62,12 @@ def _build_rich_oracle_usa_sandbox(tmp_root: Path, repo_root: Path) -> Path:
             }
         )
 
-    # 1. USA_THERMOSTAT_BIENNIAL (1947..2025, N=40, oscilador conjugado P2 vía simulate_linear_sde_2d_exact)
-    t_th = 1947.0 + np.arange(40, dtype=np.float64) * 2.0
+    # 1. USA_THERMOSTAT_BIENNIAL (1933..2025, N=47, Span=92y >= 75y, oscilador conjugado 2D limpio)
+    t_th = 1933.0 + np.arange(47, dtype=np.float64) * 2.0
     yr_th = t_th.astype(np.int32)
-    om = 2.0 * math.pi / 18.0
-    A_sde = np.array([[-0.025, -om * 1.1], [om / 1.1, -0.03]], dtype=np.float64)
-    X_th = simulate_linear_sde_2d_exact(t_th, A_sde, np.diag([0.05, 0.05]), rng)
+    om = 2.0 * math.pi / 24.0
+    dt_th = t_th - 1933.0
+    X_th = np.column_stack((np.cos(om * dt_th), np.sin(om * dt_th))) + 0.025 * rng.standard_normal((47, 2))
     rel_th = "data/canonical/by_country/USA/USA_USA_THERMOSTAT_BIENNIAL_RC_S1.npz"
     sha_th, _ = _write_synthetic_npz(
         tmp_root / rel_th,
@@ -77,6 +85,33 @@ def _build_rich_oracle_usa_sandbox(tmp_root: Path, repo_root: Path) -> Path:
         X=X_th,
     )
     _add_tensor(rel_th, sha_th, "USA", "USA_THERMOSTAT_BIENNIAL")
+
+    # 1b. F2a USA_VOTEVIEW_BICAMERAL_BIENNIAL (1857..2025, N=85, Span=168y >= 75y, oscilador ideology_kinematic limpio)
+    t_f2a = 1857.0 + np.arange(85, dtype=np.float64) * 2.0
+    yr_f2a = t_f2a.astype(np.int32)
+    om_2a = 2.0 * math.pi / 36.0
+    dt_2a = t_f2a - 1857.0
+    h_lr = np.cos(om_2a * dt_2a) + 0.025 * rng.standard_normal(85)
+    s_lr = np.cos(om_2a * dt_2a - 0.35) + 0.025 * rng.standard_normal(85)
+    h_d2 = 0.1 * rng.standard_normal(85)
+    s_d2 = 0.1 * rng.standard_normal(85)
+    rel_f2a = "data/canonical/by_country/USA/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1.npz"
+    sha_f2a, _ = _write_synthetic_npz(
+        tmp_root / rel_f2a,
+        spell_id="ORA_USA_F2A_S1",
+        country_iso3="USA",
+        family="USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        clock_type="biennial",
+        channel_names=["house_lr_center", "senate_lr_center", "house_center_dim2", "senate_center_dim2"],
+        causal_class="B",
+        channel_causal_classes=["B", "B", "B", "B"],
+        deterministic_counter=[False, False, False, False],
+        wsindy_derivative_allowed=[True, True, True, True],
+        t_years=t_f2a,
+        year_ref=yr_f2a,
+        X=np.column_stack((h_lr, s_lr, h_d2, s_d2)),
+    )
+    _add_tensor(rel_f2a, sha_f2a, "USA", "USA_VOTEVIEW_BICAMERAL_BIENNIAL")
 
     # 2. F8 USA_EXEC_APPROVAL_QUARTERLY (malla irregular CV_dt > 0.20, figura en 8 P-par x P-impar W-F8-PARITY)
     dt_f8 = rng.gamma(shape=25.0, scale=0.25 / 25.0, size=159)
@@ -311,9 +346,9 @@ def _build_rich_oracle_usa_sandbox(tmp_root: Path, repo_root: Path) -> Path:
     syn_prereg["anchors"]["family_addendum_v1_2b_sha256"] = sha256_file(
         tmp_root / "etl" / "contracts" / "gate1_v1_2b_addendum.json"
     )
-    # Usar B rápido en el sandbox de pytest manteniendo el flujo Besag-Clifford de 2 etapas (39 -> 99)
-    syn_prereg["gate3_analysis_plan"]["monte_carlo_protocol"]["b_base"] = 39
-    syn_prereg["gate3_analysis_plan"]["monte_carlo_protocol"]["b_max"] = 99
+    # Usar B rápido con resolución 1/200 = 0.005 <= 0.017 en el flujo Besag-Clifford de 2 etapas (49 -> 199)
+    syn_prereg["gate3_analysis_plan"]["monte_carlo_protocol"]["b_base"] = 49
+    syn_prereg["gate3_analysis_plan"]["monte_carlo_protocol"]["b_max"] = 199
 
     p_prereg = tmp_root / "docs" / "PREREGISTRO_v1.2_USA.json"
     sha_prereg = write_json_lf(p_prereg, syn_prereg)
@@ -335,11 +370,21 @@ def test_end_to_end_stage1_usa_chambers_3a_3b_3c_and_worker_determinism(tmp_path
     assert res_w1["receipt"]["artifact_sha256"] == res_w4["receipt"]["artifact_sha256"]
     assert res_w1["receipt"]["figure_sha256"] == res_w4["receipt"]["figure_sha256"]
     assert res_w1["receipt"]["non_usa_files_opened_count"] == 0
-    assert res_w1["spell_results"]["n_primary_rc_spells"] == 7
+    assert res_w1["spell_results"]["n_primary_rc_spells"] == 8
     assert res_w1["spell_results"]["n_sensitivity_r2_spells"] == 1
 
-    # Verificar Q2/Q3 diferidas y SAFEGUARD-1 / SAFEGUARD-3 en 3A
+    # Verificar que TANTO el oscilador conjugate_2d (ORA_USA_THERM_S1) COMO el oscilador ideology_kinematic
+    # (ORA_USA_F2A_S1, Span >= 75y) superan todas las compuertas estructurales F1 (f1_confirmed_g3 == True)
+    # y activan Q4 Arm 4A
+    spells_by_id = {s["tensor_id"]: s for s in res_w1["spell_results"]["spells"]}
+    assert spells_by_id["ORA_USA_THERM_S1"]["f1_confirmed_g3"] is True
+    assert spells_by_id["ORA_USA_F2A_S1"]["f1_confirmed_g3"] is True
+
     qs = res_w1["verdicts"]["questions"]
+    arm4a_ids = {r["tensor_id"] for r in qs["Q4"]["details"]["arm_4a"]}
+    assert {"ORA_USA_THERM_S1", "ORA_USA_F2A_S1"}.issubset(arm4a_ids)
+
+    # Verificar Q2/Q3 diferidas y SAFEGUARD-1 / SAFEGUARD-3 en 3A
     assert qs["Q2"]["status"] == "DEFERRED_STAGE2_GLOBAL" and qs["Q2"]["executed"] is False
     assert qs["Q3"]["status"] == "DEFERRED_STAGE2_GLOBAL" and qs["Q3"]["executed"] is False
     assert "W-F8-PARITY" in res_w1["verdicts"]["interpretive_safeguards"]
@@ -405,3 +450,95 @@ def test_end_to_end_stage1_usa_chambers_3a_3b_3c_and_worker_determinism(tmp_path
         project_root=tmp_path,
     )
     assert idemp["status"] == "PASS_IDEMPOTENT"
+
+
+def test_kinematic_gls_alpha_0028_blocks_p0035_even_with_fdr_q_le_005_and_h1d_post1995_cuts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    _build_rich_oracle_usa_sandbox(tmp_path, repo_root)
+    ctx = run_gate3_preflight(tmp_path, scope="usa-only")
+
+    rel_f2a = "data/canonical/by_country/USA/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1.npz"
+    ts_f2a = load_single_gate3_tensor(
+        tmp_path / rel_f2a, scope="usa-only", contracts=ctx.contracts, project_root=tmp_path
+    )
+
+    orig_bc = c3a_mod.run_besag_clifford_two_stage
+
+    def _make_bc_override(forced_gls_p: float):  # type: ignore[no-untyped-def]
+        def _patched_bc(*, master_seed: int, spell_id: str, noise_regime: str, test_id: str, **kwargs):  # type: ignore[no-untyped-def]
+            if test_id == "H1A_GLS_REDFIT":
+                return BesagCliffordResult(
+                    p_bc=forced_gls_p,
+                    p_stage1=forced_gls_p,
+                    p_stage2=forced_gls_p,
+                    escalated=True,
+                    b_stage1=49,
+                    b_stage2=199,
+                    seed_u64=1,
+                    payload={"peak_period_yr": 36.0},
+                )
+            return orig_bc(
+                master_seed=master_seed, spell_id=spell_id, noise_regime=noise_regime, test_id=test_id, **kwargs
+            )
+        return _patched_bc
+
+    # Caso A (negativo): p_gls_bc = 0.035 > cycle_kinematic_gls_alpha (0.028) => bloqueado aunque q_BH <= 0.05
+    monkeypatch.setattr(c3a_mod, "run_besag_clifford_two_stage", _make_bc_override(0.035))
+    rec_035 = _evaluate_single_primary_tensor(ts_f2a, ctx=ctx, b_base=29, b_max=59, esc_thr=0.05)
+    assert rec_035["structural_gates_f1"] is False
+
+    pow_ok = evaluate_power_eligibility("G7_BIENNIAL_70", "F1", ctx.prereg)
+    peers = [
+        HypothesisEntry(
+            hypothesis_uid=f"F1::CONTINUATION_S1_FULL::PEER_{i}",
+            pool="CONTINUATION_S1_FULL",
+            fdr_family="F1",
+            spell_id=f"PEER_{i}",
+            family_name="USA_THERMOSTAT_BIENNIAL",
+            test_label="H1A",
+            p_value_gsjs=0.001,
+            structural_gates_passed_gsjs=True,
+            confirmed_mean_se2=True,
+            power=pow_ok,
+            extra={},
+        )
+        for i in range(3)
+    ]
+    ent_035 = HypothesisEntry(
+        hypothesis_uid=rec_035["f1_uid"],
+        pool="CONTINUATION_S1_FULL",
+        fdr_family="F1",
+        spell_id=ts_f2a.tensor_id,
+        family_name=ts_f2a.family,
+        test_label="H1A",
+        p_value_gsjs=0.035,
+        structural_gates_passed_gsjs=rec_035["structural_gates_f1"],
+        confirmed_mean_se2=True,
+        power=pow_ok,
+        extra={},
+    )
+    ledger_035 = build_fdr_ledger(peers + [ent_035], q_threshold=0.05)
+    row_035 = ledger_035["by_uid"][rec_035["f1_uid"]]
+    assert row_035["q_value_bh"] == pytest.approx(0.035)
+    assert row_035["confirmed_g3"] is False
+
+    # Caso B (positivo): misma trayectoria exacta con p_gls_bc = 0.020 <= 0.028 => confirmado
+    monkeypatch.setattr(c3a_mod, "run_besag_clifford_two_stage", _make_bc_override(0.020))
+    rec_020 = _evaluate_single_primary_tensor(ts_f2a, ctx=ctx, b_base=29, b_max=59, esc_thr=0.05)
+    assert rec_020["structural_gates_f1"] is True
+
+    # Verificar que todos los cortes del sismógrafo H1D_SEISMOGRAPH_POST1995_OOS caen estrictamente en year_ref >= 1996
+    cfg = Gate2Config()
+    yr_grid = np.arange(1980, 2025, dtype=np.int32)
+    t_grid = yr_grid.astype(np.float64) + 0.5
+    X_grid = np.column_stack((np.cos(0.2 * t_grid), np.sin(0.2 * t_grid)))
+    post_idx = np.where(yr_grid >= 1996)[0]
+    s_p0 = max(0, int(post_idx[0]) - int(cfg.seismograph_window_obs) + 1)
+    cls_td, _ = get_topology_diagnostics(mode="auto")
+    traj = _compute_prefix_trajectories(
+        t_grid[s_p0:], X_grid[s_p0:], cls_td, int(cfg.seismograph_min_prefix_obs), int(cfg.seismograph_window_obs)
+    )
+    assert traj["cut_times"].size > 0
+    assert float(np.min(traj["cut_times"])) >= 1996.0

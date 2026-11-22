@@ -98,11 +98,11 @@ def _extract_turnover_episodes_from_counter(
             if tenure[i + 1] < tenure[i] - 0.1:
                 event_y[i] = 1.0
 
-    # Segmentar episodios continuos de partido en el poder para permutar bloques completos sin romper Weibull
+    # Segmentar episodios continuos de partido en el poder (cortando en derrota EV o caída de duración)
     episodes: List[Tuple[int, int]] = []
     start = 0
     for i in range(1, n):
-        if tenure[i] < tenure[i - 1] - 0.1:
+        if event_y[i - 1] > 0.5 or tenure[i] < tenure[i - 1] - 0.1:
             episodes.append((start, i))
             start = i
     episodes.append((start, n))
@@ -335,8 +335,7 @@ def build_q4_hypothesis_entries_and_arm_outputs(
             )
             slope = float(wwz["period_drift_slope_yr_per_yr"])
             p_two = float(wwz["period_drift_p_value"])
-            p_eff = p_two if slope < -0.035 else 1.0
-            return p_eff, {
+            return p_two, {
                 "period_drift_slope_yr_per_yr": round(slope, 5),
                 "raw_two_sided_p": round(p_two, 6),
             }
@@ -352,6 +351,7 @@ def build_q4_hypothesis_entries_and_arm_outputs(
             eval_fn=_eval_wwz_bc,
         )
         slope_4a = float(bc_4a.payload["period_drift_slope_yr_per_yr"])
+        arm4a_shortening_ok = bool(slope_4a < -0.035 and bc_4a.p_bc <= float(cfg.wwz_drift_alpha))
         uid_4a = f"F1_Q4::ARM4A::{ts_id}"
         des_id = map_family_to_design_id(ps.family, ps.t_years)
         pow_el = evaluate_power_eligibility(des_id, "F1_Q4", prereg)
@@ -364,8 +364,8 @@ def build_q4_hypothesis_entries_and_arm_outputs(
                 family_name=ps.family,
                 test_label="Q4_ARM4A_WWZ_PERIOD_SHORTENING",
                 p_value_gsjs=bc_4a.p_bc,
-                structural_gates_passed_gsjs=bool(slope_4a < -0.035),
-                confirmed_mean_se2=bool(bc_4a.p_bc <= 0.05 and slope_4a < -0.035),
+                structural_gates_passed_gsjs=arm4a_shortening_ok,
+                confirmed_mean_se2=arm4a_shortening_ok,
                 power=pow_el,
                 extra={"slope_yr_per_yr": slope_4a, "arm": "4A"},
             )
@@ -514,6 +514,7 @@ def resolve_manifesto_q4_verdict(
     scope: str,
     q4_arms: Mapping[str, Any],
     fdr_ledger: Mapping[str, Any],
+    wwz_drift_alpha: float = 0.017,
 ) -> Dict[str, Any]:
     by_uid = fdr_ledger.get("by_uid", {})
 
@@ -523,7 +524,7 @@ def resolve_manifesto_q4_verdict(
     ]
     arm4a_lengthening = [
         r for r in q4_arms.get("arm_4a", [])
-        if float(r.get("slope_yr_per_yr", 0.0)) > 0.035 and float(r.get("p_bc", 1.0)) <= 0.05
+        if float(r.get("slope_yr_per_yr", 0.0)) > 0.035 and float(r.get("p_bc", 1.0)) <= float(wwz_drift_alpha)
     ]
 
     arm4b1_conf = [

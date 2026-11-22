@@ -139,6 +139,7 @@ def _run_h1c_series_bc(
         ps.t_years, ps.X, master_seed=cfg.master_seed, spell_id=ps.tensor_id
     )
     lm_ok = bool(bc.payload["lind_mehlum_two_poles"] and float(bc.payload["gamma_d2p_di2"]) > 0.0)
+    ext_gate_ok = bool(lm_ok and bc.p_bc <= float(cfg.extremes_alpha))
     des_id = map_family_to_design_id(base_family_for_power, ps.t_years)
     # SAFEGUARD-3: en F3 (H1c), evaluate_power_eligibility mantiene elegibles a F10b (G5) y F9 (G12)
     pow_el = evaluate_power_eligibility(des_id, "F3", prereg)
@@ -152,8 +153,8 @@ def _run_h1c_series_bc(
         family_name=base_family_for_power,
         test_label=f"Q5_H1C_{outcome_domain}",
         p_value_gsjs=bc.p_bc,
-        structural_gates_passed_gsjs=lm_ok,
-        confirmed_mean_se2=bool(lm_ok and bc.p_bc <= 0.05 and not pow_el.pessimistic_not_robust),
+        structural_gates_passed_gsjs=ext_gate_ok,
+        confirmed_mean_se2=bool(ext_gate_ok and not pow_el.pessimistic_not_robust),
         power=pow_el,
         extra={
             "outcome_domain": outcome_domain,

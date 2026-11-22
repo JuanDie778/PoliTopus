@@ -8,9 +8,11 @@ import numpy as np
 import pytest
 
 from etl.core.splits import QuarantineViolationError
+from politopus.data_access import PoliTensorND
 from politopus.gate3.contracts import load_gate3_contracts
 from politopus.gate3.exceptions import ScopeLockViolationError
 from politopus.gate3.fdr import HypothesisEntry, benjamini_hochberg_qvalues, build_fdr_ledger
+from politopus.gate3.manifesto_q4 import _extract_turnover_episodes_from_counter, resolve_manifesto_q4_verdict
 from politopus.gate3.monte_carlo import run_besag_clifford_two_stage, stateless_stage_rng
 from politopus.gate3.power_filter import PowerEligibility, evaluate_power_eligibility, map_family_to_design_id
 from politopus.gate3.redteam_gate3 import _write_synthetic_npz, build_synthetic_tmp_project
@@ -235,3 +237,85 @@ def test_besag_clifford_two_stage_superuniformity_and_bh_monotonicity() -> None:
     _ = r_b1.normal(size=10)
     r_a2, _ = stateless_stage_rng(99, "SPELL_X", "GSJS", "GLS", 1)
     assert np.array_equal(r_a1.normal(size=16), r_a2.normal(size=16))
+
+
+def test_vault_loader_blocks_1byte_corrupted_usa_npz(tmp_path: Path) -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    env = build_synthetic_tmp_project(tmp_path, repo_root)
+    contracts = load_gate3_contracts(tmp_path)
+
+    usa_npz = tmp_path / env["rel_usa_th"]
+    orig_bytes = usa_npz.read_bytes()
+    # Corromper 1 byte al final del .npz autorizado de USA sin actualizar splits_manifest.json
+    usa_npz.write_bytes(orig_bytes[:-1] + bytes([orig_bytes[-1] ^ 0xFF]))
+    try:
+        with pytest.raises(QuarantineViolationError, match="Hash SHA-256 inválido"):
+            load_single_gate3_tensor(usa_npz, scope="usa-only", contracts=contracts, project_root=tmp_path)
+    finally:
+        usa_npz.write_bytes(orig_bytes)
+
+
+def test_q4_f9_consecutive_single_term_4y_4y_4y_episodes_and_arm4a_lengthening() -> None:
+    # Serie F9 con secuencia final tipo 2012(win,4y)->2016(lose,8y)->2020(lose,4y)->2024(lose,4y)
+    years = np.array([1992, 1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024], dtype=np.int32)
+    t_yrs = years.astype(np.float64) + 0.85
+    # Duraciones previas a cada elección:
+    # 1992: Rep lleva 12y y pierde (EV=31)
+    # 1996: Dem lleva 4y y gana (EV=70)
+    # 2000: Dem lleva 8y y pierde (EV=49.4)
+    # 2004: Rep lleva 4y y gana (EV=53.2)
+    # 2008: Rep lleva 8y y pierde (EV=32.2)
+    # 2012: Dem lleva 4y y gana (EV=61.7)
+    # 2016: Dem lleva 8y y pierde (EV=42.2) -> corte!
+    # 2020: Rep lleva 4y y pierde (EV=43.1) -> corte (4y -> 4y)!
+    # 2024: Dem lleva 4y y pierde (EV=42.0) -> episodio propio [8, 9)!
+    tenure = np.array([12.0, 4.0, 8.0, 4.0, 8.0, 4.0, 8.0, 4.0, 4.0], dtype=np.float64)
+    ev_share = np.array([31.0, 70.0, 49.4, 53.2, 32.2, 61.7, 42.2, 43.1, 42.0], dtype=np.float64)
+    pv_margin = ev_share - 50.0
+    X = np.column_stack((pv_margin, ev_share, tenure))
+
+    ts_f9 = PoliTensorND(
+        tensor_id="SYN_F9_4Y4Y4Y",
+        relpath="data/canonical/by_country/USA/SYN_F9_4Y4Y4Y.npz",
+        country_iso3="USA",
+        family="USA_PRES_ELECTION_INCUMBENCY",
+        clock_type="electoral",
+        causal_class="A",
+        se_semantics="none",
+        split_visibility="MIXED",
+        gate2_bucket="gate3_vault",
+        channel_names=("incumbent_party_pop_vote_margin_2p", "incumbent_party_ev_share", "incumbent_wh_tenure_yr_pre_elec"),
+        channel_causal_classes=("A", "A", "A"),
+        channel_se_semantics=("none", "none", "exact_count"),
+        deterministic_counter=(False, False, True),
+        wsindy_derivative_allowed=(True, True, False),
+        t_years=t_yrs,
+        year_ref=years,
+        X=X,
+        X_raw=X,
+        se=np.full_like(X, np.nan),
+        exog_shock_flag=np.zeros(years.size, dtype=np.uint8),
+        meta={},
+    )
+
+    _, _, event_y, episodes = _extract_turnover_episodes_from_counter(ts_f9, 2)
+    assert list(event_y.astype(int)) == [1, 0, 1, 0, 1, 0, 1, 1, 1]
+    # Verificar que 2016 ([5,7)), 2020 ([7,8)) y 2024 ([8,9)) NO se fusionan en un único episodio
+    assert episodes == [(0, 1), (1, 3), (3, 5), (5, 7), (7, 8), (8, 9)]
+
+    # Verificar que un alargamiento real en Arm 4A (slope > +0.035 y p_bc <= 0.017) bloquea CONFIRMADA/MATIZADA
+    fake_fdr = {
+        "by_uid": {
+            "F1_Q4::ARM4B1_PRIMARY::SYN": {"confirmed_g3": True},
+            "F1_Q4::ARM4B2_PRIMARY::SYN": {"confirmed_g3": True},
+        }
+    }
+    q4_with_lengthening = {
+        "arm_4a": [{"uid": "F1_Q4::ARM4A::LONG", "slope_yr_per_yr": 0.062, "p_bc": 0.010}],
+        "arm_4b1_hazard": [{"uid": "F1_Q4::ARM4B1_PRIMARY::SYN", "accelerates_directionally": True}],
+        "arm_4b2_wear": [{"uid": "F1_Q4::ARM4B2_PRIMARY::SYN", "accelerates_directionally": True}],
+    }
+    v_len = resolve_manifesto_q4_verdict(
+        scope="usa-only", q4_arms=q4_with_lengthening, fdr_ledger=fake_fdr, wwz_drift_alpha=0.017
+    )
+    assert v_len["verdict"] == "REFUTADA"
