@@ -1,0 +1,228 @@
+{
+  "interpretive_safeguards": {
+    "W-F8-PARITY": {
+      "applies_to_families": [
+        "USA_EXEC_APPROVAL_QUARTERLY",
+        "USA_EXEC_COMPETITION_BIENNIAL"
+      ],
+      "chamber_3b_exploratory_pair": {
+        "enabled": true,
+        "epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "pair_expression": "(I_exec(t) * gallup_net_approval, exec_exp_stock_qtr_d8yr)",
+        "stage2_promotion_target": "PREREGISTRO_v2.0_GLOBAL.json"
+      },
+      "id": "W-F8-PARITY",
+      "mandatory_3a_3c_rule": "A verdict of NO_CICLO_SOBRE_FRONTERA or H1b rejection (chirality_2d_p_value > 0.022) in the primary plane of F8 (gallup_net_approval, exec_exp_stock_qtr_d8yr) — or in unified-government spans of F1 — is a structural symmetry zero (P-even x P-odd) and MUST NEVER be interpreted in Chamber 3A or Chamber 3C as absence of executive wear or refutation of the citizen thermostat. Executive wear is tested confirmatorily in Q4 Arm 4B.2 (against unsigned tenure_yr >= 0), local CSD in H1d-USA, and H1b chirality on parity-homogeneous pairs (USA_THERMOSTAT_BIENNIAL, F4, F5).",
+      "mathematical_mechanism": "Under partisan parity P: I_exec -> -I_exec, gallup_net_approval (A_t) is P-even (all presidents experience honeymoon + intra-term wear at 2*omega) while exec_exp_stock_qtr_d8yr (D_t) is P-odd (oscillating at omega). Consequently, the Green differential 1-form A_tilde dD_tilde - D_tilde dA_tilde is P-odd (2:1 Lissajous / figure-8 with opposite loop orientations under Dem vs Rep), giving exact structural cancellation E[L_z(A, D)] == 0.",
+      "plane_registry_v12_mutated": false,
+      "safeguard_ref": "SAFEGUARD-1"
+    }
+  },
+  "prereg_sha256": "ebc38cda8c043daa20706242bd796602ccd0bca0b65ad3ed0b367de07bfe22f7",
+  "questions": {
+    "Q1": {
+      "all_confirmed_cycle_families": [],
+      "executed": true,
+      "f7_exceeds_q99_break": true,
+      "max_prospective_phase_alignment_cos": 0.327,
+      "primary_supply_thermostat_confirmed_families": [],
+      "question_id": "Q1_USA",
+      "r2_sensitivity_spells_checked": 18,
+      "rightward_terminal_families": [
+        "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "VDEM_IDEOL"
+      ],
+      "status": "EXECUTED_CONFIRMATORY",
+      "verdict": "REFUTADA",
+      "within_q95_envelope_families": [
+        "USA_ANES_PARTY_AFFECT_LIKES",
+        "USA_EXEC_COMPETITION_BIENNIAL",
+        "USA_HOUSE_POPVOTE_BIENNIAL",
+        "USA_PARTY_POLES_SENATE",
+        "USA_PRES_ELECTION_INCUMBENCY",
+        "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "VOTEVIEW_HOUSE"
+      ]
+    },
+    "Q2": {
+      "executed": false,
+      "question_id": "Q2_GLOBAL",
+      "reason": "Stage 1 (--scope usa-only) mantiene sellados los 47 países no-USA y agregados regionales.",
+      "status": "DEFERRED_STAGE2_GLOBAL",
+      "verdict": "DEFERRED_STAGE2_GLOBAL"
+    },
+    "Q3": {
+      "executed": false,
+      "question_id": "Q3_ESP_COL",
+      "reason": "ESP y COL permanecen 100% vírgenes en S2_OOS durante Stage 1 (--scope usa-only).",
+      "status": "DEFERRED_STAGE2_GLOBAL",
+      "verdict": "DEFERRED_STAGE2_GLOBAL"
+    },
+    "Q4": {
+      "arm_4a_confirmed_count": 0,
+      "arm_4b1_hazard_confirmed_count": 0,
+      "arm_4b2_wear_confirmed_count": 0,
+      "details": {
+        "arm_4a": [],
+        "arm_4b1_hazard": [
+          {
+            "accelerates_directionally": true,
+            "beta_era": 1.18261,
+            "beta_era_cloglog": 1.18261,
+            "evaluated": true,
+            "family": "USA_EXEC_COMPETITION_BIENNIAL",
+            "mc_b_used": 999,
+            "mc_escalated": false,
+            "n_episodes": 20,
+            "n_turnovers": 19,
+            "null_q95_beta_era": 1.42748,
+            "p_bc": 0.082,
+            "p_stage1": 0.082,
+            "role": "CORROBORATION",
+            "status": "OK",
+            "tensor_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1",
+            "uid": "F1_Q4::ARM4B1_CORROB::USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1"
+          },
+          {
+            "accelerates_directionally": true,
+            "beta_era": 0.65088,
+            "beta_era_cloglog": 0.65088,
+            "evaluated": true,
+            "family": "USA_PRES_ELECTION_INCUMBENCY",
+            "mc_b_used": 999,
+            "mc_escalated": false,
+            "n_episodes": 24,
+            "n_turnovers": 24,
+            "null_q95_beta_era": 1.16583,
+            "p_bc": 0.198,
+            "p_stage1": 0.198,
+            "role": "PRIMARY",
+            "status": "OK",
+            "tensor_id": "USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1",
+            "uid": "F1_Q4::ARM4B1_PRIMARY::USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1"
+          }
+        ],
+        "arm_4b2_wear": [
+          {
+            "accelerates_directionally": false,
+            "delta_slope": 0.376928,
+            "delta_wear_slope": 0.376928,
+            "evaluated": true,
+            "family": "USA_EXEC_APPROVAL_QUARTERLY",
+            "mc_b_used": 999,
+            "mc_escalated": false,
+            "oriented_t_hac": -0.182,
+            "p_bc": 1.0,
+            "p_stage1": 1.0,
+            "role": "PRIMARY",
+            "signed_partisan_counter": false,
+            "status": "OK",
+            "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2",
+            "uid": "F1_Q4::ARM4B2_PRIMARY::USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2"
+          },
+          {
+            "accelerates_directionally": false,
+            "delta_slope": -0.543519,
+            "delta_wear_slope": -0.543519,
+            "evaluated": true,
+            "family": "USA_MACRO_POLITY_ANNUAL",
+            "mc_b_used": 999,
+            "mc_escalated": false,
+            "oriented_t_hac": -1.3237,
+            "p_bc": 1.0,
+            "p_stage1": 1.0,
+            "role": "SECONDARY",
+            "signed_partisan_counter": true,
+            "status": "OK",
+            "tensor_id": "USA_USA_MACRO_POLITY_ANNUAL_RC_S1",
+            "uid": "F1_Q4::ARM4B2_SEC::USA_USA_MACRO_POLITY_ANNUAL_RC_S1"
+          },
+          {
+            "accelerates_directionally": false,
+            "delta_slope": -0.010122,
+            "delta_wear_slope": -0.010122,
+            "evaluated": true,
+            "family": "USA_MOOD_QUARTERLY",
+            "mc_b_used": 999,
+            "mc_escalated": false,
+            "oriented_t_hac": -0.0272,
+            "p_bc": 1.0,
+            "p_stage1": 1.0,
+            "role": "SECONDARY",
+            "signed_partisan_counter": true,
+            "status": "OK",
+            "tensor_id": "USA_USA_MOOD_QUARTERLY_RC_S1",
+            "uid": "F1_Q4::ARM4B2_SEC::USA_USA_MOOD_QUARTERLY_RC_S1"
+          }
+        ]
+      },
+      "executed": true,
+      "question_id": "Q4_USA",
+      "status": "EXECUTED_CONFIRMATORY",
+      "verdict": "REFUTADA"
+    },
+    "Q5": {
+      "all_q5_tests_count": 16,
+      "confirmed_institutional_erosion_count": 0,
+      "confirmed_polarization_affect_count": 0,
+      "executed": true,
+      "f10_digital_era_1978_2024_records": [
+        {
+          "channels": [
+            "mean_lr_selfplacement",
+            "affective_polarization_in_minus_out"
+          ],
+          "ci95_high": 0.86096,
+          "ci95_includes_zero": true,
+          "ci95_low": -0.95614,
+          "family": "USA_ANES_AFFECT_BIENNIAL",
+          "gamma_d2p_di2": -0.23499,
+          "lind_mehlum_two_poles": false,
+          "mc_b_used": 999,
+          "mc_escalated": false,
+          "outcome_domain": "POLARIZATION_OR_AFFECT",
+          "p_bc": 1.0,
+          "p_stage1": 1.0,
+          "signed_asymmetry": 0.35346,
+          "t_hac": -0.8636,
+          "tensor_id": "USA_USA_ANES_AFFECT_BIENNIAL_RC_S1",
+          "uid": "F3::CONTINUATION_S1_FULL::USA_USA_ANES_AFFECT_BIENNIAL_RC_S1",
+          "vertex_ic": -0.2558
+        }
+      ],
+      "f10b_historical_1952_2004_records": [
+        {
+          "channels": [
+            "net_party_affect_dem_minus_rep",
+            "affective_polarization_likes"
+          ],
+          "ci95_high": 0.96563,
+          "ci95_includes_zero": true,
+          "ci95_low": -0.7858,
+          "family": "USA_ANES_PARTY_AFFECT_LIKES",
+          "gamma_d2p_di2": 0.25161,
+          "lind_mehlum_two_poles": true,
+          "mc_b_used": 999,
+          "mc_escalated": false,
+          "outcome_domain": "POLARIZATION_OR_AFFECT",
+          "p_bc": 0.303,
+          "p_stage1": 0.303,
+          "signed_asymmetry": 0.28208,
+          "t_hac": 0.6811,
+          "tensor_id": "USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1",
+          "uid": "F3::CONTINUATION_S1_FULL::USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1",
+          "vertex_ic": -0.43
+        }
+      ],
+      "question_id": "Q5_USA",
+      "status": "EXECUTED_CONFIRMATORY",
+      "symmetry_holds_within_035_or_ci": false,
+      "verdict": "REFUTADA"
+    }
+  },
+  "schema": "gate3_3a_manifesto_verdicts_v1.3.2",
+  "scope": "usa-only",
+  "stage_id": "STAGE1_USA_PILOT"
+}

@@ -1,0 +1,69 @@
+{
+  "artifact_sha256": {
+    "3a_fdr_ledger.json": "6c1b0b14028494338c1f0d8eba58d0d3e07155fd85cc705189bea57957a63be0",
+    "3a_manifesto_verdicts.json": "5b6c3a380c4eabd1089a70cb7e23695561390f3ddb2f4c6e1253f59e93e6a0c1",
+    "3a_spell_results.json": "aa16f4ec70582dcf95e92d2d5280871731fb4032fa5faf4cb89496a25c0a9874"
+  },
+  "chamber": "3A_CONFIRMATORY_TRIBUNAL",
+  "contracts_sha256": "316d7e2b9310dff11f3530a9a652591519ae306a82a6ac91e987bae19fa469b9",
+  "figure_sha256": {
+    "fig_3a_1_phase_portraits.svg": "b06206511a8fc2f5535c271c31c2a9b6bb81925209e4916992c34333a84415e9",
+    "fig_3a_2_fdr_and_verdicts.svg": "5a5bee807cd40fc0868fb16d4a57f119c622dcf1fd00cc4f613dfa2f57f25b42"
+  },
+  "monte_carlo": {
+    "b_base": 999,
+    "b_max": 4999,
+    "escalation_p_threshold": 0.05
+  },
+  "non_usa_files_opened_count": 0,
+  "prereg_sha256": "ebc38cda8c043daa20706242bd796602ccd0bca0b65ad3ed0b367de07bfe22f7",
+  "schema": "gate3_3a_execution_receipt_v1.3.2",
+  "scope": "usa-only",
+  "stage_id": "STAGE1_USA_PILOT",
+  "vault_audit": {
+    "gate2_slices_skipped_count": 28,
+    "non_usa_files_opened_count": 0,
+    "opened_r2_relpaths": [
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_ANES_AFFECT_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_ANES_PARTY_AFFECT_LIKES_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_EXEC_APPROVAL_QUARTERLY_R2_S2.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_EXEC_COMPETITION_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_HOUSE_POPVOTE_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_INST_EROSION_ANNUAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_MACRO_POLITY_ANNUAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_MOOD_QUARTERLY_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_PARTY_POLES_HOUSE_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_PARTY_POLES_SENATE_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_PRES_ELECTION_INCUMBENCY_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_THERMOSTAT_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_VDEM_IDEOL_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_VDEM_INST_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_VOTEVIEW_HOUSE_R2_S1.npz",
+      "data/canonical/by_country/USA/sensitivity_R2/USA_VPARTY_ELECTION_R2_S1.npz"
+    ],
+    "opened_relpaths": [
+      "data/canonical/by_country/USA/USA_USA_ANES_AFFECT_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2.npz",
+      "data/canonical/by_country/USA/USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_HOUSE_POPVOTE_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_INST_EROSION_ANNUAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_MACRO_POLITY_ANNUAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_MOOD_QUARTERLY_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_PARTY_POLES_HOUSE_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_PARTY_POLES_SENATE_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_THERMOSTAT_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_VDEM_IDEOL_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_VDEM_INST_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_VOTEVIEW_HOUSE_RC_S1.npz",
+      "data/canonical/by_country/USA/USA_VPARTY_ELECTION_RC_S1.npz"
+    ],
+    "scope": "usa-only",
+    "usa_files_opened_count": 36
+  }
+}

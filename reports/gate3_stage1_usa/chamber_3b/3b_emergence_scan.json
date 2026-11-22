@@ -1,0 +1,1077 @@
+{
+  "chamber": "3B_OPEN_DISCOVERY_AND_ANOMALIES",
+  "figure_sha256": {
+    "fig_3b_1_emergence_overview.svg": "1b2e860ad6de926a9714add5558c92e3c33972af68d5dc45138bd76662167f6b"
+  },
+  "mandatory_epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+  "module_3b1_cross_couplings": {
+    "descriptive_top_5": [
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.99244,
+        "max_gaussian_copula_mi_nats": 1.89996,
+        "n_common_years": 85,
+        "optimal_lag_steps": 0,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "USA_VOTEVIEW_BICAMERAL_BIENNIAL:house_lr_center__VS__VOTEVIEW_HOUSE:house_lr_center",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.99244
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.94528,
+        "max_gaussian_copula_mi_nats": 0.95706,
+        "n_common_years": 36,
+        "optimal_lag_steps": 0,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "USA_MACRO_POLITY_ANNUAL:stimson_mood_annual_lr__VS__USA_THERMOSTAT_BIENNIAL:stimson_mood_lr",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.94528
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.83783,
+        "max_gaussian_copula_mi_nats": 0.47939,
+        "n_common_years": 85,
+        "optimal_lag_steps": -1,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "USA_PARTY_POLES_HOUSE:dem_median_dim1__VS__USA_PARTY_POLES_SENATE:dem_median_dim1",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.83783
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.79177,
+        "max_gaussian_copula_mi_nats": 0.52836,
+        "n_common_years": 25,
+        "optimal_lag_steps": -1,
+        "p_raw_vs_persistence_null": 0.1,
+        "pair_id": "VDEM_INST:v2x_polyarchy__VS__VPARTY_ELECTION:vparty_lr_center",
+        "passes_q_exploratory_010": false,
+        "q_exploratory": 0.386364,
+        "signed_ccf_at_peak": 0.79177
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.78464,
+        "max_gaussian_copula_mi_nats": 0.35243,
+        "n_common_years": 63,
+        "optimal_lag_steps": 1,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "VDEM_IDEOL:vdem_econ_lr__VS__VOTEVIEW_HOUSE:house_lr_center",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.78464
+      }
+    ],
+    "sawtooth_non_differential_ccf": [
+      {
+        "family": "USA_EXEC_APPROVAL_QUARTERLY",
+        "summaries": [
+          {
+            "ccf_by_lag": {
+              "-1": -0.1484,
+              "-2": -0.108,
+              "-3": -0.0715,
+              "-4": -0.0325,
+              "0": -0.1933,
+              "1": -0.1506,
+              "2": -0.0944,
+              "3": -0.0423,
+              "4": 0.0084
+            },
+            "counter_channel": "exec_signed_tenure_qtr_sawtooth",
+            "derivatives_computed": false,
+            "reference_channel": "gallup_net_approval",
+            "zero_lag_r": -0.1933
+          }
+        ],
+        "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2"
+      },
+      {
+        "family": "USA_EXEC_COMPETITION_BIENNIAL",
+        "summaries": [
+          {
+            "ccf_by_lag": {
+              "-1": 0.2279,
+              "-2": 0.2064,
+              "-3": 0.1295,
+              "-4": 0.0672,
+              "0": 0.1986,
+              "1": 0.1473,
+              "2": 0.0906,
+              "3": 0.0292,
+              "4": -0.0228
+            },
+            "counter_channel": "incumbent_wh_tenure_yr",
+            "derivatives_computed": false,
+            "reference_channel": "bipartisan_exec_stock_d8yr",
+            "zero_lag_r": 0.1986
+          }
+        ],
+        "tensor_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1"
+      },
+      {
+        "family": "USA_MACRO_POLITY_ANNUAL",
+        "summaries": [
+          {
+            "ccf_by_lag": {
+              "-1": -0.2978,
+              "-2": -0.1617,
+              "-3": 0.0049,
+              "-4": 0.1212,
+              "0": -0.4179,
+              "1": -0.3222,
+              "2": -0.2393,
+              "3": -0.1325,
+              "4": -0.0099
+            },
+            "counter_channel": "exec_signed_tenure_sawtooth",
+            "derivatives_computed": false,
+            "reference_channel": "stimson_mood_annual_lr",
+            "zero_lag_r": -0.4179
+          }
+        ],
+        "tensor_id": "USA_USA_MACRO_POLITY_ANNUAL_RC_S1"
+      },
+      {
+        "family": "USA_MOOD_QUARTERLY",
+        "summaries": [
+          {
+            "ccf_by_lag": {
+              "-1": -0.3975,
+              "-2": -0.3903,
+              "-3": -0.3696,
+              "-4": -0.3332,
+              "0": -0.3923,
+              "1": -0.3804,
+              "2": -0.3618,
+              "3": -0.3542,
+              "4": -0.3501
+            },
+            "counter_channel": "exec_signed_tenure_qtr_sawtooth",
+            "derivatives_computed": false,
+            "reference_channel": "stimson_mood_qtr_lr",
+            "zero_lag_r": -0.3923
+          }
+        ],
+        "tensor_id": "USA_USA_MOOD_QUARTERLY_RC_S1"
+      },
+      {
+        "family": "USA_PRES_ELECTION_INCUMBENCY",
+        "summaries": [
+          {
+            "ccf_by_lag": {
+              "-1": -0.0256,
+              "-2": -0.2058,
+              "-3": 0.0238,
+              "-4": 0.1396,
+              "0": -0.308,
+              "1": 0.408,
+              "2": 0.1179,
+              "3": 0.027,
+              "4": 0.0314
+            },
+            "counter_channel": "incumbent_wh_tenure_yr_pre_elec",
+            "derivatives_computed": false,
+            "reference_channel": "incumbent_party_pop_vote_margin_2p",
+            "zero_lag_r": -0.308
+          }
+        ],
+        "tensor_id": "USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1"
+      }
+    ],
+    "significant_screened": [
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.99244,
+        "max_gaussian_copula_mi_nats": 1.89996,
+        "n_common_years": 85,
+        "optimal_lag_steps": 0,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "USA_VOTEVIEW_BICAMERAL_BIENNIAL:house_lr_center__VS__VOTEVIEW_HOUSE:house_lr_center",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.99244
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.94528,
+        "max_gaussian_copula_mi_nats": 0.95706,
+        "n_common_years": 36,
+        "optimal_lag_steps": 0,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "USA_MACRO_POLITY_ANNUAL:stimson_mood_annual_lr__VS__USA_THERMOSTAT_BIENNIAL:stimson_mood_lr",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.94528
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.83783,
+        "max_gaussian_copula_mi_nats": 0.47939,
+        "n_common_years": 85,
+        "optimal_lag_steps": -1,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "USA_PARTY_POLES_HOUSE:dem_median_dim1__VS__USA_PARTY_POLES_SENATE:dem_median_dim1",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.83783
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.78464,
+        "max_gaussian_copula_mi_nats": 0.35243,
+        "n_common_years": 63,
+        "optimal_lag_steps": 1,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "VDEM_IDEOL:vdem_econ_lr__VS__VOTEVIEW_HOUSE:house_lr_center",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.78464
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.75841,
+        "max_gaussian_copula_mi_nats": 0.30417,
+        "n_common_years": 63,
+        "optimal_lag_steps": -1,
+        "p_raw_vs_persistence_null": 0.01,
+        "pair_id": "USA_VOTEVIEW_BICAMERAL_BIENNIAL:house_lr_center__VS__VDEM_IDEOL:vdem_econ_lr",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.085,
+        "signed_ccf_at_peak": 0.75841
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.75715,
+        "max_gaussian_copula_mi_nats": 0.43458,
+        "n_common_years": 25,
+        "optimal_lag_steps": 2,
+        "p_raw_vs_persistence_null": 0.01,
+        "pair_id": "USA_MACRO_POLITY_ANNUAL:stimson_mood_annual_lr__VS__VPARTY_ELECTION:vparty_lr_center",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.085,
+        "signed_ccf_at_peak": -0.75715
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.73075,
+        "max_gaussian_copula_mi_nats": 0.32918,
+        "n_common_years": 30,
+        "optimal_lag_steps": 0,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "USA_HOUSE_POPVOTE_BIENNIAL:incumbent_wh_house_vote_margin_2p__VS__USA_PRES_ELECTION_INCUMBENCY:incumbent_party_pop_vote_margin_2p",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.73075
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.66334,
+        "max_gaussian_copula_mi_nats": 0.19907,
+        "n_common_years": 126,
+        "optimal_lag_steps": 0,
+        "p_raw_vs_persistence_null": 0.005,
+        "pair_id": "USA_INST_EROSION_ANNUAL:v2x_horacc__VS__VDEM_INST:v2x_polyarchy",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.070833,
+        "signed_ccf_at_peak": 0.66334
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.5844,
+        "max_gaussian_copula_mi_nats": 0.17618,
+        "n_common_years": 73,
+        "optimal_lag_steps": -1,
+        "p_raw_vs_persistence_null": 0.01,
+        "pair_id": "USA_INST_EROSION_ANNUAL:v2x_horacc__VS__USA_MACRO_POLITY_ANNUAL:stimson_mood_annual_lr",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.085,
+        "signed_ccf_at_peak": 0.5844
+      },
+      {
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "max_abs_ccf": 0.46572,
+        "max_gaussian_copula_mi_nats": 0.11307,
+        "n_common_years": 73,
+        "optimal_lag_steps": 2,
+        "p_raw_vs_persistence_null": 0.01,
+        "pair_id": "USA_MACRO_POLITY_ANNUAL:stimson_mood_annual_lr__VS__VDEM_INST:v2x_polyarchy",
+        "passes_q_exploratory_010": true,
+        "q_exploratory": 0.085,
+        "signed_ccf_at_peak": 0.46572
+      }
+    ]
+  },
+  "module_3b2_divided_gov_and_shocks": {
+    "descriptive_top_5": [
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_ANES_AFFECT_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 2.5081,
+        "tensor_id": "USA_USA_ANES_AFFECT_BIENNIAL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_IDEOL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 2.3385,
+        "tensor_id": "USA_VDEM_IDEOL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_THERMOSTAT_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 2.0204,
+        "tensor_id": "USA_USA_THERMOSTAT_BIENNIAL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_MACRO_POLITY_ANNUAL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 1.8051,
+        "tensor_id": "USA_USA_MACRO_POLITY_ANNUAL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_ANES_PARTY_AFFECT_LIKES",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 1.6856,
+        "tensor_id": "USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1"
+      }
+    ],
+    "significant_screened": [
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_ANES_AFFECT_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 2.5081,
+        "tensor_id": "USA_USA_ANES_AFFECT_BIENNIAL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_IDEOL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 2.3385,
+        "tensor_id": "USA_VDEM_IDEOL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_THERMOSTAT_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 2.0204,
+        "tensor_id": "USA_USA_THERMOSTAT_BIENNIAL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_MACRO_POLITY_ANNUAL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 1.8051,
+        "tensor_id": "USA_USA_MACRO_POLITY_ANNUAL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_ANES_PARTY_AFFECT_LIKES",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 1.6856,
+        "tensor_id": "USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VPARTY_ELECTION",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 0.3312,
+        "tensor_id": "USA_VPARTY_ELECTION_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_INST_EROSION_ANNUAL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 0.513,
+        "tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1"
+      },
+      {
+        "divided_gov_volatility_ratio": 1.0,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_HOUSE_POPVOTE_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "shock_step_volatility_ratio": 1.3772,
+        "tensor_id": "USA_USA_HOUSE_POPVOTE_BIENNIAL_RC_S1"
+      }
+    ]
+  },
+  "module_3b3_dim1_dim2_realignment": {
+    "descriptive_top_5": [
+      {
+        "dim2_secular_slope_per_yr": -0.001635,
+        "dim2_variance_share": 0.84122,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PARTY_POLES_SENATE",
+        "passes_q_exploratory_010": false,
+        "tensor_id": "USA_USA_PARTY_POLES_SENATE_RC_S1"
+      },
+      {
+        "dim2_secular_slope_per_yr": -0.001561,
+        "dim2_variance_share": 0.83346,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PARTY_POLES_HOUSE",
+        "passes_q_exploratory_010": false,
+        "tensor_id": "USA_USA_PARTY_POLES_HOUSE_RC_S1"
+      },
+      {
+        "dim2_secular_slope_per_yr": 0.000175,
+        "dim2_variance_share": 0.61471,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "passes_q_exploratory_010": false,
+        "tensor_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1"
+      }
+    ],
+    "significant_screened": []
+  },
+  "module_3b4_pelt_bic_changepoints": {
+    "descriptive_top_5": [
+      {
+        "delta_bic_vs_single_regime": -308.1386,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_IDEOL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1919,
+          1928,
+          1934,
+          1940,
+          1950,
+          1964,
+          1970,
+          1980,
+          1993,
+          1999,
+          2005,
+          2013,
+          2020
+        ],
+        "primary_break_year_ref": 1919,
+        "tensor_id": "USA_VDEM_IDEOL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -231.3277,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_INST",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1911,
+          1920,
+          1931,
+          1946,
+          1960,
+          1970,
+          1977,
+          1983,
+          1991,
+          2001,
+          2007,
+          2016
+        ],
+        "primary_break_year_ref": 1975,
+        "tensor_id": "USA_VDEM_INST_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -190.9015,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_INST_EROSION_ANNUAL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1911,
+          1917,
+          1923,
+          1933,
+          1948,
+          1955,
+          1967,
+          1973,
+          1981,
+          1987,
+          1995,
+          2006,
+          2017
+        ],
+        "primary_break_year_ref": 1973,
+        "tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -115.2826,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_EXEC_APPROVAL_QUARTERLY",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1951,
+          1953,
+          1966,
+          1969,
+          1973,
+          1984,
+          1986,
+          1989,
+          1991,
+          1996,
+          2001,
+          2003,
+          2005,
+          2009,
+          2010,
+          2017,
+          2020,
+          2022
+        ],
+        "primary_break_year_ref": 2004,
+        "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2"
+      },
+      {
+        "delta_bic_vs_single_regime": -79.4125,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PARTY_POLES_SENATE",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1875,
+          1899,
+          1911,
+          1933,
+          1961,
+          2013
+        ],
+        "primary_break_year_ref": 1911,
+        "tensor_id": "USA_USA_PARTY_POLES_SENATE_RC_S1"
+      }
+    ],
+    "significant_screened": [
+      {
+        "delta_bic_vs_single_regime": -308.1386,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_IDEOL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1919,
+          1928,
+          1934,
+          1940,
+          1950,
+          1964,
+          1970,
+          1980,
+          1993,
+          1999,
+          2005,
+          2013,
+          2020
+        ],
+        "primary_break_year_ref": 1919,
+        "tensor_id": "USA_VDEM_IDEOL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -231.3277,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_INST",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1911,
+          1920,
+          1931,
+          1946,
+          1960,
+          1970,
+          1977,
+          1983,
+          1991,
+          2001,
+          2007,
+          2016
+        ],
+        "primary_break_year_ref": 1975,
+        "tensor_id": "USA_VDEM_INST_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -190.9015,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_INST_EROSION_ANNUAL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1911,
+          1917,
+          1923,
+          1933,
+          1948,
+          1955,
+          1967,
+          1973,
+          1981,
+          1987,
+          1995,
+          2006,
+          2017
+        ],
+        "primary_break_year_ref": 1973,
+        "tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -115.2826,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_EXEC_APPROVAL_QUARTERLY",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1951,
+          1953,
+          1966,
+          1969,
+          1973,
+          1984,
+          1986,
+          1989,
+          1991,
+          1996,
+          2001,
+          2003,
+          2005,
+          2009,
+          2010,
+          2017,
+          2020,
+          2022
+        ],
+        "primary_break_year_ref": 2004,
+        "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2"
+      },
+      {
+        "delta_bic_vs_single_regime": -79.4125,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PARTY_POLES_SENATE",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1875,
+          1899,
+          1911,
+          1933,
+          1961,
+          2013
+        ],
+        "primary_break_year_ref": 1911,
+        "tensor_id": "USA_USA_PARTY_POLES_SENATE_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -52.6645,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_MOOD_QUARTERLY",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1963,
+          1975,
+          1978,
+          1983,
+          1987,
+          1993,
+          1997,
+          2005,
+          2007,
+          2009,
+          2013,
+          2015,
+          2017
+        ],
+        "primary_break_year_ref": 2017,
+        "tensor_id": "USA_USA_MOOD_QUARTERLY_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -40.7052,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PARTY_POLES_HOUSE",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1911,
+          1923,
+          1949,
+          1963,
+          1977,
+          1993
+        ],
+        "primary_break_year_ref": 1995,
+        "tensor_id": "USA_USA_PARTY_POLES_HOUSE_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -33.1277,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1953,
+          1981,
+          1993
+        ],
+        "primary_break_year_ref": 1953,
+        "tensor_id": "USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -22.3185,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_ANES_AFFECT_BIENNIAL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          2004
+        ],
+        "primary_break_year_ref": 2004,
+        "tensor_id": "USA_USA_ANES_AFFECT_BIENNIAL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -19.667,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VPARTY_ELECTION",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1984,
+          2000
+        ],
+        "primary_break_year_ref": 1982,
+        "tensor_id": "USA_VPARTY_ELECTION_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -11.912,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_EXEC_COMPETITION_BIENNIAL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1869,
+          1939,
+          1973,
+          2013
+        ],
+        "primary_break_year_ref": 1937,
+        "tensor_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -8.6961,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_MACRO_POLITY_ANNUAL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1973,
+          1987,
+          1993,
+          2009,
+          2017
+        ],
+        "primary_break_year_ref": 2018,
+        "tensor_id": "USA_USA_MACRO_POLITY_ANNUAL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -8.6646,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VOTEVIEW_HOUSE",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1933,
+          1959,
+          1981,
+          1995,
+          2011
+        ],
+        "primary_break_year_ref": 1933,
+        "tensor_id": "USA_VOTEVIEW_HOUSE_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -7.2736,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1933,
+          1983,
+          1995,
+          2011
+        ],
+        "primary_break_year_ref": 1995,
+        "tensor_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1"
+      },
+      {
+        "delta_bic_vs_single_regime": -6.977,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_THERMOSTAT_BIENNIAL",
+        "passes_bic_break": true,
+        "passes_q_exploratory_010": true,
+        "pelt_break_years": [
+          1969
+        ],
+        "primary_break_year_ref": 1969,
+        "tensor_id": "USA_USA_THERMOSTAT_BIENNIAL_RC_S1"
+      }
+    ]
+  },
+  "module_3b5_outlier_dates": {
+    "descriptive_top_5": [
+      {
+        "abs_z_resid": 7.7878,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_INST_EROSION_ANNUAL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -7.7878,
+        "tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+        "year_ref": 2025
+      },
+      {
+        "abs_z_resid": 6.7351,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_IDEOL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -6.7351,
+        "tensor_id": "USA_VDEM_IDEOL_RC_S1",
+        "year_ref": 1933
+      },
+      {
+        "abs_z_resid": 6.3625,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_EXEC_APPROVAL_QUARTERLY",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 6.3625,
+        "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2",
+        "year_ref": 1953
+      },
+      {
+        "abs_z_resid": 6.1899,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_INST",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -6.1899,
+        "tensor_id": "USA_VDEM_INST_RC_S1",
+        "year_ref": 2025
+      },
+      {
+        "abs_z_resid": 5.0582,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PARTY_POLES_SENATE",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -5.0582,
+        "tensor_id": "USA_USA_PARTY_POLES_SENATE_RC_S1",
+        "year_ref": 1867
+      }
+    ],
+    "significant_screened": [
+      {
+        "abs_z_resid": 7.7878,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_INST_EROSION_ANNUAL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -7.7878,
+        "tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+        "year_ref": 2025
+      },
+      {
+        "abs_z_resid": 6.7351,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_IDEOL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -6.7351,
+        "tensor_id": "USA_VDEM_IDEOL_RC_S1",
+        "year_ref": 1933
+      },
+      {
+        "abs_z_resid": 6.3625,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_EXEC_APPROVAL_QUARTERLY",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 6.3625,
+        "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2",
+        "year_ref": 1953
+      },
+      {
+        "abs_z_resid": 6.1899,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VDEM_INST",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -6.1899,
+        "tensor_id": "USA_VDEM_INST_RC_S1",
+        "year_ref": 2025
+      },
+      {
+        "abs_z_resid": 5.0582,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PARTY_POLES_SENATE",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -5.0582,
+        "tensor_id": "USA_USA_PARTY_POLES_SENATE_RC_S1",
+        "year_ref": 1867
+      },
+      {
+        "abs_z_resid": 5.0035,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PARTY_POLES_HOUSE",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 5.0035,
+        "tensor_id": "USA_USA_PARTY_POLES_HOUSE_RC_S1",
+        "year_ref": 1861
+      },
+      {
+        "abs_z_resid": 3.5524,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_MACRO_POLITY_ANNUAL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -3.5524,
+        "tensor_id": "USA_USA_MACRO_POLITY_ANNUAL_RC_S1",
+        "year_ref": 1953
+      },
+      {
+        "abs_z_resid": 3.4293,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 3.4293,
+        "tensor_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1",
+        "year_ref": 1895
+      },
+      {
+        "abs_z_resid": 3.3887,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VOTEVIEW_HOUSE",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 3.3887,
+        "tensor_id": "USA_VOTEVIEW_HOUSE_RC_S1",
+        "year_ref": 1895
+      },
+      {
+        "abs_z_resid": 3.1955,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_MOOD_QUARTERLY",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -3.1955,
+        "tensor_id": "USA_USA_MOOD_QUARTERLY_RC_S1",
+        "year_ref": 1960
+      },
+      {
+        "abs_z_resid": 3.1354,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_HOUSE_POPVOTE_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 3.1354,
+        "tensor_id": "USA_USA_HOUSE_POPVOTE_BIENNIAL_RC_S1",
+        "year_ref": 1922
+      },
+      {
+        "abs_z_resid": 2.9478,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_PRES_ELECTION_INCUMBENCY",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 2.9478,
+        "tensor_id": "USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1",
+        "year_ref": 1924
+      },
+      {
+        "abs_z_resid": 2.7631,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 2.7631,
+        "tensor_id": "USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_RC_S1",
+        "year_ref": 1981
+      },
+      {
+        "abs_z_resid": 2.651,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_ANES_PARTY_AFFECT_LIKES",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": -2.651,
+        "tensor_id": "USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1",
+        "year_ref": 1994
+      },
+      {
+        "abs_z_resid": 2.6466,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "VPARTY_ELECTION",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 2.6466,
+        "tensor_id": "USA_VPARTY_ELECTION_RC_S1",
+        "year_ref": 1980
+      },
+      {
+        "abs_z_resid": 2.5662,
+        "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+        "family": "USA_THERMOSTAT_BIENNIAL",
+        "passes_q_exploratory_010": true,
+        "passes_z25_threshold": true,
+        "signed_z_resid": 2.5662,
+        "tensor_id": "USA_USA_THERMOSTAT_BIENNIAL_RC_S1",
+        "year_ref": 1969
+      }
+    ]
+  },
+  "module_3b6_w_f8_parity_exploration": {
+    "candidate_stage2_promotion": "PREREGISTRO_v2.0_GLOBAL.json",
+    "epistemic_class": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+    "evaluated": true,
+    "homogeneous_signed_approval_chirality_p": 0.005,
+    "homogeneous_signed_approval_lz": 0.34269,
+    "passes_q_exploratory_010": true,
+    "primary_cancelled_chirality_p": 0.885,
+    "primary_cancelled_lz": -0.01487,
+    "safeguard_ref": "SAFEGUARD-1_W-F8-PARITY",
+    "status": "OK_EXPLORATORY_HOMOGENEOUS_PARITY",
+    "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2"
+  },
+  "non_usa_files_opened_count": 0,
+  "schema": "gate3_3b_emergence_scan_v1.3.2",
+  "scope": "usa-only",
+  "stage_id": "STAGE1_USA_PILOT",
+  "verified_3a_receipt_sha256": "22d92c395346e0a952a7cf1b71321180267377b677bf0fe7c809e6c179857862"
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420">
+<rect width="880" height="420" fill="#0f172a"/>
+<text x="24" y="34" fill="#f8fafc" font-family="monospace" font-size="16" font-weight="bold">PoliTopus Gate 3 (Chamber 3A) - BH-FDR Pools, Q4 &amp; Q5 Summary</text>
+<text x="28" y="72" fill="#cbd5e1" font-family="monospace" font-size="12">CONTINUATION_S1_ | F1     | confirmed=0/13</text>
+<rect x="420" y="61" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="61" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="100" fill="#cbd5e1" font-family="monospace" font-size="12">CONTINUATION_S1_ | F1_Q4  | confirmed=0/5</text>
+<rect x="420" y="89" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="89" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="128" fill="#cbd5e1" font-family="monospace" font-size="12">CONTINUATION_S1_ | F2     | confirmed=0/5</text>
+<rect x="420" y="117" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="117" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="156" fill="#cbd5e1" font-family="monospace" font-size="12">CONTINUATION_S1_ | F3     | confirmed=0/16</text>
+<rect x="420" y="145" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="145" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="184" fill="#cbd5e1" font-family="monospace" font-size="12">CONTINUATION_S1_ | F4     | confirmed=0/6</text>
+<rect x="420" y="173" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="173" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="212" fill="#cbd5e1" font-family="monospace" font-size="12">PRIMARY_BLIND    | F1     | confirmed=0/0</text>
+<rect x="420" y="201" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="201" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="240" fill="#cbd5e1" font-family="monospace" font-size="12">PRIMARY_BLIND    | F1_Q4  | confirmed=0/0</text>
+<rect x="420" y="229" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="229" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="268" fill="#cbd5e1" font-family="monospace" font-size="12">PRIMARY_BLIND    | F2     | confirmed=0/16</text>
+<rect x="420" y="257" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="257" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="296" fill="#cbd5e1" font-family="monospace" font-size="12">PRIMARY_BLIND    | F3     | confirmed=0/0</text>
+<rect x="420" y="285" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="285" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="324" fill="#cbd5e1" font-family="monospace" font-size="12">PRIMARY_BLIND    | F4     | confirmed=0/3</text>
+<rect x="420" y="313" width="260" height="12" fill="#1e293b"/>
+<rect x="420" y="313" width="0.00" height="12" fill="#22c55e"/>
+<text x="28" y="366" fill="#fbbf24" font-family="monospace" font-size="12">Underpowered F1 Registry (SAFEGUARD-3): 4 | Q4=REFUTADA | Q5=REFUTADA</text>
+</svg>
