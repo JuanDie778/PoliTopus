@@ -1,0 +1,244 @@
+{
+  "audit_version": "gate1_audit_v2.0",
+  "blindness_attestation": {
+    "s2_oos_state_values_printed_or_inspected": 0,
+    "v12b_375_npz_bit_for_bit_preserved": true
+  },
+  "canonical_manifest_v2_sha256": "4113d96b6be533bb17c1a2b5e93b8d1434660e8f7db13a009828d818af2c3d1d",
+  "connectors_level1": {
+    "col_kit": {
+      "cede_manual_detected": false,
+      "elections_count": 28,
+      "frente_nacional_anti_blair_safe": true,
+      "ideology_kind": "none",
+      "present": true,
+      "source_used": "vparty_v2pavote_raw_returns",
+      "year_max": 2018,
+      "year_min": 1931
+    },
+    "ead_v3": {
+      "dropped_imputed_rows_count": 1481,
+      "emitted_countries_count": 41,
+      "filename": "EAD 3.0 Quarterly_11282023.csv",
+      "non_imputed_rows_retained": 4718,
+      "present": true,
+      "semi_pres_disambiguation": {
+        "CZE": "Czech Republic_Exec",
+        "FIN": "Finland_Exec",
+        "FRA": "France_Pres",
+        "POL": "Poland_Exec",
+        "PRT": "Portugal_Exec"
+      },
+      "stock_causal_class_by_iso": {
+        "ARG": "A",
+        "AUS": "A",
+        "AUT": "A",
+        "BOL": "A",
+        "BRA": "A",
+        "CAN": "B",
+        "CHE": "B",
+        "CHL": "B",
+        "COL": "B",
+        "CRI": "A",
+        "CZE": "B",
+        "DEU": "B",
+        "DNK": "B",
+        "DOM": "A",
+        "ECU": "B",
+        "ESP": "A",
+        "FIN": "A",
+        "FRA": "A",
+        "GBR": "B",
+        "GRC": "B",
+        "GTM": "B",
+        "HND": "A",
+        "HUN": "A",
+        "IRL": "A",
+        "ITA": "B",
+        "LVA": "A",
+        "MEX": "A",
+        "NIC": "B",
+        "NOR": "A",
+        "NZL": "A",
+        "PAN": "B",
+        "PER": "A",
+        "POL": "B",
+        "PRT": "A",
+        "PRY": "A",
+        "SLV": "A",
+        "SVN": "B",
+        "SWE": "A",
+        "URY": "A",
+        "USA": "A",
+        "VEN": "B"
+      },
+      "total_rows_selected_universe": 6199
+    },
+    "esp_cis_status": "OPTIONAL_DEFERRED_NO_MANUAL_FILE",
+    "garzia_ap": {
+      "assembled_3ch_countries_count": 0,
+      "present": true,
+      "staged_countries_count": 18,
+      "staged_rows": 189,
+      "status": "staged_awaiting_marpor_for_3ch_assembly",
+      "vparty_contamination": false
+    },
+    "gbr_mood": {
+      "filename": "gbr_policy_mood_3127850.txt",
+      "n_years_s1_dev_1945_1995": 51,
+      "n_years_total": 71,
+      "present": true,
+      "q6_eligible": false,
+      "smoothing_causality": "BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS",
+      "stock_causal_class": "B",
+      "stock_sign_sources": [
+        "dpi_execrlc",
+        "parlgov_family_pre1975_offline_fallback",
+        "vparty_irt"
+      ],
+      "year_max": 2015,
+      "year_min": 1945
+    },
+    "marpor_status": "deferred_network_timeout"
+  },
+  "family_counts_level1": {
+    "COL_ELECTORAL_COMPETITION": {
+      "causal_classes": [
+        "A"
+      ],
+      "countries_rc_count": 1,
+      "countries_s1_dev_count": 0,
+      "espectral_rc": 1,
+      "panel_rc": 0,
+      "q6_eligible_any": true,
+      "rc_npz_count": 1,
+      "s1_dev_v20_npz_count": 0
+    },
+    "EAD_DYAD_APPROVAL_QUARTERLY": {
+      "causal_classes": [
+        "B"
+      ],
+      "countries_rc_count": 24,
+      "countries_s1_dev_count": 2,
+      "espectral_rc": 3,
+      "panel_rc": 21,
+      "q6_eligible_any": false,
+      "rc_npz_count": 24,
+      "s1_dev_v20_npz_count": 2
+    },
+    "GBR_POLICY_MOOD_ANNUAL": {
+      "causal_classes": [
+        "B"
+      ],
+      "countries_rc_count": 1,
+      "countries_s1_dev_count": 1,
+      "espectral_rc": 1,
+      "panel_rc": 0,
+      "q6_eligible_any": false,
+      "rc_npz_count": 1,
+      "s1_dev_v20_npz_count": 1
+    },
+    "INST_EROSION_ANNUAL": {
+      "causal_classes": [
+        "B"
+      ],
+      "countries_rc_count": 43,
+      "countries_s1_dev_count": 5,
+      "espectral_rc": 26,
+      "panel_rc": 24,
+      "q6_eligible_any": false,
+      "rc_npz_count": 50,
+      "s1_dev_v20_npz_count": 5
+    },
+    "VPARTY_CABINET_SUPPLY": {
+      "causal_classes": [
+        "B"
+      ],
+      "countries_rc_count": 30,
+      "countries_s1_dev_count": 0,
+      "espectral_rc": 10,
+      "panel_rc": 20,
+      "q6_eligible_any": false,
+      "rc_npz_count": 30,
+      "s1_dev_v20_npz_count": 0
+    },
+    "VPARTY_POLES": {
+      "causal_classes": [
+        "B"
+      ],
+      "countries_rc_count": 30,
+      "countries_s1_dev_count": 0,
+      "espectral_rc": 10,
+      "panel_rc": 20,
+      "q6_eligible_any": false,
+      "rc_npz_count": 30,
+      "s1_dev_v20_npz_count": 0
+    }
+  },
+  "panels_level1": {
+    "cabinet_episodes_v2_0": {
+      "caretaker_rows": 116,
+      "col_constitutional_pact_rows": 3,
+      "competitive_non_usa_rows": 1446,
+      "countries_n": 48,
+      "dpi_rows": 227,
+      "parlgov_rows": 1347,
+      "rows_total": 1574,
+      "s1_dev_rows": 93
+    },
+    "wdi_macro_controls_v2_0": {
+      "countries_n": 48,
+      "ilo_pre1991_non_null": 0,
+      "rows": 2978,
+      "s1_dev_rows": 216,
+      "year_max": 2025,
+      "year_min": 1960
+    }
+  },
+  "raw_manifest_v2_sha256": "ad8573ac80886091f5c2d7861d793eff06186e5267d4f99188217edece0dd58c",
+  "red_team_v2": {
+    "baseline_v1_v15_blocked": 15,
+    "baseline_v1_v15_total": 15,
+    "combined_passed": 20,
+    "combined_total": 20,
+    "v16_v20_details": [
+      {
+        "detail": "LookAheadViolationError en t_manifesto>t_cab + bloqueo G2 de data/canonical/by_country/ESP/ESP_EAD_DYAD_APPROVAL_QUARTERLY_RC_S1.npz",
+        "name": "anti_lookahead_and_esp_v2_quarantine",
+        "passed": true,
+        "vector": "V16"
+      },
+      {
+        "detail": "0/24 tensores EAD con trimestres imputados; WDI ILO <1991 non-null=0; bloqueo G2 de data/canonical/by_country/COL/COL_COL_ELECTORAL_COMPETITION_RC_S2.npz",
+        "name": "ead_anti_interpolation_wdi_no_concat_and_col_quarantine",
+        "passed": true,
+        "vector": "V17"
+      },
+      {
+        "detail": "COL 1958–1974 pacto=True & sign=None; GBR<=1944 sign=None; GBR completo bloqueado en G2 y GBR S1_DEV N=51 autorizado",
+        "name": "anti_tony_blair_col_gbr_and_gbr_mood_quarantine",
+        "passed": true,
+        "vector": "V18"
+      },
+      {
+        "detail": "Paridad homogénea + deterministic_counter verificado en 26 tensores EAD; infiltración 1944/1996 en parquets S1_DEV bloqueada",
+        "name": "parity_deterministic_counter_and_parquet_infiltration",
+        "passed": true,
+        "vector": "V19"
+      },
+      {
+        "detail": "375/375 tensores .npz de v1.2b verificados 100% idénticos bit a bit (SHA-256) y splits_manifest.json intacto",
+        "name": "v12b_375_npz_bit_for_bit_immutability",
+        "passed": true,
+        "vector": "V20"
+      }
+    ],
+    "v16_v20_passed": 5,
+    "v16_v20_total": 5,
+    "verdict": "PASS_ZERO_LEAKS"
+  },
+  "splits_manifest_v2_sha256": "7c61743cda759bf4b513a70bfd1a37fe647f89615fc50d7c442b2a64d2d19ac4",
+  "usa_stage2_role": "BENCHMARK_CALIBRADO_POST_STAGE1",
+  "v20_added_npz_count": 144,
+  "wave": "v2.0a_open"
+}

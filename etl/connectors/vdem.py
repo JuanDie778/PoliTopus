@@ -196,3 +196,68 @@ def extract_vdem_long_and_lookups(
         "ideol_annual_lookup": ideol_annual_lookup,
     }
     return df_out, lookups
+
+
+def extract_vdem_inst_erosion_v2_long(
+    project_root: Path,
+    countries: Sequence[str],
+    *,
+    exclude_usa_for_canonical: bool = True,
+    year_min: int = 1900,
+) -> pd.DataFrame:
+    """
+    Generaliza `F7` (`INST_EROSION_ANNUAL`: `v2x_horacc` no acotada en R, `v2x_libdem` en (0, 1),
+    ancla `year + 0.5`, `Tipo B`, `1900–2025`) a todos los países solicitados (`48/48` junto con
+    `USA_INST_EROSION_ANNUAL` de `v1.2b` preservado byte a byte).
+    """
+    vdem_path = project_root / "data" / "raw" / "vdem" / "vdem.RData"
+    if not vdem_path.exists():
+        return pd.DataFrame()
+    vd = list(pyreadr.read_r(str(vdem_path)).values())[0]
+    if not {"v2x_horacc", "v2x_libdem"}.issubset(vd.columns):
+        return pd.DataFrame()
+
+    target_set = set(countries)
+    if exclude_usa_for_canonical:
+        target_set.discard("USA")
+
+    sub = vd[vd["country_text_id"].isin(target_set)].copy()
+    sub["year_int"] = sub["year"].astype(int)
+    sub = (
+        sub[sub["year_int"] >= int(year_min)]
+        .dropna(subset=["v2x_horacc", "v2x_libdem"])
+        .sort_values(["country_text_id", "year_int"])
+        .reset_index(drop=True)
+    )
+
+    rows: List[Dict[str, Any]] = []
+    for r in sub.itertuples(index=False):
+        iso = str(r.country_text_id)
+        yr = int(r.year_int)
+        t_mid = float(yr) + 0.5
+        lib_sd = getattr(r, "v2x_libdem_sd", math.nan)
+        for var_name, val, sd_val in (
+            ("v2x_horacc", float(r.v2x_horacc), math.nan),
+            ("v2x_libdem", float(r.v2x_libdem), float(lib_sd) if pd.notna(lib_sd) else math.nan),
+        ):
+            rows.append(
+                {
+                    "country_iso3": iso,
+                    "tensor_family": "INST_EROSION_ANNUAL",
+                    "source_id": "vdem_annual",
+                    "clock": "annual",
+                    "variable": var_name,
+                    "year_ref": yr,
+                    "t_years": t_mid,
+                    "value": val,
+                    "se": sd_val,
+                    "n_parties": 2,
+                    "date_imputed": True,
+                    "se_kind": "hybrid_none_and_irt_level_se",
+                }
+            )
+
+    df_out = pd.DataFrame(rows)
+    if df_out.empty:
+        return df_out
+    return df_out.sort_values(["country_iso3", "t_years", "variable"]).reset_index(drop=True)

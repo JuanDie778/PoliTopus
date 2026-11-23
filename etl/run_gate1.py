@@ -2009,12 +2009,30 @@ def run_full_gate1_pipeline(project_root: Path, *, countries_mode: str = "all") 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Orquestador ETL Gate 1 (PoliTopus v1.2a)")
+    parser = argparse.ArgumentParser(description="Orquestador ETL Gate 1 (PoliTopus v1.2 / v2.0 aditivo)")
     parser.add_argument("--countries", choices=("core", "all"), default="all")
     parser.add_argument("--stage-only", action="store_true", help="Ejecuta solo descarga y staging (Fase 1B)")
+    parser.add_argument(
+        "--v2",
+        action="store_true",
+        help="Ejecuta Gate 1 v2.0 en modo estrictamente aditivo (preserva 375/375 .npz v1.2b bit a bit)",
+    )
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
+    if args.v2:
+        from etl.run_gate1_v2 import run_gate1_v2_pipeline
+
+        res_v2 = run_gate1_v2_pipeline(root)
+        rt = res_v2["red_team_v2"]
+        print(
+            f"[Gate 1 v2.0 OK] wave={res_v2['wave']} | v20_added_npz={res_v2['v20_added_npz_count']} | "
+            f"RedTeam={rt['verdict']} ({rt['v16_v20_passed']}/{rt['v16_v20_total']} V16-V20, "
+            f"{rt['combined_passed']}/{rt['combined_total']} total) | "
+            f"splits_v2_sha={res_v2['splits_manifest_v2_sha256'][:12]}"
+        )
+        return
+
     if args.stage_only:
         res = run_fetch_and_staging(root, countries_mode=args.countries)
         st = res["staging_manifest"]

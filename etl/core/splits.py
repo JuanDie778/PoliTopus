@@ -182,7 +182,7 @@ def evaluate_tensor_quarantine(
 
 def _infer_gate2_bucket(entry: Dict[str, Any]) -> str:
     explicit = entry.get("gate2_bucket")
-    if explicit in {"s1_dev_legacy", "s1_dev_v12_ext", "s1_long_dev"}:
+    if explicit in {"s1_dev_legacy", "s1_dev_v12_ext", "s1_long_dev", "s1_dev_v20_ext"}:
         return str(explicit)
     rel = str(entry.get("relpath", ""))
     if "/panels/s1_long_dev/" in f"/{rel}":
@@ -193,8 +193,12 @@ def _infer_gate2_bucket(entry: Dict[str, Any]) -> str:
 def write_splits_manifest_with_seal(
     manifest_path: Path,
     artifact_entries: Sequence[Dict[str, Any]],
+    *,
+    manifest_version: str = "gate1_splits_v1.2",
+    wave: Optional[str] = None,
+    extra_top_level: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Path, str]:
-    """Escribe `splits_manifest.json` (`gate1_splits_v1.2`) en LF determinista y su sello `.sha256`."""
+    """Escribe `splits_manifest*.json` en LF determinista y su sello `.sha256`."""
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
 
     quarantined = [e["relpath"] for e in artifact_entries if not e.get("allowed_in_gate2", False)]
@@ -215,15 +219,21 @@ def write_splits_manifest_with_seal(
         for e in artifact_entries
         if e.get("allowed_in_gate2", False) and _infer_gate2_bucket(e) == "s1_long_dev"
     ]
+    s1_v20_ext = [
+        e["relpath"]
+        for e in artifact_entries
+        if e.get("allowed_in_gate2", False) and _infer_gate2_bucket(e) == "s1_dev_v20_ext"
+    ]
 
     s1_legacy_npz_n = sum(1 for r in s1_legacy if str(r).endswith(".npz"))
     s1_v12_ext_npz_n = sum(1 for r in s1_v12_ext if str(r).endswith(".npz"))
     s1_long_npz_n = sum(1 for r in s1_long if str(r).endswith(".npz"))
+    s1_v20_ext_npz_n = sum(1 for r in s1_v20_ext if str(r).endswith(".npz"))
     g2_all_npz_n = sum(1 for r in g2_all if str(r).endswith(".npz"))
     quar_npz_n = sum(1 for r in quarantined if str(r).endswith(".npz"))
 
-    payload = {
-        "manifest_version": "gate1_splits_v1.2",
+    payload: Dict[str, Any] = {
+        "manifest_version": str(manifest_version),
         "partition_policy": {
             "decision_id": "P1_Option_B",
             "s1_dev_countries": list(S1_DEV_COUNTRIES),
@@ -257,6 +267,14 @@ def write_splits_manifest_with_seal(
         "quarantined_relpaths": sorted(quarantined),
         "tensors": sorted(artifact_entries, key=lambda d: str(d["relpath"])),
     }
+    if s1_v20_ext or str(manifest_version).startswith("gate1_splits_v2"):
+        payload["s1_dev_v20_ext_tensor_count"] = s1_v20_ext_npz_n
+        payload["s1_dev_v20_ext_relpaths"] = sorted(s1_v20_ext)
+    if wave is not None:
+        payload["wave"] = str(wave)
+    if extra_top_level:
+        for k, v in extra_top_level.items():
+            payload[k] = v
 
     raw_bytes = (json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
     manifest_path.write_bytes(raw_bytes)
@@ -369,8 +387,17 @@ def load_for_gate(
                 bad_isos = set(df_p["country_iso3"].unique()) - set(S1_DEV_COUNTRIES)
                 if bad_isos:
                     raise QuarantineViolationError(f"Bloqueo G2 en parquet: países prohibidos {sorted(bad_isos)}.")
-                if bool(((df_p["year_ref"] < S1_DEV_YEAR_MIN) | (df_p["year_ref"] > S1_DEV_YEAR_MAX)).any()):
-                    raise QuarantineViolationError("Bloqueo G2 en parquet: contiene años fuera de 1945..1995.")
+                year_cols_found = [c for c in ("year_ref", "start_year", "end_year") if c in df_p.columns]
+                if not year_cols_found:
+                    raise QuarantineViolationError(
+                        "Bloqueo G2 en parquet: ausencia de columna temporal verificable (year_ref/start_year/end_year)."
+                    )
+                for ycol in year_cols_found:
+                    yser = pd.to_numeric(df_p[ycol], errors="coerce")
+                    if bool(yser.isna().any()) or bool(((yser < S1_DEV_YEAR_MIN) | (yser > S1_DEV_YEAR_MAX)).any()):
+                        raise QuarantineViolationError(
+                            f"Bloqueo G2 en parquet: columna '{ycol}' contiene años fuera de 1945..1995."
+                        )
         return {"metadata": {"artifact_kind": "parquet", "rows": len(df_p)}, "dataframe": df_p}
 
     with np.load(resolved_file, allow_pickle=False) as raw_npz:

@@ -186,8 +186,14 @@ def compute_linear_artifact_ratio_1d(
     *,
     flat_tol: float = 1e-12,
     slope_tol: float = 1e-10,
+    quantization_quantum: float = 0.0,
 ) -> float:
-    """Fracción de ternas consecutivas colineales no planas (delator de interpolación lineal)."""
+    """Fracción de ternas consecutivas colineales no planas (delator de interpolación lineal).
+
+    Si `quantization_quantum > 0.0` (ej. `0.001` para índices publicados con redondeo fijo
+    a 3 decimales en V-Dem), las ternas de paso mínimo de 1-ULP (`|dx| <= quantization_quantum`)
+    se excluyen como discretización de redondeo, manteniendo intacta la detección de rampas reales.
+    """
     t = np.ascontiguousarray(t_years, dtype=np.float64)
     x = np.ascontiguousarray(values, dtype=np.float64)
     if len(t) < 3:
@@ -203,6 +209,10 @@ def compute_linear_artifact_ratio_1d(
     s_right = dx_right / np.maximum(dt_right, 1e-12)
 
     is_linear_ramp = (~both_flat) & (np.abs(s_right - s_left) <= slope_tol)
+    if float(quantization_quantum) > 0.0:
+        q_lim = float(quantization_quantum) + 1e-12
+        one_ulp = (np.abs(dx_left) <= q_lim) & (np.abs(dx_right) <= q_lim)
+        is_linear_ramp = is_linear_ramp & (~one_ulp)
     return float(np.mean(is_linear_ramp))
 
 
@@ -456,6 +466,7 @@ def evaluate_spell_quality_v1(
     se_semantics: str = "sampling_error",
     channel_se_semantics: Optional[Sequence[str]] = None,
     channel_deterministic_counter: Optional[Sequence[bool]] = None,
+    m3_quantization_quantum: float = 0.0,
 ) -> Tuple[Dict[str, Any], Dict[str, np.ndarray]]:
     """
     Ejecuta M1–M6 v1.1 sobre un spell multicanal `(N, D)` incluyendo:
@@ -483,7 +494,12 @@ def evaluate_spell_quality_v1(
         x_orig = x_orig.reshape(-1, 1)
 
     lin_ratios = [
-        round(compute_linear_artifact_ratio_1d(t_raw, x_orig[:, j]), 6)
+        round(
+            compute_linear_artifact_ratio_1d(
+                t_raw, x_orig[:, j], quantization_quantum=float(m3_quantization_quantum)
+            ),
+            6,
+        )
         for j in range(x_orig.shape[1])
     ]
     eff_det_cnt = (
