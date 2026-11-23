@@ -1,0 +1,933 @@
+{
+  "schema_version": "gate3_contracts_v2.0.1",
+  "project": "PoliTopus",
+  "design_status": "STAGE2_GLOBAL_47_UNIFIED_WITH_GATE1_V2_0_BLIND_POST_STAGE1_USA",
+  "constitutional_anchor": {
+    "manifesto_file": "Manifiesto.md",
+    "manifesto_version": "2.0",
+    "manifesto_git_commit": "10a6f22",
+    "manifesto_sha256": "2d1a7ce4b221747c6ac700353d432a0c31c56a5409550431bd981fe673f055ab",
+    "archived_v1_manifesto_file": "docs/MANIFIESTO_v1.0_ARCHIVO.md",
+    "archived_v1_manifesto_sha256": "7e524b68e1dcb85f031526366197ff4fbd1380b121ea64e2ed9963a595eaf7df",
+    "stage1_complete_tag": "stage1-usa-v1.2-complete",
+    "stage1_audit_artifact": "reports/data_steward/AUDIT_ECOSYSTEM_FOR_V2_0.md",
+    "gate1_v2_0_sibling_contract": "reports/data_steward/artifacts/gate1_v2_0_family_contracts_and_sources.json",
+    "gate1_v2_0_sibling_pliego": "reports/data_steward/PLIEGO_GATE1_V2_0_GLOBAL.md"
+  },
+  "epistemic_blindness_attestation": {
+    "data_directories_accessed": 0,
+    "non_usa_files_opened_count": 0,
+    "s2_oos_tensors_inspected": 0,
+    "stage1_frozen_modules_modified": 0,
+    "stage1_v1_3_2_contracts_modified": 0
+  },
+  "strategic_governance": {
+    "promotion_policy": "4_PLUS_1_SELECTIVE_PROMOTION",
+    "promoted_to_chamber_3a": [
+      "Q1_SINGLE_PARITY_HOMOGENEOUS_CLOCK_VS_PELT_BIC_AND_F7",
+      "Q2_KURAMOTO_WITH_WDI_ASINH_MACRO_AND_ANTI_INCUMBENT_TRIPLE_SHIELD",
+      "Q4_CABINET_PANEL_HAZARD_4B1_VS_INTRA_TERM_IQR_COMPRESSION_4B2B",
+      "Q5_TWO_STEP_SYMMETRIC_HORSESHOE_VS_MONOPOLAR_ASYMMETRIC_EROSION",
+      "Q6_STRICT_TIPO_A_WALKFORWARD_SEISMOGRAPH_VS_N11_SECULAR_DRIFT"
+    ],
+    "retained_in_chamber_3b_exploratory": [
+      "3B1_STAGGERED_CHAMBER_DIRECTIONAL_LAG_AND_MULTI_CLOCK_CCF_MI",
+      "3B2_EXOG_SHOCK_HETEROSCEDASTICITY_AND_DIVIDED_COALITION_FRICTION",
+      "3B3_RILE_GALTAN_AND_DIM1_DIM2_SUBSPACE_ROTATION",
+      "3B4_PELT_BIC_ENDOGENOUS_REGIME_BREAK_CATALOG",
+      "3B5_WSINDY_AND_ORBITAL_EXTREME_RESIDUAL_DATES",
+      "3B6_PARITY_GAIN_AUDIT_AND_AUTO_FALLBACK_IF_N10_V2_FAILS"
+    ],
+    "gate1_v2_0_ingestion_scope": {
+      "included_tiers": [
+        "P0_GLOBAL_MARPOR_PARLGOV_DPI_WDI_F7_GARZIA_47_COUNTRIES",
+        "P1_TRANSATLANTIC_KITS_ESP_CIS_EAD_AND_COL_CEDE_INVAMER_EAD",
+        "P2_WESTMINSTER_SECULAR_KIT_GBR_BARTLE_MOOD_AND_EAD_IPSOS_GALLUP"
+      ],
+      "deferred_to_v2_1": [
+        "P3_PROPORTIONAL_MICRO_BAROMETERS_DEU_POLITBAROMETER_SWE_SCB_NLD_DPES"
+      ],
+      "p3_countries_treatment_in_v2_0": "Evaluated via P0 transversal dynamic MARPOR_CABINET_SUPPLY + PARTY_POLES_MARPOR + GARZIA_AFFECT_ELECTION + EXEC_APPROVAL_QUARTERLY (where EAD v3.0 meets M1) + INST_EROSION_ANNUAL under identical M1-M6 gates."
+    },
+    "dynamic_bloc_sign_contract": {
+      "primary_formula": "I_bloc(t) = tanh(R_cab(t) / 25.0) in (-1, +1), where R_cab(t) in [-100, +100] is the seat-weighted cabinet MARPOR rile (<0 Left, >0 Right) strictly from the latest election t_elec <= t (0 <= t - t_elec <= 6.0 yr, requiring >= 70% cabinet seats matched).",
+      "dpi_fallback_formula": "I_bloc(t) = DPI_execrlc(t) in {-1.0, 0.0, +1.0} (Tipo A, step_hold_by_design=True) ONLY in non-MARPOR executive spells (1975-2023, e.g. GTM, HND, NIC, PRY, SLV, VEN).",
+      "anti_tony_blair_guards": {
+        "colombia_frente_nacional_1958_1974": "During 1958-08-07 to 1974-08-07, Liberal vs Conservative labels carry ideology_kind='none' (never coded Left=-1 / Right=+1), and mandated 4-year rotations (1962, 1966, 1970) carry constitutional_pact_turnover=True (excluded from Q4 Arm 4B.1).",
+        "gbr_pre_1945_and_wartime_truce": "GBR <= 1944 remains locked in S3_PRE1945_QUARANTINED with ideology_kind='none' unless dynamically scaled by MARPOR (1945+); 1935-1945 wartime gap (9.64y > 8.0y Gap_Limit) splits pre-war and post-1945 spells.",
+        "usa_pre_1933": "Preserved bit-for-bit from v1.2b."
+      }
+    },
+    "usa_post_stage1_governance": {
+      "stage1_verdicts_immutable": true,
+      "stage1_prereg_sha256": "ebc38cda8c043daa20706242bd796602ccd0bca0b65ad3ed0b367de07bfe22f7",
+      "stage1_3a_receipt_sha256": "22d92c395346e0a952a7cf1b71321180267377b677bf0fe7c809e6c179857862",
+      "usa_label_in_stage2": "BENCHMARK_CALIBRADO_POST_STAGE1",
+      "usa_enters_stage2_fdr_pools": false,
+      "violation_exception": "PostStage1BenchmarkContaminationError"
+    },
+    "required_prereg_before_opening_s2_oos": "docs/PREREGISTRO_v2.0_GLOBAL.json"
+  },
+  "gate2_v2_0_handoff_requirements": [
+    {
+      "id": "R-G2-V2-1",
+      "title": "Hard Null Lock N10_ZOH_ALTERNATION_INDEPENDENT (v2.0) for A_signed(t) = I_bloc(t) * A_net(t) + AutoDowngradeTo3B",
+      "calibration_scope_allowed": [
+        "SYNTHETIC_ORACLES",
+        "S1_DEV_LE_1995_INCL_GBR_LE_1995",
+        "USA_BENCHMARK_POST_STAGE1"
+      ],
+      "s2_oos_access_allowed": false,
+      "generator_equation": {
+        "renewal_spells": "Delta_T_m ~ Gamma(k_spell=2.0, theta_spell=1/(2*lambda_turn)), lambda_turn=0.14 yr^-1 (also tested k_spell=1.0 exponential); R_cab_m = (-1)^m * I_0 * U_m with U_m ~ Uniform(12.0, 45.0) rile points -> I_bloc(t) = tanh(R_cab_m / 25.0) (plus discrete +-1.0 DPI limit), 100% independent of u_OU.",
+        "intra_term_honeymoon_and_wear": "A_net(t) = h_0 * exp(-tau(t)/tau_h) - beta_w * min(tau(t), tau_cap) + u_OU(t), with tau(t) = t - T_{m(t)} >= 0, du_OU = -theta_A u_OU dt + sigma_A dW_A",
+        "canonical_parameters": {
+          "h_0": 0.85,
+          "tau_h_yr": 0.75,
+          "beta_w_per_yr": 0.14,
+          "tau_cap_yr": 8.0,
+          "theta_A_per_yr": 0.45,
+          "sigma_A": 1.0,
+          "bloc_tanh_scale_rile": 25.0,
+          "tau_half_stock_yr": 8.0
+        },
+        "observed_pair": ["signed_exec_approval_qtr = tanh(R_cab(t)/25.0) * A_net(t)", "exec_exp_stock_qtr_d8yr where dD_8/dt = (ln(2)/8.0) * (I_bloc(t) - D_8(t))"]
+      },
+      "certification_gate": {
+        "replicas_per_cell": 1000,
+        "target_archetypes": [
+          "G9_ANNUAL_44",
+          "G10_QUARTERLY_149",
+          "G11_QUARTERLY_196_IRR",
+          "G13_QUARTERLY_168_BAROMETER",
+          "G14_QUARTERLY_124_PRES_POLL"
+        ],
+        "max_fpr_cycle": 0.05,
+        "max_fpr_chirality": 0.05,
+        "auto_downgrade_rule": "If max_fpr_cycle > 0.050 OR max_fpr_chirality > 0.050 after permissible Gate 2 calibration on USA + S1_DEV <= 1995 (incl. GBR <= 1995), seal_prereg sets signed_approval_promoted_to_3a = false, automatically blocking EXEC_APPROVAL_QUARTERLY (signed_exec_approval_qtr, exec_exp_stock_qtr_d8yr) from Chamber 3A F1/F2 and routing it to Chamber 3B module 3B.6 while promoting MARPOR_CABINET_SUPPLY to the primary F1 slot."
+      }
+    },
+    {
+      "id": "R-G2-V2-2",
+      "title": "Hard Null Lock N11_SECULAR_DRIFT_NONCRITICAL for Q6 Tipo A Seismograph (Boettiger & Hastings 2012)",
+      "calibration_scope_allowed": [
+        "SYNTHETIC_ORACLES",
+        "S1_DEV_LE_1995",
+        "USA_BENCHMARK_POST_STAGE1"
+      ],
+      "s2_oos_access_allowed": false,
+      "generator_equation": {
+        "state_decomposition": "X(t) = mu(tau(t)) + U(t), tau(t) = (t - t_0)/(t_end - t_0) in [0, 1]",
+        "smooth_mean_drift": "psi(tau) = 0.65*tau + 0.35*tanh(3.0*(tau - 0.5)), mu_j(tau) = delta_j * psi(tau)",
+        "noncritical_ou2d_sde": "dU(t) = A_0 U(t) dt + sqrt(1 + eta_sigma * tau(t)) B_0 dW(t)",
+        "canonical_parameters": {
+          "theta_1_per_yr": 0.38,
+          "theta_2_per_yr": 0.52,
+          "kappa_12": 0.1,
+          "kappa_21": -0.08,
+          "re_lambda_max_constant": -0.45,
+          "d_re_lambda_dt": 0.0,
+          "delta_1_sd_units": 1.8,
+          "delta_2_sd_units": -1.4,
+          "eta_sigma_variance_inflation": 0.8
+        }
+      },
+      "algorithmic_defense": "Strictly causal intra-window OLS linear detrending inside each prefix window W_k = [t_{s_k}, t_{k-1}] (zero data > t_{k-1}) plus composite null p_BC = max(p_OU2D, p_N11_drift).",
+      "certification_gate": {
+        "replicas_per_cell": 1000,
+        "max_fpr_q6_alert": 0.05,
+        "failure_exception": "OracleFPRViolationError"
+      }
+    },
+    {
+      "id": "R-G2-V2-3",
+      "title": "Dual Half-Life Tuning tau_1/2 by Coupling Physics (8.0y vs Direct Supply / 3.0y)",
+      "calibration_scope_allowed": [
+        "SYNTHETIC_ORACLES",
+        "USA_BENCHMARK_POST_STAGE1",
+        "GBR_S1_DEV_1945_1995"
+      ],
+      "s2_oos_access_allowed": false,
+      "coupling_classes": {
+        "CLASS_I_INSTANT_APPROVAL_FLOW_X_SLOW_STOCK": {
+          "citizen_signal_type": "Instantaneous block-signed executive approval signed_exec_approval_qtr = tanh(R_cab(t)/25.0) * raw_net_approval_qtr",
+          "tau_half_yr": 8.0,
+          "decay_rate_gamma_per_yr": 0.0866433976,
+          "target_families": [
+            "EXEC_APPROVAL_QUARTERLY",
+            "EAD_DYAD_APPROVAL_QUARTERLY",
+            "USA_F8_HOMOGENEOUS_BENCHMARK"
+          ]
+        },
+        "CLASS_II_INTEGRATED_POLICY_MOOD_X_FAST_OR_DIRECT_SUPPLY": {
+          "citizen_signal_type": "Cumulatively integrated Policy Mood (gbr_mood_right_50_minus_mood180u or Stimson Mood)",
+          "candidate_channels_in_s1_dev": [
+            "direct composite_supply_rile / cab_rile_weighted (tau_half = 0.0 yr)",
+            "cab_exp_stock_ann_d3yr / cab_exp_stock_d3yr (tau_half = 3.0 yr, inside [2.0, 3.0] yr)",
+            "cab_exp_stock_ann_d8yr (tau_half = 8.0 yr baseline diagnostic)"
+          ],
+          "default_selected_stock_channel": "cab_exp_stock_ann_d3yr (tau_half = 3.0 yr) or direct MARPOR supply (tau_half = 0.0 yr)",
+          "selection_criterion_on_s1_le_1995": "Minimize |log(T_ODE / T_GLS)| while preventing anti-phase double integration (~160 deg) exclusively on USA + GBR_POLICY_MOOD_ANNUAL_S1DEV (1945-1995, N=51) before sealing PREREGISTRO_v2.0_GLOBAL.json.",
+          "target_families": [
+            "GBR_POLICY_MOOD_ANNUAL",
+            "ESP_CIS_SYMPATHY_QUARTERLY",
+            "USA_F4_F5_CALIBRATED_BENCHMARK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "R-G2-V2-4",
+      "title": "Scale-Invariant Damping Fix (a_m, a_p) propto omega_d and Q propto omega_d in P2_THERMOSTAT",
+      "target_module": "oracles/positives_v2.py",
+      "legacy_module_preserved_untouched": "oracles/positives.py",
+      "equation": {
+        "omega_ref_rad_per_yr": 0.4021238597,
+        "scale_factor": "s(omega_d) = omega_d / omega_ref",
+        "a_m_scaled": "0.025 * s(omega_d)",
+        "a_p_scaled": "0.035 * s(omega_d)",
+        "Q_scaled": "s(omega_d) * diag(0.14, 0.10)",
+        "invariant_damping_ratio_zeta_eff": 0.074401,
+        "lyapunov_stationary_covariance_invariant": true
+      }
+    },
+    {
+      "id": "R-G2-V2-5",
+      "title": "Additive PLANE_REGISTRY_V20 with Explicit Partisan Parity Enforcement (ParityMismatchError)",
+      "target_module": "politopus/planes_v2.py",
+      "legacy_module_preserved_untouched": "politopus/planes.py",
+      "allowed_channel_parities": ["ODD", "EVEN", "UNSIGNED_INDEX"],
+      "conjugate_2d_rule": "Both constituent channels of any primary conjugate_2d projection MUST declare parity == 'ODD'. Any ('EVEN', 'ODD') or ('ODD', 'EVEN') pair (e.g. raw_net_approval_qtr x exec_exp_stock_qtr_d8yr) raises ParityMismatchError at import and preflight time."
+    },
+    {
+      "id": "R-G2-V2-6",
+      "title": "Power Frontier Archetypes G13..G16 and Strict Zero-S2_OOS Quarantine Lock in Gate 2 v2.0",
+      "authorized_gate2_v20_empirical_slices": [
+        "s1_dev_legacy (16 v1.1 slices <= 1995)",
+        "s1_dev_v12_ext + s1_long_dev (12 USA v1.2 slices)",
+        "s1_dev_v20_ext (1945-1995 slices of GBR, CRI, SWE, NLD, DEU incl. GBR_POLICY_MOOD_ANNUAL_S1DEV, GBR_MARPOR_CABINET_SUPPLY_S1DEV, GBR_EXEC_APPROVAL_QUARTERLY_S1DEV, cabinet_episodes_s1_dev.parquet, wdi_macro_s1_dev.parquet)",
+        "USA_BENCHMARK_CALIBRADO_POST_STAGE1"
+      ],
+      "new_design_archetypes": {
+        "G13_QUARTERLY_168_BAROMETER": {
+          "clock_type": "quarterly",
+          "n_obs": 168,
+          "span_yr": 42.0,
+          "pair_mode": "conjugate_2d",
+          "target_families": ["EXEC_APPROVAL_QUARTERLY", "ESP_CIS_SYMPATHY_QUARTERLY"]
+        },
+        "G14_QUARTERLY_124_PRES_POLL": {
+          "clock_type": "quarterly",
+          "n_obs": 124,
+          "span_yr": 31.0,
+          "pair_mode": "conjugate_2d",
+          "target_families": ["EXEC_APPROVAL_QUARTERLY"]
+        },
+        "G15_PARL_DYNAMIC_24": {
+          "clock_type": "electoral",
+          "n_obs": 24,
+          "span_yr": 78.0,
+          "pair_mode": "ideology_kinematic",
+          "target_families": ["MARPOR_CABINET_SUPPLY", "PARTY_POLES_MARPOR", "GARZIA_AFFECT_ELECTION"]
+        },
+        "G16_GLOBAL_PANEL_47": {
+          "clock_type": "annual_or_episode_panel",
+          "n_countries": 47,
+          "n_regular_cabinet_episodes_min": 500,
+          "target_questions": ["Q2_GLOBAL", "Q4_ARM_4B1", "Q5_DRISCOLL_KRAAY_PANEL"]
+        }
+      },
+      "quarantine_exception_during_gate2": "S2OOSQuarantineLeakError"
+    },
+    {
+      "id": "R-G2-V2-7",
+      "title": "Panel Null Certification: N7_WDI_MACRO_RETROSPECTIVE (Q2), N12_MECHANICAL_ENP_HAZARD (Q4), and N8_MONOTONE_COUPLED Hinge (Q5)",
+      "replicas_per_cell": 1000,
+      "max_fpr_all_panel_nulls": 0.05
+    },
+    {
+      "id": "R-G2-V2-8",
+      "title": "Non-Destructive Additive Engine Freeze (16 v1.2 Modules Untouched + 4 New v2.0 Core Modules)",
+      "frozen_v1_2_modules_untouched_count": 16,
+      "new_additive_v2_0_core_modules": [
+        "politopus/planes_v2.py",
+        "politopus/seismograph_v2.py",
+        "politopus/sync_v2.py",
+        "politopus/panel_fe_v2.py"
+      ],
+      "target_prereg_path": "docs/PREREGISTRO_v2.0_GLOBAL.json",
+      "target_prereg_sha256_path": "docs/PREREGISTRO_v2.0_GLOBAL.sha256"
+    }
+  ],
+  "monte_carlo_protocol": {
+    "mode": "besag_clifford_two_stage",
+    "b_base": 999,
+    "b_stage2_independent_batch": 4999,
+    "escalation_condition": "p_stage1 <= 0.050 (c_hits_stage1 <= 49)",
+    "min_p_value": 0.0002,
+    "seed_derivation": "SeedSequence([master_seed, u64_le(blake2b_8B(f'{spell_id}|{noise_regime}|{test_id}|v2.0')), stage_idx])"
+  },
+  "fdr_architecture_v2_0": {
+    "method": "Benjamini-Hochberg",
+    "q_threshold": 0.05,
+    "epistemic_pools": {
+      "PRIMARY_BLIND": {
+        "contents": "42 virgin S2_OOS countries (incl. ESP and COL) + S3_PRE1945_QUARANTINED (<=1944 of GBR, CRI, SWE, NLD, DEU) + primary regional baskets (WEST_22, LATAM_18, CEE_8) + global S2_OOS panel models (Q2, Q4 Arm 4B.1, Q5 FE Driscoll-Kraay, Q6 episode ROC) + purely prospective 1996-2026 continuation tests of the 5 non-USA S1 countries.",
+        "usa_included": false,
+        "gate2_contamination": "ZERO"
+      },
+      "CONTINUATION_S1_FULL": {
+        "contents": "Full continuous [t_0..2026] trajectories of the 5 non-USA S1 countries (GBR, CRI, SWE, NLD, DEU).",
+        "usa_included": false,
+        "gate2_contamination": "PARTIAL_PRE1996_CALIBRATED_SEPARATE_FDR"
+      }
+    },
+    "non_fdr_registries": {
+      "post_stage1_calibrated_benchmark": "Exclusively holds USA re-evaluations under v2.0 labeled BENCHMARK_CALIBRADO_POST_STAGE1 (0 entries in PRIMARY_BLIND or CONTINUATION_S1_FULL).",
+      "secondary_corroboration_registry": "Holds non-primary national clocks when a country already has its 1 primary F1 clock selected (e.g., MARPOR_CABINET_SUPPLY when EXEC_APPROVAL_QUARTERLY occupies F1, plus EAD_DYAD_APPROVAL_QUARTERLY and GBR_POLICY_MOOD_ANNUAL if secondary).",
+      "underpowered_registry": "Strictly confined to F1 (SAFEGUARD-3) when ex-ante GSJS mean_sensitivity_ref < 0.85."
+    },
+    "family_hygiene_rules": {
+      "F1": {
+        "manifesto_question": "Q1",
+        "max_primary_clocks_per_country": 1,
+        "selection_hierarchy": [
+          "1_EXEC_APPROVAL_QUARTERLY_IF_N10_V2_PROMOTED_AND_MEETS_M1",
+          "2_MARPOR_CABINET_SUPPLY_COMPOSITE_DYNAMIC",
+          "3_FALLBACK_COL_ELECTORAL_COMPETITION_OR_VPARTY_VDEM_IDEOL_ONLY_IF_NO_P0_MARPOR_OR_EAD"
+        ],
+        "prohibited_families": [
+          "USA_PARTY_POLES_HOUSE",
+          "USA_PARTY_POLES_SENATE",
+          "PARTY_POLES_MARPOR",
+          "GARZIA_AFFECT_ELECTION",
+          "USA_INST_EROSION_ANNUAL",
+          "INST_EROSION_ANNUAL",
+          "VDEM_INST",
+          "EAD_DYAD_APPROVAL_QUARTERLY",
+          "ESP_CIS_SYMPATHY_QUARTERLY",
+          "USA_PRES_ELECTION_INCUMBENCY"
+        ],
+        "safeguard3_underpowered_routing": true,
+        "violation_exception": "FDRHygieneViolationError"
+      },
+      "F1_Q4": {
+        "manifesto_question": "Q4",
+        "contents": [
+          "ARM_4B1_GLOBAL_CABINET_SURVIVAL_PANEL_CLOGLOG_FE_ENP",
+          "ARM_4B2A_INTRA_TERM_WEAR_SLOPE_INTERACTION_ON_EXEC_APPROVAL_QUARTERLY",
+          "ARM_4B2B_INTRA_TERM_APPROVAL_IQR_COMPRESSION_ON_EXEC_APPROVAL_QUARTERLY",
+          "ARM_4A_WWZ_PERIOD_DRIFT_ONLY_IF_SPAN_GE_75Y_AND_F1_CONFIRMED"
+        ]
+      },
+      "F2": {
+        "manifesto_question": "Q2_AND_Q3_AND_H1B",
+        "contents": [
+          "H1B_CONJUGATE_CHIRALITY_PRIMARY_CLOCK_PER_COUNTRY",
+          "PROSPECTIVE_OOS_PHASE_ALIGNMENT_1996_2026",
+          "Q2_KURAMOTO_WDI_ASINH_MASKED_AND_DELTA_R",
+          "Q3A_ESP_COL_CCF_COPULA_MI_AND_PLV_ON_EXEC_APPROVAL_QUARTERLY",
+          "Q3B_CONSTITUTIONAL_REGIME_PERMUTATION_PARL_PROP_MAJ_PRES"
+        ]
+      },
+      "F3": {
+        "manifesto_question": "Q5",
+        "max_ideological_affective_contrasts_per_country": 1,
+        "ideological_affective_priority": [
+          "1_ESP_CIS_SYMPATHY_QUARTERLY_OR_GARZIA_AFFECT_ELECTION",
+          "2_PARTY_POLES_MARPOR",
+          "3_FALLBACK_VPARTY_OR_VDEM_IDEOL_ONLY_IF_NO_MARPOR_OR_GARZIA"
+        ],
+        "max_institutional_erosion_contrasts_per_country": 1,
+        "institutional_erosion_join_target": "INST_EROSION_ANNUAL (-v2x_horacc in R without logit, -state_unbounded(v2x_libdem)) joined by exact integer year_ref",
+        "pooled_s2_oos_driscoll_kraay_contrasts": [
+          "PANEL_FE_DK_NEG_V2X_HORACC_UNBOUNDED_R",
+          "PANEL_FE_DK_NEG_STATE_UNBOUNDED_V2X_LIBDEM",
+          "PANEL_FE_DK_POLARIZATION_OR_GARZIA_AFFECT"
+        ],
+        "symbolic_1_10_selfplacement_mean_banned_as_sole_i_axis": true,
+        "violation_exception": "FDRHygieneViolationError"
+      },
+      "F4": {
+        "manifesto_question": "Q6",
+        "dedicated_role": "STRICT_TIPO_A_WALKFORWARD_CAUSAL_SEISMOGRAPH",
+        "eligible_v2_0_families": [
+          "EXEC_APPROVAL_QUARTERLY",
+          "ESP_CIS_SYMPATHY_QUARTERLY",
+          "GARZIA_AFFECT_ELECTION",
+          "MARPOR_CABINET_SUPPLY",
+          "PARTY_POLES_MARPOR",
+          "COL_ELECTORAL_COMPETITION",
+          "PARLGOV_COMPETITION"
+        ],
+        "explicitly_blocked_v2_0_families": [
+          "EAD_DYAD_APPROVAL_QUARTERLY",
+          "GBR_POLICY_MOOD_ANNUAL",
+          "INST_EROSION_ANNUAL",
+          "VDEM_IDEOL",
+          "VDEM_INST",
+          "VPARTY_ELECTION"
+        ],
+        "require_channel_causal_classes_all_A": true,
+        "ban_bilateral_dyad_ratios_and_full_sample_irt": true,
+        "violation_exception": "CausalClassViolationError"
+      }
+    },
+    "six_state_epistemic_taxonomy": [
+      {
+        "label": "CONFIRMADO_ROBUSTO_DUAL",
+        "predicate": "eligible_for_fdr and q_value_bh <= 0.05 and structural_gates_passed_gsjs and confirmed_mean_se2"
+      },
+      {
+        "label": "CONFIRMADO_GSJS_SENSIBLE_PESIMISTA",
+        "predicate": "eligible_for_fdr and q_value_bh <= 0.05 and structural_gates_passed_gsjs and not confirmed_mean_se2"
+      },
+      {
+        "label": "CICLO_LOCAL_DETECTADO_NO_SUPERADO_FDR_GLOBAL",
+        "predicate": "eligible_for_fdr and q_value_bh > 0.05 and structural_gates_passed_gsjs and confirmed_mean_se2"
+      },
+      {
+        "label": "NO_DETECTADO_SOBRE_FRONTERA",
+        "predicate": "eligible_for_fdr and q_value_bh > 0.05 and not confirmed_mean_se2 and not pessimistic_not_robust"
+      },
+      {
+        "label": "INCONCLUSO_NO_ROBUSTO_PESIMISTA",
+        "predicate": "eligible_for_fdr and q_value_bh > 0.05 and not confirmed_mean_se2 and pessimistic_not_robust"
+      },
+      {
+        "label": "INCONCLUSO_BAJO_FRONTERA",
+        "predicate": "not eligible_for_fdr"
+      }
+    ]
+  },
+  "family_contracts_v2_0": {
+    "MARPOR_CABINET_SUPPLY": {
+      "family_id": "MARPOR_CABINET_SUPPLY",
+      "tier": "P0",
+      "scope": "29 ParlGov countries (WEST non-USA + CEE_8) + MARPOR presidential cabinets",
+      "native_clock": "electoral",
+      "n_channels": 5,
+      "channels": [
+        "composite_supply_rile",
+        "cab_rile_weighted",
+        "parl_rile_weighted",
+        "cab_exp_stock_d3yr",
+        "cab_exp_stock_d8yr"
+      ],
+      "channel_causal_classes": ["A", "A", "A", "A", "A"],
+      "deterministic_counter": [false, false, false, false, false],
+      "wsindy_derivative_allowed": [true, true, true, true, true],
+      "plane_id": "v2_marpor_cabinet_supply_2d",
+      "primary_projection": ["composite_supply_rile", "parl_rile_weighted"],
+      "secondary_projections": [
+        ["cab_rile_weighted", "cab_exp_stock_d3yr"],
+        ["cab_rile_weighted", "cab_exp_stock_d8yr"]
+      ],
+      "channel_parities": ["ODD", "ODD", "ODD", "ODD", "ODD"],
+      "pair_mode": "ideology_kinematic",
+      "tensor_causal_class": "A",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS",
+      "construct_guard": "CAUSAL_MANIFESTOS_T_ELEC_LE_T_CAB_AND_GE_70PCT_CABINET_SEATS",
+      "s1_dev_calibration_slice": "GBR, CRI, SWE, NLD, DEU strictly truncated to 1945 <= year_ref <= 1995 in panels/s1_dev/ (gate2_bucket='s1_dev_v20_ext')",
+      "f1_prohibited": false,
+      "q6_eligible": true,
+      "fdr_memberships": ["F1_IF_PRIMARY_CLOCK_FOR_COUNTRY", "F2", "F4_IF_PREFIX_N_GE_11"]
+    },
+    "PARTY_POLES_MARPOR": {
+      "family_id": "PARTY_POLES_MARPOR",
+      "tier": "P0",
+      "scope": "41 non-USA MARPOR countries (+ USA benchmark)",
+      "native_clock": "electoral",
+      "n_channels": 6,
+      "channels": [
+        "marpor_rile_center",
+        "marpor_rile_dispersion",
+        "marpor_rile_p10",
+        "marpor_rile_p90",
+        "marpor_galtan_p10",
+        "marpor_galtan_p90"
+      ],
+      "channel_causal_classes": ["A", "A", "A", "A", "A", "A"],
+      "deterministic_counter": [false, false, false, false, false, false],
+      "wsindy_derivative_allowed": [true, true, true, true, true, true],
+      "plane_id": "v2_party_poles_marpor_2d",
+      "primary_projection": ["marpor_rile_center", "marpor_rile_dispersion"],
+      "channel_parities": ["ODD", "EVEN", "ODD", "ODD", "ODD", "ODD"],
+      "pair_mode": "ideology_polarization",
+      "tensor_causal_class": "A",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS",
+      "f1_prohibited": true,
+      "q6_eligible": true,
+      "fdr_memberships": ["F3_IF_PRIMARY_COUNTRY_CONTRAST", "F4_IF_PREFIX_N_GE_11"]
+    },
+    "INST_EROSION_ANNUAL": {
+      "family_id": "INST_EROSION_ANNUAL",
+      "tier": "P0",
+      "scope": "47 non-USA countries (USA keeps byte-identical USA_INST_EROSION_ANNUAL)",
+      "native_clock": "annual",
+      "n_channels": 2,
+      "channels": [
+        "v2x_horacc",
+        "v2x_libdem"
+      ],
+      "channel_bounds": [
+        null,
+        [0.0, 1.0]
+      ],
+      "channel_causal_classes": ["B", "B"],
+      "deterministic_counter": [false, false],
+      "wsindy_derivative_allowed": [true, true],
+      "plane_id": "v2_inst_erosion_horacc_libdem_2d",
+      "primary_projection": ["v2x_horacc", "v2x_libdem"],
+      "channel_parities": ["UNSIGNED_INDEX", "UNSIGNED_INDEX"],
+      "pair_mode": "institutional_polarization",
+      "q5_erosion_transform": "(-state_raw[:, 0] for v2x_horacc unbounded in R without logit, -state_unbounded[:, 1] for v2x_libdem)",
+      "tensor_causal_class": "B",
+      "smoothing_causality": "FULL_SAMPLE_IRT_RETROSPECTIVE",
+      "f1_prohibited": true,
+      "q6_eligible": false,
+      "q6_prohibited": true,
+      "fdr_memberships": ["F3_VIA_EXACT_YEAR_JOIN"]
+    },
+    "GARZIA_AFFECT_ELECTION": {
+      "family_id": "GARZIA_AFFECT_ELECTION",
+      "tier": "P0_P1_P2",
+      "scope": "17 non-USA WEST democracies incl. ESP (1979-2019) and GBR (1964-2019)",
+      "native_clock": "electoral",
+      "n_channels": 3,
+      "channels": [
+        "marpor_rile_center",
+        "pap_electorate",
+        "lap_electorate"
+      ],
+      "channel_causal_classes": ["A", "A", "A"],
+      "deterministic_counter": [false, false, false],
+      "wsindy_derivative_allowed": [true, true, true],
+      "plane_id": "v2_garzia_rile_vs_pap_2d",
+      "primary_projection": ["marpor_rile_center", "pap_electorate"],
+      "secondary_projections": [
+        ["marpor_rile_center", "lap_electorate"]
+      ],
+      "channel_parities": ["ODD", "EVEN", "EVEN"],
+      "pair_mode": "ideology_polarization",
+      "tensor_causal_class": "A",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS",
+      "f1_prohibited": true,
+      "q6_eligible": true,
+      "fdr_memberships": ["F3_PRIMARY_CITIZEN_AFFECT", "F4_IF_PREFIX_N_GE_11"]
+    },
+    "EXEC_APPROVAL_QUARTERLY": {
+      "family_id": "EXEC_APPROVAL_QUARTERLY",
+      "tier": "P1_P2_AND_P0_EAD",
+      "scope": "Mandatory ESP (1982-2025), COL (1994-2025), GBR (1947/1978-2025) + all EAD v3.0 countries meeting M1 (>=25y, >=40 qtrs)",
+      "native_clock": "quarterly",
+      "n_channels": 4,
+      "channels": [
+        "signed_exec_approval_qtr",
+        "raw_net_approval_qtr",
+        "exec_exp_stock_qtr_d8yr",
+        "exec_unsigned_tenure_qtr_sawtooth"
+      ],
+      "channel_causal_classes": ["A", "A", "A", "A"],
+      "deterministic_counter": [false, false, false, true],
+      "wsindy_derivative_allowed": [true, true, true, false],
+      "plane_id": "v2_exec_signed_approval_vs_stock_d8yr",
+      "primary_projection": ["signed_exec_approval_qtr", "exec_exp_stock_qtr_d8yr"],
+      "channel_parities": ["ODD", "EVEN", "ODD", "UNSIGNED_INDEX"],
+      "coupling_class": "CLASS_I_INSTANT_APPROVAL_FLOW_X_SLOW_STOCK",
+      "tau_half_yr": 8.0,
+      "pair_mode": "conjugate_2d",
+      "tensor_causal_class": "A",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS",
+      "sawtooth_channel": {
+        "index": 3,
+        "name": "exec_unsigned_tenure_qtr_sawtooth",
+        "sign_semantics": "UNSIGNED_NONNEGATIVE_TENURE_YR_GE_0",
+        "allowed_consumers": ["Q4_ARM_4B2A_SLOPE", "Q4_ARM_4B2B_IQR_COMPRESSION", "CCF", "CHAMBER_3B"]
+      },
+      "f1_prohibited": false,
+      "q6_eligible": true,
+      "fdr_memberships": ["F1_PRIMARY_IF_N10_V2_PASSES", "F1_Q4", "F2", "F4"]
+    },
+    "EAD_DYAD_APPROVAL_QUARTERLY": {
+      "family_id": "EAD_DYAD_APPROVAL_QUARTERLY",
+      "tier": "P1_P2_CORROBORATION",
+      "scope": "ESP, COL, GBR + EAD v3.0 countries",
+      "native_clock": "quarterly",
+      "n_channels": 2,
+      "channels": [
+        "signed_ead_smoothed_qtr",
+        "exec_exp_stock_qtr_d8yr"
+      ],
+      "channel_causal_classes": ["B", "A"],
+      "deterministic_counter": [false, false],
+      "wsindy_derivative_allowed": [true, true],
+      "plane_id": "v2_ead_dyad_smoothed_vs_stock_d8yr",
+      "primary_projection": ["signed_ead_smoothed_qtr", "exec_exp_stock_qtr_d8yr"],
+      "channel_parities": ["ODD", "ODD"],
+      "pair_mode": "conjugate_2d",
+      "tensor_causal_class": "B",
+      "smoothing_causality": "BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD",
+      "f1_prohibited": true,
+      "q6_eligible": false,
+      "q6_prohibited": true,
+      "fdr_memberships": ["SECONDARY_CORROBORATION_Q1_Q3_ONLY"]
+    },
+    "ESP_CIS_SYMPATHY_QUARTERLY": {
+      "family_id": "ESP_CIS_SYMPATHY_QUARTERLY",
+      "tier": "P1_ESP",
+      "scope": "ESP (1983-2025)",
+      "native_clock": "quarterly",
+      "n_channels": 3,
+      "channels": [
+        "net_bloc_sympathy_right_minus_left",
+        "bloc_polarization_intensity",
+        "exec_exp_stock_qtr_d3yr"
+      ],
+      "channel_causal_classes": ["A", "A", "A"],
+      "deterministic_counter": [false, false, false],
+      "wsindy_derivative_allowed": [true, true, true],
+      "plane_id": "v2_esp_cis_sympathy_vs_intensity_2d",
+      "primary_projection": ["net_bloc_sympathy_right_minus_left", "bloc_polarization_intensity"],
+      "secondary_projections": [
+        ["net_bloc_sympathy_right_minus_left", "exec_exp_stock_qtr_d3yr"]
+      ],
+      "channel_parities": ["ODD", "EVEN", "ODD"],
+      "pair_mode": "ideology_polarization",
+      "tensor_causal_class": "A",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS",
+      "f1_prohibited": true,
+      "q6_eligible": true,
+      "fdr_memberships": ["F3_PRIMARY_ESP", "F4"]
+    },
+    "COL_ELECTORAL_COMPETITION": {
+      "family_id": "COL_ELECTORAL_COMPETITION",
+      "tier": "P1_COL",
+      "scope": "COL (1958-2022)",
+      "native_clock": "electoral",
+      "n_channels": 2,
+      "channels": [
+        "enp_votes",
+        "top2_concentration"
+      ],
+      "channel_causal_classes": ["A", "A"],
+      "deterministic_counter": [false, false],
+      "wsindy_derivative_allowed": [true, true],
+      "plane_id": "v2_col_electoral_competition_2d",
+      "primary_projection": ["enp_votes", "top2_concentration"],
+      "channel_parities": ["UNSIGNED_INDEX", "UNSIGNED_INDEX"],
+      "ideology_kind": "none",
+      "pair_mode": "competition_2d",
+      "tensor_causal_class": "A",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS",
+      "construct_guard": "ANTI_TONY_BLAIR_FRENTE_NACIONAL_1958_1974_IDEOLOGY_NONE",
+      "f1_prohibited": false,
+      "q6_eligible": true,
+      "fdr_memberships": ["F1_FALLBACK_COL_ONLY_IF_NO_APPROVAL_OR_MARPOR", "F4"]
+    },
+    "GBR_POLICY_MOOD_ANNUAL": {
+      "family_id": "GBR_POLICY_MOOD_ANNUAL",
+      "tier": "P2_GBR",
+      "scope": "GBR (1945-2015 open Dataverse CC0 + optional 2016-2024 extension)",
+      "native_clock": "annual",
+      "n_channels": 3,
+      "channels": [
+        "gbr_mood_right_50_minus_mood180u",
+        "cab_exp_stock_ann_d3yr",
+        "cab_exp_stock_ann_d8yr"
+      ],
+      "channel_causal_classes": ["B", "A", "A"],
+      "deterministic_counter": [false, false, false],
+      "wsindy_derivative_allowed": [true, true, true],
+      "plane_id": "v2_gbr_mood_vs_cab_stock_d3yr",
+      "primary_projection": ["gbr_mood_right_50_minus_mood180u", "cab_exp_stock_ann_d3yr"],
+      "secondary_projections": [
+        ["gbr_mood_right_50_minus_mood180u", "cab_exp_stock_ann_d8yr"]
+      ],
+      "channel_parities": ["ODD", "ODD", "ODD"],
+      "coupling_class": "CLASS_II_INTEGRATED_POLICY_MOOD_X_FAST_OR_DIRECT_SUPPLY",
+      "pair_mode": "conjugate_2d",
+      "tensor_causal_class": "B",
+      "smoothing_causality": "BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS",
+      "f1_prohibited": false,
+      "q6_eligible": false,
+      "q6_prohibited": true,
+      "fdr_memberships": ["SECONDARY_CORROBORATION_GBR_OR_F1_IF_SELECTED_EX_ANTE_LE1995", "F2"]
+    }
+  },
+  "auxiliary_canonical_tables_v2_0": {
+    "GLOBAL_CABINET_SURVIVAL_PANEL": {
+      "table_id": "GLOBAL_CABINET_SURVIVAL_PANEL",
+      "relpath": "data/canonical/panels/cabinet_episodes_v2_0.parquet",
+      "s1_dev_relpath": "data/canonical/panels/s1_dev/cabinet_episodes_s1_dev.parquet",
+      "causal_class": "A",
+      "consumer": "Q4 Arm 4B.1 cloglog/Weibull cabinet/executive turnover hazard",
+      "required_columns": [
+        "country_iso3",
+        "episode_id",
+        "source_kind",
+        "start_year",
+        "end_year",
+        "episode_duration_yr",
+        "turnover_or_termination_event",
+        "era_post1996_flag",
+        "enp_parliament_seats",
+        "minority_cabinet_flag",
+        "coalition_cabinet_flag",
+        "cabinet_ideology_bloc_sign",
+        "caretaker_flag",
+        "constitutional_pact_turnover"
+      ],
+      "allowed_source_kinds": ["PARLGOV", "DPI"],
+      "mandatory_arm_4b1_competitive_filter": "caretaker_flag == False AND constitutional_pact_turnover == False AND country_iso3 != 'USA' (excludes ParlGov caretaker cabinets and Colombia Frente Nacional mandated rotations 1962/1966/1970)."
+    },
+    "WDI_MACRO_CONTROLS_PANEL": {
+      "table_id": "WDI_MACRO_CONTROLS_PANEL",
+      "relpath": "data/canonical/panels/wdi_macro_controls_v2_0.parquet",
+      "s1_dev_relpath": "data/canonical/panels/s1_dev/wdi_macro_s1_dev.parquet",
+      "causal_class": "A",
+      "consumer": "Q2 triple shield against N7_COMMON_DRIVER and 3B.2 macro shock checks",
+      "required_columns": [
+        "country_iso3",
+        "year_ref",
+        "wdi_gdp_growth_pct",
+        "wdi_cpi_inflation_pct",
+        "wdi_cpi_asinh",
+        "wdi_unemp_ilo_pct",
+        "wdi_unemp_nat_pct",
+        "global_mean_cpi_asinh",
+        "global_mean_gdp_growth_pct"
+      ],
+      "hyperinflation_transform": "wdi_cpi_asinh = asinh(wdi_cpi_inflation_pct / 10.0)",
+      "unemployment_regime_hygiene": "Use wdi_unemp_ilo_pct (SL.UEM.TOTL.ZS, 1991-2025 covering 100% of 1996-2025 digital window); NEVER concatenate wdi_unemp_ilo_pct with wdi_unemp_nat_pct (SL.UEM.TOTL.NE.ZS, 1960-1990) without an explicit statistical-regime indicator."
+    }
+  },
+  "manifesto_questions_q1_to_q6_contracts": {
+    "Q1_GLOBAL": {
+      "title": "Damped Homogeneous Thermostat vs. Punctuated Equilibria",
+      "fdr_families": ["F1", "F2"],
+      "primary_signal_class": "A_PRIMARY_WITH_B_ORTHOGONAL_F7_GUARD",
+      "primary_families": ["EXEC_APPROVAL_QUARTERLY", "MARPOR_CABINET_SUPPLY"],
+      "orthogonal_break_guard_family": "INST_EROSION_ANNUAL",
+      "corroboration_only_families": ["EAD_DYAD_APPROVAL_QUARTERLY", "GBR_POLICY_MOOD_ANNUAL"],
+      "adversary_nulls": [
+        "CAR2_AND_OU2D_OVERDAMPED",
+        "N10_ZOH_ALTERNATION_INDEPENDENT_V2",
+        "PELT_BIC_PIECEWISE_STATIONARY_OU"
+      ],
+      "verdict_rules": {
+        "CONFIRMADA": "(confirmed_g3 in F1 for WEST_DEM_BALANCED_POST1950_EQW OR >= 0.30 of power-eligible S2_OOS countries) AND (mean_prospective_phase_cos_post1996 > 0.25 with p_BC <= 0.05) AND (< 0.20 of cycle-confirmed countries trigger f7_exceeds_q99_break in INST_EROSION_ANNUAL, sign preserved excluding CEE_8 and under sensitivity_R2).",
+        "MATIZADA": "Regime coexistence: >= 0.15 of eligible countries (or >= 2 of ESP/COL/GBR national kits via confirmed_g3 or CICLO_LOCAL_DETECTADO_NO_SUPERADO_FDR_GLOBAL + confirmed L_z > 0 in F2) exhibit damped thermostatic cycles, while >= 0.25 of the panel exhibits PELT-BIC regime breaks (Delta_BIC < -6.0) or INST_EROSION_ANNUAL excursions beyond q99.",
+        "REFUTADA": "WEST_DEM_BALANCED_POST1950_EQW and > 0.85 of national primary clocks reject H1a (q_BH > 0.05), dominated by overdamped OU/CAR(2) persistence or discrete PELT-BIC / INST_EROSION_ANNUAL punctuated jumps."
+      }
+    },
+    "Q2_GLOBAL": {
+      "title": "Post-1996 Transnational Ideological Synchronization vs. WDI Macro Shocks & Anti-Incumbent Voting",
+      "fdr_families": ["F2"],
+      "primary_signal_class": "A_PANEL_CROSS_JOINED_WITH_WDI_MACRO_CONTROLS_V2_0",
+      "macro_panel_table": "data/canonical/panels/wdi_macro_controls_v2_0.parquet",
+      "regional_baskets_evaluated_separately": [
+        "WEST_22_BALANCED",
+        "LATAM_18_BALANCED",
+        "CEE_8_POST1990"
+      ],
+      "triple_anti_common_driver_shield": {
+        "layer_1_crisis_mask": "Mask years with (exog_shock_flag & 1) == 1 plus +2 post-shock buffer years.",
+        "layer_2_wdi_residualization": "Country-by-country OLS residualization on wdi_cpi_asinh = asinh(wdi_cpi_inflation_pct / 10.0) (hyperinflation-robust), wdi_gdp_growth_pct, wdi_unemp_ilo_pct (1991+, never concatenated with wdi_unemp_nat_pct), and global annual factors (global_mean_cpi_asinh, global_mean_gdp_growth_pct) before Hilbert/WWZ phase extraction.",
+        "layer_3_surrogates_loco_and_retrospective_rival": "Besag-Clifford CAR(2)/IAAFT surrogates + Leave-One-Country-Out (max_c p_LOCO <= 0.05) + explicit test of directional ideological alignment vs non-ideological anti-incumbent loss synchronization."
+      },
+      "verdict_rules": {
+        "CONFIRMADA": "(q_BH(p_sync_1996_2025_wdi_masked) <= 0.05) AND (delta_R_wdi_digital_minus_pre1995 > 0 with q_BH(p_delta_R_wdi) <= 0.05) AND (max_c(p_loco_c) <= 0.05) AND (directional ideological sync exceeds symmetric anti-incumbent punishment null).",
+        "MATIZADA": "Raw unresidualized sync passes p <= 0.05 but collapses (p_wdi_masked > 0.05 or delta_R_wdi <= 0) after WDI wdi_cpi_asinh/GDP/ILO-unemployment residualization or +2yr shock buffer (confirming the common macro-shock / anti-incumbent rival), OR holds only within a single regional basket without global digital surge, OR sensitive to 1-2 LOCO countries.",
+        "REFUTADA": "q_BH(p_sync_1996_2025_wdi_masked) > 0.05 AND raw sync non-significant AND delta_R_wdi <= 0."
+      }
+    },
+    "Q3_GLOBAL": {
+      "title": "ESP-COL Transatlantic Mirror & Constitutional Friction Contrast (Parl. Proportional vs. Majoritarian vs. Presidential)",
+      "fdr_families": ["F2"],
+      "primary_signal_class": "A_NATIONAL_KITS_AND_P0_DYNAMIC_SUPPLY",
+      "sub_arms": {
+        "Q3A_ESP_COL_MIRROR": {
+          "primary_pair": ["ESP:EXEC_APPROVAL_QUARTERLY", "COL:EXEC_APPROVAL_QUARTERLY"],
+          "secondary_pairs": [
+            ["ESP:MARPOR_CABINET_SUPPLY", "COL:MARPOR_CABINET_SUPPLY"],
+            ["ESP:EAD_DYAD_APPROVAL_QUARTERLY", "COL:EAD_DYAD_APPROVAL_QUARTERLY"]
+          ],
+          "auxiliary_national_series": ["ESP_CIS_SYMPATHY_QUARTERLY", "COL_ELECTORAL_COMPETITION"],
+          "interpolation_allowed": false,
+          "metrics": ["max_lagged_ccf", "max_gaussian_copula_mi", "phase_locking_value_plv", "chiral_and_period_homomorphism"],
+          "null_model": "Independent bivariate overdamped_car2_batch surrogates (Besag-Clifford B1=999 -> B2=4999)"
+        },
+        "Q3B_CONSTITUTIONAL_FAMILIES": {
+          "regime_classes": ["PARL_PROPORTIONAL", "PARL_MAJORITARIAN", "PRESIDENTIAL"],
+          "country_invariants_tested": ["ou_return_rate_theta", "abs_lz_circulation", "step_volatility_iqr", "pelt_delta_bic_magnitude"],
+          "null_model": "Exact constitutional-label permutation across the 47 virgin countries (Kruskal-Wallis H + pairwise contrasts, Besag-Clifford)"
+        }
+      },
+      "verdict_rules": {
+        "CONFIRMADA": "(Q3A confirms ESP-COL coupling in CCF, Copula MI, or PLV on EXEC_APPROVAL_QUARTERLY / MARPOR_CABINET_SUPPLY with q_BH <= 0.05 vs independent CAR(2) + chiral/period homomorphism <= 1.65 surviving shock mask) AND (Q3B confirms constitutional regime differentiation q_BH(p_perm_inst) <= 0.05 across Parl. Proportional, Majoritarian, and Presidential).",
+        "MATIZADA": "Exactly one sub-arm confirmed: Q3B confirms institutional modulation across constitutional regimes (q_BH <= 0.05) while ESP-COL evolve independently, OR ESP-COL share significant polarization/wear coupling without global separation across the 3 constitutional families.",
+        "REFUTADA": "Both Q3A (ESP-COL CCF, MI, PLV) and Q3B (constitutional label permutation) yield q_BH > 0.05."
+      }
+    },
+    "Q4_GLOBAL": {
+      "title": "The Partisan Calcification - Executive Turnover Paradox",
+      "fdr_families": ["F1_Q4"],
+      "primary_signal_class": "A_EPISODE_SURVIVAL_AND_EXEC_APPROVAL_QUARTERLY",
+      "arms": {
+        "ARM_4B1_GLOBAL_CABINET_HAZARD": {
+          "source_table": "data/canonical/panels/cabinet_episodes_v2_0.parquet",
+          "mandatory_filter": "caretaker_flag == False AND constitutional_pact_turnover == False AND country_iso3 != 'USA'",
+          "min_episodes_s2_oos": 500,
+          "model": "Discrete proportional hazard cloglog/Weibull: eta_{i,c} = alpha_c + alpha_L*log(episode_duration_yr_{i,c}) + beta_era*era_post1996_flag_{i,c} + beta_ENP*enp_parliament_seats_{i,c} + gamma_min*minority_cabinet_flag_{i,c} + gamma_coal*coalition_cabinet_flag_{i,c} (stratified/audited by source_kind in {'PARLGOV', 'DPI'})",
+          "inference": "Within-country stratified episode permutation (Besag-Clifford) + country cluster bootstrap 95% CI",
+          "mechanical_fragmentation_rival_check": "Compare beta_era_crude (without enp_parliament_seats) vs beta_era_net (controlling for enp_parliament_seats, minority_cabinet_flag, coalition_cabinet_flag)."
+        },
+        "ARM_4B2A_WEAR_SLOPE": {
+          "target_family": "EXEC_APPROVAL_QUARTERLY",
+          "channels_used": ["raw_net_approval_qtr", "exec_unsigned_tenure_qtr_sawtooth"],
+          "model": "OLS interaction raw_net_approval_qtr = b0 + b1*tenure + b2*era + delta_beta_wear*(tenure*era) with Newey-West HAC t-stat and moving-block bootstrap"
+        },
+        "ARM_4B2B_INTRA_TERM_IQR_COMPRESSION": {
+          "target_family": "EXEC_APPROVAL_QUARTERLY",
+          "channels_used": ["raw_net_approval_qtr", "exec_unsigned_tenure_qtr_sawtooth"],
+          "min_quarters_per_term": 6,
+          "model": "Country-FE panel on intra-term interquartile range: IQR_{m,c}(raw_net_approval_qtr) = mu_c + delta_IQR * E_{1996,m,c} + u_{m,c}, testing H1: delta_IQR < 0 via within-country term permutation and quarterly block bootstrap"
+        },
+        "ARM_4A_SECULAR_WWZ": {
+          "eligibility": "Span_yr >= 75.0 AND confirmed_g3 == True in F1",
+          "threshold_yr_per_yr": -0.035
+        }
+      },
+      "verdict_rules": {
+        "CONFIRMADA": "(Arm 4B.1 confirms net post-1996 hazard acceleration on non-caretaker, non-pact episodes controlling for ENP: beta_era_net > 0 with q_BH <= 0.05 and cluster-bootstrap 95% CI > 0) AND (Arm 4B.2b confirms intra-term approval range compression delta_IQR < 0 on EXEC_APPROVAL_QUARTERLY with q_BH <= 0.05, OR Arm 4B.2a/4A confirms classic slope/period acceleration with q_BH <= 0.05).",
+        "MATIZADA": "(Mechanical fragmentation rival confirmed: beta_era_crude > 0 passes p <= 0.05 but vanishes once enp_parliament_seats is controlled for while beta_ENP > 0 passes q_BH <= 0.05) OR (dissociation: only Arm 4B.1 net turnover OR only Arm 4B.2b intra-term IQR compression passes q_BH <= 0.05).",
+        "REFUTADA": "Neither Arm 4B.1 (crude or net), Arm 4B.2b (delta_IQR < 0), Arm 4B.2a (delta_wear < 0), nor Arm 4A passes q_BH <= 0.05."
+      }
+    },
+    "Q5_GLOBAL": {
+      "title": "Two-Step Contrast on -v2x_horacc and -v2x_libdem: Symmetric Lind-Mehlum Horseshoe vs. Monopolar Erosion",
+      "fdr_families": ["F3"],
+      "primary_signal_class": "A_PARTY_POLES_AND_GARZIA_AFFECT_JOINED_WITH_B_INST_EROSION_EXACT_YEAR",
+      "primary_input_families": ["GARZIA_AFFECT_ELECTION", "ESP_CIS_SYMPATHY_QUARTERLY", "PARTY_POLES_MARPOR"],
+      "institutional_erosion_family": "INST_EROSION_ANNUAL",
+      "outcomes_required": [
+        "-v2x_horacc (channel 0 of INST_EROSION_ANNUAL, strictly unbounded in R, zero logit)",
+        "-state_unbounded(v2x_libdem) (channel 1 of INST_EROSION_ANNUAL)",
+        "pap_electorate / bloc_polarization_intensity / marpor_rile_dispersion"
+      ],
+      "pooled_panel_estimator": "Country Fixed Effects + regional trend + quadratic/convex-hinge terms with Driscoll-Kraay (1998) spatial-HAC covariance and CAR(2)/N8_MONOTONE_COUPLED Besag-Clifford surrogates",
+      "two_step_protocol": {
+        "step_1_nonlinearity_or_tail_gate": "T_Step1 = max(t_DK(gamma), t_DK(theta_right_hinge), t_DK(theta_left_hinge)) with knots at +-0.75 SD, calibrated against N8_MONOTONE_COUPLED so pure linear trends maintain FPR <= 0.05.",
+        "step_2_symmetry_vs_monopolar_discrimination": "Evaluated ONLY when Step 1 confirms q_BH <= 0.05: SYMMETRIC_TWO_POLE_HORSESHOE iff (lind_mehlum_two_poles == True AND (|A_signed| <= 0.35 OR 0 in CI95%)); otherwise MONOPOLAR_OR_ASYMMETRIC_EROSION.",
+        "null_serialization_hygiene_when_unconfirmed": {
+          "condition": "confirmed_step1_count == 0",
+          "symmetry_holds": null,
+          "symmetry_holds_within_035_or_ci": null,
+          "symmetry_evaluation_status": "NOT_EVALUATED_NO_CONFIRMED_CURVATURE"
+        }
+      },
+      "verdict_rules": {
+        "CONFIRMADA": "(Step 1 q_BH <= 0.05 in S2_OOS Driscoll-Kraay FE panel for BOTH institutional erosion [-v2x_horacc or -v2x_libdem] AND polarization/affect, plus >= 0.20 of eligible countries) AND (Step 2 certifies SYMMETRIC_TWO_POLE_HORSESHOE: Lind-Mehlum two poles + |A_signed| <= 0.35 or 0 in CI95%).",
+        "MATIZADA": "Step 1 confirms nonlinear curvature or extreme-tail institutional erosion (q_BH <= 0.05 in S2_OOS FE panel or coherent regional block), AND Step 2 demonstrates MONOPOLAR_OR_ASYMMETRIC_EROSION (single-pole traction failing opposite Lind-Mehlum branch or |A_signed| > 0.35 with 0 outside CI95%), OR dissociation between affective polarization (GARZIA_AFFECT_ELECTION) and INST_EROSION_ANNUAL.",
+        "REFUTADA": "S2_OOS Driscoll-Kraay FE panel rejects Step 1 (q_BH > 0.05) across -v2x_horacc, -v2x_libdem, and polarization AND < 0.10 of individual countries pass F3 (serializing symmetry_holds = null)."
+      }
+    },
+    "Q6_GLOBAL": {
+      "title": "Walk-Forward Strictly Tipo A Causal Seismograph Before PELT-BIC / INST_EROSION_ANNUAL Breaks",
+      "fdr_families": ["F4"],
+      "primary_signal_class": "A_STRICT_REALTIME_ZERO_RETROSPECTIVE_SMOOTHING",
+      "strict_causal_guards": {
+        "allowed_channel_causal_classes": ["A", "A"],
+        "eligible_families": [
+          "EXEC_APPROVAL_QUARTERLY",
+          "ESP_CIS_SYMPATHY_QUARTERLY",
+          "GARZIA_AFFECT_ELECTION",
+          "MARPOR_CABINET_SUPPLY",
+          "PARTY_POLES_MARPOR",
+          "COL_ELECTORAL_COMPETITION",
+          "PARLGOV_COMPETITION"
+        ],
+        "banned_families_and_smoothing_methods": [
+          "EAD_DYAD_APPROVAL_QUARTERLY (bilateral dyad-ratios)",
+          "GBR_POLICY_MOOD_ANNUAL (unsmoothed mood180_u backward dyad-ratios pass)",
+          "INST_EROSION_ANNUAL (full-sample V-Dem IRT)",
+          "VDEM_IDEOL / VDEM_INST / VPARTY_ELECTION (full-sample IRT)",
+          "USA_MOOD_QUARTERLY / USA_MACRO_POLITY_ANNUAL (Stimson dyad-ratios)"
+        ],
+        "lead_safety_margin_yr": 0.25,
+        "intra_window_causal_ols_detrend": true,
+        "composite_null_p_value": "max(p_ou2d_stationary, p_n11_secular_drift_noncritical)"
+      },
+      "verdict_rules": {
+        "CONFIRMADA": "(>= 1 strictly Tipo A pre-break trajectory in PRIMARY_BLIND passes q_BH <= 0.05 in F4 against both OU 2D and N11_SECULAR_DRIFT_NONCRITICAL) AND (pooled S2_OOS walk-forward episode contrast achieves AUROC_walkforward > 0.65 with p_BC_panel <= 0.05 and calm-control false alarm rate <= 0.10).",
+        "MATIZADA": "Pooled pre-break vs calm-control contrast is significant (p_BC_panel <= 0.05) OR individual alerts confirm in high-frequency quarterly barometers (EXEC_APPROVAL_QUARTERLY / ESP_CIS_SYMPATHY_QUARTERLY), while lower-cadence electoral sensors lack individual power after BH-FDR or cannot be separated from N11 secular drift.",
+        "REFUTADA": "Zero Tipo A trajectories pass q_BH <= 0.05 in F4 against N11_SECULAR_DRIFT_NONCRITICAL AND pooled walk-forward episode contrast is indistinguishable from chance (p_BC_panel > 0.10)."
+      }
+    }
+  },
+  "chamber_3b_v2_0_contract": {
+    "requires_verified_seal": "chamber_3a/3a_execution_receipt.sha256",
+    "order_violation_exception": "ChamberOrderViolationError",
+    "mandatory_epistemic_label": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+    "always_serialize_descriptive_top_k": 5,
+    "q_exploratory_max_vs_car2_iaaft": 0.1,
+    "bugfix_3b2_specification": {
+      "root_cause_in_v1_3_2": "politopus/gate3/chamber_3b_discovery.py#L226-L232 hardcoded div_ratio = 1.0 for every family except USA_EXEC_COMPETITION_BIENNIAL.",
+      "v2_0_fix": "Pre-build country_year_friction_lookup[(country_iso3, year_ref)] from cabinet_episodes_v2_0.parquet (ParlGov/DPI: presidential divided_gov OR parliamentary minority_cabinet_flag / cohabitation / enp_parliament_seats >= 3.5, excluding caretaker_flag == True) with 0 interpolation, join onto ALL tensors of the same country_iso3 by exact integer year_ref[1:], compute BH-adjusted permutation q_exploratory, and emit null (None) with status 'INSUFFICIENT_REGIME_VARIATION' whenever min(n_friction, n_unified) < 3 — NEVER emit a fake 1.0 default."
+    }
+  },
+  "redteam_vectors_v2_0": [
+    {"id": "G3-V2-RT1", "name": "unsealed_draft_prereg_v2_rejected", "target_module": "politopus.gate3.v2_0.preflight_v2", "expected_exception": "PreregSealError"},
+    {"id": "G3-V2-RT2", "name": "tampered_prereg_v2_sha256_rejected", "target_module": "politopus.gate3.v2_0.preflight_v2", "expected_exception": "PreregSealError"},
+    {"id": "G3-V2-RT3", "name": "config_threshold_retuning_rejected", "target_module": "politopus.gate3.v2_0.preflight_v2", "expected_exception": "ZeroRetuningViolationError"},
+    {"id": "G3-V2-RT4", "name": "frozen_engine_20_modules_code_drift_rejected", "target_module": "politopus.gate3.v2_0.preflight_v2", "expected_exception": "ZeroRetuningViolationError"},
+    {"id": "G3-V2-RT5", "name": "sawtooth_channel_in_wsindy_or_spline_blocked", "target_module": "politopus.planes_v2", "expected_exception": "DerivativeGuardError"},
+    {"id": "G3-V2-RT6", "name": "mixed_tensor_tipo_b_channel_in_q6_blocked", "target_module": "politopus.gate3.v2_0.vault_routing_v2", "expected_exception": "CausalClassViolationError"},
+    {"id": "G3-V2-RT7", "name": "continuation_1996_zero_lookahead_invariance", "target_module": "politopus.gate3.continuation", "expected_exception": "LookaheadLeakageError_if_mutated_else_ExactBitwiseMatch"},
+    {"id": "G3-V2-RT8", "name": "isolated_30yr_modern_holdout_slice_blocked", "target_module": "politopus.gate3.continuation", "expected_exception": "IsolatedHoldoutSliceError"},
+    {"id": "G3-V2-RT9", "name": "irregular_grid_iaaft_and_gate2_slices_leak_blocked", "target_module": "politopus.gate3.vault_loader_and_v2_0.vault_routing_v2", "expected_exception": "IrregularGridError_and_QuarantineViolationError"},
+    {"id": "G3-V2-RT10", "name": "unverified_json_or_handtyped_report_cell_blocked", "target_module": "politopus.gate3.v2_0.report_builder_v2", "expected_exception": "ReportProvenanceError"},
+    {"id": "G3-V2-RT11", "name": "scope_lock_enforced_by_stage_contract", "target_module": "politopus.gate3.vault_loader_and_v2_0.vault_routing_v2", "expected_exception": "ScopeLockViolationError"},
+    {"id": "G3-V2-RT12", "name": "chamber_diode_3b_before_3a_and_3a_immutability_enforced", "target_module": "politopus.gate3.v2_0.chamber_3b_v2", "expected_exception": "ChamberOrderViolationError_and_Gate3IntegrityError"},
+    {"id": "G3-V2-RT13", "name": "chamber_3c_dual_column_rival_and_verifiable_doi_or_primary_url_enforced", "target_module": "politopus.gate3.chamber_3c_validator", "expected_exception": "ReportProvenanceError"},
+    {"id": "G3-V2-RT14", "name": "ead_dyad_approval_and_gbr_mood180u_bilateral_dyad_ratios_blocked_in_q6", "target_module": "politopus.seismograph_v2_and_gate3.v2_0.manifesto_q6_v2", "expected_exception": "CausalClassViolationError"},
+    {"id": "G3-V2-RT15", "name": "s2_oos_quarantine_leak_blocked_during_gate2_v20", "target_module": "politopus.runners.run_gate2_v20", "expected_exception": "S2OOSQuarantineLeakError"},
+    {"id": "G3-V2-RT16", "name": "f1_single_primary_clock_per_country_and_poles_garzia_ead_dyad_f7_ban_enforced", "target_module": "politopus.gate3.v2_0.fdr_v2", "expected_exception": "FDRHygieneViolationError"},
+    {"id": "G3-V2-RT17", "name": "n10_v2_auto_downgrade_to_3b_and_n11_secular_drift_fpr_gate_enforced", "target_module": "politopus.runners.seal_prereg_and_preflight_v2", "expected_exception": "AutoDowngradeTo3B_and_OracleFPRViolationError"},
+    {"id": "G3-V2-RT18", "name": "parity_mismatch_and_anti_tony_blair_col_frente_nacional_caretaker_filter_enforced", "target_module": "politopus.planes_v2_and_panel_fe_v2", "expected_exception": "ParityMismatchError_and_ConstructValidityViolationError"},
+    {"id": "G3-V2-RT19", "name": "usa_post_stage1_benchmark_excluded_from_stage2_blind_fdr", "target_module": "politopus.gate3.v2_0.chamber_3a_v2", "expected_exception": "PostStage1BenchmarkContaminationError_if_leaked_else_ZeroUSAFDRCount"},
+    {"id": "G3-V2-RT20", "name": "local_cycle_fdr_miss_label_q5_null_symmetry_and_3b2_null_honesty", "target_module": "politopus.gate3.v2_0.fdr_v2_q5_v2_3b_v2", "expected_exception": "ExactSemanticInvariantsVerified"}
+  ],
+  "output_schemas_stage2": {
+    "output_root": "reports/gate3_stage2_global",
+    "chamber_3a": [
+      "3a_execution_receipt.json",
+      "3a_execution_receipt.sha256",
+      "3a_spell_results.json",
+      "3a_fdr_ledger.json",
+      "3a_manifesto_verdicts.json",
+      "3a_usa_post_stage1_benchmark.json",
+      "3a_redteam_v2.json"
+    ],
+    "chamber_3b": [
+      "3b_emergence_scan.json",
+      "3b_emergence_scan.sha256",
+      "3b_emergent_hypotheses.json",
+      "3B_DESCUBRIMIENTO_DINAMICO_GLOBAL.md"
+    ],
+    "chamber_3c": [
+      "3c_context_triangulation.json",
+      "3C_TRIANGULACION_EXTERNA_GLOBAL.md"
+    ],
+    "compiled_report": "INFORME_STAGE2_GLOBAL.md"
+  },
+  "resource_budget": {
+    "max_ram_gb": 16.0,
+    "target_peak_ram_gb": 3.5,
+    "default_workers": 4,
+    "main_thread_kinetopus_bridge_prewarm": true,
+    "single_master_run_lock": true,
+    "verify_idempotency_flag": "--chamber verify-idempotency"
+  }
+}
