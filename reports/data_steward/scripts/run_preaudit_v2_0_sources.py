@@ -247,8 +247,8 @@ def main() -> None:
         l1_cov = _compute_level1_local_coverage()
 
     payload: dict[str, Any] = {
-        "schema_version": "gate1_v2_0_contracts_and_preaudit_1.2",
-        "contract_version": "v2.0.2",
+        "schema_version": "gate1_v2_0_contracts_and_preaudit_1.3",
+        "contract_version": "v2.0.3",
         "spec_target": "DATA_QUALITY_SPEC_v2.0",
         "manifesto_target": "Manifiesto.md (v2.0, Q1-Q6, 4+1 promotion)",
         "baseline_git_tag": "stage1-usa-v1.2-complete",
@@ -543,7 +543,7 @@ def main() -> None:
                 ],
                 "channel_causal_classes": ["A", "A", "A", "A"],
                 "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS",
-                "f1_prohibited": False,
+                "f1_prohibited": True,
                 "deterministic_counter": [False, False, False, True],
                 "wsindy_derivative_allowed": [True, True, True, False],
                 "primary_role": "Q1/Q3 parity-homogeneous conjugate thermostat (signed_exec_approval_qtr, exec_exp_stock_qtr_d8yr), Q4 Arm 4B.2 slope + IQR compression on raw_net_approval_qtr vs unsigned tenure, and Q6 walk-forward CSD",
@@ -648,13 +648,13 @@ def main() -> None:
                     "cab_exp_stock_ann_d8yr",
                 ],
                 "channel_causal_classes": ["B", "A", "A"],
-                "smoothing_causality": "BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD",
+                "smoothing_causality": "BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS",
                 "engine_subtag_note": (
-                    "Engine registry_v2/seismograph_v2 tags this family with the stricter sub-tag "
-                    "'BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS'; both tags are physically blocked in Q6 "
-                    "by CausalClassViolationError (only 'PURE_FORWARD_OR_CONTEMPORANEOUS' allowed)."
+                    "Unified in v2.0.3 with gbr_mood.py, registry_v2.py, and gate3_contracts_v2_0.json under "
+                    "'BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS'; physically blocked in Q6 by "
+                    "CausalClassViolationError (only 'PURE_FORWARD_OR_CONTEMPORANEOUS' allowed)."
                 ),
-                "f1_prohibited": False,
+                "f1_prohibited": True,
                 "primary_role": "S1_DEV (1945-1995, N=51 ESPECTRAL) calibration of tau_1/2 (3y vs 8y) in Gate 2 v2.0 + Stage 2 Westminster thermostat (blocked in Q6)",
             },
         ],
