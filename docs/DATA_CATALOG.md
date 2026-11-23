@@ -1,6 +1,6 @@
-# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.2a + v1.2b`)
+# Catálogo Oficial de Fuentes, Licencias y Variables (`Gate 1 — v1.2a + v1.2b + Extensión v2.0a_open`)
 
-> **Trazabilidad:** Documento generado automáticamente desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.2` §3.1 y §5).
+> **Trazabilidad:** Las Secciones 1–2 preservan el registro base `v1.2a + v1.2b` generado desde `etl/core/registry.py`, `data/raw/gate1_raw_manifest.json` y `data/staging/gate1_staging_manifest.json` (`DATA_QUALITY_SPEC.md v1.2`). La **Sección 3** registra las nuevas fuentes, paneles Parquet y estado plug-and-play de `MARPOR` correspondientes a **`Gate 1 v2.0a` (`wave = v2.0a_open`)** desde `data/raw/gate1_raw_manifest_v2_0.json` (`sha256 = ad8573ac8088…`) y `reports/gate1_audit/v2_0/gate1_v2_0_audit.json` (`DATA_QUALITY_SPEC_v2.0.md`, contrato `v2.0.3`).
 > **Cláusula ShareAlike (`CC BY-SA 4.0`):** Cualquier artefacto derivado público que integre series de **V-Dem / V-Party** o **ParlGov** debe distribuirse bajo licencia compatible `CC BY-SA 4.0` con atribución explícita.
 
 ---
@@ -299,3 +299,66 @@
 - **Cita Académica Oficial:** American National Election Studies. 2026. 'ANES Time Series Cumulative Data File [dataset and documentation].' February 5, 2026 version. www.electionstudies.org.
 - **Estado en Disco (`data/raw/`):** `ingested_manual` (`data/raw/manual/anes_timeseries_cdf_csv_20260205.csv`)
 - **Cobertura Extraída en Staging:** `1` países · `114` filas · años `1952–2024`
+
+
+---
+
+## 3. Extensión `Gate 1 v2.0a` (`wave = v2.0a_open`, Contrato `v2.0.3`)
+
+Esta extensión añade las fuentes abiertas y manuales de `Stage 2 Global` (`P0 + P1 [ESP/COL] + P2 [GBR]`) manteniendo intactos bit a bit los `375` tensores `.npz` de `v1.2b` (`V20 = PASS`).
+
+### 3.1 Matriz de Fuentes Nuevas y Ampliadas (`data/raw/gate1_raw_manifest_v2_0.json`)
+
+| `source_id` | Reloj | Clase (`M4`) | `smoothing_causality` | Acceso | Estado Real (`v2.0a`) | Bytes | SHA-256 (12c) | Licencia |
+| :--- | :---: | :---: | :--- | :---: | :---: | ---: | :---: | :--- |
+| `wdi_pop` *(CDN ZIP)* | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 90,337 | `f9340a4c8ffa` | CC BY 4.0 |
+| `wdi_gdp_growth` *(CDN ZIP)* | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 140,770 | `a8928df6f268` | CC BY 4.0 |
+| `wdi_cpi_inflation` | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 114,880 | `09f784d70cf4` | CC BY 4.0 |
+| `wdi_unemp_ilo` (`1991+`) | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 47,579 | `dab4a9cd5934` | CC BY 4.0 |
+| `wdi_unemp_nat` (`pre-1991`) | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 39,392 | `27e989e29820` | CC BY 4.0 |
+| `garzia_affective_polarization` | `electoral` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** *(staging `189` filas)* | 19,154 | `5c43b6fc3a81` | CC0 1.0 |
+| `gbr_bartle_policy_mood` | `annual` | `B` | `BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS` | `open_script` | **downloaded** (`N=51` en `S1_DEV`) | 9,294 | `fc4dad0810c4` | CC0 1.0 |
+| `ead_v3_approval` | `quarterly` | `B` | `BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD` | `manual` | **ingested_manual** (`4,718` filas reales) | 898,433 | `9f627185e0f8` | Open Academic (EAP) |
+| `marpor_mpds` *(v2.0 plug-and-play)* | `electoral` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `manual_or_api_key` | **deferred_network_timeout** | 0 | `—` | MARPOR Academic ToU |
+| `esp_cis_barometer_series` | `quarterly` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `manual` | **OPTIONAL_DEFERRED_NO_MANUAL_FILE** | 0 | `—` | CIS Open Academic |
+
+### 3.2 Fichas Documentales de Nuevas Fuentes `v2.0`
+
+#### `wdi_cpi_inflation`, `wdi_unemp_ilo`, `wdi_unemp_nat` — Escudo Macroeconómico WDI (`Q2`, `48/48` países)
+- **URL / Origen:** `https://api.worldbank.org/v2/en/indicator/<CODE>?downloadformat=csv` (`FP.CPI.TOTL.ZG`, `SL.UEM.TOTL.ZS`, `SL.UEM.TOTL.NE.ZS`, con *fallback* JSON).
+- **Clasificación Causal (`M4`):** `Tipo A` · `ideology_kind = none` · `PURE_FORWARD_OR_CONTEMPORANEOUS`.
+- **Transformaciones e Higiene Obligatoria:** `wdi_cpi_asinh = asinh(wdi_cpi_inflation_pct / 10.0)` (antisimétrica y robusta a hiperinflaciones `> 1,000%`); `wdi_unemp_ilo_pct` estrictamente `>= 1991` (`0` no-nulos `< 1991`, jamás concatenada con `wdi_unemp_nat_pct`, protegido por `UnempRegimeConcatenationError`).
+- **Licencia y Cita:** CC BY 4.0 — World Bank. 2026. *World Development Indicators*. Washington, DC: The World Bank Group.
+- **Estado en Disco:** `data/raw/wdi/wdi_*_csv.zip` $\to$ `data/canonical/panels/wdi_macro_controls_v2_0.parquet` (`2,978` filas, `48` países, `1960–2025`; espejo `s1_dev/`: `216` filas `1960–1995`).
+
+#### `ead_v3_approval` — Executive Approval Database v3.0 (`EAD 3.0 Quarterly_11282023.csv`)
+- **URL / Origen:** `https://www.executiveapproval.org/download/` (OSF `https://osf.io/kmw7q/`), depositado manualmente en `data/raw/manual/EAD 3.0 Quarterly_11282023.csv` (mantenido fuera de git vía `.gitignore`).
+- **Reloj y Clasificación Causal (`M4`):** `quarterly` (`Gap_Limit = 1.0` año) · **`Tipo B`** (`BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD`, físicamente bloqueado en `Q6` por `CausalClassViolationError`).
+- **Reglas de Extracción (`etl/connectors/ead_approval.py`):** filtro estricto anti-interpolación `(app_marginals_obs > 0) & (neg_marginals_obs > 0)` (`1,481` filas imputadas eliminadas de `6,199`; `4,718` filas genuinas retenidas); desambiguación semipresidencial determinista (`FRA -> France_Pres`, `POL/PRT/CZE/FIN -> *_Exec`); emisión de `5` canales (`signed_ead_unsmoothed_qtr` primario `Q1/Q3`, `raw_net_ead_unsmoothed_qtr` y `exec_unsigned_tenure_qtr_sawtooth` habilitados para `Q4 Arm 4B.2`, `exec_exp_stock_qtr_d8yr`, y `signed_ead_smoothed_qtr` sensibilidad).
+- **Licencia y Cita:** Datos académicos públicos con atribución obligatoria — Carlin, Ryan E., Jonathan Hartlyn, Timothy Hellwig, Gregory J. Love, Cecilia Martínez-Gallardo, Matthew M. Singer, Juan S. Gómez-Cruces, and Hilal Sert. 2023. *Executive Approval Database 3.0*. www.executiveapproval.org.
+- **Cobertura Canónica (`v2.0a`):** `24` países `RC` (`3 ESPECTRAL + 21 PANEL`, incl. `ESP`, `COL`, `GBR`) + `2` cortes `S1_DEV <= 1995` (`USA`, `GBR`).
+
+#### `garzia_affective_polarization` — Garzia, Ferreira da Silva & Maye (2023) Longitudinal Affective Polarization
+- **URL / Origen:** Harvard Dataverse `doi:10.7910/DVN/3D97LV` (`https://dataverse.harvard.edu/api/access/datafile/6933572`).
+- **Reloj y Clasificación Causal (`M4`):** `electoral` (`Gap_Limit = 8.0` años) · **`Tipo A`** (`PURE_FORWARD_OR_CONTEMPORANEOUS`, `q6_eligible = True`).
+- **Variables y Estado `v2.0a`:** `pap_electorate` y `lap_electorate` (termómetros post-electorales contemporáneos en `18` democracias `WEST_22`, incl. `ESP 1979–2019` y `GBR 1964–2019`; `189` filas en `data/staging/garzia_ap_staging_v2_0.parquet`, `vparty_contamination = False`). Auto-ensambla `GARZIA_AFFECT_ELECTION` de `3` canales (`marpor_rile_center`, `pap_electorate`, `lap_electorate`) al depositar `MPDataset_MPDS*.csv` (`v2.0b_marpor`).
+- **Licencia y Cita:** CC0 1.0 Public Domain Dedication — Garzia, Diego, Frederico Ferreira da Silva, and Simon Maye. 2023. *Affective Polarization in Comparative and Longitudinal Perspective*. Public Opinion Quarterly / Harvard Dataverse `doi:10.7910/DVN/3D97LV`.
+
+#### `gbr_bartle_policy_mood` — British Policy Mood 1945–2015 (Bartle, Dellepiane-Avellaneda & McGann 2019)
+- **URL / Origen:** Harvard Dataverse `doi:10.7910/DVN/RKHLSH` (`https://dataverse.harvard.edu/api/access/datafile/3127850`).
+- **Reloj y Clasificación Causal (`M4`):** `annual` (`Gap_Limit = 3.0` años, ancla `year + 0.5` verificada vía dummy `y1974 == 1` en índice `29`) · **`Tipo B`** (`BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS`, bloqueado en `Q6`).
+- **Orientación de Signo:** invertido a `gbr_mood_right_50_minus_mood180u = 50.0 - mood180_u` (`< 0` izquierda/liberal, `> 0` derecha/conservador), emparejado con `cab_exp_stock_ann_d3yr` (`tau_1/2 = 3.0` años, primario Clase II) y `cab_exp_stock_ann_d8yr` (`8.0` años). Aporta **`N = 51` años continuos (`1945–1995`, `ESPECTRAL`) en `S1_DEV`**.
+- **Licencia y Cita:** CC0 1.0 Public Domain Dedication — Bartle, John, Sebastian Dellepiane-Avellaneda, and Anthony McGann. 2019. *Policy accommodation versus electoral turnover: policy representation in Britain, 1945–2015*. Journal of Public Policy / Harvard Dataverse `doi:10.7910/DVN/RKHLSH`.
+
+#### `col_cede_and_vparty` (`COL_ELECTORAL_COMPETITION`) — Kit Nacional Colombia
+- **Origen Activo (`v2.0a`):** escrutinios electorales crudos `v2pavote` en `data/raw/vparty/vparty.RData` (`28` elecciones `COL 1931–2018`, `Tipo A` puro, `enp_votes`, `top2_concentration`, `ideology_kind = "none"` para cumplir Anti-Tony-Blair durante el Frente Nacional `1958–1974`). Incluye *hook* automático si se deposita manualmente `data/raw/manual/col_cede*.*` (`Uniandes DataHub doi:10.71590/R2KLKI`, prohibido automatizar por puerta anti-bot).
+
+#### `marpor_mpds` (Estado Plug-and-Play `v2.0a → v2.0b`)
+- **Estado actual (`v2.0a_open`):** `deferred_network_timeout` (`manifesto-project.wzb.eu` sin respuesta temporal). El conector `etl/connectors/marpor.py` v2.0 está **100 % implementado y probado con *fixture* sintético** (`MARPOR_CABINET_SUPPLY`, `PARTY_POLES_MARPOR` con `galtan` y `p10/p90`, puente `ParlGov × PartyFacts >= 70%` escaños, `LookAheadViolationError`). Depositar `MPDataset_MPDS*.csv/.xlsx/.dta` en `data/raw/manual/` y ejecutar `python -m etl.run_gate1 --v2` activa automáticamente `wave = "v2.0b_marpor"` sin cambios de código y reemplaza al `100%` el respaldo temporal `v2.0a` (`VPARTY_CABINET_SUPPLY`, `VPARTY_POLES` y `parlgov_family_pre1975_offline_fallback`).
+
+### 3.3 Resumen de Artefactos Canónicos `v2.0a` (Nivel 1, Cero Lectura `S2_OOS`)
+
+- **Tensores `.npz`:** `375` preservados `v1.2b` (`splits_manifest.json`) + `144` añadidos `v2.0a` (`INST_EROSION_ANNUAL`: `50 RC + 5 S1_DEV`; `EAD_DYAD_APPROVAL_QUARTERLY`: `24 RC + 2 S1_DEV`; `GBR_POLICY_MOOD_ANNUAL`: `1 RC + 1 S1_DEV`; `COL_ELECTORAL_COMPETITION`: `1 RC`; respaldos `Tipo B` `VPARTY_CABINET_SUPPLY`: `30 RC` y `VPARTY_POLES`: `30 RC`) = **`519` `.npz`** sellados en `data/canonical/splits_manifest_v2_0.json`.
+- **Paneles Parquet `v2.0`:**
+  - `data/canonical/panels/wdi_macro_controls_v2_0.parquet` (`2,978` filas, `48` países, `1960–2025`; espejo `s1_dev/`: `216` filas).
+  - `data/canonical/panels/cabinet_episodes_v2_0.parquet` (`1,574` episodios, `48` países: `1,347` ParlGov + `227` DPI, `116` *caretaker*, `3` pacto `COL 1962/66/70`; espejo `s1_dev/`: `93` episodios).
