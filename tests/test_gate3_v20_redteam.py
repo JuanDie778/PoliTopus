@@ -137,7 +137,7 @@ def _make_synth_marpor_supply(country_iso3: str, seed: int = 11) -> PoliTensorND
 
 def test_contracts_v202_and_20_frozen_modules_integrity() -> None:
     contracts = load_gate3_v2_contracts(DEFAULT_PROJECT_ROOT)
-    assert contracts.schema_version == EXPECTED_SCHEMA_VERSION_V2 == "gate3_contracts_v2.0.2"
+    assert contracts.schema_version == EXPECTED_SCHEMA_VERSION_V2 == "gate3_contracts_v2.0.3"
     assert contracts.signed_approval_promoted_to_3a is False
     assert contracts.ead_primary_plane_id == "v2_ead_dyad_unsmoothed_vs_stock_d8yr"
     assert contracts.ead_smoothed_sensitivity_plane_id == "v2_ead_dyad_smoothed_vs_stock_d8yr"
@@ -358,7 +358,7 @@ def test_rt10_rt11_rt14_ead_arm4b2_enabled_q6_blocked_and_fdr_hygiene() -> None:
     chosen = select_primary_f1_clock_for_country([ead_esp, marpor_esp], signed_approval_promoted_to_3a=False)
     assert chosen is not None and chosen.family == "MARPOR_CABINET_SUPPLY"
 
-    pow_ok = evaluate_power_eligibility_v2("G13_MARPOR_ELECTORAL_20", "F1", {})
+    pow_ok = evaluate_power_eligibility_v2("G15_PARL_DYNAMIC_24", "F1", {})
     e_dup1 = HypothesisEntryV2(
         hypothesis_uid="F1::PRIMARY_BLIND::ESP::A",
         country_iso3="ESP",
@@ -572,3 +572,304 @@ def test_cli_dry_run_and_synthetic_stage2_3a_3b_compile_end_to_end(tmp_path: Pat
     rep_comp = compile_stage2_global_report(stage_out)
     assert Path(rep_comp["report_path"]).is_file()
     assert not (DEFAULT_PROJECT_ROOT / "docs" / "PREREGISTRO_v2.0_GLOBAL.json").exists()
+
+
+# ---------------------------------------------------------------------------
+# 5 Tests de Regresión Específicos v2.0.3 (Auditoría Forense Ronda 6 P1/P2)
+# ---------------------------------------------------------------------------
+
+
+def test_v203_p1_fix1_q5_erosion_join_uses_marpor_rile_center() -> None:
+    """[P1 #1] Verifica canales reales 'marpor_rile_center' en PARTY_POLES_MARPOR y GARZIA_AFFECT_ELECTION."""
+    from politopus.gate3_v2.manifesto_q5_v2 import (
+        IDEOLOGY_CHANNEL_FOR_EROSION_JOIN_V2,
+        build_q5_v2_hypothesis_entries_and_outputs,
+    )
+
+    as_dict = dict(IDEOLOGY_CHANNEL_FOR_EROSION_JOIN_V2)
+    assert as_dict["PARTY_POLES_MARPOR"] == "marpor_rile_center"
+    assert as_dict["GARZIA_AFFECT_ELECTION"] == "marpor_rile_center"
+
+    contracts = load_gate3_v2_contracts(DEFAULT_PROJECT_ROOT)
+    yrs_elec = np.arange(1976, 2020, 4, dtype=np.int32)
+    t_elec = yrs_elec.astype(np.float64)
+    yrs_ann = np.arange(1975, 2022, 1, dtype=np.int32)
+    t_ann = yrs_ann.astype(np.float64)
+
+    # País 1 (ESP): solo PARTY_POLES_MARPOR + INST_EROSION_ANNUAL
+    poles_esp = PoliTensorND(
+        tensor_id="ESP_PARTY_POLES_SYNTH",
+        relpath="synth/ESP_POLES.npz",
+        country_iso3="ESP",
+        family="PARTY_POLES_MARPOR",
+        clock_type="electoral",
+        causal_class="A",
+        se_semantics="none",
+        split_visibility="S2_OOS_AND_S3_MODERN_HOLDOUT",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=(
+            "marpor_rile_center",
+            "marpor_rile_dispersion",
+            "marpor_rile_p10",
+            "marpor_rile_p90",
+            "marpor_galtan_p10",
+            "marpor_galtan_p90",
+        ),
+        channel_causal_classes=("A", "A", "A", "A", "A", "A"),
+        channel_se_semantics=("none",) * 6,
+        deterministic_counter=(False,) * 6,
+        wsindy_derivative_allowed=(True,) * 6,
+        t_years=t_elec,
+        year_ref=yrs_elec,
+        X=np.column_stack([np.linspace(-20.0, 20.0, yrs_elec.size)] + [np.ones(yrs_elec.size)] * 5),
+        X_raw=np.column_stack([np.linspace(-20.0, 20.0, yrs_elec.size)] + [np.ones(yrs_elec.size)] * 5),
+        se=np.full((yrs_elec.size, 6), np.nan),
+        exog_shock_flag=np.zeros(yrs_elec.size, dtype=np.uint8),
+        meta={"tensor_family": "PARTY_POLES_MARPOR"},
+    )
+    # País 2 (ITA): solo GARZIA_AFFECT_ELECTION + INST_EROSION_ANNUAL
+    garzia_ita = PoliTensorND(
+        tensor_id="ITA_GARZIA_SYNTH",
+        relpath="synth/ITA_GARZIA.npz",
+        country_iso3="ITA",
+        family="GARZIA_AFFECT_ELECTION",
+        clock_type="electoral",
+        causal_class="A",
+        se_semantics="none",
+        split_visibility="S2_OOS_AND_S3_MODERN_HOLDOUT",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=("marpor_rile_center", "pap_electorate", "lap_electorate"),
+        channel_causal_classes=("A", "A", "A"),
+        channel_se_semantics=("none", "none", "none"),
+        deterministic_counter=(False, False, False),
+        wsindy_derivative_allowed=(True, True, True),
+        t_years=t_elec,
+        year_ref=yrs_elec,
+        X=np.column_stack((np.linspace(-15.0, 15.0, yrs_elec.size), np.ones(yrs_elec.size), np.ones(yrs_elec.size))),
+        X_raw=np.column_stack((np.linspace(-15.0, 15.0, yrs_elec.size), np.ones(yrs_elec.size), np.ones(yrs_elec.size))),
+        se=np.full((yrs_elec.size, 3), np.nan),
+        exog_shock_flag=np.zeros(yrs_elec.size, dtype=np.uint8),
+        meta={"tensor_family": "GARZIA_AFFECT_ELECTION"},
+    )
+    ero_esp = PoliTensorND(
+        tensor_id="ESP_ERO_SYNTH",
+        relpath="synth/ESP_ERO.npz",
+        country_iso3="ESP",
+        family="INST_EROSION_ANNUAL",
+        clock_type="annual",
+        causal_class="B",
+        se_semantics="irt_level_se",
+        split_visibility="S2_OOS_AND_S3_MODERN_HOLDOUT",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=("v2x_horacc", "v2x_libdem"),
+        channel_causal_classes=("B", "B"),
+        channel_se_semantics=("none", "irt_level_se"),
+        deterministic_counter=(False, False),
+        wsindy_derivative_allowed=(True, True),
+        t_years=t_ann,
+        year_ref=yrs_ann,
+        X=np.column_stack((np.sin(0.2 * t_ann), np.cos(0.2 * t_ann))),
+        X_raw=np.column_stack((np.sin(0.2 * t_ann), 0.5 + 0.2 * np.cos(0.2 * t_ann))),
+        se=np.full((yrs_ann.size, 2), np.nan),
+        exog_shock_flag=np.zeros(yrs_ann.size, dtype=np.uint8),
+        meta={"tensor_family": "INST_EROSION_ANNUAL"},
+    )
+    ero_ita = dataclasses.replace(ero_esp, tensor_id="ITA_ERO_SYNTH", country_iso3="ITA")
+
+    fdr_ents, q5_out = build_q5_v2_hypothesis_entries_and_outputs(
+        tensors=[poles_esp, ero_esp, garzia_ita, ero_ita],
+        contracts=contracts,
+        prereg={},
+        cfg=Gate2Config(),
+        b_base=19,
+        b_max=19,
+    )
+    ero_uids = {e.hypothesis_uid for e in fdr_ents if "INSTITUTIONAL_EROSION" in e.hypothesis_uid}
+    assert "F3::PRIMARY_BLIND::ESP::INSTITUTIONAL_EROSION" in ero_uids
+    assert "F3::PRIMARY_BLIND::ITA::INSTITUTIONAL_EROSION" in ero_uids
+    assert len(q5_out["country_records"]) == 4
+
+
+def test_v203_p1_fix2_real_design_ids_and_dual_gsjs_mean_se2_sens_map() -> None:
+    """[P1 #2] Verifica IDs reales G1..G16 en map_family_to_design_id_v2 y lectura dual GSJS + MEAN_SE2."""
+    from oracles.sampling import default_twelve_archetypes_v12
+    from oracles.sampling_v2 import default_v20_archetypes
+    from politopus.gate3_v2 import build_preregistro_v20_payload
+    from politopus.gate3_v2.fdr_v2 import map_family_to_design_id_v2
+
+    valid_ids = {d.design_id for d in default_twelve_archetypes_v12() + default_v20_archetypes()}
+    assert map_family_to_design_id_v2("MARPOR_CABINET_SUPPLY", np.linspace(1945.0, 2021.0, 22)) == "G15_PARL_DYNAMIC_24"
+    assert (
+        map_family_to_design_id_v2("EXEC_APPROVAL_QUARTERLY", 1980.0 + 0.25 * np.arange(160))
+        == "G13_QUARTERLY_168_BAROMETER"
+    )
+    assert (
+        map_family_to_design_id_v2("EAD_DYAD_APPROVAL_QUARTERLY", 1994.0 + 0.25 * np.arange(120))
+        == "G14_QUARTERLY_124_PRES_POLL"
+    )
+    assert map_family_to_design_id_v2("EAD_DYAD_APPROVAL_QUARTERLY", 2005.0 + 0.25 * np.arange(70)) == "G10_QUARTERLY_149"
+    assert map_family_to_design_id_v2("GBR_POLICY_MOOD_ANNUAL", np.arange(1950.0, 2020.0)) == "G1_ANNUAL_51"
+
+    for fam in (
+        "MARPOR_CABINET_SUPPLY",
+        "PARTY_POLES_MARPOR",
+        "GARZIA_AFFECT_ELECTION",
+        "COL_ELECTORAL_COMPETITION",
+        "EXEC_APPROVAL_QUARTERLY",
+        "EAD_DYAD_APPROVAL_QUARTERLY",
+        "ESP_CIS_SYMPATHY_QUARTERLY",
+        "GBR_POLICY_MOOD_ANNUAL",
+        "INST_EROSION_ANNUAL",
+    ):
+        for n_pts in (14, 24, 70, 120, 168):
+            did = map_family_to_design_id_v2(fam, np.linspace(1950.0, 2022.0, n_pts))
+            assert did in valid_ids, f"ID fantasma detectado: {did}"
+
+    payload = build_preregistro_v20_payload(
+        DEFAULT_PROJECT_ROOT,
+        allow_wave_override=True,
+        override_reason="Verificación unitaria en memoria sin escribir a disco.",
+    )
+    s_map = payload["oracle_validation_summary"]["sensitivity_by_design_regime"]
+    assert s_map["G13_QUARTERLY_168_BAROMETER"]["GSJS"]["mean_sensitivity_ref"] == pytest.approx(0.913)
+    assert s_map["G13_QUARTERLY_168_BAROMETER"]["MEAN_SE2"]["mean_sensitivity_ref"] == pytest.approx(0.917)
+    assert s_map["G15_PARL_DYNAMIC_24"]["GSJS"]["mean_sensitivity_ref"] == pytest.approx(0.854)
+    assert s_map["G15_PARL_DYNAMIC_24"]["MEAN_SE2"]["mean_sensitivity_ref"] == pytest.approx(0.854)
+
+
+def test_v203_p1_fix3_q2_relegates_vdem_ideol_behind_dynamic_approval_and_mood() -> None:
+    """[P1 #3] Verifica que VDEM_IDEOL quede relegado al último lugar frente a series dinámicas en Q2."""
+    from politopus.gate3_v2.manifesto_q2_v2 import (
+        Q2_ANNUAL_SYNC_PREFERRED_ORDER,
+        _select_annual_sync_entries_for_basket,
+    )
+
+    assert Q2_ANNUAL_SYNC_PREFERRED_ORDER == (
+        "EXEC_APPROVAL_QUARTERLY",
+        "EAD_DYAD_APPROVAL_QUARTERLY",
+        "GBR_POLICY_MOOD_ANNUAL",
+        "VDEM_IDEOL",
+    )
+
+    contracts = load_gate3_v2_contracts(DEFAULT_PROJECT_ROOT)
+    yrs = np.arange(1986, 2018, 1, dtype=np.int32)
+    vdem_esp = PoliTensorND(
+        tensor_id="ESP_VDEM_PLATEAU",
+        relpath="synth/ESP_VDEM.npz",
+        country_iso3="ESP",
+        family="VDEM_IDEOL",
+        clock_type="annual",
+        causal_class="B",
+        se_semantics="irt_level_se",
+        split_visibility="S2_OOS_AND_S3_MODERN_HOLDOUT",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=("vdem_econ_lr", "vdem_polar_soc"),
+        channel_causal_classes=("B", "B"),
+        channel_se_semantics=("irt_level_se", "irt_level_se"),
+        deterministic_counter=(False, False),
+        wsindy_derivative_allowed=(True, True),
+        t_years=yrs.astype(np.float64),
+        year_ref=yrs,
+        X=np.zeros((yrs.size, 2), dtype=np.float64),
+        X_raw=np.zeros((yrs.size, 2), dtype=np.float64),
+        se=np.full((yrs.size, 2), 0.1),
+        exog_shock_flag=np.zeros(yrs.size, dtype=np.uint8),
+        meta={"tensor_family": "VDEM_IDEOL"},
+    )
+    ead_esp = _make_synth_ead_5ch_tensor("ESP", n_qtr=128)
+    selected = _select_annual_sync_entries_for_basket("WEST_22_BALANCED", ["ESP"], [vdem_esp, ead_esp], contracts)
+    assert len(selected) == 1
+    # EAD_DYAD_APPROVAL_QUARTERLY proyecta conjugate_2d; VDEM_IDEOL proyectaría ideology_polarization
+    assert selected[0]["pair_mode"] == "conjugate_2d"
+
+
+def test_v203_p1_fix4_convergence_v203_col_electoral_competition_prohibited_in_f1() -> None:
+    """[P1 #4] Verifica convergencia v2.0.3: COL_ELECTORAL_COMPETITION prohibido en F1 y hash planes_v2 alineado."""
+    from politopus.planes_v2 import plane_registry_v20_sha256
+
+    contracts = load_gate3_v2_contracts(DEFAULT_PROJECT_ROOT)
+    assert contracts.schema_version == "gate3_contracts_v2.0.3"
+    col_fc = contracts.get_family_contract("COL_ELECTORAL_COMPETITION")
+    assert col_fc is not None and col_fc["f1_prohibited"] is True
+    assert (
+        contracts.raw["gate1_v2_0a_and_gate2_v2_0_verified_anchors"]["plane_registry_v20_sha256"]
+        == plane_registry_v20_sha256()
+    )
+
+    t_col = np.arange(1974.0, 2022.0, 4.0, dtype=np.float64)
+    col_comp = PoliTensorND(
+        tensor_id="COL_COMP_SYNTH",
+        relpath="synth/COL_COMP.npz",
+        country_iso3="COL",
+        family="COL_ELECTORAL_COMPETITION",
+        clock_type="electoral",
+        causal_class="A",
+        se_semantics="none",
+        split_visibility="S2_OOS_AND_S3_MODERN_HOLDOUT",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=("enp_votes", "top2_concentration"),
+        channel_causal_classes=("A", "A"),
+        channel_se_semantics=("none", "none"),
+        deterministic_counter=(False, False),
+        wsindy_derivative_allowed=(True, True),
+        t_years=t_col,
+        year_ref=t_col.astype(np.int32),
+        X=np.column_stack((2.5 + 0.4 * np.sin(t_col), 0.7 - 0.1 * np.sin(t_col))),
+        X_raw=np.column_stack((2.5 + 0.4 * np.sin(t_col), 0.7 - 0.1 * np.sin(t_col))),
+        se=np.full((t_col.size, 2), np.nan),
+        exog_shock_flag=np.zeros(t_col.size, dtype=np.uint8),
+        meta={"tensor_family": "COL_ELECTORAL_COMPETITION", "ideology_kind": "none"},
+    )
+    assert select_primary_f1_clock_for_country([col_comp], signed_approval_promoted_to_3a=False) is None
+
+    illegal_col_f1 = HypothesisEntryV2(
+        hypothesis_uid="F1::PRIMARY_BLIND::COL::ILLEGAL_COMP",
+        country_iso3="COL",
+        pool="PRIMARY_BLIND",
+        fdr_family="F1",
+        spell_id="COL_COMP_SYNTH",
+        family_name="COL_ELECTORAL_COMPETITION",
+        test_label="ILLEGAL_F1_COL_COMP",
+        p_value_gsjs=0.01,
+        structural_gates_passed_gsjs=True,
+        confirmed_mean_se2=True,
+        power=evaluate_power_eligibility_v2("G4_ELECTORAL_16_MOD", "F1", {}),
+        extra={},
+    )
+    with pytest.raises(FDRHygieneViolationError):
+        build_fdr_ledger_v2([illegal_col_f1], signed_approval_promoted_to_3a=False)
+
+
+def test_v203_p2_fix5_q1_secondary_corroboration_cross_process_rng_determinism() -> None:
+    """[P2 #5] Verifica determinismo bit a bit entre procesos con distinto PYTHONHASHSEED en Q1 secundario."""
+    import ast
+    import os
+    import subprocess
+    import sys
+
+    # 1. Cero llamadas a hash() en todo politopus/gate3_v2/
+    for pf in sorted((DEFAULT_PROJECT_ROOT / "politopus" / "gate3_v2").glob("*.py")):
+        tree = ast.parse(pf.read_text(encoding="utf-8"), filename=str(pf))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "hash":
+                raise AssertionError(f"Llamada no determinista a hash() detectada en {pf.name}:{node.lineno}")
+
+    # 2. Dos subprocesos independientes con PYTHONHASHSEED radicalmente distinto producen JSON bit-idéntico
+    snippet = (
+        "import json; "
+        "from politopus.config import Gate2Config; "
+        "from politopus.gate3_v2 import load_gate3_v2_contracts; "
+        "from politopus.gate3_v2.manifesto_q1_v2 import build_secondary_corroboration_summary_v2; "
+        "from politopus.gate3_v2.redteam_v2 import _make_synth_ead_5ch_tensor, _make_synth_gbr_mood_tensor; "
+        "c = load_gate3_v2_contracts(); "
+        "out = build_secondary_corroboration_summary_v2("
+        "tensors=[_make_synth_ead_5ch_tensor('ESP'), _make_synth_gbr_mood_tensor()], "
+        "contracts=c, cfg=Gate2Config(), signed_approval_promoted_to_3a=False); "
+        "print(json.dumps(out, sort_keys=True))"
+    )
+    env_a = dict(os.environ, PYTHONHASHSEED="17")
+    env_b = dict(os.environ, PYTHONHASHSEED="4294967291")
+    out_a = subprocess.check_output([sys.executable, "-c", snippet], cwd=str(DEFAULT_PROJECT_ROOT), env=env_a, text=True)
+    out_b = subprocess.check_output([sys.executable, "-c", snippet], cwd=str(DEFAULT_PROJECT_ROOT), env=env_b, text=True)
+    assert out_a == out_b
+

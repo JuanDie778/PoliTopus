@@ -157,7 +157,7 @@ def _make_synth_gbr_mood_tensor() -> PoliTensorND:
 
 def _dummy_power(fam: str = "F1") -> PowerEligibility:
     return PowerEligibility(
-        design_id="G13_MARPOR_ELECTORAL_20",
+        design_id="G15_PARL_DYNAMIC_24",
         fdr_family=fam,
         gsjs_mean_sensitivity_ref=0.95,
         mean_se2_sensitivity_ref=0.95,

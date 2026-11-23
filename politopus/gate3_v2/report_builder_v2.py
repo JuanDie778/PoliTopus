@@ -289,7 +289,7 @@ def compile_stage2_global_report(
 
     report_name = "INFORME_STAGE2_GLOBAL.md"
     full_md = (
-        "# Informe Tripartito `Gate 3 — Stage 2: Global Confirmatory Contrast` (`v2.0.2`)\n\n"
+        "# Informe Tripartito `Gate 3 — Stage 2: Global Confirmatory Contrast` (`v2.0.3`)\n\n"
         + parte_i
         + "\n"
         + "\n".join(lines_ii)

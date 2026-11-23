@@ -38,6 +38,13 @@ REGIONAL_BASKETS_V2: Dict[str, Tuple[str, ...]] = {
     "CEE_8_POST1990": CEE_8_ISO3,
 }
 
+Q2_ANNUAL_SYNC_PREFERRED_ORDER: Tuple[str, ...] = (
+    "EXEC_APPROVAL_QUARTERLY",
+    "EAD_DYAD_APPROVAL_QUARTERLY",
+    "GBR_POLICY_MOOD_ANNUAL",
+    "VDEM_IDEOL",
+)
+
 
 def assert_wdi_unemp_regime_hygiene_v2(
     wdi_controls_by_country: Mapping[str, Mapping[int, Mapping[str, float]]],
@@ -120,12 +127,7 @@ def _select_annual_sync_entries_for_basket(
             by_iso_fam[key] = ts
 
     min_yr = 1990 if basket_id == "CEE_8_POST1990" else None
-    preferred_order = (
-        "VDEM_IDEOL",
-        "EXEC_APPROVAL_QUARTERLY",
-        "EAD_DYAD_APPROVAL_QUARTERLY",
-        "GBR_POLICY_MOOD_ANNUAL",
-    )
+    preferred_order = Q2_ANNUAL_SYNC_PREFERRED_ORDER
 
     out: List[Dict[str, Any]] = []
     for iso in basket_isos:

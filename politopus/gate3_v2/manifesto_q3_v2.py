@@ -223,7 +223,7 @@ def build_q3_v2_hypothesis_entries_and_outputs(
         enters_fdr = fam == "MARPOR_CABINET_SUPPLY" or bool(signed_approval_promoted_to_3a)
         uid_dyad = f"F2::PRIMARY_BLIND::Q3A_ESP_COL_{fam}" if enters_fdr else None
         if enters_fdr and uid_dyad is not None:
-            pow_el = evaluate_power_eligibility_v2("G13_MARPOR_ELECTORAL_20", "F2", prereg)
+            pow_el = evaluate_power_eligibility_v2("G15_PARL_DYNAMIC_24", "F2", prereg)
             gates_ok = bool(bc_dyad.p_bc <= float(cfg.alpha_level) and same_chirality)
             fdr_entries.append(
                 HypothesisEntryV2(

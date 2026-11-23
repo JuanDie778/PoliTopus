@@ -445,7 +445,7 @@ def build_q4_v2_hypothesis_entries_and_outputs(
     w_res = arm_4b2_out["arm_4b2a_wear_slope"]
     if bool(w_res.get("evaluated")):
         uid_w = "F1_Q4::PRIMARY_BLIND::ARM4B2A_POOLED_WEAR_SLOPE"
-        pow_el = evaluate_power_eligibility_v2("G14_APPROVAL_QTR_160", "F1_Q4", prereg)
+        pow_el = evaluate_power_eligibility_v2("G13_QUARTERLY_168_BAROMETER", "F1_Q4", prereg)
         w_ok = bool(w_res.get("accelerates_directionally") and float(w_res["p_bc"]) <= float(cfg.alpha_level))
         fdr_entries.append(
             HypothesisEntryV2(
@@ -468,7 +468,7 @@ def build_q4_v2_hypothesis_entries_and_outputs(
     iqr_res = arm_4b2_out["arm_4b2b_iqr_compression"]
     if bool(iqr_res.get("evaluated")):
         uid_i = "F1_Q4::PRIMARY_BLIND::ARM4B2B_POOLED_IQR_COMPRESSION"
-        pow_el = evaluate_power_eligibility_v2("G14_APPROVAL_QTR_160", "F1_Q4", prereg)
+        pow_el = evaluate_power_eligibility_v2("G13_QUARTERLY_168_BAROMETER", "F1_Q4", prereg)
         iqr_ok = bool(iqr_res.get("compresses_directionally") and float(iqr_res["p_bc"]) <= float(cfg.alpha_level))
         fdr_entries.append(
             HypothesisEntryV2(

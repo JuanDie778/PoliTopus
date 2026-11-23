@@ -158,17 +158,26 @@ def build_preregistro_v20_payload(
         sens_map.update(
             p12.get("oracle_validation_summary", {}).get("sensitivity_by_design_regime", {})
         )
+    by_did_regime: Dict[str, Dict[str, Dict[str, float]]] = {}
     for cell in g2_cal.get("p2_thermostat_v2_certification", {}).get("power_cells", []):
-        if str(cell.get("noise_regime")) == "GSJS":
-            did = str(cell["design_id"])
-            sens_map[did] = {
-                "GSJS": {"mean_sensitivity_ref": float(cell["cycle_sensitivity"])},
-                "MEAN_SE2": {"mean_sensitivity_ref": float(cell["cycle_sensitivity"])},
-            }
+        did = str(cell.get("design_id", ""))
+        reg = str(cell.get("noise_regime", ""))
+        if did and reg in {"GSJS", "MEAN_SE2"}:
+            rec_r: Dict[str, float] = {"mean_sensitivity_ref": float(cell["cycle_sensitivity"])}
+            if cell.get("chirality_sensitivity") is not None:
+                rec_r["chirality_sensitivity_ref"] = float(cell["chirality_sensitivity"])
+            by_did_regime.setdefault(did, {})[reg] = rec_r
+    for did, reg_map in by_did_regime.items():
+        gsjs_entry = dict(reg_map.get("GSJS") or reg_map.get("MEAN_SE2") or {})
+        mse2_entry = dict(reg_map["MEAN_SE2"]) if "MEAN_SE2" in reg_map else dict(gsjs_entry)
+        sens_map[did] = {
+            "GSJS": gsjs_entry,
+            "MEAN_SE2": mse2_entry,
+        }
 
     return {
         "prereg_version": "PREREGISTRO_v2.0_GLOBAL",
-        "schema_version": "preregistro_v2.0.2",
+        "schema_version": "preregistro_v2.0.3",
         "stage_contract": {
             "stage_id": "STAGE2_GLOBAL_47",
             "cli_scope_required": "global",

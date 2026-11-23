@@ -1,4 +1,4 @@
-"""Gobernanza `BH-FDR` anti-dilución de `Stage 2 Global` (`47` países vírgenes, `v2.0.2`).
+"""Gobernanza `BH-FDR` anti-dilución de `Stage 2 Global` (`47` países vírgenes, `v2.0.3`).
 
 Cero `pandas`, cero `pyarrow`, cero `etl`.
 
@@ -7,12 +7,13 @@ Invariantes garantizados:
      (`BENCHMARK_CALIBRADO_POST_STAGE1`) entre en cualquier familia o pool `BH-FDR` de `Stage 2`.
   2. `G3-V2-RT11` (`FDRHygieneViolationError`):
      - Exactamente `<= 1` reloj primario por `(pool, country_iso3)` en `F1` (`MARPOR_CABINET_SUPPLY`
-       primario universal; `COL_ELECTORAL_COMPETITION` fallback para `COL` sin `MARPOR`).
+       primario universal; `COL_ELECTORAL_COMPETITION` prohibido en `F1` por `HYG-V2A-1` y restringido a `Q3/Q4/Q6`).
      - Respeta `R-G2-V2-1 AutoDowngradeTo3B`: cuando `signed_approval_promoted_to_3a == False`
        (`commit 44ee564`), bloquea `EXEC_APPROVAL_QUARTERLY` y `EAD_DYAD_APPROVAL_QUARTERLY` en `F1`
        y en los contrastes unipaís de quiralidad `H1b` de `F2`.
-     - Prohibición en `F1` de familias de dispersión/afecto/erosión (`PARTY_POLES_MARPOR`,
-       `GARZIA_AFFECT_ELECTION`, `INST_EROSION_ANNUAL`, `EAD_DYAD_APPROVAL_QUARTERLY`, `GBR_POLICY_MOOD_ANNUAL`).
+     - Prohibición en `F1` de familias de dispersión/afecto/erosión/competencia sin signo (`PARTY_POLES_MARPOR`,
+       `GARZIA_AFFECT_ELECTION`, `INST_EROSION_ANNUAL`, `EAD_DYAD_APPROVAL_QUARTERLY`, `GBR_POLICY_MOOD_ANNUAL`,
+       `COL_ELECTORAL_COMPETITION`).
      - En `F3` (`Q5`), máximo `1` contraste de polarización/afecto y `1` contraste de erosión institucional
        por `(pool, country_iso3)`.
   3. `G3-V2-RT17`: clasifica explícitamente los `6` estados epistémicos canónicos de `Manifiesto v2.0 §3`,
@@ -50,6 +51,7 @@ BANNED_F1_FAMILIES_ALWAYS: frozenset[str] = frozenset(
         "EAD_DYAD_APPROVAL_QUARTERLY",
         "ESP_CIS_SYMPATHY_QUARTERLY",
         "GBR_POLICY_MOOD_ANNUAL",
+        "COL_ELECTORAL_COMPETITION",
         "VPARTY_POLES",
         "VPARTY_ELECTION",
     }
@@ -84,7 +86,7 @@ def pool_for_country_v2(country_iso3: str) -> str:
 
 
 def map_family_to_design_id_v2(family: str, t_years: np.ndarray) -> str:
-    """Mapeo determinista `(family, t_years) -> G1..G15` con `0` lectura de valores `X`."""
+    """Mapeo determinista `(family, t_years) -> G1..G15` exclusivamente a IDs reales de `sampling_v2.py`."""
     fam = str(family).strip().upper()
     t = np.ascontiguousarray(t_years, dtype=np.float64)
     dt = np.diff(t) if t.size >= 2 else np.array([1.0], dtype=np.float64)
@@ -92,14 +94,18 @@ def map_family_to_design_id_v2(family: str, t_years: np.ndarray) -> str:
 
     if fam in {"MARPOR_CABINET_SUPPLY", "PARTY_POLES_MARPOR", "VPARTY_CABINET_SUPPLY", "VPARTY_POLES"}:
         if t.size >= 18 and cv < 0.28:
-            return "G13_MARPOR_ELECTORAL_20"
+            return "G15_PARL_DYNAMIC_24"
         return "G5_ELECTORAL_14_HIGH" if cv >= 0.28 else "G4_ELECTORAL_16_MOD"
     if fam in {"COL_ELECTORAL_COMPETITION", "PARLGOV_COMPETITION", "GARZIA_AFFECT_ELECTION"}:
         return "G5_ELECTORAL_14_HIGH" if cv >= 0.28 else "G4_ELECTORAL_16_MOD"
     if fam in {"EXEC_APPROVAL_QUARTERLY", "EAD_DYAD_APPROVAL_QUARTERLY", "ESP_CIS_SYMPATHY_QUARTERLY"}:
-        return "G14_APPROVAL_QTR_160" if t.size >= 145 else "G10_QUARTERLY_149"
+        if t.size >= 145:
+            return "G13_QUARTERLY_168_BAROMETER"
+        if t.size >= 100:
+            return "G14_QUARTERLY_124_PRES_POLL"
+        return "G10_QUARTERLY_149"
     if fam == "GBR_POLICY_MOOD_ANNUAL":
-        return "G15_GBR_MOOD_ANNUAL_70" if t.size >= 55 else "G1_ANNUAL_51"
+        return "G1_ANNUAL_51"
     if fam in {"INST_EROSION_ANNUAL", "VDEM_IDEOL", "VDEM_INST"}:
         return "G1_ANNUAL_51"
     return "G1_ANNUAL_51"
@@ -158,11 +164,11 @@ def select_primary_f1_clock_for_country(
     signed_approval_promoted_to_3a: bool = False,
 ) -> Optional[PoliTensorND]:
     """
-    Selecciona como máximo **1** reloj primario `F1` por país no-USA siguiendo la jerarquía `v2.0.2`:
+    Selecciona como máximo **1** reloj primario `F1` por país no-USA siguiendo la jerarquía `v2.0.3`:
       1. `MARPOR_CABINET_SUPPLY` (primario universal en países con cobertura MARPOR).
-      2. `COL_ELECTORAL_COMPETITION` (fallback limpio Tipo A para Colombia si aún no hay MARPOR).
-      3. `EXEC_APPROVAL_QUARTERLY` (SOLO si `signed_approval_promoted_to_3a == True`, que es `False` en `v2.0.2`).
-      4. `PARLGOV_COMPETITION` o `VPARTY_CABINET_SUPPLY` (únicamente en países sin MARPOR / override explícito).
+      2. `EXEC_APPROVAL_QUARTERLY` (SOLO si `signed_approval_promoted_to_3a == True`, que es `False` en `v2.0.3`).
+      3. `PARLGOV_COMPETITION` o `VPARTY_CABINET_SUPPLY` (únicamente en países sin MARPOR / override explícito).
+    (`COL_ELECTORAL_COMPETITION` tiene `f1_prohibited = True` bajo `HYG-V2A-1` y queda restringido a `Q3/Q4/Q6`).
     """
     if not country_tensors:
         return None
@@ -174,7 +180,7 @@ def select_primary_f1_clock_for_country(
     for ts in non_usa:
         by_fam.setdefault(ts.family, []).append(ts)
 
-    priority: List[str] = ["MARPOR_CABINET_SUPPLY", "COL_ELECTORAL_COMPETITION"]
+    priority: List[str] = ["MARPOR_CABINET_SUPPLY"]
     if signed_approval_promoted_to_3a:
         priority.append("EXEC_APPROVAL_QUARTERLY")
     priority.extend(["PARLGOV_COMPETITION", "VPARTY_CABINET_SUPPLY"])

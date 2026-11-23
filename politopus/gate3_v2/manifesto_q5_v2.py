@@ -50,8 +50,8 @@ POLARIZATION_OR_AFFECT_PRIORITY_V2: Tuple[str, ...] = (
 
 IDEOLOGY_CHANNEL_FOR_EROSION_JOIN_V2: Tuple[Tuple[str, str], ...] = (
     ("MARPOR_CABINET_SUPPLY", "composite_supply_rile"),
-    ("PARTY_POLES_MARPOR", "rile_pole_midpoint"),
-    ("GARZIA_AFFECT_ELECTION", "system_ideol_center_lr"),
+    ("PARTY_POLES_MARPOR", "marpor_rile_center"),
+    ("GARZIA_AFFECT_ELECTION", "marpor_rile_center"),
     ("VDEM_IDEOL", "vdem_econ_lr"),
     ("VPARTY_POLES", "vparty_lr_center"),
 )

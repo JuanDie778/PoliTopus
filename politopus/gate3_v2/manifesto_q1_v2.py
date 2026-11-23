@@ -1,10 +1,10 @@
-"""Motor confirmatorio de `Q1_GLOBAL` (`Stage 2 Global`: Ciclo vs Ruptura y Ubicación Actual, `v2.0.2`).
+"""Motor confirmatorio de `Q1_GLOBAL` (`Stage 2 Global`: Ciclo vs Ruptura y Ubicación Actual, `v2.0.3`).
 
 Cero `pandas`, cero `pyarrow`, cero `etl`.
 
 Cumple estrictamente:
   1. Un único reloj primario en `F1` por país virgen (`MARPOR_CABINET_SUPPLY` primario universal;
-     `COL_ELECTORAL_COMPETITION` fallback limpio para `COL` si aún no hay `MARPOR`).
+     `COL_ELECTORAL_COMPETITION` prohibido en `F1` por `HYG-V2A-1` y restringido a `Q3/Q4/Q6`).
   2. Respeta `R-G2-V2-1 AutoDowngradeTo3B` (`signed_approval_promoted_to_3a == False` en `44ee564`):
      los pares conjugados de `EAD_DYAD_APPROVAL_QUARTERLY` (plano primario `v2_ead_dyad_unsmoothed_vs_stock_d8yr`
      + sensibilidad suavizada `v2_ead_dyad_smoothed_vs_stock_d8yr`), `EXEC_APPROVAL_QUARTERLY` y
@@ -27,6 +27,7 @@ from politopus.gate3.continuation import (
     assert_not_isolated_modern_holdout_slice,
     evaluate_prospective_continuation_1996,
 )
+from politopus.gate3.monte_carlo import stateless_stage_rng
 from politopus.gate3_v2.contracts_v2 import Gate3V2Contracts
 from politopus.gate3_v2.vault_loader_v2 import (
     project_ead_smoothed_sensitivity_plane_v2,
@@ -158,7 +159,7 @@ def build_secondary_corroboration_summary_v2(
 
         assert_not_isolated_modern_holdout_slice(ts.year_ref, ts.t_years, tensor_id=ts.tensor_id)
         ps = project_primary_plane_v2(ts, contracts=contracts)
-        rng = np.random.default_rng(cfg.master_seed + (abs(hash(ts.tensor_id)) % 100000))
+        rng, _ = stateless_stage_rng(cfg.master_seed, ts.tensor_id, "GSJS", "SECONDARY_CORROB_V2", 1)
         res = analyze_single_spell(
             ps.t_years,
             ps.X,
@@ -185,7 +186,7 @@ def build_secondary_corroboration_summary_v2(
         }
         if ts.family == "EAD_DYAD_APPROVAL_QUARTERLY":
             ps_sm = project_ead_smoothed_sensitivity_plane_v2(ts, contracts=contracts)
-            rng_s = np.random.default_rng(cfg.master_seed + (abs(hash(ts.tensor_id + "|SM")) % 100000))
+            rng_s, _ = stateless_stage_rng(cfg.master_seed, ts.tensor_id, "GSJS", "SECONDARY_CORROB_V2_SM", 1)
             res_sm = analyze_single_spell(
                 ps_sm.t_years,
                 ps_sm.X,

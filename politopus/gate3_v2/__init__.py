@@ -1,4 +1,4 @@
-"""Paquete aditivo confirmatorio `Gate 3 v2.0` (`Stage 2: Global 47 Countries`, `v2.0.2`).
+"""Paquete aditivo confirmatorio `Gate 3 v2.0` (`Stage 2: Global 47 Countries`, `v2.0.3`).
 
 Preserva 100 % intactos `politopus/gate3/` (`Stage 1 USA`) y los `20` módulos matemáticos congelados.
 """
@@ -45,7 +45,7 @@ from politopus.gate3_v2.seal_prereg_v2 import (
     verify_preregistro_v20_seal,
 )
 
-__version__ = "2.0.2"
+__version__ = "2.0.3"
 
 __all__ = [
     "EXPECTED_SCHEMA_VERSION_V2",

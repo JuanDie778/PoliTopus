@@ -1,4 +1,4 @@
-"""Cargador y validador declarativo de `gate3_contracts_v2_0.json` (`v2.0.2`).
+"""Cargador y validador declarativo de `gate3_contracts_v2_0.json` (`v2.0.3`).
 
 Cero `pandas`, cero `pyarrow`, cero `etl`.
 """
@@ -22,7 +22,7 @@ from politopus.planes_v2 import (
     plane_registry_v20_sha256,
 )
 
-EXPECTED_SCHEMA_VERSION_V2 = "gate3_contracts_v2.0.2"
+EXPECTED_SCHEMA_VERSION_V2 = "gate3_contracts_v2.0.3"
 DEFAULT_CONTRACTS_V2_RELPATH = "reports/gate3_design/v2_0/gate3_contracts_v2_0.json"
 
 
@@ -129,13 +129,19 @@ def load_gate3_v2_contracts(
     ead_fc = fams.get("EAD_DYAD_APPROVAL_QUARTERLY", {})
     if int(ead_fc.get("n_channels", 0)) != 5 or ead_fc.get("plane_id") != "v2_ead_dyad_unsmoothed_vs_stock_d8yr":
         raise Gate3V2IntegrityError(
-            "EAD_DYAD_APPROVAL_QUARTERLY en v2.0.2 debe declarar n_channels=5 y plane_id='v2_ead_dyad_unsmoothed_vs_stock_d8yr'."
+            "EAD_DYAD_APPROVAL_QUARTERLY en v2.0.3 debe declarar n_channels=5 y plane_id='v2_ead_dyad_unsmoothed_vs_stock_d8yr'."
+        )
+
+    col_fc = fams.get("COL_ELECTORAL_COMPETITION", {})
+    if not bool(col_fc.get("f1_prohibited", False)):
+        raise Gate3V2IntegrityError(
+            "COL_ELECTORAL_COMPETITION en v2.0.3 debe declarar f1_prohibited=True (HYG-V2A-1: restringido a Q3/Q4/Q6)."
         )
 
     rt_vecs = raw.get("redteam_vectors_v2_0", [])
     if len(rt_vecs) != 18:
         raise Gate3V2IntegrityError(
-            f"redteam_vectors_v2_0 en v2.0.2 debe contener exactamente 18 vectores; hallados {len(rt_vecs)}."
+            f"redteam_vectors_v2_0 en v2.0.3 debe contener exactamente 18 vectores; hallados {len(rt_vecs)}."
         )
 
     return Gate3V2Contracts(
