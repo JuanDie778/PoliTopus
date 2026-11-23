@@ -6,7 +6,7 @@
 ## Resumen Ejecutivo de Compuertas `Gate 2 v2.0`
 
 - **Réplicas por celda de certificación:** `1000` (modo `full`, semilla maestra `20261120`)
-- **SHA-256 `PLANE_REGISTRY_V20`:** `ed904d69cad65738349cdfdcc44e338dfaaf8827214d4f932d5ea4e0a495f2c9`
+- **SHA-256 `PLANE_REGISTRY_V20`:** `fc253ff78bd9daaf9ac7716cf07e638ca5599578d70c778bcae37f9dcbc04a77`
 - **`R-G2-V2-1` (`N10_v2` + `AutoDowngradeTo3B`):** `max_fpr_cycle = 0.0170`, `max_fpr_chirality = 0.0520` → **`signed_approval_promoted_to_3a = False`** (`auto_downgrade_to_3b_triggered = True`, reloj primario F1 recomendado: `MARPOR_CABINET_SUPPLY`)
 - **`R-G2-V2-2` (`N11_SECULAR_DRIFT_NONCRITICAL` Q6):** `max_fpr_q6 = 0.0400` → **`PASS`**
 - **`R-G2-V2-4` (`P2_THERMOSTAT_V2_SCALED` invarianza de escala):** `max_zeta_drift = 1.39e-17`, `max_sigma_inf_drift = 8.88e-16` → **`PASS`**
@@ -94,6 +94,6 @@
 | Módulo | SHA-256 |
 | :--- | :--- |
 | `politopus/panel_fe_v2.py` | `c7cbaccd6ab0c7ffc5df946001e0629686bc2daef253af92ae5beaf445ca96df` |
-| `politopus/planes_v2.py` | `cc24594f0eb609396cd3e3f7073c04725055850e8c1d1f0b95c0c17651ecdc19` |
+| `politopus/planes_v2.py` | `015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b` |
 | `politopus/seismograph_v2.py` | `39bf942b4bfe939d0641d6e5c5ac290459b640c9489fcd52beed8a61348b0b79` |
 | `politopus/sync_v2.py` | `7009570f492a7d2361def475f3152950c025e7921e5916cde4998c547c5a3053` |

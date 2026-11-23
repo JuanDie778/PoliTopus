@@ -174,8 +174,8 @@ PLANE_REGISTRY_V20: Tuple[PlaneSpecV2, ...] = (
     ),
     PlaneSpecV2(
         family="EAD_DYAD_APPROVAL_QUARTERLY",
-        plane_id="v2_ead_dyad_smoothed_vs_stock_d8yr",
-        channels=("signed_ead_smoothed_qtr", "exec_exp_stock_qtr_d8yr"),
+        plane_id="v2_ead_dyad_unsmoothed_vs_stock_d8yr",
+        channels=("signed_ead_unsmoothed_qtr", "exec_exp_stock_qtr_d8yr"),
         derived=None,
         derived_names=None,
         channel_parities=("ODD", "ODD"),
@@ -206,7 +206,7 @@ PLANE_REGISTRY_V20: Tuple[PlaneSpecV2, ...] = (
         coupling_class="COMPETITION_NON_IDEOLOGICAL",
         smoothing_causality="PURE_FORWARD_OR_CONTEMPORANEOUS",
         pair_mode="competition_2d",
-        hypotheses=("H1a_FALLBACK", "H1d"),
+        hypotheses=("Q3_Q4_COMPETITION", "H1d"),
     ),
     PlaneSpecV2(
         family="GBR_POLICY_MOOD_ANNUAL",
@@ -226,8 +226,8 @@ PLANE_REGISTRY_V20: Tuple[PlaneSpecV2, ...] = (
 SECONDARY_AND_FALLBACK_PLANES_V20: Tuple[PlaneSpecV2, ...] = (
     PlaneSpecV2(
         family="EAD_DYAD_APPROVAL_QUARTERLY",
-        plane_id="v2_ead_dyad_unsmoothed_vs_stock_d8yr",
-        channels=("signed_ead_unsmoothed_qtr", "exec_exp_stock_qtr_d8yr"),
+        plane_id="v2_ead_dyad_smoothed_vs_stock_d8yr",
+        channels=("signed_ead_smoothed_qtr", "exec_exp_stock_qtr_d8yr"),
         derived=None,
         derived_names=None,
         channel_parities=("ODD", "ODD"),
