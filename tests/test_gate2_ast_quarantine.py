@@ -67,8 +67,13 @@ def test_politopus_and_oracles_ast_quarantine_and_no_direct_np_load() -> None:
         rel = py_path.relative_to(repo_root).as_posix()
         is_oracle = rel.startswith("oracles/")
         is_data_access = rel == "politopus/data_access.py"
-        is_gate3 = rel.startswith("politopus/gate3/") or rel == "politopus/runners/run_gate3.py"
-        is_gate3_vault = rel == "politopus/gate3/vault_loader.py"
+        is_gate3 = (
+            rel.startswith("politopus/gate3/")
+            or rel == "politopus/runners/run_gate3.py"
+            or rel.startswith("politopus/gate3_v2/")
+            or rel == "politopus/runners/run_gate3_v2.py"
+        )
+        is_gate3_vault = rel in {"politopus/gate3/vault_loader.py", "politopus/gate3_v2/vault_loader_v2.py"}
         allowed_etl_gateway = is_gate3_vault if is_gate3 else is_data_access
         expected_gate_literal = "G3" if is_gate3 else "G2"
 
