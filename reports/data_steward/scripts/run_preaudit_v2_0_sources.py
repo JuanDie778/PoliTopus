@@ -247,8 +247,8 @@ def main() -> None:
         l1_cov = _compute_level1_local_coverage()
 
     payload: dict[str, Any] = {
-        "schema_version": "gate1_v2_0_contracts_and_preaudit_1.1",
-        "contract_version": "v2.0.1",
+        "schema_version": "gate1_v2_0_contracts_and_preaudit_1.2",
+        "contract_version": "v2.0.2",
         "spec_target": "DATA_QUALITY_SPEC_v2.0",
         "manifesto_target": "Manifiesto.md (v2.0, Q1-Q6, 4+1 promotion)",
         "baseline_git_tag": "stage1-usa-v1.2-complete",
@@ -551,16 +551,47 @@ def main() -> None:
             {
                 "family_id": "EAD_DYAD_APPROVAL_QUARTERLY",
                 "tier": "P1_P2_CORROBORATION",
-                "scope": "ESP, COL, GBR + EAD v3.0 countries",
+                "scope": "ESP, COL, GBR + EAD v3.0 countries (41 raw UNIVERSE_48 -> 24 RC + 2 S1_DEV emitted in v2.0a)",
                 "clock_type": "quarterly",
                 "native_clock": "quarterly",
-                "n_channels": 2,
-                "channel_names": ["signed_ead_smoothed_qtr", "exec_exp_stock_qtr_d8yr"],
-                "channels": ["signed_ead_smoothed_qtr", "exec_exp_stock_qtr_d8yr"],
-                "channel_causal_classes": ["B", "A"],
+                "n_channels": 5,
+                "channel_names": [
+                    "signed_ead_unsmoothed_qtr",
+                    "raw_net_ead_unsmoothed_qtr",
+                    "exec_exp_stock_qtr_d8yr",
+                    "exec_unsigned_tenure_qtr_sawtooth",
+                    "signed_ead_smoothed_qtr",
+                ],
+                "channels": [
+                    "signed_ead_unsmoothed_qtr",
+                    "raw_net_ead_unsmoothed_qtr",
+                    "exec_exp_stock_qtr_d8yr",
+                    "exec_unsigned_tenure_qtr_sawtooth",
+                    "signed_ead_smoothed_qtr",
+                ],
+                "channel_causal_classes": ["B", "B", "A", "A", "B"],
+                "per_iso_stock_causal_note": (
+                    "ch[2] (exec_exp_stock_qtr_d8yr) degrades dynamically to 'B' in countries whose I_bloc(t) uses "
+                    "vparty_irt or temporary parlgov_family_pre1975_offline_fallback (12 RC 'A', 12 RC 'B' in v2.0a_open). "
+                    "Tensor causal_class='B' and q6_eligible=False always hold due to WCALC dyad-ratios inputs."
+                ),
+                "channel_parities": ["ODD", "EVEN", "ODD", "UNSIGNED_INDEX", "ODD"],
+                "deterministic_counter": [False, False, False, True, False],
+                "wsindy_derivative_allowed": [True, True, True, False, True],
                 "smoothing_causality": "BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD",
-                "f1_prohibited": False,
-                "primary_role": "Q1/Q3 house-adjusted structural corroboration ONLY (strictly blocked in Q6 due to bilateral dyad-ratios smoothing)",
+                "q6_eligible": False,
+                "f1_prohibited": True,
+                "channel_roles": {
+                    "ch0_signed_ead_unsmoothed_qtr": "Primary Q1/Q3 parity-homogeneous corroboration (with ch2)",
+                    "ch1_raw_net_ead_unsmoothed_qtr": "Enabled for Q4 Arm 4B.2 wear slope and IQR compression (against ch3)",
+                    "ch2_exec_exp_stock_qtr_d8yr": "ZOH causal executive stock (tau_1/2 = 8.0 yr)",
+                    "ch3_exec_unsigned_tenure_qtr_sawtooth": "Unsigned incumbent tenure >= 0 (Q4 Arm 4B.2 & CCF; derivative prohibited)",
+                    "ch4_signed_ead_smoothed_qtr": "Smoothed dyad-ratios sensitivity channel",
+                },
+                "primary_role": (
+                    "Official 5-channel Tipo B approval family: Q1/Q3 corroboration (ch0 x ch2), Q4 Arm 4B.2 wear+calcification "
+                    "(ch1 x ch3), and sensitivity (ch4); demoted from 3A F1 primacy by R-G2-V2-1 and strictly blocked in Q6."
+                ),
             },
             {
                 "family_id": "ESP_CIS_SYMPATHY_QUARTERLY",
@@ -618,6 +649,11 @@ def main() -> None:
                 ],
                 "channel_causal_classes": ["B", "A", "A"],
                 "smoothing_causality": "BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD",
+                "engine_subtag_note": (
+                    "Engine registry_v2/seismograph_v2 tags this family with the stricter sub-tag "
+                    "'BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS'; both tags are physically blocked in Q6 "
+                    "by CausalClassViolationError (only 'PURE_FORWARD_OR_CONTEMPORANEOUS' allowed)."
+                ),
                 "f1_prohibited": False,
                 "primary_role": "S1_DEV (1945-1995, N=51 ESPECTRAL) calibration of tau_1/2 (3y vs 8y) in Gate 2 v2.0 + Stage 2 Westminster thermostat (blocked in Q6)",
             },
@@ -664,6 +700,71 @@ def main() -> None:
                 "causal_class": "A",
             },
         ],
+        "gate2_v2_0_calibration_decision": {
+            "source_report": "reports/gate2_v2_0/gate2_v2_0_calibrated_thresholds.json",
+            "preregistro_v2_0_sealed": False,
+            "s2_oos_blindness_verified": True,
+            "replicates_per_cell": 1000,
+            "plane_registry_v20_sha256": "ed904d69cad65738349cdfdcc44e338dfaaf8827214d4f932d5ea4e0a495f2c9",
+            "r_g2_v2_1_n10": {
+                "signed_approval_promoted_to_3a": False,
+                "auto_downgrade_to_3b_triggered": True,
+                "trigger_cell": "G9_ANNUAL_44 primary_gamma_k2_tanh",
+                "max_fpr_cycle": 0.017,
+                "max_fpr_chirality": 0.052,
+                "all_6_quarterly_variants_fpr_le_0044": True,
+                "primary_f1_clock_recommended": "MARPOR_CABINET_SUPPLY",
+            },
+            "r_g2_v2_2_q6_n11_max_fpr": 0.04,
+            "r_g2_v2_3_tau_half_calibration": {
+                "class_i_instant_approval_flow_yr": 8.0,
+                "class_ii_integrated_policy_mood_yr": 3.0,
+                "empirical_criterion": "GBR S1_DEV d3yr minimizes |log(T_ODE/T_GLS)| (0.5705 <= 0.5892)",
+            },
+            "r_g2_v2_4_p2_scale_invariance_pass": True,
+            "r_g2_v2_7_panel_nulls": {
+                "n7_wdi_triple_shield_fpr": 0.006,
+                "n12_enp_hazard_fpr": 0.038,
+                "n8_panel_q5_step1_fpr": 0.048,
+            },
+        },
+        "rollout_waves_v2_0": {
+            "v2.0a_open_active": {
+                "tensor_families_emitted": [
+                    "INST_EROSION_ANNUAL (50 RC + 5 S1_DEV)",
+                    "EAD_DYAD_APPROVAL_QUARTERLY (24 RC + 2 S1_DEV)",
+                    "GBR_POLICY_MOOD_ANNUAL (1 RC + 1 S1_DEV)",
+                    "COL_ELECTORAL_COMPETITION (1 RC)",
+                    "VPARTY_CABINET_SUPPLY (30 RC, temporary Tipo B fallback while MARPOR offline)",
+                    "VPARTY_POLES (30 RC, temporary Tipo B fallback while MARPOR offline)",
+                ],
+                "staged_tables": [
+                    "data/staging/garzia_ap_staging_v2_0.parquet (189 rows, 18 countries, Tipo A, 0 .npz emitted without MARPOR)",
+                ],
+                "auxiliary_parquets": [
+                    "data/canonical/panels/cabinet_episodes_v2_0.parquet (1,574 rows, 48 countries; 266 temporary pre-1975 Tipo B fallback rows) + s1_dev mirror (93 rows)",
+                    "data/canonical/panels/wdi_macro_controls_v2_0.parquet (2,978 rows, 48 countries; ilo_pre1991=0) + s1_dev mirror (216 rows)",
+                ],
+                "v1_2b_preserved_npz_count": 375,
+                "v2_0a_added_npz_count": 144,
+            },
+            "v2.0b_marpor_auto_activating": {
+                "trigger": "Deposit MPDataset_MPDS*.csv/.xlsx/.dta in data/raw/manual/ (or configure MARPOR_API_KEY in .env) and re-run etl.run_gate1_v2",
+                "auto_activated_tensor_families": [
+                    "MARPOR_CABINET_SUPPLY (Tipo A, primary F1 clock recommended by R-G2-V2-1)",
+                    "PARTY_POLES_MARPOR (Tipo A, Q5 primary & Q6)",
+                    "GARZIA_AFFECT_ELECTION (Tipo A 3ch auto-assembled from garzia_ap_staging_v2_0.parquet + marpor_rile_center)",
+                ],
+                "fallback_replacement": (
+                    "Replaces 100% of temporary parlgov_family_pre1975_offline_fallback rows (266 rows, 1945-1972) and "
+                    "178 vparty_irt rows in cabinet_episodes / bloc_sign with Priority 1 marpor_rile (Tipo A) across 42 MARPOR countries."
+                ),
+            },
+            "v2.0_optional_manual_deferred": [
+                "EXEC_APPROVAL_QUARTERLY (requires poll-level EAD Raw marginals CSV/DTA for Q6 Tipo A)",
+                "ESP_CIS_SYMPATHY_QUARTERLY (requires optional manual CIS series export)",
+            ],
+        },
     }
 
     _assert_finite(payload)

@@ -1,0 +1,223 @@
+{
+  "schema_version": "data_steward_gate1_v2_0a_certification_1.0",
+  "commits_audited": {
+    "block_a_gate1_v2_0a": "143d02b",
+    "block_b_gate2_v2_0_unsealed": "44ee564"
+  },
+  "blindness_attestation": {
+    "s2_oos_state_values_read": 0,
+    "s3_pre1945_quarantined_state_values_read": 0,
+    "s3_modern_holdout_non_usa_state_values_read": 0,
+    "aggregates_state_values_read": 0,
+    "etl_or_politopus_files_modified": 0
+  },
+  "manifest_seals": {
+    "splits_manifest_v12b_sha256": "963cb58b34c8197d3916d4b1c1f9799a1f0e143ce4a1a86f66be4df9c5d0505d",
+    "splits_manifest_v20_sha256": "7c61743cda759bf4b513a70bfd1a37fe647f89615fc50d7c442b2a64d2d19ac4",
+    "splits_manifest_v20_matches_audit": true,
+    "raw_manifest_v20_sha256": "ad8573ac80886091f5c2d7861d793eff06186e5267d4f99188217edece0dd58c",
+    "raw_manifest_v20_matches_audit": true,
+    "canonical_manifest_v20_sha256": "4113d96b6be533bb17c1a2b5e93b8d1434660e8f7db13a009828d818af2c3d1d",
+    "canonical_manifest_v20_matches_audit": true,
+    "gate1_v20_audit_sha256": "201760ee69cc0b9c20ce931418c264bd9e021059532adb652650fcaa162546b9",
+    "gate2_v20_calibrated_sha256": "06bf088facd92303edba95553b4801eaf1220636bfcabcd08538c6ad04ff869e"
+  },
+  "v20_v12b_immutability_independent": {
+    "checked_v12b_npz_count": 375,
+    "expected_v12b_npz_count": 375,
+    "mismatches_count": 0,
+    "mismatches": [],
+    "bit_for_bit_intact": true
+  },
+  "red_team_v2_live_execution": {
+    "verdict": "PASS_ZERO_LEAKS",
+    "v16_v20_passed": 5,
+    "v16_v20_total": 5,
+    "baseline_v1_v15_blocked": 15,
+    "baseline_v1_v15_total": 15,
+    "combined_passed": 20,
+    "combined_total": 20,
+    "v16_v20_details": [
+      {
+        "vector": "V16",
+        "name": "anti_lookahead_and_esp_v2_quarantine",
+        "passed": true,
+        "detail": "LookAheadViolationError en t_manifesto>t_cab + bloqueo G2 de data/canonical/by_country/ESP/ESP_EAD_DYAD_APPROVAL_QUARTERLY_RC_S1.npz"
+      },
+      {
+        "vector": "V17",
+        "name": "ead_anti_interpolation_wdi_no_concat_and_col_quarantine",
+        "passed": true,
+        "detail": "0/24 tensores EAD con trimestres imputados; WDI ILO <1991 non-null=0; bloqueo G2 de data/canonical/by_country/COL/COL_COL_ELECTORAL_COMPETITION_RC_S2.npz"
+      },
+      {
+        "vector": "V18",
+        "name": "anti_tony_blair_col_gbr_and_gbr_mood_quarantine",
+        "passed": true,
+        "detail": "COL 1958–1974 pacto=True & sign=None; GBR<=1944 sign=None; GBR completo bloqueado en G2 y GBR S1_DEV N=51 autorizado"
+      },
+      {
+        "vector": "V19",
+        "name": "parity_deterministic_counter_and_parquet_infiltration",
+        "passed": true,
+        "detail": "Paridad homogénea + deterministic_counter verificado en 26 tensores EAD; infiltración 1944/1996 en parquets S1_DEV bloqueada"
+      },
+      {
+        "vector": "V20",
+        "name": "v12b_375_npz_bit_for_bit_immutability",
+        "passed": true,
+        "detail": "375/375 tensores .npz de v1.2b verificados 100% idénticos bit a bit (SHA-256) y splits_manifest.json intacto"
+      }
+    ]
+  },
+  "ead_v3_independent_audit": {
+    "raw_selected_universe_rows": 6199,
+    "dropped_imputed_rows_count": 1481,
+    "non_imputed_rows_retained": 4718,
+    "matches_gate1_audit_counts": true,
+    "semi_pres_disambiguation_verified": {
+      "CZE": "Czech Republic_Exec",
+      "FIN": "Finland_Exec",
+      "FRA": "France_Pres",
+      "POL": "Poland_Exec",
+      "PRT": "Portugal_Exec"
+    },
+    "emitted_npz_metadata_checks": {
+      "total_ead_npz": 26,
+      "rc_ead_npz": 24,
+      "s1_dev_ead_npz": 2,
+      "s1_dev_ead_countries": [
+        "GBR",
+        "USA"
+      ],
+      "all_causal_class_B": true,
+      "all_q6_eligible_False": true,
+      "all_smoothing_causality_bilateral": true,
+      "all_5_channels_exact": true,
+      "all_deterministic_counter_guarded": true,
+      "all_parities_exact": true,
+      "ead_bloc_sign_source_counts_across_rc": {
+        "dpi_execrlc": 22,
+        "parlgov_family_pre1975_offline_fallback": 3,
+        "usa_exec_calendar_post1933": 1,
+        "vparty_irt": 12
+      },
+      "ead_stock_causal_class_counts_across_rc": {
+        "A": 12,
+        "B": 12
+      }
+    }
+  },
+  "cabinet_episodes_panel_audit": {
+    "required_13_columns_present": true,
+    "total_columns_count": 20,
+    "rows_total": 1574,
+    "countries_n": 48,
+    "source_kind_counts": {
+      "PARLGOV": 1347,
+      "DPI": 227
+    },
+    "caretaker_rows": 116,
+    "col_1962_66_70_rows": 3,
+    "col_1962_66_70_all_pact_true": true,
+    "col_1962_66_70_all_sign_null": true,
+    "col_1962_66_70_sources": [
+      "blocked_anti_blair_col_frente_nacional"
+    ],
+    "bloc_sign_source_distribution": {
+      "dpi_execrlc": 727,
+      "unavailable": 389,
+      "parlgov_family_pre1975_offline_fallback": 266,
+      "vparty_irt": 178,
+      "blocked_anti_blair_gbr_pre1945": 11,
+      "blocked_anti_blair_col_frente_nacional": 3
+    },
+    "pre1975_fallback_rows": 266,
+    "pre1975_fallback_year_bounds": [
+      1945,
+      1972
+    ],
+    "pre1975_fallback_rows_outside_1945_1974": 0,
+    "pre1975_fallback_all_tipo_b": true,
+    "s1_dev_rows": 93,
+    "s1_dev_bad_countries": [],
+    "s1_dev_year_bounds_1945_1995_ok": true
+  },
+  "wdi_macro_controls_panel_audit": {
+    "required_9_columns_present": true,
+    "total_columns_count": 9,
+    "rows_total": 2978,
+    "countries_n": 48,
+    "year_bounds": [
+      1960,
+      2025
+    ],
+    "ilo_pre1991_non_null": 0,
+    "ilo_post1991_non_null": 1680,
+    "nat_pre1991_non_null": 560,
+    "cpi_and_asinh_non_null_parity_exact": true,
+    "cpi_asinh_all_finite_where_present": true,
+    "s1_dev_rows": 216,
+    "s1_dev_bad_countries": [],
+    "s1_dev_year_bounds": [
+      1960,
+      1995
+    ]
+  },
+  "garzia_ap_staging_audit": {
+    "staging_exists": true,
+    "staging_rows": 189,
+    "staging_countries_n": 18,
+    "staging_all_causal_class_A": true,
+    "emitted_npz_without_marpor": 0,
+    "vparty_contamination": false
+  },
+  "v2_0a_added_npz_census": {
+    "total_v20_added_npz": 144,
+    "total_npz_in_splits_manifest_v2_0": 519,
+    "gate2_authorized_npz_total": 36,
+    "by_family_and_bucket": {
+      "COL_ELECTORAL_COMPETITION|quarantined_rc": 1,
+      "EAD_DYAD_APPROVAL_QUARTERLY|quarantined_rc": 24,
+      "EAD_DYAD_APPROVAL_QUARTERLY|s1_dev_v20_ext": 2,
+      "GBR_POLICY_MOOD_ANNUAL|quarantined_rc": 1,
+      "GBR_POLICY_MOOD_ANNUAL|s1_dev_v20_ext": 1,
+      "INST_EROSION_ANNUAL|quarantined_rc": 50,
+      "INST_EROSION_ANNUAL|s1_dev_v20_ext": 5,
+      "VPARTY_CABINET_SUPPLY|quarantined_rc": 30,
+      "VPARTY_POLES|quarantined_rc": 30
+    }
+  },
+  "gate2_v2_0_official_summary": {
+    "preregistro_v2_0_sealed": false,
+    "s2_oos_blindness_verified": true,
+    "authorized_tensors_loaded_count": 36,
+    "max_year_ref_loaded": 1995,
+    "r_g2_v2_1_signed_approval_promoted_to_3a": false,
+    "r_g2_v2_1_auto_downgrade_to_3b_triggered": true,
+    "r_g2_v2_2_n11_q6_pass": true,
+    "r_g2_v2_4_p2_scale_invariance_pass": true,
+    "r_g2_v2_7_panel_nulls_pass": true,
+    "plane_registry_v20_sha256": "ed904d69cad65738349cdfdcc44e338dfaaf8827214d4f932d5ea4e0a495f2c9"
+  },
+  "contract_hygiene_findings_for_v2_0b": [
+    {
+      "id": "HYG-V2A-1",
+      "severity": "MINOR_HYGIENE_FOR_V20B",
+      "location": "etl/core/registry_v2.py:539 & politopus/planes_v2.py:209",
+      "finding": "COL_ELECTORAL_COMPETITION declares f1_prohibited=False (and hypotheses=('H1a_FALLBACK', 'H1d') in planes_v2.py:209), whereas contract v2.0.1/v2.0.2 (G3-V2-RT16) requires f1_prohibited=True (non-ideological fragmentation/ENP clock)."
+    },
+    {
+      "id": "HYG-V2A-2",
+      "severity": "MINOR_HYGIENE_FOR_V20B",
+      "location": "politopus/planes_v2.py:176-186 vs 227-238",
+      "finding": "In PLANE_REGISTRY_V20, EAD_DYAD_APPROVAL_QUARTERLY primary entry currently maps signed_ead_smoothed_qtr while signed_ead_unsmoothed_qtr sits in SECONDARY_AND_FALLBACK_PLANES_V20. Under contract v2.0.2, swap primary corroboration to signed_ead_unsmoothed_qtr and keep signed_ead_smoothed_qtr as sensitivity before sealing PREREGISTRO_v2.0_GLOBAL.json."
+    },
+    {
+      "id": "HYG-V2A-3",
+      "severity": "INFO_VERIFIED_SAFE",
+      "location": "etl/core/registry_v2.py:546 & politopus/seismograph_v2.py:74",
+      "finding": "GBR_POLICY_MOOD_ANNUAL uses smoothing_causality='BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS' (stricter sub-tag of BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD); verified physically blocked by CausalClassViolationError in seismograph_v2.py (allowlist == 'PURE_FORWARD_OR_CONTEMPORANEOUS')."
+    }
+  ]
+}
