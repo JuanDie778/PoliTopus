@@ -14,6 +14,7 @@ Cumple estrictamente (`G3-V2-RT12` y `G3-V2-RT13`):
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import re
 from typing import Any, Dict, List, Mapping, Optional, Set
@@ -168,7 +169,7 @@ def _fmt_3a_float(val: Any, ndigits: int = 4, fallback: str = "N/A") -> str:
     if val is None or isinstance(val, bool):
         return fallback
     if isinstance(val, float):
-        return f"{val:.{ndigits}f}"
+        return f"{val:.{ndigits}f}" if math.isfinite(val) else fallback
     if isinstance(val, int):
         return str(val)
     return str(val)

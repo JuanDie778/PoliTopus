@@ -35,6 +35,7 @@ from politopus.gate3.monte_carlo import stateless_stage_rng
 from politopus.gate3_v2.chamber_3a_v2 import (
     _count_wsindy_law_regimes,
     _is_sensitivity_r2_tensor,
+    _safe_flag_bool,
     _safe_round,
     _sanitize_json_tree,
     _summarize_wsindy_physics,
@@ -130,6 +131,19 @@ def _copula_mi(x: np.ndarray, y: np.ndarray) -> float:
     return float(-0.5 * math.log(max(1.0 - rho * rho, 1e-12)))
 
 
+def _safe_year_int(val: Any) -> Optional[int]:
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        fv = float(val)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(fv):
+        return None
+    yr = int(round(fv))
+    return yr if yr > 0 else None
+
+
 def scan_3b1_cross_couplings_v2(
     tensors: Sequence[PoliTensorND],
     *,
@@ -143,19 +157,26 @@ def scan_3b1_cross_couplings_v2(
 
     candidates: List[Dict[str, Any]] = []
     for iso in sorted(by_iso.keys()):
-        series_map: List[Tuple[str, Dict[int, float]]] = []
+        series_map: List[Tuple[str, str, Dict[int, float]]] = []
         for ts in by_iso[iso]:
             yr_vals, yr_idx, counts = np.unique(ts.year_ref, return_index=True, return_counts=True)
             uniq_mask = counts == 1
             if int(np.sum(uniq_mask)) >= 10:
                 idx_u = yr_idx[uniq_mask]
-                yd = {int(yr_vals[uniq_mask][k]): float(ts.X[idx_u[k], 0]) for k in range(idx_u.size)}
-                series_map.append((f"{iso}:{ts.family}", yd))
+                yd = {
+                    int(yr_vals[uniq_mask][k]): float(ts.X[idx_u[k], 0])
+                    for k in range(idx_u.size)
+                    if math.isfinite(float(ts.X[idx_u[k], 0]))
+                }
+                if len(yd) >= 10:
+                    series_map.append((str(ts.family), f"{iso}:{ts.family}:{ts.tensor_id}", yd))
 
         for i in range(len(series_map)):
             for j in range(i + 1, len(series_map)):
-                id_a, map_a = series_map[i]
-                id_b, map_b = series_map[j]
+                fam_a, id_a, map_a = series_map[i]
+                fam_b, id_b, map_b = series_map[j]
+                if fam_a == fam_b:
+                    continue
                 common_yrs = sorted(set(map_a.keys()).intersection(map_b.keys()))
                 if len(common_yrs) < 10:
                     continue
@@ -224,7 +245,9 @@ def scan_3b2_institutional_friction_v2(
     friction_by_iso_yr: Dict[Tuple[str, int], bool] = {}
     for ep in cabinet_episodes:
         iso = str(ep.get("country_iso3", "")).strip().upper()
-        if bool(ep.get("caretaker_flag", False)) or bool(ep.get("constitutional_pact_turnover", False)):
+        if _safe_flag_bool(ep.get("caretaker_flag", False)) or _safe_flag_bool(
+            ep.get("constitutional_pact_turnover", False)
+        ):
             continue
         if allow_usa_benchmark_only:
             if iso != "USA":
@@ -232,9 +255,14 @@ def scan_3b2_institutional_friction_v2(
         else:
             if iso == "USA":
                 continue
-        sy = int(ep.get("start_year", 0) or 0)
-        ey = int(ep.get("end_year", sy) or sy)
-        is_fric = bool(ep.get("minority_cabinet_flag", False) or ep.get("coalition_cabinet_flag", False))
+        sy = _safe_year_int(ep.get("start_year"))
+        if sy is None:
+            continue
+        ey_raw = _safe_year_int(ep.get("end_year"))
+        ey = ey_raw if ey_raw is not None else sy
+        is_fric = _safe_flag_bool(ep.get("minority_cabinet_flag", False)) or _safe_flag_bool(
+            ep.get("coalition_cabinet_flag", False)
+        )
         for y in range(sy, max(sy, ey) + 1):
             prev = friction_by_iso_yr.get((iso, y), False)
             friction_by_iso_yr[(iso, y)] = bool(prev or is_fric)
@@ -243,17 +271,26 @@ def scan_3b2_institutional_friction_v2(
     for ts in _select_sorted_3b_tensors(tensors, allow_usa_benchmark_only=allow_usa_benchmark_only):
         if ts.t_years.size < 8:
             continue
-        vel = np.abs(compute_causal_velocity_1d(ts.t_years, ols_detrend_batch(ts.t_years, ts.X[:, 0])))
+        t_arr = np.asarray(ts.t_years, dtype=np.float64)
+        x0 = np.asarray(ts.X[:, 0], dtype=np.float64)
+        fin = np.isfinite(t_arr) & np.isfinite(x0)
+        if int(np.sum(fin)) < 8:
+            continue
+        vel = np.abs(compute_causal_velocity_1d(t_arr[fin], ols_detrend_batch(t_arr[fin], x0[fin])))
+        yr_fin = np.asarray(ts.year_ref, dtype=np.int32)[fin]
         fric_speeds: List[float] = []
         unif_speeds: List[float] = []
-        for idx_y, yr in enumerate(ts.year_ref):
+        for idx_y, yr in enumerate(yr_fin):
+            vv = float(vel[idx_y])
+            if not math.isfinite(vv):
+                continue
             key = (ts.country_iso3, int(yr))
             if key not in friction_by_iso_yr:
                 continue
             if friction_by_iso_yr[key]:
-                fric_speeds.append(float(vel[idx_y]))
+                fric_speeds.append(vv)
             else:
-                unif_speeds.append(float(vel[idx_y]))
+                unif_speeds.append(vv)
 
         n_f = len(fric_speeds)
         n_u = len(unif_speeds)
@@ -328,10 +365,11 @@ def scan_3b3_subspace_rotation_and_local_cycles_v2(
         if not all(ch in cmap for ch in req_channels):
             continue
 
-        rile_p10 = np.asarray(ts.X[:, cmap["marpor_rile_p10"]], dtype=np.float64)
-        rile_p90 = np.asarray(ts.X[:, cmap["marpor_rile_p90"]], dtype=np.float64)
-        galtan_p10 = np.asarray(ts.X[:, cmap["marpor_galtan_p10"]], dtype=np.float64)
-        galtan_p90 = np.asarray(ts.X[:, cmap["marpor_galtan_p90"]], dtype=np.float64)
+        # Usar X_raw (escala MARPOR [-100, +100] conmensurable) para evitar distorsión por logit M6 canal-a-canal
+        rile_p10 = np.asarray(ts.X_raw[:, cmap["marpor_rile_p10"]], dtype=np.float64)
+        rile_p90 = np.asarray(ts.X_raw[:, cmap["marpor_rile_p90"]], dtype=np.float64)
+        galtan_p10 = np.asarray(ts.X_raw[:, cmap["marpor_galtan_p10"]], dtype=np.float64)
+        galtan_p90 = np.asarray(ts.X_raw[:, cmap["marpor_galtan_p90"]], dtype=np.float64)
         t_arr = np.asarray(ts.t_years, dtype=np.float64)
         yr_arr = np.asarray(ts.year_ref, dtype=np.int32)
 
@@ -573,17 +611,26 @@ def scan_3b4_and_3b5_breaks_and_anomalies_v2(
     for ts in _select_sorted_3b_tensors(tensors, allow_usa_benchmark_only=allow_usa_benchmark_only):
         if ts.t_years.size < 12:
             continue
-        b_res = detect_single_structural_break_bic(ts.t_years, ts.X[:, 0])
+        t_raw = np.asarray(ts.t_years, dtype=np.float64)
+        x_raw = np.asarray(ts.X[:, 0], dtype=np.float64)
+        yr_raw = np.asarray(ts.year_ref, dtype=np.int32)
+        fin = np.isfinite(t_raw) & np.isfinite(x_raw)
+        if int(np.sum(fin)) < 12:
+            continue
+        t_fin = t_raw[fin]
+        x_fin = x_raw[fin]
+        yr_fin = yr_raw[fin]
+        b_res = detect_single_structural_break_bic(t_fin, x_fin)
         if b_res.get("break_detected"):
             brk_idx = b_res.get("break_index")
             fallback_yr_int: Optional[int] = (
-                int(ts.year_ref[int(brk_idx)])
+                int(yr_fin[int(brk_idx)])
                 if brk_idx is not None
                 else (int(round(float(b_res["break_year"]))) if b_res.get("break_year") is not None else None)
             )
             multi_yrs = _detect_pelt_multi_break_years_stage1_style(
-                ts.year_ref,
-                ts.X[:, 0],
+                yr_fin,
+                x_fin,
                 fallback_break_year_int=fallback_yr_int,
                 min_seg=6,
             )
@@ -599,13 +646,13 @@ def scan_3b4_and_3b5_breaks_and_anomalies_v2(
                     "epistemic_label": EMERGENT_LABEL_V2,
                 }
             )
-        y_det = ols_detrend_batch(ts.t_years, ts.X[:, 0])
+        y_det = ols_detrend_batch(t_fin, x_fin)
         sd = max(float(np.std(y_det, ddof=1)), 1e-9)
         z = y_det / sd
         extreme_idx = [int(k) for k in np.where(np.abs(z) >= 2.5)[0]]
         extreme_sorted = sorted(
             extreme_idx,
-            key=lambda k: (-abs(float(z[k])), int(ts.year_ref[k])),
+            key=lambda k: (-abs(float(z[k])), int(yr_fin[k]), k),
         )
         for k in extreme_sorted[:5]:
             anomalies.append(
@@ -613,7 +660,7 @@ def scan_3b4_and_3b5_breaks_and_anomalies_v2(
                     "country_iso3": ts.country_iso3,
                     "tensor_id": ts.tensor_id,
                     "family": ts.family,
-                    "year_ref": int(ts.year_ref[k]),
+                    "year_ref": int(yr_fin[k]),
                     "z_score": round(float(z[k]), 4),
                     "epistemic_label": EMERGENT_LABEL_V2,
                 }
@@ -633,8 +680,17 @@ def scan_3b5_velocity_mad_shocks_v2(
     for ts in _select_sorted_3b_tensors(tensors, allow_usa_benchmark_only=allow_usa_benchmark_only):
         if ts.t_years.size < 8:
             continue
-        dt = np.maximum(np.diff(np.asarray(ts.t_years, dtype=np.float64)), 1e-6)
-        vel = np.diff(np.asarray(ts.X[:, 0], dtype=np.float64)) / np.sqrt(dt)
+        t_raw = np.asarray(ts.t_years, dtype=np.float64)
+        x_raw = np.asarray(ts.X[:, 0], dtype=np.float64)
+        yr_raw = np.asarray(ts.year_ref, dtype=np.int32)
+        fin = np.isfinite(t_raw) & np.isfinite(x_raw)
+        if int(np.sum(fin)) < 8:
+            continue
+        t_fin = t_raw[fin]
+        x_fin = x_raw[fin]
+        yr_fin = yr_raw[fin]
+        dt = np.maximum(np.diff(t_fin), 1e-6)
+        vel = np.diff(x_fin) / np.sqrt(dt)
         med = float(np.median(vel))
         mad = 1.4826 * float(np.median(np.abs(vel - med)))
         std_v = float(np.std(vel))
@@ -643,7 +699,7 @@ def scan_3b5_velocity_mad_shocks_v2(
         cand_idx = [int(k) for k in np.where(np.abs(z_vel) >= float(z_threshold))[0]]
         cand_sorted = sorted(
             cand_idx,
-            key=lambda k: (-abs(float(z_vel[k])), int(ts.year_ref[k + 1])),
+            key=lambda k: (-abs(float(z_vel[k])), int(yr_fin[k + 1]), k),
         )
         for k in cand_sorted[: int(top_k_per_series)]:
             shocks.append(
@@ -652,7 +708,7 @@ def scan_3b5_velocity_mad_shocks_v2(
                     "tensor_id": ts.tensor_id,
                     "family": ts.family,
                     "causal_class": str(ts.causal_class),
-                    "year_ref": int(ts.year_ref[k + 1]),
+                    "year_ref": int(yr_fin[k + 1]),
                     "z_vel_mad": round(float(z_vel[k]), 4),
                     "abs_z_vel_mad": round(abs(float(z_vel[k])), 4),
                     "epistemic_label": EMERGENT_LABEL_V2,
@@ -712,7 +768,11 @@ def scan_3b6_downgraded_approval_conjugate_pairs_v2(
         if ts.t_years.size < 16:
             continue
         if ts.family == "EAD_DYAD_APPROVAL_QUARTERLY":
-            ps_u = project_primary_plane_v2(ts, contracts=contracts)
+            try:
+                ps_u = project_primary_plane_v2(ts, contracts=contracts)
+                ps_s = project_ead_smoothed_sensitivity_plane_v2(ts, contracts=contracts)
+            except KeyError:
+                continue
             rng_u, _ = stateless_stage_rng(master_seed, ts.tensor_id, "GSJS", "3B6_EAD_UNSMOOTHED", 1)
             gm_u = evaluate_phase_geometry_and_chirality(
                 ps_u.t_years,
@@ -721,7 +781,6 @@ def scan_3b6_downgraded_approval_conjugate_pairs_v2(
                 n_chirality_surrogates=n_surr,
                 rng=rng_u,
             )
-            ps_s = project_ead_smoothed_sensitivity_plane_v2(ts, contracts=contracts)
             rng_s, _ = stateless_stage_rng(master_seed, ts.tensor_id, "GSJS", "3B6_EAD_SMOOTHED", 1)
             gm_s = evaluate_phase_geometry_and_chirality(
                 ps_s.t_years,
@@ -736,11 +795,11 @@ def scan_3b6_downgraded_approval_conjugate_pairs_v2(
                     "country_iso3": ts.country_iso3,
                     "tensor_id": ts.tensor_id,
                     "primary_plane_id": ps_u.plane_id,
-                    "lz_unsmoothed": round(float(gm_u["lz_trap_observed_xy"]), 5),
-                    "p_chirality_unsmoothed": round(float(gm_u["chirality_2d_p_value"]), 6),
+                    "lz_unsmoothed": _safe_round(gm_u.get("lz_trap_observed_xy"), 5),
+                    "p_chirality_unsmoothed": _safe_round(gm_u.get("chirality_2d_p_value"), 6),
                     "sensitivity_plane_id": ps_s.plane_id,
-                    "lz_smoothed_sensitivity": round(float(gm_s["lz_trap_observed_xy"]), 5),
-                    "p_chirality_smoothed_sensitivity": round(float(gm_s["chirality_2d_p_value"]), 6),
+                    "lz_smoothed_sensitivity": _safe_round(gm_s.get("lz_trap_observed_xy"), 5),
+                    "p_chirality_smoothed_sensitivity": _safe_round(gm_s.get("chirality_2d_p_value"), 6),
                     "wsindy_physics": ws_u,
                     "epistemic_label": EMERGENT_LABEL_V2,
                 }
@@ -748,7 +807,7 @@ def scan_3b6_downgraded_approval_conjugate_pairs_v2(
         elif ts.family in exec_fams:
             try:
                 ps_x = project_primary_plane_v2(ts, contracts=contracts)
-            except Exception:
+            except KeyError:
                 continue
             rng_x, _ = stateless_stage_rng(master_seed, ts.tensor_id, "GSJS", "3B6_EXEC_APPROVAL", 1)
             gm_x = evaluate_phase_geometry_and_chirality(
@@ -765,8 +824,8 @@ def scan_3b6_downgraded_approval_conjugate_pairs_v2(
                     "tensor_id": ts.tensor_id,
                     "family": ts.family,
                     "plane_id": ps_x.plane_id,
-                    "lz_signed_approval": round(float(gm_x["lz_trap_observed_xy"]), 5),
-                    "p_chirality_exploratory": round(float(gm_x["chirality_2d_p_value"]), 6),
+                    "lz_signed_approval": _safe_round(gm_x.get("lz_trap_observed_xy"), 5),
+                    "p_chirality_exploratory": _safe_round(gm_x.get("chirality_2d_p_value"), 6),
                     "wsindy_physics": ws_x,
                     "epistemic_label": EMERGENT_LABEL_V2,
                 }

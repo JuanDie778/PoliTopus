@@ -50,6 +50,19 @@ ARM_4B2_ELIGIBLE_SPECS: Tuple[Tuple[str, str, str], ...] = (
 )
 
 
+def _is_sensitivity_r2_tensor_q4(ts: PoliTensorND) -> bool:
+    rel_norm = f"/{str(ts.relpath).replace(chr(92), '/')}".lower()
+    if "/sensitivity_r2/" in rel_norm:
+        return True
+    if str(ts.split_visibility) == "SENSITIVITY_R2_QUARANTINED":
+        return True
+    if str(ts.meta.get("split_visibility", "")) == "SENSITIVITY_R2_QUARANTINED":
+        return True
+    if str(ts.meta.get("regime_rule", "")).upper() == "R2":
+        return True
+    return False
+
+
 def extract_arm_4b2_country_series_v2(
     tensors: Sequence[PoliTensorND],
     *,
@@ -59,8 +72,9 @@ def extract_arm_4b2_country_series_v2(
     Extrae como máximo `1` serie trimestral de aprobación cruda + contador `sawtooth` sin signo por país:
       - `allow_usa_benchmark_only=False` (default): países no-USA (`EXEC_APPROVAL_QUARTERLY`,
         `EAD_DYAD_APPROVAL_QUARTERLY`).
-      - `allow_usa_benchmark_only=True`: exclusivamente `USA` (sin agregados), admitiendo también
-        `USA_EXEC_APPROVAL_QUARTERLY` si sus canales de aprobación cruda y `sawtooth` están presentes.
+      - `allow_usa_benchmark_only=True`: exclusivamente `USA` (sin agregados ni `sensitivity_R2`),
+        admitiendo también `USA_EXEC_APPROVAL_QUARTERLY` si sus canales de aprobación cruda y `sawtooth`
+        están presentes.
     Mapea la aprobación cruda a la clave canónica `'raw_net_approval_qtr'` exigida por `panel_fe_v2`.
     """
     active_specs = (
@@ -80,7 +94,7 @@ def extract_arm_4b2_country_series_v2(
         if bool(ts.meta.get("is_aggregate", False)):
             continue
         if allow_usa_benchmark_only:
-            if ts.country_iso3 != "USA":
+            if ts.country_iso3 != "USA" or _is_sensitivity_r2_tensor_q4(ts):
                 continue
         else:
             if ts.country_iso3 == "USA":

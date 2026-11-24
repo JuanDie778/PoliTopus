@@ -236,6 +236,19 @@ def _filter_usa_rc_tensors(usa_tensors: Sequence[PoliTensorND]) -> List[PoliTens
     )
 
 
+def _safe_flag_bool(val: Any) -> bool:
+    if val is None:
+        return False
+    if isinstance(val, (bool, np.bool_)):
+        return bool(val)
+    if isinstance(val, (int, float, np.integer, np.floating)):
+        fv = float(val)
+        return math.isfinite(fv) and fv != 0.0
+    if isinstance(val, str):
+        return val.strip().lower() in {"1", "true", "t", "yes"}
+    return bool(val)
+
+
 def _select_usa_benchmark_primary_f1_clock(
     usa_rc_tensors: Sequence[PoliTensorND],
     *,
@@ -246,7 +259,11 @@ def _select_usa_benchmark_primary_f1_clock(
         return None
     by_fam: Dict[str, List[PoliTensorND]] = {}
     for ts in usa_rc_tensors:
-        if ts.country_iso3 == "USA" and not bool(ts.meta.get("is_aggregate", False)):
+        if (
+            ts.country_iso3 == "USA"
+            and not bool(ts.meta.get("is_aggregate", False))
+            and not _is_sensitivity_r2_tensor(ts)
+        ):
             by_fam.setdefault(ts.family, []).append(ts)
 
     priority: List[str] = ["MARPOR_CABINET_SUPPLY"]
@@ -534,7 +551,7 @@ def _evaluate_usa_primary_f1_mirror(
         return None
     try:
         ps = project_primary_plane_v2(chosen, contracts=contracts)
-    except Exception:
+    except KeyError:
         return None
 
     des_id = map_family_to_design_id_v2(chosen.family, chosen.t_years)
@@ -762,7 +779,7 @@ def _evaluate_usa_q5_isolated_mirror(
             continue
         try:
             ps = project_primary_plane_v2(ts, contracts=contracts)
-        except Exception:
+        except KeyError:
             continue
         pol_affect_records.append(
             _eval_series_h1c(ps, outcome_domain="POLARIZATION_OR_AFFECT", base_family=ts.family)
@@ -843,7 +860,7 @@ def _evaluate_usa_q6_v204_mirror(
                 b_max=b_max,
                 escalation_p_threshold=esc_thr,
             )
-        except CausalClassViolationError:
+        except (CausalClassViolationError, KeyError):
             skipped_sensors.append(f"{ts.family}:{ts.tensor_id}")
             continue
         sensor_records.append(res_q6)
@@ -873,7 +890,13 @@ def _evaluate_usa_benchmark_summary(
     project_root: Optional[Path] = None,
 ) -> Dict[str, Any]:
     usa_rc_tensors = _filter_usa_rc_tensors(usa_tensors)
-    n_r2_excluded = sum(1 for ts in usa_tensors if _is_sensitivity_r2_tensor(ts))
+    n_r2_excluded = sum(
+        1
+        for ts in usa_tensors
+        if ts.country_iso3 == "USA"
+        and not bool(ts.meta.get("is_aggregate", False))
+        and _is_sensitivity_r2_tensor(ts)
+    )
     usa_ero_ts = _find_usa_erosion_tensor(usa_rc_tensors)
 
     rows: List[Dict[str, Any]] = []
@@ -882,7 +905,7 @@ def _evaluate_usa_benchmark_summary(
             continue
         try:
             ps = project_primary_plane_v2(ts, contracts=contracts)
-        except Exception:
+        except KeyError:
             continue
         rng, _ = stateless_stage_rng(cfg.master_seed, ts.tensor_id, "GSJS", "USA_BENCHMARK_POST_STAGE1", 1)
         res = analyze_single_spell(
@@ -956,8 +979,8 @@ def _evaluate_usa_benchmark_summary(
     usa_comp_eps = [
         ep
         for ep in usa_eps
-        if not bool(ep.get("caretaker_flag", False))
-        and not bool(ep.get("constitutional_pact_turnover", False))
+        if not _safe_flag_bool(ep.get("caretaker_flag", False))
+        and not _safe_flag_bool(ep.get("constitutional_pact_turnover", False))
     ]
     q4_arm_4b2_mirror = {
         **arm_4b2_usa,
