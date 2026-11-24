@@ -18,7 +18,8 @@ Su diseño constitucional sigue el principio **"Ciencia antes que Dogma"**: sepa
 | **Constitución y Pliegos `v2.0.3`** | **CONVERGIDOS AL 100 % (`0` discrepancias)** entre `Auditor`, `Gate 3`, `planes_v2.py` y `registry_v2.py` | `Manifiesto.md` (`v2.0`), `plane_registry_v20_sha256 = fc253ff78bd9daaf…` |
 | **`Gate 1 v2.0a` (`wave = v2.0a_open`)** | **CERTIFICADO (`20/20 PASS_ZERO_LEAKS`)** con `EAD 3.0`, `ParlGov`, `DPI2023`, `V-Dem F7`, `V-Party`, `WDI CDN`, `Garzia` y `Bartle GBR` (`375/375` `.npz` `v1.2b` intactos) | `reports/data_steward/AUDIT_GATE1_V2_0A_CERTIFICATION.md` (`3df8228`), `splits_manifest_v2_0.json` |
 | **`Gate 2 v2.0` (Oráculos y Calibración)** | **CERTIFICADO (`1,000` réplicas/celda, `0` acceso `S2_OOS`)**: `N11 <= 0.040`, `N7 = 0.006`, `N12 = 0.038`, `N8 = 0.048`, `P2` invariante (`1.39e-17`), `N10_v2 -> AutoDowngradeTo3B` (`MARPOR` primario `F1`), `tau_1/2 = 8.0a / 3.0a` | `reports/gate2_v2_0/GATE2_V2_0_CALIBRATION_REPORT.md` |
-| **`Gate 3 v2.0` (`politopus/gate3_v2/`)** | **CERTIFICADO EN SECO (`18/18` Red Team `RT1–RT18` + `41/41` tests `v2.0`/AST verdes)** | `HEAD` en `master`, **`PREREGISTRO_v2.0_GLOBAL.json` NO sellado** |
+| **`Gate 3 v2.0` (`politopus/gate3_v2/`)** | **CERTIFICADO EN SECO (`18/18` Red Team `RT1–RT18` + `verify_reproducibility.py` + `148` tests verdes)** | `HEAD` en `master`, **`PREREGISTRO_v2.0_GLOBAL.json` NO sellado** |
+| **Fase B2 (Potencia, Radiografía `47p`, Paper y Figuras)** | **COMPLETADA (integrada en `master`)**: fronteras `P5..P8` + *baselines* (`Q2/Q4/Q5`), sensibilidad `S1_DEV`/`N10_v2`, radiografía `47p`, ensayo E2E `v2.0b`, benchmark `47p` (`0.617 GB` RAM), borrador paper/apéndice y `6` figuras `.svg` offline. **Pendiente pre-sello:** hotfix `v2.0.4` en `seismograph_v2.py` (`Q6`). | `reports/gate2_v2_0/gate2_v2_0_power_and_benchmark.md`, `docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md`, `reports/figures_v2_preview/index.html` |
 | **Bloqueo externo para `Stage 2`** | **`manifesto-project.wzb.eu` offline por timeout** (ola `v2.0b_marpor` lista para enchufe automático en 1 comando al depositar `MPDataset_MPDS*.csv`) | **47 países no-USA permanecen 100 % vírgenes** |
 
 ---
@@ -41,6 +42,7 @@ Su diseño constitucional sigue el principio **"Ciencia antes que Dogma"**: sepa
   - **`politopus/gate3_v2/`**: tribunal confirmatorio ciego `Stage 2` (`chamber_3a_v2.py`, `chamber_3b_v2.py`, `fdr_v2.py`, `manifesto_q1_v2..q6_v2.py`, `seal_prereg_v2.py`, `vault_loader_v2.py`, `redteam_v2.py`).
 - **`data/`** — Datos crudos (`data/raw/`, binarios/manuales en `.gitignore`), *staging* y bóveda canónica (`data/canonical/`: `375` `.npz` `v1.2b` + `144` `.npz` `v2.0a`, paneles Parquet `v2.0` y espejos cuarentenados `panels/s1_dev/`).
 - **`docs/`** y **`reports/`** — Especificaciones, catálogos, prerregistros sellados e informes auditables.
+- **`scripts/`** — Herramientas operativas reproducibles (`verify_reproducibility.py`, `audit_level1_coverage_readiness.py` y generador de figuras sin dependencias `scripts/figures/`).
 - **`tests/`** — Suites de regresión `v1.0–v1.2`, AST, `Gate 1 v2.0`, `Gate 2 v2.0` y `Gate 3 v2.0` (`RT1–RT18`).
 
 ---
@@ -59,6 +61,8 @@ Su diseño constitucional sigue el principio **"Ciencia antes que Dogma"**: sepa
 - **[`reports/data_steward/AUDIT_GATE1_V2_0A_CERTIFICATION.md`](reports/data_steward/AUDIT_GATE1_V2_0A_CERTIFICATION.md)** — Certificación independiente de `Gate 1 v2.0a`.
 - **[`reports/gate2_v2_0/GATE2_V2_0_CALIBRATION_REPORT.md`](reports/gate2_v2_0/GATE2_V2_0_CALIBRATION_REPORT.md)** y [`gate2_v2_0_calibrated_thresholds.json`](reports/gate2_v2_0/gate2_v2_0_calibrated_thresholds.json) — Calibración de oráculos `Gate 2 v2.0` (`1,000` réplicas/celda).
 - **[`reports/gate3_design/v2_0/PLIEGO_GATE3_V2_0_GLOBAL.md`](reports/gate3_design/v2_0/PLIEGO_GATE3_V2_0_GLOBAL.md)** y [`gate3_contracts_v2_0.json`](reports/gate3_design/v2_0/gate3_contracts_v2_0.json) (`v2.0.3`) — Diseño confirmatorio `Stage 2`.
+- **[`docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md`](docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md)** y [`APPENDIX_ORACLES_AND_REPLICATION.md`](docs/paper/APPENDIX_ORACLES_AND_REPLICATION.md) — Borrador académico pre-Stage 2 (`6/6` marcadores `{{STAGE2::Q*_VERDICT}}`) y apéndice cuantitativo/replicación.
+- **[`reports/figures_v2_preview/index.html`](reports/figures_v2_preview/index.html)** (`scripts/figures/`) — Visor offline con `6` figuras vectoriales `.svg` (`Stage 1 USA`, `Gate 2 v2.0` y radiografía `47p`).
 
 ### Archivos Sellados e Históricos (`Stage 1 USA` / `v1.0–v1.2` — NO EDITAR)
 - **[`docs/MANIFIESTO_v1.0_ARCHIVO.md`](docs/MANIFIESTO_v1.0_ARCHIVO.md)** — Manifiesto fundacional `v1.0` bit a bit.
@@ -87,7 +91,10 @@ uv sync
 # 4. Verificación en seco de Gate 3 v2.0 (0 accesos a S2_OOS)
 .venv\Scripts\python.exe -m politopus.runners.run_gate3_v2 --dry-run
 
-# 5. Calibración Gate 2 v2.0 (rápida o completa a 1,000 réplicas)
+# 5. Verificador 1-clic de sellos SHA-256, convergencia 4-way y determinismo
+.venv\Scripts\python.exe scripts/verify_reproducibility.py
+
+# 6. Calibración Gate 2 v2.0 (rápida o completa a 1,000 réplicas)
 .venv\Scripts\python.exe -m politopus.runners.run_gate2_v20 --quick
 .venv\Scripts\python.exe -m politopus.runners.run_gate2_v20 --full --workers 4
 ```
