@@ -43,48 +43,69 @@ from politopus.surrogates import ols_detrend_batch
 
 ARM_4B2_ELIGIBLE_SPECS: Tuple[Tuple[str, str, str], ...] = (
     ("EXEC_APPROVAL_QUARTERLY", "raw_net_approval_qtr", "exec_unsigned_tenure_qtr_sawtooth"),
+    ("USA_EXEC_APPROVAL_QUARTERLY", "gallup_net_approval", "exec_unsigned_tenure_qtr_sawtooth"),
+    ("USA_EXEC_APPROVAL_QUARTERLY", "gallup_net_approval", "exec_signed_tenure_qtr_sawtooth"),
+    ("USA_EXEC_APPROVAL_QUARTERLY", "raw_net_approval_qtr", "exec_unsigned_tenure_qtr_sawtooth"),
     ("EAD_DYAD_APPROVAL_QUARTERLY", "raw_net_ead_unsmoothed_qtr", "exec_unsigned_tenure_qtr_sawtooth"),
 )
 
 
 def extract_arm_4b2_country_series_v2(
     tensors: Sequence[PoliTensorND],
+    *,
+    allow_usa_benchmark_only: bool = False,
 ) -> List[Dict[str, Any]]:
     """
-    Extrae como máximo `1` serie trimestral de aprobación cruda + contador `sawtooth` sin signo por país no-USA:
-      1. `EXEC_APPROVAL_QUARTERLY` (`raw_net_approval_qtr`, `exec_unsigned_tenure_qtr_sawtooth`)
-      2. `EAD_DYAD_APPROVAL_QUARTERLY` (`raw_net_ead_unsmoothed_qtr`, `exec_unsigned_tenure_qtr_sawtooth`)
+    Extrae como máximo `1` serie trimestral de aprobación cruda + contador `sawtooth` sin signo por país:
+      - `allow_usa_benchmark_only=False` (default): países no-USA (`EXEC_APPROVAL_QUARTERLY`,
+        `EAD_DYAD_APPROVAL_QUARTERLY`).
+      - `allow_usa_benchmark_only=True`: exclusivamente `USA` (sin agregados), admitiendo también
+        `USA_EXEC_APPROVAL_QUARTERLY` si sus canales de aprobación cruda y `sawtooth` están presentes.
     Mapea la aprobación cruda a la clave canónica `'raw_net_approval_qtr'` exigida por `panel_fe_v2`.
     """
-    by_iso_fam: Dict[Tuple[str, str], PoliTensorND] = {}
+    active_specs = (
+        ARM_4B2_ELIGIBLE_SPECS
+        if allow_usa_benchmark_only
+        else tuple(spec for spec in ARM_4B2_ELIGIBLE_SPECS if spec[0] != "USA_EXEC_APPROVAL_QUARTERLY")
+    )
+    eligible_fams = {spec[0] for spec in active_specs}
+
+    by_iso_fam: Dict[Tuple[str, str], List[PoliTensorND]] = {}
     all_isos: set[str] = set()
-    for ts in tensors:
-        if ts.country_iso3 == "USA" or bool(ts.meta.get("is_aggregate", False)):
+    sorted_tensors = sorted(
+        tensors,
+        key=lambda s: (str(s.country_iso3), str(s.family), -int(s.t_years.size), str(s.tensor_id)),
+    )
+    for ts in sorted_tensors:
+        if bool(ts.meta.get("is_aggregate", False)):
             continue
-        if ts.family in {"EXEC_APPROVAL_QUARTERLY", "EAD_DYAD_APPROVAL_QUARTERLY"}:
+        if allow_usa_benchmark_only:
+            if ts.country_iso3 != "USA":
+                continue
+        else:
+            if ts.country_iso3 == "USA":
+                continue
+        if ts.family in eligible_fams:
             all_isos.add(ts.country_iso3)
-            key = (ts.country_iso3, ts.family)
-            if key not in by_iso_fam or ts.t_years.size > by_iso_fam[key].t_years.size:
-                by_iso_fam[key] = ts
+            by_iso_fam.setdefault((ts.country_iso3, ts.family), []).append(ts)
 
     out: List[Dict[str, Any]] = []
     for iso in sorted(all_isos):
-        for fam_id, raw_ch, ten_ch in ARM_4B2_ELIGIBLE_SPECS:
-            ts = by_iso_fam.get((iso, fam_id))
-            if ts is None:
-                continue
-            cmap = {n: i for i, n in enumerate(ts.channel_names)}
-            if raw_ch not in cmap or ten_ch not in cmap:
-                continue
-            ri = cmap[raw_ch]
-            ti = cmap[ten_ch]
-            ten_arr = np.asarray(ts.X_raw[:, ti], dtype=np.float64)
-            if bool(np.any(ten_arr < -1e-6)):
-                raise ConstructValidityViolationError(
-                    f"Bloqueo Arm 4B.2: '{ten_ch}' contiene valores negativos en '{ts.tensor_id}'."
-                )
-            out.append(
-                {
+        picked: Optional[Dict[str, Any]] = None
+        for fam_id, raw_ch, ten_ch in active_specs:
+            cands = by_iso_fam.get((iso, fam_id), [])
+            for ts in cands:
+                cmap = {n: i for i, n in enumerate(ts.channel_names)}
+                if raw_ch not in cmap or ten_ch not in cmap:
+                    continue
+                ri = cmap[raw_ch]
+                ti = cmap[ten_ch]
+                ten_arr = np.asarray(ts.X_raw[:, ti], dtype=np.float64)
+                if bool(np.any(ten_arr < -1e-6)):
+                    raise ConstructValidityViolationError(
+                        f"Bloqueo Arm 4B.2: '{ten_ch}' contiene valores negativos en '{ts.tensor_id}'."
+                    )
+                picked = {
                     "country_iso3": iso,
                     "tensor_id": ts.tensor_id,
                     "family": fam_id,
@@ -94,8 +115,10 @@ def extract_arm_4b2_country_series_v2(
                     "raw_net_approval_qtr": np.ascontiguousarray(ts.X[:, ri], dtype=np.float64),
                     "exec_unsigned_tenure_qtr_sawtooth": np.ascontiguousarray(ten_arr, dtype=np.float64),
                 }
-            )
-            break
+                break
+            if picked is not None:
+                out.append(picked)
+                break
     return out
 
 
@@ -156,14 +179,28 @@ def evaluate_arm_4b2_wear_and_iqr_v2(
     b_base: int = 999,
     b_max: int = 4999,
     escalation_p_threshold: float = 0.05,
+    allow_usa_benchmark_only: bool = False,
 ) -> Dict[str, Any]:
     """Ejecuta `4B.2a` (pendiente de desgaste) y `4B.2b` (`delta_IQR < 0`) sobre `EXEC_APPROVAL` + `EAD_DYAD`."""
-    c_entries = extract_arm_4b2_country_series_v2(tensors)
+    c_entries = extract_arm_4b2_country_series_v2(
+        tensors,
+        allow_usa_benchmark_only=allow_usa_benchmark_only,
+    )
+    fams_report: Tuple[str, ...] = (
+        ("EXEC_APPROVAL_QUARTERLY", "EAD_DYAD_APPROVAL_QUARTERLY", "USA_EXEC_APPROVAL_QUARTERLY")
+        if allow_usa_benchmark_only
+        else ("EXEC_APPROVAL_QUARTERLY", "EAD_DYAD_APPROVAL_QUARTERLY")
+    )
+    countries_by_family = {
+        fam: sorted(e["country_iso3"] for e in c_entries if e["family"] == fam)
+        for fam in fams_report
+    }
     if not c_entries:
         return {
             "status": "NO_ELIGIBLE_SERIES",
             "n_countries": 0,
             "families_used": [],
+            "countries_by_family": countries_by_family,
             "arm_4b2a_wear_slope": {"evaluated": False, "p_bc": 1.0},
             "arm_4b2b_iqr_compression": {"evaluated": False, "p_bc": 1.0},
         }
@@ -219,9 +256,10 @@ def evaluate_arm_4b2_wear_and_iqr_v2(
                 "n_countries_with_both_eras": len(null_parts),
             }
 
+        spell_id_4b2a = "USA_BENCH_Q4_ARM4B2A_WEAR" if allow_usa_benchmark_only else "Q4_ARM4B2A_POOLED_WEAR"
         bc_4b2a = run_besag_clifford_two_stage(
             master_seed=cfg.master_seed,
-            spell_id="Q4_ARM4B2A_POOLED_WEAR",
+            spell_id=spell_id_4b2a,
             noise_regime="GSJS",
             test_id="Q4_ARM4B2A_WEAR_SLOPE",
             b_base=b_base,
@@ -247,9 +285,10 @@ def evaluate_arm_4b2_wear_and_iqr_v2(
         )
         return float(iqr_out.get("p_value", 1.0)), iqr_out
 
+    spell_id_4b2b = "USA_BENCH_Q4_ARM4B2B_IQR" if allow_usa_benchmark_only else "Q4_ARM4B2B_POOLED_IQR"
     bc_4b2b = run_besag_clifford_two_stage(
         master_seed=cfg.master_seed,
-        spell_id="Q4_ARM4B2B_POOLED_IQR",
+        spell_id=spell_id_4b2b,
         noise_regime="GSJS",
         test_id="Q4_ARM4B2B_IQR_COMPRESSION",
         b_base=b_base,
@@ -268,10 +307,7 @@ def evaluate_arm_4b2_wear_and_iqr_v2(
     return {
         "status": "OK",
         "n_countries": len(c_entries),
-        "countries_by_family": {
-            fam: sorted(e["country_iso3"] for e in c_entries if e["family"] == fam)
-            for fam in ("EXEC_APPROVAL_QUARTERLY", "EAD_DYAD_APPROVAL_QUARTERLY")
-        },
+        "countries_by_family": countries_by_family,
         "arm_4b2a_wear_slope": arm_4b2a_res,
         "arm_4b2b_iqr_compression": arm_4b2b_res,
     }

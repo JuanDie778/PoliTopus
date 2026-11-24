@@ -873,3 +873,612 @@ def test_v203_p2_fix5_q1_secondary_corroboration_cross_process_rng_determinism()
     out_b = subprocess.check_output([sys.executable, "-c", snippet], cwd=str(DEFAULT_PROJECT_ROOT), env=env_b, text=True)
     assert out_a == out_b
 
+
+# ---------------------------------------------------------------------------
+# Tests Sintéticos Micro-Paso 3.5 (Pre-Sello v2.0.4: Observabilidad, Espejo USA y 3B)
+# ---------------------------------------------------------------------------
+
+
+def _make_synth_usa_exec_approval(n_qtr: int = 128, y_start: int = 1984) -> PoliTensorND:
+    rng = np.random.default_rng(202604)
+    idx = np.arange(n_qtr, dtype=np.int32)
+    yr = y_start + (idx // 4)
+    t = yr.astype(np.float64) + ((idx % 4) + 0.5) / 4.0
+    ten = (idx % 16).astype(np.float64) * 0.25
+    era = (yr >= 1996).astype(np.float64)
+    gallup = 12.0 - (1.8 + 2.5 * era) * ten + 6.0 * np.sin(2.0 * np.pi * (t - float(y_start)) / 12.0) + rng.normal(0.0, 2.0, size=n_qtr)
+    stock = 0.6 * np.cos(2.0 * np.pi * (t - float(y_start)) / 12.0)
+    X = np.ascontiguousarray(np.column_stack((gallup, stock, ten)), dtype=np.float64)
+    return PoliTensorND(
+        tensor_id="USA_EXEC_APPROVAL_RC_SYNTH",
+        relpath="data/canonical/by_country/USA/USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2.npz",
+        country_iso3="USA",
+        family="USA_EXEC_APPROVAL_QUARTERLY",
+        clock_type="quarterly",
+        causal_class="A",
+        se_semantics="sampling_error",
+        split_visibility="MIXED_S1_AND_S3_QUARANTINED",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=("gallup_net_approval", "exec_exp_stock_qtr_d8yr", "exec_signed_tenure_qtr_sawtooth"),
+        channel_causal_classes=("A", "A", "A"),
+        channel_se_semantics=("sampling_error", "exact_count", "exact_count"),
+        deterministic_counter=(False, False, True),
+        wsindy_derivative_allowed=(True, True, False),
+        t_years=t,
+        year_ref=yr,
+        X=X,
+        X_raw=X.copy(),
+        se=np.column_stack((np.full(n_qtr, 2.5), np.full(n_qtr, np.nan), np.full(n_qtr, np.nan))),
+        exog_shock_flag=np.zeros(n_qtr, dtype=np.uint8),
+        meta={"tensor_family": "USA_EXEC_APPROVAL_QUARTERLY", "ideology_kind": "none"},
+    )
+
+
+def _make_synth_usa_inst_erosion_with_break(break_year: int = 2012) -> PoliTensorND:
+    rng = np.random.default_rng(202605)
+    yr = np.arange(1950, 2025, 1, dtype=np.int32)
+    t = yr.astype(np.float64) + 0.5
+    horacc = np.where(yr < break_year, 1.55, 0.45) + rng.normal(0.0, 0.04, size=yr.size)
+    libdem_raw = np.clip(np.where(yr < break_year, 0.84, 0.62) + rng.normal(0.0, 0.015, size=yr.size), 0.1, 0.95)
+    libdem_unb = np.log(libdem_raw / (1.0 - libdem_raw))
+    X = np.ascontiguousarray(np.column_stack((horacc, libdem_unb)), dtype=np.float64)
+    X_raw = np.ascontiguousarray(np.column_stack((horacc, libdem_raw)), dtype=np.float64)
+    return PoliTensorND(
+        tensor_id="USA_INST_EROSION_RC_SYNTH",
+        relpath="data/canonical/by_country/USA/USA_USA_INST_EROSION_ANNUAL_RC_S1.npz",
+        country_iso3="USA",
+        family="USA_INST_EROSION_ANNUAL",
+        clock_type="annual",
+        causal_class="B",
+        se_semantics="irt_level_se",
+        split_visibility="MIXED_S1_AND_S3_QUARANTINED",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=("v2x_horacc", "v2x_libdem"),
+        channel_causal_classes=("B", "B"),
+        channel_se_semantics=("none", "irt_level_se"),
+        deterministic_counter=(False, False),
+        wsindy_derivative_allowed=(True, True),
+        t_years=t,
+        year_ref=yr,
+        X=X,
+        X_raw=X_raw,
+        se=np.column_stack((np.full(yr.size, np.nan), np.full(yr.size, 0.02))),
+        exog_shock_flag=np.zeros(yr.size, dtype=np.uint8),
+        meta={"tensor_family": "USA_INST_EROSION_ANNUAL", "ideology_kind": "none"},
+    )
+
+
+def _make_synth_party_poles_custom(
+    country_iso3: str,
+    *,
+    years: List[int],
+    rile_spread_vals: np.ndarray,
+    galtan_spread_vals: np.ndarray,
+    permute_columns: bool = False,
+    drop_galtan_p90: bool = False,
+) -> PoliTensorND:
+    yr = np.asarray(years, dtype=np.int32)
+    t = yr.astype(np.float64) + 0.45
+    center = np.linspace(-15.0, 15.0, yr.size)
+    disp = 10.0 + 0.02 * (center ** 2)
+    cols_map = {
+        "marpor_rile_center": center,
+        "marpor_rile_dispersion": disp,
+        "marpor_rile_p10": center - 0.5 * rile_spread_vals,
+        "marpor_rile_p90": center + 0.5 * rile_spread_vals,
+        "marpor_galtan_p10": -0.5 * galtan_spread_vals,
+        "marpor_galtan_p90": 0.5 * galtan_spread_vals,
+    }
+    if permute_columns:
+        order = [
+            "marpor_galtan_p90",
+            "marpor_rile_p10",
+            "marpor_rile_dispersion",
+            "marpor_galtan_p10",
+            "marpor_rile_center",
+            "marpor_rile_p90",
+        ]
+    else:
+        order = [
+            "marpor_rile_center",
+            "marpor_rile_dispersion",
+            "marpor_rile_p10",
+            "marpor_rile_p90",
+            "marpor_galtan_p10",
+            "marpor_galtan_p90",
+        ]
+    if drop_galtan_p90:
+        order = [c for c in order if c != "marpor_galtan_p90"]
+    X = np.ascontiguousarray(np.column_stack([cols_map[c] for c in order]), dtype=np.float64)
+    return PoliTensorND(
+        tensor_id=f"{country_iso3}_PARTY_POLES_{'PERM' if permute_columns else 'STD'}{'_DROP' if drop_galtan_p90 else ''}",
+        relpath=f"data/canonical/by_country/{country_iso3}/PARTY_POLES_MARPOR.npz",
+        country_iso3=country_iso3,
+        family="PARTY_POLES_MARPOR",
+        clock_type="electoral",
+        causal_class="A",
+        se_semantics="none",
+        split_visibility="S2_OOS_AND_S3_MODERN_HOLDOUT",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=tuple(order),
+        channel_causal_classes=("A",) * len(order),
+        channel_se_semantics=("none",) * len(order),
+        deterministic_counter=(False,) * len(order),
+        wsindy_derivative_allowed=(True,) * len(order),
+        t_years=t,
+        year_ref=yr,
+        X=X,
+        X_raw=X.copy(),
+        se=np.full_like(X, np.nan),
+        exog_shock_flag=np.zeros(yr.size, dtype=np.uint8),
+        meta={"tensor_family": "PARTY_POLES_MARPOR", "ideology_kind": "dynamic"},
+    )
+
+
+def test_v204_3a_wsindy_physics_phase_geometry_and_full_usa_mirror(tmp_path: Path) -> None:
+    """Verifica observabilidad física WSINDy/geometría en 3A, espejo completo USA sin R2 y 0 USA en FDR."""
+    import math
+    from politopus.gate3_v2.chamber_3a_v2 import _sanitize_json_tree
+
+    # 0. Sanitizador recursivo RFC 8259
+    dirty = {"a": float("nan"), "b": [float("inf"), np.float64("-inf"), np.float64(1.25), np.int32(7), np.bool_(True)]}
+    clean = _sanitize_json_tree(dirty)
+    assert clean == {"a": None, "b": [None, None, 1.25, 7, True]}
+
+    ctx = run_gate3_v2_preflight(DEFAULT_PROJECT_ROOT, require_sealed_prereg=False)
+    esp_ts = _make_synth_marpor_supply("ESP", seed=301)
+    col_ts = _make_synth_marpor_supply("COL", seed=302)
+    ead_esp = _make_synth_ead_5ch_tensor("ESP")
+
+    # USA RC tensors + trampa sensitivity_R2 más larga (debe quedar excluida)
+    usa_marpor_rc = dataclasses.replace(
+        _make_synth_marpor_supply("USA", seed=401),
+        tensor_id="USA_MARPOR_RC_CLEAN",
+        relpath="data/canonical/by_country/USA/USA_MARPOR_CABINET_SUPPLY_RC_S1.npz",
+    )
+    t_r2 = np.arange(1904.0, 2024.0, 4.0, dtype=np.float64)
+    X_r2 = np.column_stack([np.sin(0.2 * t_r2)] * 5)
+    usa_marpor_r2_trap = PoliTensorND(
+        tensor_id="USA_MARPOR_R2_TRAP",
+        relpath="data/canonical/by_country/USA/sensitivity_R2/USA_MARPOR_CABINET_SUPPLY_R2_S1.npz",
+        country_iso3="USA",
+        family="MARPOR_CABINET_SUPPLY",
+        clock_type="electoral",
+        causal_class="A",
+        se_semantics="none",
+        split_visibility="SENSITIVITY_R2_QUARANTINED",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=usa_marpor_rc.channel_names,
+        channel_causal_classes=usa_marpor_rc.channel_causal_classes,
+        channel_se_semantics=usa_marpor_rc.channel_se_semantics,
+        deterministic_counter=usa_marpor_rc.deterministic_counter,
+        wsindy_derivative_allowed=usa_marpor_rc.wsindy_derivative_allowed,
+        t_years=t_r2,
+        year_ref=t_r2.astype(np.int32),
+        X=np.ascontiguousarray(X_r2, dtype=np.float64),
+        X_raw=np.ascontiguousarray(X_r2, dtype=np.float64),
+        se=np.full_like(X_r2, np.nan),
+        exog_shock_flag=np.zeros(t_r2.size, dtype=np.uint8),
+        meta={"tensor_family": "MARPOR_CABINET_SUPPLY", "regime_rule": "R2"},
+    )
+    usa_exec_app = _make_synth_usa_exec_approval(n_qtr=128, y_start=1984)
+    usa_ead_b = _make_synth_ead_5ch_tensor("USA", n_qtr=128)
+    usa_ero = _make_synth_usa_inst_erosion_with_break(break_year=2012)
+    usa_poles_yrs = list(range(1956, 2024, 4))
+    usa_poles = _make_synth_party_poles_custom(
+        "USA",
+        years=usa_poles_yrs,
+        rile_spread_vals=np.full(len(usa_poles_yrs), 22.0),
+        galtan_spread_vals=np.linspace(12.0, 34.0, len(usa_poles_yrs)),
+    )
+
+    # Confirmar aislamiento por defecto en evaluate_arm_4b2_wear_and_iqr_v2(allow_usa_benchmark_only=False)
+    default_4b2_usa_only = evaluate_arm_4b2_wear_and_iqr_v2(
+        [usa_exec_app], cfg=Gate2Config(), b_base=19, b_max=19, allow_usa_benchmark_only=False
+    )
+    assert default_4b2_usa_only["n_countries"] == 0
+
+    cab_eps: List[Dict[str, Any]] = []
+    for k in range(24):
+        iso = ("ESP", "COL", "USA")[k % 3]
+        yr = 1980 + 2 * (k % 18)
+        cab_eps.append(
+            {
+                "country_iso3": iso,
+                "episode_id": f"{iso}_EP_{k}",
+                "source_kind": "PARLGOV",
+                "start_year": yr,
+                "end_year": yr + 2,
+                "episode_duration_yr": 2.5,
+                "turnover_or_termination_event": int(k % 2 == 0),
+                "era_post1996_flag": int(yr >= 1996),
+                "enp_parliament_seats": 2.7,
+                "minority_cabinet_flag": int(k % 2 == 0),
+                "coalition_cabinet_flag": int(k % 3 == 0),
+                "cabinet_ideology_bloc_sign": None if iso == "COL" else 1.0,
+                "caretaker_flag": False,
+                "constitutional_pact_turnover": False,
+            }
+        )
+
+    bundle = LoadedStage2VaultBundle(
+        mode="synthetic_v204_mirror",
+        active_wave="v2.0b_marpor",
+        virgin_47_rc_tensors=(esp_ts, col_ts, ead_esp),
+        virgin_47_r2_tensors=(),
+        regional_aggregate_tensors=(),
+        usa_benchmark_tensors=(usa_marpor_r2_trap, usa_marpor_rc, usa_exec_app, usa_ead_b, usa_ero, usa_poles),
+        cabinet_episodes_records=tuple(cab_eps),
+        wdi_controls_by_country={},
+        audit=VaultAccessAuditV2(mode="synthetic_v204_mirror"),
+    )
+
+    stage_out = tmp_path / "stage2_v204"
+    r3a = run_chamber_3a_v2(
+        ctx,
+        stage_root=stage_out,
+        workers=1,
+        vault_bundle_override=bundle,
+        b_base_override=19,
+        b_max_override=19,
+    )
+    assert r3a["status"] == "SEALED_CHAMBER_3A_V2"
+
+    def _reject_nan_inf(tok: str) -> Any:
+        raise AssertionError(f"JSON ilegal fuera de RFC 8259: {tok!r}")
+
+    spells_3a = json.loads(
+        (stage_out / "chamber_3a" / "3a_spell_results.json").read_text(encoding="utf-8"),
+        parse_constant=_reject_nan_inf,
+    )
+    fdr_3a = json.loads(
+        (stage_out / "chamber_3a" / "3a_fdr_ledger.json").read_text(encoding="utf-8"),
+        parse_constant=_reject_nan_inf,
+    )
+    usa_bench = json.loads(
+        (stage_out / "chamber_3a" / "3a_usa_post_stage1_benchmark.json").read_text(encoding="utf-8"),
+        parse_constant=_reject_nan_inf,
+    )
+
+    # 1. wsindy_physics y phase_geometry en 3a_spell_results.json
+    assert "wsindy_law_counts_f1" in spells_3a
+    assert sum(spells_3a["wsindy_law_counts_f1"].values()) == len(spells_3a["spells"]) == 2
+    assert list(spells_3a["wsindy_law_counts_f1"].keys()) == sorted(spells_3a["wsindy_law_counts_f1"].keys())
+    required_ws_keys = {
+        "status",
+        "identifiable_nonlinear",
+        "selected_library",
+        "selected_bic",
+        "neff_residual_shared",
+        "linear_im_lambda",
+        "linear_period_yr",
+        "bag_prob_complex",
+        "bag_im_lambda_q10",
+        "bag_im_lambda_median",
+        "inclusion_probabilities",
+        "active_esindy_terms",
+        "physical_law_regime",
+    }
+    for sp in spells_3a["spells"]:
+        assert required_ws_keys.issubset(sp["wsindy_physics"].keys())
+        assert sp["wsindy_physics"]["physical_law_regime"] in {
+            "HOOKE_DAMPED_OR_COUPLED_2D",
+            "NONLINEAR_DUFFING_OR_HOPF",
+            "OVERDAMPED_MARKOV_DRIFT_L0",
+            "SUBTHRESHOLD_N",
+        }
+        pg = sp["phase_geometry"]
+        assert set(pg.keys()) == {
+            "pair_mode",
+            "lz_trap_observed_xy",
+            "chirality_2d_p_value",
+            "winding_turns",
+            "jacobian_im_lambda_abs",
+        }
+        assert math.isfinite(float(pg["winding_turns"]))
+        assert math.isfinite(float(pg["jacobian_im_lambda_abs"]))
+
+    # 2. 0 entradas USA en 3a_fdr_ledger.json
+    assert all(row["country_iso3"] != "USA" for row in fdr_3a["by_uid"].values())
+
+    # 3. Espejo completo USA en 3a_usa_post_stage1_benchmark.json sin R2
+    assert usa_bench["country_iso3"] == "USA"
+    assert usa_bench["epistemic_role"] == "BENCHMARK_CALIBRADO_POST_STAGE1"
+    assert usa_bench["included_in_stage2_fdr"] is False
+    assert usa_bench["n_sensitivity_r2_excluded"] == 1
+    assert all(r["tensor_id"] != "USA_MARPOR_R2_TRAP" for r in usa_bench["records"])
+    for r in usa_bench["records"]:
+        assert required_ws_keys.issubset(r["wsindy_physics"].keys())
+        assert math.isfinite(float(r["phase_geometry"]["winding_turns"]))
+        assert math.isfinite(float(r["phase_geometry"]["jacobian_im_lambda_abs"]))
+
+    pf1 = usa_bench["primary_f1_mirror"]
+    assert pf1 is not None
+    assert pf1["tensor_id"] == "USA_MARPOR_RC_CLEAN"
+    assert pf1["family"] == "MARPOR_CABINET_SUPPLY"
+    assert pf1["included_in_stage2_fdr"] is False
+    assert "cycle_detected_gsjs" in pf1 and "cycle_detected_mean_se2" in pf1
+    assert "continuation_1996" in pf1
+    assert math.isfinite(float(pf1["phase_geometry"]["jacobian_im_lambda_abs"]))
+
+    q4m = usa_bench["q4_arm_4b2_mirror"]
+    assert q4m["status"] == "OK"
+    assert q4m["n_countries"] == 1
+    assert q4m["countries_by_family"]["USA_EXEC_APPROVAL_QUARTERLY"] == ["USA"]
+    assert q4m["arm_4b2a_wear_slope"]["evaluated"] is True
+    assert q4m["arm_4b2b_iqr_compression"]["evaluated"] is True
+    assert q4m["usa_cabinet_episodes_total_count"] == 8
+
+    q5m = usa_bench["q5_curvature_and_erosion_mirror"]
+    assert q5m["status"] == "OK"
+    assert q5m["erosion_tensor_id"] == "USA_INST_EROSION_RC_SYNTH"
+    assert len(q5m["polarization_or_affect_records"]) >= 1
+    assert len(q5m["institutional_erosion_records"]) >= 1
+
+    q6m = usa_bench["q6_v204_seismograph_mirror"]
+    assert q6m["status"] == "OK"
+    assert q6m["erosion_tensor_id"] == "USA_INST_EROSION_RC_SYNTH"
+    assert q6m["target_break_year_used"] is not None
+    assert 2005.0 <= float(q6m["target_break_year_used"]) <= 2018.0
+    q6_fams = {r["family"] for r in q6m["sensor_records"]}
+    assert "MARPOR_CABINET_SUPPLY" in q6_fams
+    assert "USA_EXEC_APPROVAL_QUARTERLY" in q6_fams
+    assert "EAD_DYAD_APPROVAL_QUARTERLY" not in q6_fams
+    assert "USA_INST_EROSION_ANNUAL" not in q6_fams
+
+    s1_ref = usa_bench["stage1_v12_reference"]
+    assert s1_ref["available"] is True
+    assert s1_ref["stage1_f1_spells_count"] == 18
+    assert set(s1_ref["stage1_verdicts"].keys()) == {"Q1", "Q2", "Q3", "Q4", "Q5", "Q6"}
+    assert s1_ref["stage1_verdicts"]["Q1"] == "REFUTADA"
+
+    # Compilación 3B + Informe verificando G3-V2-RT13 sobre Parte I y presencia de secciones nuevas en Parte I/II
+    run_chamber_3b_v2_scan(ctx, stage_root=stage_out, vault_bundle_override=bundle, n_surr_exploratory=19)
+    rep_res = compile_stage2_global_report(stage_out)
+    md_text = Path(rep_res["report_path"]).read_text(encoding="utf-8")
+    assert "Ley WSINDy" in md_text
+    assert "primary_f1_mirror" in md_text
+    assert "q6_v204_seismograph_mirror" in md_text
+    assert "stage1_v12_reference" in md_text
+    assert "usa_benchmark_3b_mirror" in md_text
+
+
+def test_v204_3b_subspace_multibreak_waves_top5_mad_wsindy_rt18_and_usa_mirror(tmp_path: Path) -> None:
+    """Verifica 3B.3 por nombre permutado, 3B.4 multi-ruptura+olas A/B, 3B.5 top-5+MAD, 3B.6 WSINDy+RT18 y espejo USA 3B."""
+    from politopus.gate3_v2.chamber_3b_v2 import (
+        scan_3b3_subspace_rotation_and_local_cycles_v2,
+        scan_3b4_and_3b5_breaks_and_anomalies_v2,
+        scan_3b5_velocity_mad_shocks_v2,
+        scan_3b6_downgraded_approval_conjugate_pairs_v2,
+        summarize_3b4_break_waves_v2,
+    )
+
+    contracts = load_gate3_v2_contracts(DEFAULT_PROJECT_ROOT)
+    ctx = run_gate3_v2_preflight(DEFAULT_PROJECT_ROOT, require_sealed_prereg=False)
+
+    # 1. 3B.3: lookup estricto por nombre con columnas permutadas + omisión limpia si falta canal + <2 obs >=2008 -> None
+    yrs_poles = [1980, 1984, 1988, 1992, 1996, 2000, 2004, 2008, 2012, 2016, 2020]
+    rile_sp = np.array([25.0, 25.0, 24.0, 24.0, 23.0, 22.0, 20.0, 18.0, 17.0, 16.0, 15.0], dtype=np.float64)
+    galtan_sp = np.array([10.0, 11.0, 12.0, 14.0, 16.0, 18.0, 21.0, 26.0, 30.0, 34.0, 38.0], dtype=np.float64)
+    poles_std = _make_synth_party_poles_custom("ESP", years=yrs_poles, rile_spread_vals=rile_sp, galtan_spread_vals=galtan_sp, permute_columns=False)
+    poles_perm = _make_synth_party_poles_custom("ESP", years=yrs_poles, rile_spread_vals=rile_sp, galtan_spread_vals=galtan_sp, permute_columns=True)
+    poles_missing = _make_synth_party_poles_custom("FRA", years=yrs_poles, rile_spread_vals=rile_sp, galtan_spread_vals=galtan_sp, drop_galtan_p90=True)
+    poles_pre2008 = _make_synth_party_poles_custom("DEU", years=yrs_poles[:8], rile_spread_vals=rile_sp[:8], galtan_spread_vals=galtan_sp[:8])
+
+    fake_spells_3a = {
+        "spells": [
+            {
+                "country_iso3": "ESP",
+                "tensor_id": "ESP_F1",
+                "family": "MARPOR_CABINET_SUPPLY",
+                "p_gls_bc": 0.012,
+                "f1_q_value_bh": 0.14,
+                "f1_epistemic_status": "CICLO_LOCAL_DETECTADO_NO_SUPERADO_FDR_GLOBAL",
+                "estimated_period_yr": 16.0,
+                "wsindy_physics": {
+                    "selected_library": "L1_DAMPED_2ND",
+                    "physical_law_regime": "HOOKE_DAMPED_OR_COUPLED_2D",
+                    "linear_period_yr": 16.2,
+                    "bag_prob_complex": 0.85,
+                },
+            },
+            {
+                "country_iso3": "COL",
+                "tensor_id": "COL_F1",
+                "family": "MARPOR_CABINET_SUPPLY",
+                "p_gls_bc": 0.04,
+                "f1_q_value_bh": 0.20,
+                "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+                "estimated_period_yr": 12.0,
+                "wsindy_physics": {
+                    "selected_library": "L2_DUFFING",
+                    "physical_law_regime": "NONLINEAR_DUFFING_OR_HOPF",
+                    "linear_period_yr": 12.5,
+                    "bag_prob_complex": 0.72,
+                },
+            },
+        ]
+    }
+    res_3b3_std = scan_3b3_subspace_rotation_and_local_cycles_v2([poles_std, poles_missing, poles_pre2008], spells_3a_payload=fake_spells_3a)
+    res_3b3_perm = scan_3b3_subspace_rotation_and_local_cycles_v2([poles_perm], spells_3a_payload=fake_spells_3a)
+    by_iso_std = {r["country_iso3"]: r for r in res_3b3_std["subspace_rotation_records"]}
+    assert "FRA" not in by_iso_std  # omitido limpiamente al faltar marpor_galtan_p90
+    assert by_iso_std["DEU"]["cultural_exceeds_economic_post_2008"] is None  # solo 1 obs >= 2008
+    esp_std = by_iso_std["ESP"]
+    esp_perm = res_3b3_perm["subspace_rotation_records"][0]
+    assert esp_std["cultural_exceeds_economic_post_2008"] is True
+    assert esp_std["galtan_share_slope_per_yr"] > 0.0
+    for fld in ("mean_rile_spread", "mean_galtan_spread", "mean_galtan_share", "galtan_share_slope_per_yr", "cultural_exceeds_economic_post_2008"):
+        assert esp_std[fld] == esp_perm[fld]
+    assert res_3b3_std["local_cycles_unconfirmed_global_fdr_count"] == 1
+    assert res_3b3_std["local_cycles_unconfirmed_global_fdr"][0]["country_iso3"] == "ESP"
+    assert res_3b3_std["hooke_or_nonlinear_wsindy_clocks_count"] == 2
+
+    # 2. 3B.4 multi-ruptura DP + olas Tipo A vs Tipo B
+    yrs_mb = np.arange(1970, 2022, 1, dtype=np.int32)
+    t_mb = yrs_mb.astype(np.float64)
+    rng_mb = np.random.default_rng(707)
+    # Tipo A: rupturas claras en 1985 (pre_1989) y 2010 (2008_2015)
+    xa_mb = np.where(yrs_mb < 1985, 0.0, np.where(yrs_mb < 2010, 12.0, -8.0)) + rng_mb.normal(0.0, 0.15, size=yrs_mb.size)
+    ts_mb_a = PoliTensorND(
+        tensor_id="ESP_MULTIBREAK_A",
+        relpath="synth/ESP_MB_A.npz",
+        country_iso3="ESP",
+        family="MARPOR_CABINET_SUPPLY",
+        clock_type="annual",
+        causal_class="A",
+        se_semantics="none",
+        split_visibility="S2_OOS_AND_S3_MODERN_HOLDOUT",
+        gate2_bucket="gate3_v2_vault",
+        channel_names=("c0", "c1"),
+        channel_causal_classes=("A", "A"),
+        channel_se_semantics=("none", "none"),
+        deterministic_counter=(False, False),
+        wsindy_derivative_allowed=(True, True),
+        t_years=t_mb,
+        year_ref=yrs_mb,
+        X=np.column_stack((xa_mb, xa_mb)),
+        X_raw=np.column_stack((xa_mb, xa_mb)),
+        se=np.full((yrs_mb.size, 2), np.nan),
+        exog_shock_flag=np.zeros(yrs_mb.size, dtype=np.uint8),
+        meta={},
+    )
+    # Tipo B: rupturas claras en 1992 (1989_1995) y 2018 (2016_2026)
+    xb_mb = np.where(yrs_mb < 1992, 0.0, np.where(yrs_mb < 2018, -10.0, 9.0)) + rng_mb.normal(0.0, 0.15, size=yrs_mb.size)
+    ts_mb_b = dataclasses.replace(
+        ts_mb_a,
+        tensor_id="COL_MULTIBREAK_B",
+        country_iso3="COL",
+        family="VDEM_IDEOL",
+        causal_class="B",
+        channel_causal_classes=("B", "B"),
+        X=np.column_stack((xb_mb, xb_mb)),
+        X_raw=np.column_stack((xb_mb, xb_mb)),
+    )
+    # Serie corta n=13 (< 14) con ruptura de régimen en 2002 -> pelt_multi_break_years longitud 1
+    yrs_sh = np.arange(1996, 2009, 1, dtype=np.int32)
+    x_sh = np.array([0.0, 0.02, -0.02, 0.01, -0.01, 0.0, 9.0, -9.0, 9.5, -9.5, 8.5, -8.5, 9.0], dtype=np.float64)
+    ts_sh_a = dataclasses.replace(
+        ts_mb_a,
+        tensor_id="CHL_SHORT_BREAK",
+        country_iso3="CHL",
+        t_years=yrs_sh.astype(np.float64),
+        year_ref=yrs_sh,
+        X=np.column_stack((x_sh, x_sh)),
+        X_raw=np.column_stack((x_sh, x_sh)),
+        se=np.full((yrs_sh.size, 2), np.nan),
+        exog_shock_flag=np.zeros(yrs_sh.size, dtype=np.uint8),
+    )
+    brks, _ = scan_3b4_and_3b5_breaks_and_anomalies_v2([ts_mb_a, ts_mb_b, ts_sh_a])
+    brk_by_id = {b["tensor_id"]: b for b in brks}
+    assert brk_by_id["ESP_MULTIBREAK_A"]["causal_class"] == "A"
+    assert len(brk_by_id["ESP_MULTIBREAK_A"]["pelt_multi_break_years"]) >= 2
+    assert brk_by_id["COL_MULTIBREAK_B"]["causal_class"] == "B"
+    assert len(brk_by_id["COL_MULTIBREAK_B"]["pelt_multi_break_years"]) >= 2
+    assert len(brk_by_id["CHL_SHORT_BREAK"]["pelt_multi_break_years"]) == 1
+    waves = summarize_3b4_break_waves_v2(brks)
+    assert waves["tipo_a_counts"]["pre_1989"] >= 1
+    assert waves["tipo_a_counts"]["2008_2015"] >= 1
+    assert waves["tipo_a_counts"]["1996_2007"] >= 1
+    assert waves["tipo_b_counts"]["1989_1995"] >= 1
+    assert waves["tipo_b_counts"]["2016_2026"] >= 1
+
+    # 3. 3B.5: pico tardío supera a 4+ picos previos menores (top-5 por -abs(z)) + saltos de velocidad MAD
+    yrs_sp = np.arange(1920, 2020, 1, dtype=np.int32)
+    x_sp = np.zeros(yrs_sp.size, dtype=np.float64)
+    # 5 picos tempranos menores + 1 pico tardío masivo en 2015
+    for idx_k, amp in ((10, 3.8), (20, 4.1), (30, 4.3), (40, 4.5), (50, 4.7), (95, 9.5)):
+        x_sp[idx_k] = amp
+    ts_sp = dataclasses.replace(
+        ts_mb_a,
+        tensor_id="ESP_LATE_SPIKE",
+        t_years=yrs_sp.astype(np.float64),
+        year_ref=yrs_sp,
+        X=np.column_stack((x_sp, x_sp)),
+        X_raw=np.column_stack((x_sp, x_sp)),
+        se=np.full((yrs_sp.size, 2), np.nan),
+        exog_shock_flag=np.zeros(yrs_sp.size, dtype=np.uint8),
+    )
+    _, anoms_sp = scan_3b4_and_3b5_breaks_and_anomalies_v2([ts_sp])
+    assert len(anoms_sp) == 5
+    assert anoms_sp[0]["year_ref"] == 2015  # pico tardío domina sobre los 5 previos menores
+    assert abs(anoms_sp[0]["z_score"]) > abs(anoms_sp[1]["z_score"])
+
+    vel_shocks = scan_3b5_velocity_mad_shocks_v2([ts_sp])
+    assert 1 <= len(vel_shocks) <= 5
+    assert all(abs(s["z_vel_mad"]) >= 3.0 for s in vel_shocks)
+    assert vel_shocks[0]["year_ref"] in {2015, 2016}
+
+    # 4. 3B.6 WSINDy vía analyze_single_spell + RT18 (0 violaciones AST)
+    ead_esp = _make_synth_ead_5ch_tensor("ESP", n_qtr=128)
+    usa_exec = _make_synth_usa_exec_approval(n_qtr=128, y_start=1984)
+    m3b6_47 = scan_3b6_downgraded_approval_conjugate_pairs_v2(
+        [ead_esp, usa_exec],
+        contracts=contracts,
+        master_seed=ctx.cfg.master_seed,
+        n_surr=19,
+        cfg=ctx.cfg,
+        allow_usa_benchmark_only=False,
+    )
+    assert len(m3b6_47["ead_dyad_records"]) == 1
+    assert len(m3b6_47["exec_approval_records"]) == 0  # USA excluido cuando allow_usa_benchmark_only=False
+    assert "wsindy_physics" in m3b6_47["ead_dyad_records"][0]
+    assert sum(m3b6_47["wsindy_law_counts_3b6"].values()) == 1
+
+    m3b6_usa = scan_3b6_downgraded_approval_conjugate_pairs_v2(
+        [ead_esp, usa_exec],
+        contracts=contracts,
+        master_seed=ctx.cfg.master_seed,
+        n_surr=19,
+        cfg=ctx.cfg,
+        allow_usa_benchmark_only=True,
+    )
+    assert len(m3b6_usa["ead_dyad_records"]) == 0  # ESP excluido cuando allow_usa_benchmark_only=True
+    assert len(m3b6_usa["exec_approval_records"]) == 1
+    assert m3b6_usa["exec_approval_records"][0]["country_iso3"] == "USA"
+    assert "wsindy_physics" in m3b6_usa["exec_approval_records"][0]
+    assert sum(m3b6_usa["wsindy_law_counts_3b6"].values()) == 1
+
+    # RT18 AST isolation: 0 violaciones (prohibida llamada directa a fit_weak_esindy)
+    ast_check = verify_gate3_v2_ast_isolation(DEFAULT_PROJECT_ROOT)
+    assert ast_check["zero_violations"] is True
+
+    # 5. Segregación completa usa_benchmark_3b_mirror en run_chamber_3b_v2_scan
+    usa_r2_trap = dataclasses.replace(
+        usa_exec,
+        tensor_id="USA_EXEC_R2_TRAP",
+        relpath="data/canonical/by_country/USA/sensitivity_R2/USA_USA_EXEC_APPROVAL_QUARTERLY_R2_S2.npz",
+        split_visibility="SENSITIVITY_R2_QUARANTINED",
+        meta={"tensor_family": "USA_EXEC_APPROVAL_QUARTERLY", "regime_rule": "R2"},
+    )
+    bundle_3b = LoadedStage2VaultBundle(
+        mode="synthetic_3b_segregation",
+        active_wave="v2.0b_marpor",
+        virgin_47_rc_tensors=(_make_synth_marpor_supply("ESP", seed=501), poles_std, ead_esp),
+        virgin_47_r2_tensors=(),
+        regional_aggregate_tensors=(),
+        usa_benchmark_tensors=(_make_synth_marpor_supply("USA", seed=502), usa_exec, usa_r2_trap),
+        cabinet_episodes_records=(),
+        wdi_controls_by_country={},
+        audit=VaultAccessAuditV2(mode="synthetic_3b_segregation"),
+    )
+    st_dir = tmp_path / "stage2_3b_mirror"
+    run_chamber_3a_v2(ctx, stage_root=st_dir, workers=1, vault_bundle_override=bundle_3b, b_base_override=19, b_max_override=19)
+    run_chamber_3b_v2_scan(ctx, stage_root=st_dir, vault_bundle_override=bundle_3b, n_surr_exploratory=19)
+    scan_3b = json.loads((st_dir / "chamber_3b" / "3b_emergence_scan.json").read_text(encoding="utf-8"))
+
+    # Ningún registro USA en módulos 47 países
+    assert all(r["country_iso3"] != "USA" for r in scan_3b["module_3b2_institutional_friction"]["records"])
+    assert all(r["country_iso3"] != "USA" for r in scan_3b["module_3b3_subspace_rotation_and_local_cycles"]["subspace_rotation_records"])
+    assert all(r["country_iso3"] != "USA" for r in scan_3b["module_3b4_pelt_bic_breaks"])
+    assert all(r["country_iso3"] != "USA" for r in scan_3b["module_3b5_z25_anomalies"])
+    assert all(r["country_iso3"] != "USA" for r in scan_3b["module_3b5_velocity_mad_shocks"])
+
+    usa_3b = scan_3b["usa_benchmark_3b_mirror"]
+    assert usa_3b["country_iso3"] == "USA"
+    assert usa_3b["included_in_47_country_q_exploratory"] is False
+    assert usa_3b["n_usa_rc_tensors_scanned"] == 2  # R2 trap excluido!
+    assert len(usa_3b["module_3b6_downgraded_approval_pairs"]["exec_approval_records"]) == 1
+    assert usa_3b["module_3b6_downgraded_approval_pairs"]["exec_approval_records"][0]["tensor_id"] == "USA_EXEC_APPROVAL_RC_SYNTH"
+
+

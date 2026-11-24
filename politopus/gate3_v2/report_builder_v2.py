@@ -164,6 +164,16 @@ def validate_3c_v2_triangulation_payload(
     return {"status": "PASS_3C_V2_VALIDATED", "entries_validated": len(entries)}
 
 
+def _fmt_3a_float(val: Any, ndigits: int = 4, fallback: str = "N/A") -> str:
+    if val is None or isinstance(val, bool):
+        return fallback
+    if isinstance(val, float):
+        return f"{val:.{ndigits}f}"
+    if isinstance(val, int):
+        return str(val)
+    return str(val)
+
+
 def render_parte_i_stage2_from_3a(
     *,
     receipt_3a: Mapping[str, Any],
@@ -190,21 +200,36 @@ def render_parte_i_stage2_from_3a(
         qd = qs.get(qk, {})
         lines.append(f"| `{qk}` | `{qd.get('status', 'N/A')}` | **`{qd.get('verdict', 'N/A')}`** |")
 
+    law_counts_f1 = spells_3a.get("wsindy_law_counts_f1") or {}
     lines.extend(
         [
             "",
             "### 1.2 Relojes Primarios por País Virgen (`47` Países, `0` `USA`)",
             "",
-            "| País | Tensor ID | Familia | Diseño | `N` | `Span (yr)` | `p_GLS (BC)` | `q_BH (F1)` | Estado Epistémico |",
-            "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- |",
+        ]
+    )
+    if isinstance(law_counts_f1, Mapping) and law_counts_f1:
+        law_summary = " | ".join(f"`{k}`: `{law_counts_f1[k]}`" for k in sorted(law_counts_f1.keys()))
+        lines.append(f"- **Conteo de leyes físicas `WSINDy` en `F1`:** {law_summary}")
+        lines.append("")
+
+    lines.extend(
+        [
+            "| País | Tensor ID | Familia | Diseño | `N` | `Span (yr)` | `p_GLS (BC)` | `q_BH (F1)` | Ley WSINDy | Estado Epistémico |",
+            "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |",
         ]
     )
     for sp in spells_3a.get("spells", []):
-        q_str = f"{float(sp['f1_q_value_bh']):.6f}" if sp.get("f1_q_value_bh") is not None else "UNDERPOWERED_F1"
+        q_str = _fmt_3a_float(sp.get("f1_q_value_bh"), 6, fallback="UNDERPOWERED_F1")
+        span_str = _fmt_3a_float(sp.get("span_yr"), 4)
+        p_str = _fmt_3a_float(sp.get("p_gls_bc"), 6)
+        ws_p = sp.get("wsindy_physics") or {}
+        law_reg = str(ws_p.get("physical_law_regime", "N/A"))
+        sel_lib = str(ws_p.get("selected_library", "NONE"))
         lines.append(
             f"| `{sp['country_iso3']}` | `{sp['tensor_id']}` | `{sp['family']}` | `{sp['design_id']}` | "
-            f"{int(sp['n_obs'])} | {float(sp['span_yr']):.4f} | {float(sp['p_gls_bc']):.6f} | "
-            f"`{q_str}` | `{sp['f1_epistemic_status']}` |"
+            f"{int(sp['n_obs'])} | {span_str} | {p_str} | "
+            f"`{q_str}` | `{law_reg}` (`{sel_lib}`) | `{sp['f1_epistemic_status']}` |"
         )
 
     lines.extend(
@@ -213,10 +238,57 @@ def render_parte_i_stage2_from_3a(
             "### 1.3 Benchmark Post-Stage 1 Aislado (`USA` — `BENCHMARK_CALIBRADO_POST_STAGE1`)",
             "",
             f"- Rol epistémico: `{usa_bench_3a.get('epistemic_role')}` (`included_in_stage2_fdr = {usa_bench_3a.get('included_in_stage2_fdr')}`)",
-            f"- Tensores benchmark auditados: `{usa_bench_3a.get('n_tensors_evaluated')}`",
-            "",
+            f"- Tensores benchmark auditados: `{usa_bench_3a.get('n_tensors_evaluated')}` "
+            f"(`sensitivity_R2` excluidos: `{usa_bench_3a.get('n_sensitivity_r2_excluded', 0)}`)",
         ]
     )
+
+    pf1 = usa_bench_3a.get("primary_f1_mirror")
+    if isinstance(pf1, Mapping):
+        pf1_ws = pf1.get("wsindy_physics") or {}
+        pf1_cont = pf1.get("continuation_1996") or {}
+        lines.append(
+            f"- **Espejo `primary_f1_mirror` (`USA`, `0` entradas en `FDR`):** `{pf1.get('tensor_id')}` "
+            f"(`{pf1.get('family')}`, diseño `{pf1.get('design_id')}`, `N={pf1.get('n_obs')}`, "
+            f"`p_GLS(BC)={_fmt_3a_float(pf1.get('p_gls_bc'), 6)}`, "
+            f"`GSJS={pf1.get('cycle_detected_gsjs')}`, `MEAN_SE2={pf1.get('cycle_detected_mean_se2')}`, "
+            f"ley `{pf1_ws.get('physical_law_regime', 'N/A')}` / `{pf1_ws.get('selected_library', 'NONE')}`, "
+            f"continuación `1996`: `{pf1_cont.get('status', 'N/A')}`)"
+        )
+    else:
+        lines.append("- **Espejo `primary_f1_mirror` (`USA`):** `None` (sin reloj `F1` elegible en el bundle).")
+
+    q6m = usa_bench_3a.get("q6_v204_seismograph_mirror")
+    if isinstance(q6m, Mapping):
+        q6_recs = list(q6m.get("sensor_records") or [])
+        n_q6_alerts = sum(1 for r in q6_recs if bool(r.get("csd_alert_confirmed_local", False)))
+        lines.append(
+            f"- **Espejo `q6_v204_seismograph_mirror` (`USA`, estrictamente `Tipo A`):** "
+            f"estado `{q6m.get('status', 'N/A')}`, erosión `{q6m.get('erosion_tensor_id')}`, "
+            f"`target_break_year_used={_fmt_3a_float(q6m.get('target_break_year_used'), 4)}`, "
+            f"sensores evaluados `{q6m.get('n_sensors_evaluated', len(q6_recs))}`, "
+            f"alertas locales CSD `{n_q6_alerts}`"
+        )
+        for srec in q6_recs:
+            lines.append(
+                f"  - `{srec.get('family')}` (`{srec.get('tensor_id')}`): "
+                f"estado `{srec.get('status', 'N/A')}`, "
+                f"`tau_re_lambda_2d={_fmt_3a_float(srec.get('tau_re_lambda_2d'), 4)}`, "
+                f"`p_bc_composite={_fmt_3a_float(srec.get('p_bc_composite'), 6)}`, "
+                f"`alerta={srec.get('csd_alert_confirmed_local')}`"
+            )
+
+    s1ref = usa_bench_3a.get("stage1_v12_reference")
+    if isinstance(s1ref, Mapping) and bool(s1ref.get("available")):
+        s1_v = s1ref.get("stage1_verdicts") or {}
+        v_txt = ", ".join(f"`{qk}={s1_v.get(qk)}`" for qk in ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6"))
+        lines.append(
+            f"- **Referencia sellada `Stage 1 v1.2` (`stage1_v12_reference`):** "
+            f"`stage1_f1_spells_count={s1ref.get('stage1_f1_spells_count')}` | veredictos: {v_txt}"
+        )
+    else:
+        lines.append("- **Referencia sellada `Stage 1 v1.2` (`stage1_v12_reference`):** `available = False`.")
+    lines.append("")
 
     parte_i_text = "\n".join(lines) + "\n"
     verify_parte_i_v2_numeric_provenance(
@@ -256,18 +328,85 @@ def compile_stage2_global_report(
             usa_bench_3a=usa_bench_3a,
         )
 
-    m3b6 = scan_3b.get("module_3b6_downgraded_approval_pairs", {})
+    m3b3 = scan_3b.get("module_3b3_subspace_rotation_and_local_cycles") or {}
+    m3b4_breaks = list(scan_3b.get("module_3b4_pelt_bic_breaks") or [])
+    m3b4_waves = scan_3b.get("module_3b4_wave_summary") or {}
+    m3b5_lvl = list(scan_3b.get("module_3b5_z25_anomalies") or [])
+    m3b5_vel = list(scan_3b.get("module_3b5_velocity_mad_shocks") or [])
+    m3b6 = scan_3b.get("module_3b6_downgraded_approval_pairs") or {}
+    usa_3b = scan_3b.get("usa_benchmark_3b_mirror") or {}
+
     lines_ii: List[str] = [
         "## PARTE_II_DESCUBRIMIENTO_DINAMICO_Y_PARES_DEGRADADOS_3B",
         "",
         f"> **Etiqueta Epistémica Obligatoria:** `{scan_3b.get('mandatory_epistemic_label')}`",
         "",
-        f"- **Plano primario `EAD` en `3B.6`:** `{m3b6.get('ead_primary_plane')}` "
-        f"(sensibilidad suavizada: `{m3b6.get('ead_smoothed_sensitivity_plane')}`)",
-        f"- **Series `EAD` evaluadas en `3B.6`:** `{len(m3b6.get('ead_dyad_records', []))}` | "
-        f"**Series `EXEC_APPROVAL` evaluadas en `3B.6`:** `{len(m3b6.get('exec_approval_records', []))}`",
+        "### 2.1 Rotación de Subespacio (`3B.3`: `rile` vs `galtan`) y Ciclos Locales",
         "",
+        f"- **Series `PARTY_POLES_MARPOR` evaluadas:** `{m3b3.get('n_party_poles_marpor_evaluated', 0)}` | "
+        f"**Cultural > Económico post-2008:** `{m3b3.get('n_cultural_exceeds_economic_post_2008', 0)}`",
+        f"- **Relojes `CICLO_LOCAL_DETECTADO_NO_SUPERADO_FDR_GLOBAL`:** "
+        f"`{m3b3.get('local_cycles_unconfirmed_global_fdr_count', 0)}` | "
+        f"**Relojes `WSINDy` Hooke / No-Lineal:** `{m3b3.get('hooke_or_nonlinear_wsindy_clocks_count', 0)}`",
+        "",
+        "### 2.2 Olas de Rupturas Estructurales `PELT-BIC` (`3B.4`: `Tipo A` vs `Tipo B`)",
+        "",
+        f"- **Series con ruptura:** `{m3b4_waves.get('n_series_with_breaks', len(m3b4_breaks))}` | "
+        f"**Eventos multi-ruptura acumulados:** `{m3b4_waves.get('n_total_break_events', 0)}`",
+        "",
+        "| Ventana | `Tipo A` | `Tipo B` | Total |",
+        "| :--- | ---: | ---: | ---: |",
     ]
+    ta_c = m3b4_waves.get("tipo_a_counts") or {}
+    tb_c = m3b4_waves.get("tipo_b_counts") or {}
+    tot_c = m3b4_waves.get("total_counts") or {}
+    for win in ("pre_1989", "1989_1995", "1996_2007", "2008_2015", "2016_2026"):
+        lines_ii.append(f"| `{win}` | {int(ta_c.get(win, 0))} | {int(tb_c.get(win, 0))} | {int(tot_c.get(win, 0))} |")
+
+    lines_ii.extend(
+        [
+            "",
+            "### 2.3 Anomalías de Nivel (`|z| >= 2.5`) y Choques de Velocidad `MAD` (`3B.5`)",
+            "",
+            f"- **Anomalías de nivel registradas (`top-5` por serie):** `{len(m3b5_lvl)}` | "
+            f"**Saltos de velocidad `|z_vel_mad| >= 3.0`:** `{len(m3b5_vel)}`",
+            "",
+            "### 2.4 Pares Conjugados Degradados y Leyes Físicas `WSINDy` 2D (`3B.6`)",
+            "",
+            f"- **Plano primario `EAD` en `3B.6`:** `{m3b6.get('ead_primary_plane')}` "
+            f"(sensibilidad suavizada: `{m3b6.get('ead_smoothed_sensitivity_plane')}`)",
+            f"- **Series `EAD` evaluadas en `3B.6`:** `{len(m3b6.get('ead_dyad_records', []))}` | "
+            f"**Series `EXEC_APPROVAL` evaluadas en `3B.6`:** `{len(m3b6.get('exec_approval_records', []))}`",
+        ]
+    )
+    law_3b6 = m3b6.get("wsindy_law_counts_3b6") or {}
+    if isinstance(law_3b6, Mapping) and law_3b6:
+        law_3b6_txt = " | ".join(f"`{k}`: `{law_3b6[k]}`" for k in sorted(law_3b6.keys()))
+        lines_ii.append(f"- **Conteo de leyes físicas `WSINDy` 2D en `3B.6`:** {law_3b6_txt}")
+
+    lines_ii.extend(
+        [
+            "",
+            "### 2.5 Espejo Exploratorio `USA` (`usa_benchmark_3b_mirror`, Segregado de `47` Países)",
+            "",
+            f"- **Tensores `USA` RC escaneados:** `{usa_3b.get('n_usa_rc_tensors_scanned', 0)}` "
+            f"(`included_in_47_country_q_exploratory = {usa_3b.get('included_in_47_country_q_exploratory', False)}`)",
+            f"- **Pares `3B.1`:** `{(usa_3b.get('module_3b1_cross_couplings') or {}).get('n_pairs_evaluated', 0)}` | "
+            f"**Series `3B.2`:** `{(usa_3b.get('module_3b2_institutional_friction') or {}).get('n_series_checked', 0)}` | "
+            f"**Rupturas `3B.4`:** `{len(usa_3b.get('module_3b4_pelt_bic_breaks') or [])}` | "
+            f"**Anomalías nivel/vel `3B.5`:** `{len(usa_3b.get('module_3b5_z25_anomalies') or [])}` / "
+            f"`{len(usa_3b.get('module_3b5_velocity_mad_shocks') or [])}`",
+        ]
+    )
+    usa_3b6 = usa_3b.get("module_3b6_downgraded_approval_pairs") or {}
+    usa_law_3b6 = usa_3b6.get("wsindy_law_counts_3b6") or {}
+    if isinstance(usa_law_3b6, Mapping) and usa_law_3b6:
+        usa_law_txt = " | ".join(f"`{k}`: `{usa_law_3b6[k]}`" for k in sorted(usa_law_3b6.keys()))
+        lines_ii.append(
+            f"- **Series `3B.6` `USA` (`EAD` / `EXEC`):** `{len(usa_3b6.get('ead_dyad_records', []))}` / "
+            f"`{len(usa_3b6.get('exec_approval_records', []))}` | **Leyes `WSINDy` `USA`:** {usa_law_txt}"
+        )
+    lines_ii.append("")
 
     p_3c = stage_root / "chamber_3c" / "3c_context_triangulation.json"
     lines_iii: List[str] = ["## PARTE_III_TRIANGULACION_HISTORICA_Y_BIBLIOGRAFICA_3C", ""]
