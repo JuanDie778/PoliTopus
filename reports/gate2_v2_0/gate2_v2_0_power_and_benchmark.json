@@ -1,0 +1,770 @@
+{
+  "additive_v20_engine_sha256": {
+    "politopus/panel_fe_v2.py": "c7cbaccd6ab0c7ffc5df946001e0629686bc2daef253af92ae5beaf445ca96df",
+    "politopus/planes_v2.py": "015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b",
+    "politopus/seismograph_v2.py": "39bf942b4bfe939d0641d6e5c5ac290459b640c9489fcd52beed8a61348b0b79",
+    "politopus/sync_v2.py": "7009570f492a7d2361def475f3152950c025e7921e5916cde4998c547c5a3053"
+  },
+  "elapsed_seconds": 2794.113,
+  "master_seed": 20261120,
+  "n_replicates_per_cell": 1000,
+  "plane_registry_v20_sha256": "fc253ff78bd9daaf9ac7716cf07e638ca5599578d70c778bcae37f9dcbc04a77",
+  "preregistro_v2_0_sealed": false,
+  "q2_kuramoto_wdi_vs_raw": {
+    "cells": [
+      {
+        "coupling_k": 0.0,
+        "design_id": "G16_GLOBAL_PANEL_47",
+        "is_null": true,
+        "m_countries": 6,
+        "mean_r_raw": 0.5488,
+        "mean_r_wdi_masked": 0.3672,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "N7_WDI_MACRO_RETROSPECTIVE",
+        "raw_kuramoto_ci95": [
+          0.7793,
+          0.82837
+        ],
+        "raw_kuramoto_hits": 805,
+        "raw_kuramoto_rate": 0.805,
+        "triple_shield_ci95": [
+          0.00102,
+          0.00878
+        ],
+        "triple_shield_hits": 3,
+        "triple_shield_rate": 0.003,
+        "wdi_masked_ci95": [
+          0.0531,
+          0.08421
+        ],
+        "wdi_masked_hits": 67,
+        "wdi_masked_rate": 0.067
+      },
+      {
+        "coupling_k": 0.15,
+        "design_id": "G16_GLOBAL_PANEL_47",
+        "is_null": false,
+        "m_countries": 6,
+        "mean_r_raw": 0.5515,
+        "mean_r_wdi_masked": 0.5179,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P6_KURAMOTO_WDI_COUPLED",
+        "raw_kuramoto_ci95": [
+          0.6924,
+          0.74791
+        ],
+        "raw_kuramoto_hits": 721,
+        "raw_kuramoto_rate": 0.721,
+        "triple_shield_ci95": [
+          0.24919,
+          0.30452
+        ],
+        "triple_shield_hits": 276,
+        "triple_shield_rate": 0.276,
+        "wdi_masked_ci95": [
+          0.53408,
+          0.59542
+        ],
+        "wdi_masked_hits": 565,
+        "wdi_masked_rate": 0.565
+      },
+      {
+        "coupling_k": 0.35,
+        "design_id": "G16_GLOBAL_PANEL_47",
+        "is_null": false,
+        "m_countries": 6,
+        "mean_r_raw": 0.7551,
+        "mean_r_wdi_masked": 0.7298,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P6_KURAMOTO_WDI_COUPLED",
+        "raw_kuramoto_ci95": [
+          0.99274,
+          0.99945
+        ],
+        "raw_kuramoto_hits": 998,
+        "raw_kuramoto_rate": 0.998,
+        "triple_shield_ci95": [
+          0.90372,
+          0.93705
+        ],
+        "triple_shield_hits": 922,
+        "triple_shield_rate": 0.922,
+        "wdi_masked_ci95": [
+          0.98697,
+          0.99725
+        ],
+        "wdi_masked_hits": 994,
+        "wdi_masked_rate": 0.994
+      },
+      {
+        "coupling_k": 0.6,
+        "design_id": "G16_GLOBAL_PANEL_47",
+        "is_null": false,
+        "m_countries": 6,
+        "mean_r_raw": 0.86,
+        "mean_r_wdi_masked": 0.8378,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P6_KURAMOTO_WDI_COUPLED",
+        "raw_kuramoto_ci95": [
+          0.99617,
+          1.0
+        ],
+        "raw_kuramoto_hits": 1000,
+        "raw_kuramoto_rate": 1.0,
+        "triple_shield_ci95": [
+          0.99274,
+          0.99945
+        ],
+        "triple_shield_hits": 998,
+        "triple_shield_rate": 0.998,
+        "wdi_masked_ci95": [
+          0.99617,
+          1.0
+        ],
+        "wdi_masked_hits": 1000,
+        "wdi_masked_rate": 1.0
+      },
+      {
+        "coupling_k": 0.35,
+        "design_id": "G16_GLOBAL_PANEL_47",
+        "is_null": false,
+        "m_countries": 6,
+        "mean_r_raw": 0.7186,
+        "mean_r_wdi_masked": 0.6773,
+        "n_replicates": 1000,
+        "noise_regime": "MEAN_SE2",
+        "oracle_kind": "P6_KURAMOTO_WDI_COUPLED",
+        "raw_kuramoto_ci95": [
+          0.98429,
+          0.99594
+        ],
+        "raw_kuramoto_hits": 992,
+        "raw_kuramoto_rate": 0.992,
+        "triple_shield_ci95": [
+          0.81493,
+          0.86048
+        ],
+        "triple_shield_hits": 839,
+        "triple_shield_rate": 0.839,
+        "wdi_masked_ci95": [
+          0.94713,
+          0.97134
+        ],
+        "wdi_masked_hits": 961,
+        "wdi_masked_rate": 0.961
+      }
+    ]
+  },
+  "q4_cloglog_enp_vs_crude": {
+    "cells": [
+      {
+        "beta_era_true": 0.0,
+        "bias_beta_era_crude": 0.88086,
+        "bias_beta_era_net": 0.05567,
+        "crude_no_enp_ci95": [
+          0.74913,
+          0.80076
+        ],
+        "crude_no_enp_hits": 776,
+        "crude_no_enp_rate": 0.776,
+        "enp_driver_confirmed_rate": 0.892,
+        "enp_shift_post1996": 1.6,
+        "is_null": true,
+        "mean_beta_era_crude": 0.88086,
+        "mean_beta_era_net": 0.05567,
+        "n_countries": 47,
+        "n_regular_episodes": 564,
+        "n_replicates": 1000,
+        "net_enp_fe_ci95": [
+          0.01699,
+          0.03665
+        ],
+        "net_enp_fe_hits": 25,
+        "net_enp_fe_rate": 0.025,
+        "oracle_kind": "N12_MECHANICAL_ENP_HAZARD",
+        "rmse_beta_era_crude": 0.95211,
+        "rmse_beta_era_net": 0.45164
+      },
+      {
+        "beta_era_true": 0.25,
+        "bias_beta_era_crude": 0.42217,
+        "bias_beta_era_net": 0.04381,
+        "crude_no_enp_ci95": [
+          0.68009,
+          0.73631
+        ],
+        "crude_no_enp_hits": 709,
+        "crude_no_enp_rate": 0.709,
+        "enp_driver_confirmed_rate": 0.989,
+        "enp_shift_post1996": 0.85,
+        "is_null": false,
+        "mean_beta_era_crude": 0.67217,
+        "mean_beta_era_net": 0.29381,
+        "n_countries": 47,
+        "n_regular_episodes": 564,
+        "n_replicates": 1000,
+        "net_enp_fe_ci95": [
+          0.15837,
+          0.20607
+        ],
+        "net_enp_fe_hits": 181,
+        "net_enp_fe_rate": 0.181,
+        "oracle_kind": "P7_CLOGLOG_ERA_ACCEL",
+        "rmse_beta_era_crude": 0.51441,
+        "rmse_beta_era_net": 0.31944
+      },
+      {
+        "beta_era_true": 0.45,
+        "bias_beta_era_crude": 0.42314,
+        "bias_beta_era_net": 0.06647,
+        "crude_no_enp_ci95": [
+          0.87446,
+          0.91251
+        ],
+        "crude_no_enp_hits": 895,
+        "crude_no_enp_rate": 0.895,
+        "enp_driver_confirmed_rate": 0.995,
+        "enp_shift_post1996": 0.85,
+        "is_null": false,
+        "mean_beta_era_crude": 0.87314,
+        "mean_beta_era_net": 0.51647,
+        "n_countries": 47,
+        "n_regular_episodes": 564,
+        "n_replicates": 1000,
+        "net_enp_fe_ci95": [
+          0.39569,
+          0.45687
+        ],
+        "net_enp_fe_hits": 426,
+        "net_enp_fe_rate": 0.426,
+        "oracle_kind": "P7_CLOGLOG_ERA_ACCEL",
+        "rmse_beta_era_crude": 0.50962,
+        "rmse_beta_era_net": 0.30916
+      },
+      {
+        "beta_era_true": 0.65,
+        "bias_beta_era_crude": 0.42196,
+        "bias_beta_era_net": 0.08011,
+        "crude_no_enp_ci95": [
+          0.95056,
+          0.97388
+        ],
+        "crude_no_enp_hits": 964,
+        "crude_no_enp_rate": 0.964,
+        "enp_driver_confirmed_rate": 0.992,
+        "enp_shift_post1996": 0.85,
+        "is_null": false,
+        "mean_beta_era_crude": 1.07196,
+        "mean_beta_era_net": 0.73011,
+        "n_countries": 47,
+        "n_regular_episodes": 564,
+        "n_replicates": 1000,
+        "net_enp_fe_ci95": [
+          0.64433,
+          0.70234
+        ],
+        "net_enp_fe_hits": 674,
+        "net_enp_fe_rate": 0.674,
+        "oracle_kind": "P7_CLOGLOG_ERA_ACCEL",
+        "rmse_beta_era_crude": 0.51691,
+        "rmse_beta_era_net": 0.32999
+      }
+    ]
+  },
+  "q5_driscoll_kraay_vs_naive_ols": {
+    "cells": [
+      {
+        "cell_mode": "null_n8",
+        "dk_correct_regime_rate": 0.958,
+        "dk_monopolar_ci95": [
+          0.03122,
+          0.05628
+        ],
+        "dk_monopolar_hits": 42,
+        "dk_monopolar_rate": 0.042,
+        "dk_null_hygiene_violations": 0,
+        "dk_step1_ci95": [
+          0.03122,
+          0.05628
+        ],
+        "dk_step1_hits": 42,
+        "dk_step1_rate": 0.042,
+        "dk_step2_conditional_accuracy": null,
+        "dk_symmetric_ci95": [
+          0.0,
+          0.00383
+        ],
+        "dk_symmetric_hits": 0,
+        "dk_symmetric_rate": 0.0,
+        "expected_step2": "NOT_EVALUATED_NO_CONFIRMED_CURVATURE",
+        "is_null": true,
+        "n_countries": 18,
+        "n_replicates": 1000,
+        "n_years": 30,
+        "naive_ols_horseshoe_ci95": [
+          0.11056,
+          0.15227
+        ],
+        "naive_ols_horseshoe_hits": 130,
+        "naive_ols_horseshoe_rate": 0.13,
+        "oracle_kind": "N8_PANEL_MONOTONE_COUPLED"
+      },
+      {
+        "cell_mode": "symmetric_two_pole",
+        "dk_correct_regime_rate": 0.798,
+        "dk_monopolar_ci95": [
+          0.17543,
+          0.22488
+        ],
+        "dk_monopolar_hits": 199,
+        "dk_monopolar_rate": 0.199,
+        "dk_null_hygiene_violations": 0,
+        "dk_step1_ci95": [
+          0.99122,
+          0.99898
+        ],
+        "dk_step1_hits": 997,
+        "dk_step1_rate": 0.997,
+        "dk_step2_conditional_accuracy": 0.8004,
+        "dk_symmetric_ci95": [
+          0.772,
+          0.82172
+        ],
+        "dk_symmetric_hits": 798,
+        "dk_symmetric_rate": 0.798,
+        "expected_step2": "SYMMETRIC_TWO_POLE_HORSESHOE",
+        "is_null": false,
+        "n_countries": 18,
+        "n_replicates": 1000,
+        "n_years": 30,
+        "naive_ols_horseshoe_ci95": [
+          0.99617,
+          1.0
+        ],
+        "naive_ols_horseshoe_hits": 1000,
+        "naive_ols_horseshoe_rate": 1.0,
+        "oracle_kind": "P8_PANEL_HORSESHOE_SYMMETRIC_VS_MONOPOLAR"
+      },
+      {
+        "cell_mode": "monopolar_right",
+        "dk_correct_regime_rate": 0.984,
+        "dk_monopolar_ci95": [
+          0.97417,
+          0.99013
+        ],
+        "dk_monopolar_hits": 984,
+        "dk_monopolar_rate": 0.984,
+        "dk_null_hygiene_violations": 0,
+        "dk_step1_ci95": [
+          0.97417,
+          0.99013
+        ],
+        "dk_step1_hits": 984,
+        "dk_step1_rate": 0.984,
+        "dk_step2_conditional_accuracy": 1.0,
+        "dk_symmetric_ci95": [
+          0.0,
+          0.00383
+        ],
+        "dk_symmetric_hits": 0,
+        "dk_symmetric_rate": 0.0,
+        "expected_step2": "MONOPOLAR_OR_ASYMMETRIC_EROSION",
+        "is_null": false,
+        "n_countries": 18,
+        "n_replicates": 1000,
+        "n_years": 30,
+        "naive_ols_horseshoe_ci95": [
+          0.99274,
+          0.99945
+        ],
+        "naive_ols_horseshoe_hits": 998,
+        "naive_ols_horseshoe_rate": 0.998,
+        "oracle_kind": "P8_PANEL_HORSESHOE_SYMMETRIC_VS_MONOPOLAR"
+      }
+    ]
+  },
+  "q6_seismograph_vs_scheffer1d": {
+    "cells": [
+      {
+        "design_id": "G13_QUARTERLY_168_BAROMETER",
+        "intensity": "null_n11",
+        "is_null": true,
+        "mean_tau_re_lambda_2d": -0.0323,
+        "mean_tau_scheffer_detrended": 0.009,
+        "mean_tau_scheffer_raw": 0.009,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "N11_SECULAR_DRIFT_NONCRITICAL",
+        "re_lambda_range": [
+          -0.45,
+          -0.45
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.0469,
+          0.07647
+        ],
+        "scheffer_1d_detrended_hits": 60,
+        "scheffer_1d_detrended_rate": 0.06,
+        "scheffer_1d_raw_ci95": [
+          0.08017,
+          0.11692
+        ],
+        "scheffer_1d_raw_hits": 97,
+        "scheffer_1d_raw_rate": 0.097,
+        "seismograph_ou2d_only_rate": 0.043,
+        "seismograph_v2_ci95": [
+          0.01862,
+          0.039
+        ],
+        "seismograph_v2_hits": 27,
+        "seismograph_v2_rate": 0.027
+      },
+      {
+        "design_id": "G15_PARL_DYNAMIC_24",
+        "intensity": "null_n11",
+        "is_null": true,
+        "mean_tau_re_lambda_2d": -0.1653,
+        "mean_tau_scheffer_detrended": 0.1558,
+        "mean_tau_scheffer_raw": 0.1558,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "N11_SECULAR_DRIFT_NONCRITICAL",
+        "re_lambda_range": [
+          -0.45,
+          -0.45
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.01378,
+          0.03189
+        ],
+        "scheffer_1d_detrended_hits": 21,
+        "scheffer_1d_detrended_rate": 0.021,
+        "scheffer_1d_raw_ci95": [
+          0.01142,
+          0.02827
+        ],
+        "scheffer_1d_raw_hits": 18,
+        "scheffer_1d_raw_rate": 0.018,
+        "seismograph_ou2d_only_rate": 0.048,
+        "seismograph_v2_ci95": [
+          0.02781,
+          0.05173
+        ],
+        "seismograph_v2_hits": 38,
+        "seismograph_v2_rate": 0.038
+      },
+      {
+        "design_id": "G13_QUARTERLY_168_BAROMETER",
+        "intensity": "weak",
+        "is_null": false,
+        "mean_tau_re_lambda_2d": -0.0504,
+        "mean_tau_scheffer_detrended": 0.1282,
+        "mean_tau_scheffer_raw": 0.1282,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+        "re_lambda_range": [
+          -0.6,
+          -0.22
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.06475,
+          0.09847
+        ],
+        "scheffer_1d_detrended_hits": 80,
+        "scheffer_1d_detrended_rate": 0.08,
+        "scheffer_1d_raw_ci95": [
+          0.13671,
+          0.18191
+        ],
+        "scheffer_1d_raw_hits": 158,
+        "scheffer_1d_raw_rate": 0.158,
+        "seismograph_ou2d_only_rate": 0.029,
+        "seismograph_v2_ci95": [
+          0.01537,
+          0.03428
+        ],
+        "seismograph_v2_hits": 23,
+        "seismograph_v2_rate": 0.023
+      },
+      {
+        "design_id": "G13_QUARTERLY_168_BAROMETER",
+        "intensity": "moderate",
+        "is_null": false,
+        "mean_tau_re_lambda_2d": -0.0318,
+        "mean_tau_scheffer_detrended": 0.1742,
+        "mean_tau_scheffer_raw": 0.1742,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+        "re_lambda_range": [
+          -0.6,
+          -0.12
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.082,
+          0.11907
+        ],
+        "scheffer_1d_detrended_hits": 99,
+        "scheffer_1d_detrended_rate": 0.099,
+        "scheffer_1d_raw_ci95": [
+          0.15459,
+          0.20188
+        ],
+        "scheffer_1d_raw_hits": 177,
+        "scheffer_1d_raw_rate": 0.177,
+        "seismograph_ou2d_only_rate": 0.045,
+        "seismograph_v2_ci95": [
+          0.02359,
+          0.04598
+        ],
+        "seismograph_v2_hits": 33,
+        "seismograph_v2_rate": 0.033
+      },
+      {
+        "design_id": "G13_QUARTERLY_168_BAROMETER",
+        "intensity": "strong",
+        "is_null": false,
+        "mean_tau_re_lambda_2d": -0.0533,
+        "mean_tau_scheffer_detrended": 0.176,
+        "mean_tau_scheffer_raw": 0.176,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+        "re_lambda_range": [
+          -0.6,
+          -0.06
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.10222,
+          0.14268
+        ],
+        "scheffer_1d_detrended_hits": 121,
+        "scheffer_1d_detrended_rate": 0.121,
+        "scheffer_1d_raw_ci95": [
+          0.15176,
+          0.19873
+        ],
+        "scheffer_1d_raw_hits": 174,
+        "scheffer_1d_raw_rate": 0.174,
+        "seismograph_ou2d_only_rate": 0.028,
+        "seismograph_v2_ci95": [
+          0.01064,
+          0.02706
+        ],
+        "seismograph_v2_hits": 17,
+        "seismograph_v2_rate": 0.017
+      },
+      {
+        "design_id": "G13_QUARTERLY_168_BAROMETER",
+        "intensity": "strong",
+        "is_null": false,
+        "mean_tau_re_lambda_2d": -0.0497,
+        "mean_tau_scheffer_detrended": 0.2217,
+        "mean_tau_scheffer_raw": 0.2217,
+        "n_replicates": 1000,
+        "noise_regime": "MEAN_SE2",
+        "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+        "re_lambda_range": [
+          -0.6,
+          -0.06
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.1236,
+          0.16712
+        ],
+        "scheffer_1d_detrended_hits": 144,
+        "scheffer_1d_detrended_rate": 0.144,
+        "scheffer_1d_raw_ci95": [
+          0.22031,
+          0.27363
+        ],
+        "scheffer_1d_raw_hits": 246,
+        "scheffer_1d_raw_rate": 0.246,
+        "seismograph_ou2d_only_rate": 0.021,
+        "seismograph_v2_ci95": [
+          0.00911,
+          0.0246
+        ],
+        "seismograph_v2_hits": 15,
+        "seismograph_v2_rate": 0.015
+      },
+      {
+        "design_id": "G15_PARL_DYNAMIC_24",
+        "intensity": "weak",
+        "is_null": false,
+        "mean_tau_re_lambda_2d": -0.1915,
+        "mean_tau_scheffer_detrended": 0.2798,
+        "mean_tau_scheffer_raw": 0.2798,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+        "re_lambda_range": [
+          -0.6,
+          -0.22
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.01537,
+          0.03428
+        ],
+        "scheffer_1d_detrended_hits": 23,
+        "scheffer_1d_detrended_rate": 0.023,
+        "scheffer_1d_raw_ci95": [
+          0.01457,
+          0.03309
+        ],
+        "scheffer_1d_raw_hits": 22,
+        "scheffer_1d_raw_rate": 0.022,
+        "seismograph_ou2d_only_rate": 0.038,
+        "seismograph_v2_ci95": [
+          0.02109,
+          0.0425
+        ],
+        "seismograph_v2_hits": 30,
+        "seismograph_v2_rate": 0.03
+      },
+      {
+        "design_id": "G15_PARL_DYNAMIC_24",
+        "intensity": "moderate",
+        "is_null": false,
+        "mean_tau_re_lambda_2d": -0.1933,
+        "mean_tau_scheffer_detrended": 0.2365,
+        "mean_tau_scheffer_raw": 0.2365,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+        "re_lambda_range": [
+          -0.6,
+          -0.12
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.02192,
+          0.04367
+        ],
+        "scheffer_1d_detrended_hits": 31,
+        "scheffer_1d_detrended_rate": 0.031,
+        "scheffer_1d_raw_ci95": [
+          0.0178,
+          0.03782
+        ],
+        "scheffer_1d_raw_hits": 26,
+        "scheffer_1d_raw_rate": 0.026,
+        "seismograph_ou2d_only_rate": 0.042,
+        "seismograph_v2_ci95": [
+          0.02109,
+          0.0425
+        ],
+        "seismograph_v2_hits": 30,
+        "seismograph_v2_rate": 0.03
+      },
+      {
+        "design_id": "G15_PARL_DYNAMIC_24",
+        "intensity": "strong",
+        "is_null": false,
+        "mean_tau_re_lambda_2d": -0.1983,
+        "mean_tau_scheffer_detrended": 0.2522,
+        "mean_tau_scheffer_raw": 0.2522,
+        "n_replicates": 1000,
+        "noise_regime": "GSJS",
+        "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+        "re_lambda_range": [
+          -0.6,
+          -0.06
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.02781,
+          0.05173
+        ],
+        "scheffer_1d_detrended_hits": 38,
+        "scheffer_1d_detrended_rate": 0.038,
+        "scheffer_1d_raw_ci95": [
+          0.01862,
+          0.039
+        ],
+        "scheffer_1d_raw_hits": 27,
+        "scheffer_1d_raw_rate": 0.027,
+        "seismograph_ou2d_only_rate": 0.03,
+        "seismograph_v2_ci95": [
+          0.01699,
+          0.03665
+        ],
+        "seismograph_v2_hits": 25,
+        "seismograph_v2_rate": 0.025
+      },
+      {
+        "design_id": "G15_PARL_DYNAMIC_24",
+        "intensity": "strong",
+        "is_null": false,
+        "mean_tau_re_lambda_2d": -0.1977,
+        "mean_tau_scheffer_detrended": 0.2925,
+        "mean_tau_scheffer_raw": 0.2925,
+        "n_replicates": 1000,
+        "noise_regime": "MEAN_SE2",
+        "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+        "re_lambda_range": [
+          -0.6,
+          -0.06
+        ],
+        "scheffer_1d_detrended_ci95": [
+          0.02276,
+          0.04482
+        ],
+        "scheffer_1d_detrended_hits": 32,
+        "scheffer_1d_detrended_rate": 0.032,
+        "scheffer_1d_raw_ci95": [
+          0.0178,
+          0.03782
+        ],
+        "scheffer_1d_raw_hits": 26,
+        "scheffer_1d_raw_rate": 0.026,
+        "seismograph_ou2d_only_rate": 0.029,
+        "seismograph_v2_ci95": [
+          0.01457,
+          0.03309
+        ],
+        "seismograph_v2_hits": 22,
+        "seismograph_v2_rate": 0.022
+      }
+    ],
+    "diagnostic_note": "Bajo N11 (deriva secular Boettiger-Hastings sin bifurcación), Scheffer 1D crudo infla gravemente los falsos positivos, mientras seismograph_v2 mantiene FPR <= 0.05. En P5 puramente sobreamortiguado (Re(lambda_max): -0.60 -> -0.06, Im(lambda)=0), la regresión contemporánea de diferencias hacia atrás (X_m - X_{m-1})/dt sobre X_m en extract_raw_jacobian estima (1 - exp(lambda*dt))/dt > 0, que decrece hacia 0+ al ralentizarse el modo lento (tau_re_lambda_2d < 0), dejando conservadoramente inactivo el contraste unilateral derecho congelado."
+  },
+  "run_mode": "full",
+  "s2_oos_files_opened_count": 0,
+  "schema_version": "gate2_v2_0_power_and_benchmark_v1.0",
+  "summary": {
+    "q2_n7_raw_fpr": 0.805,
+    "q2_n7_triple_shield_fpr": 0.003,
+    "q2_p6_k015_power": 0.276,
+    "q2_p6_k035_mean_se2_power": 0.839,
+    "q2_p6_k035_power": 0.922,
+    "q2_p6_k060_power": 0.998,
+    "q4_n12_crude_bias": 0.88086,
+    "q4_n12_crude_fpr": 0.776,
+    "q4_n12_net_bias": 0.05567,
+    "q4_n12_net_fpr": 0.025,
+    "q4_p7_beta025_net_power": 0.181,
+    "q4_p7_beta045_net_power": 0.426,
+    "q4_p7_beta065_net_power": 0.674,
+    "q5_n8_dk_step1_fpr": 0.042,
+    "q5_n8_naive_ols_fpr": 0.13,
+    "q5_p8_mono_correct_rate": 0.984,
+    "q5_p8_mono_dk_false_horseshoe_rate": 0.0,
+    "q5_p8_mono_naive_false_horseshoe_rate": 0.998,
+    "q5_p8_mono_step1_power": 0.984,
+    "q5_p8_sym_correct_rate": 0.798,
+    "q5_p8_sym_step1_power": 0.997,
+    "q6_n11_scheffer_raw_max_fpr": 0.097,
+    "q6_n11_v2_max_fpr": 0.038,
+    "q6_p5_strong_g13_scheffer_detrended_power": 0.121,
+    "q6_p5_strong_g13_v2_power": 0.017,
+    "q6_p5_strong_g15_scheffer_detrended_power": 0.038,
+    "q6_p5_strong_g15_v2_power": 0.025,
+    "s2_oos_files_opened_count": 0
+  },
+  "wave_task": "W1-A",
+  "workers_used": 4
+}
