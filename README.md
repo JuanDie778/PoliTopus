@@ -20,7 +20,7 @@ Su diseño constitucional sigue el principio **"Ciencia antes que Dogma"**: sepa
 | **`Gate 2 v2.0` (Oráculos y Calibración)** | **CERTIFICADO (`1,000` réplicas/celda, `0` acceso `S2_OOS`)**: `N11 <= 0.040`, `N7 = 0.006`, `N12 = 0.038`, `N8 = 0.048`, `P2` invariante (`1.39e-17`), `N10_v2 -> AutoDowngradeTo3B` (`MARPOR` primario `F1`), `tau_1/2 = 8.0a / 3.0a` | `reports/gate2_v2_0/GATE2_V2_0_CALIBRATION_REPORT.md` |
 | **`Gate 3 v2.0` (`politopus/gate3_v2/`)** | **CERTIFICADO EN SECO (`18/18` Red Team `RT1–RT18` + `verify_reproducibility.py` + `148` tests verdes)** | `HEAD` en `master`, **`PREREGISTRO_v2.0_GLOBAL.json` NO sellado** |
 | **Fase B2 (Potencia, Radiografía `47p`, Paper y Figuras)** | **COMPLETADA (integrada en `master`)**: fronteras `P5..P8` + *baselines* (`Q2/Q4/Q5`), sensibilidad `S1_DEV`/`N10_v2`, radiografía `47p`, ensayo E2E `v2.0b`, benchmark `47p` (`0.617 GB` RAM), borrador paper/apéndice y `6` figuras `.svg` offline. **Pendiente pre-sello:** hotfix `v2.0.4` en `seismograph_v2.py` (`Q6`). | `reports/gate2_v2_0/gate2_v2_0_power_and_benchmark.md`, `docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md`, `reports/figures_v2_preview/index.html` |
-| **Bloqueo externo para `Stage 2`** | **`manifesto-project.wzb.eu` offline por timeout** (ola `v2.0b_marpor` lista para enchufe automático en 1 comando al depositar `MPDataset_MPDS*.csv`) | **47 países no-USA permanecen 100 % vírgenes** |
+| **Datos crudos `v2.0b` (`MARPOR` + `CIS`)** | **DESBLOQUEADOS EN DISCO:** `MPDataset_MPDS2025a_stata14.dta` (`8.89 MB`) y `esp_cis_official_series_1978_2026.csv` (`32/32` series CIS) ya en `data/raw/manual/`; pendientes de parser `ESP_CIS_SYMPATHY_QUARTERLY` + ingesta `Gate 1 v2.0b` + hotfix `v2.0.4` (`Q6`). | **47 países no-USA permanecen 100 % vírgenes** (`wave = v2.0a_open` hasta correr `v2.0b`) |
 
 ---
 
@@ -99,15 +99,15 @@ uv sync
 .venv\Scripts\python.exe -m politopus.runners.run_gate2_v20 --full --workers 4
 ```
 
-### Activación Plug-and-Play de `MARPOR` (`v2.0a_open → v2.0b_marpor`)
+### Activación de la Ola `v2.0b_marpor` + `CIS España` (`v2.0a_open → v2.0b_marpor`)
 
-En cuanto `manifesto-project.wzb.eu` vuelva a responder y se deposite el CSV/XLSX oficial `MPDataset_MPDS*.csv` en `data/raw/manual/`:
+`MPDataset_MPDS2025a_stata14.dta` y `esp_cis_official_series_1978_2026.csv` ya están depositados en `data/raw/manual/` (fuera de Git vía `.gitignore`). Tras implementar el parser trimestral de `ESP_CIS_SYMPATHY_QUARTERLY` y cerrar el hotfix `v2.0.4` de `Q6`:
 
 ```powershell
-# Re-ingesta idempotente v2.0 (enciende MARPOR_CABINET_SUPPLY, PARTY_POLES_MARPOR, GARZIA 3ch y signo MARPOR)
+# Re-ingesta idempotente v2.0 (enciende MARPOR_CABINET_SUPPLY, PARTY_POLES_MARPOR, GARZIA 3ch, ESP_CIS_SYMPATHY_QUARTERLY y signo MARPOR)
 .venv\Scripts\python.exe -m etl.run_gate1 --v2
 
-# Solo tras auditoría independiente de v2.0b y autorización humana explícita:
+# Solo tras auditoría independiente de v2.0b, sincronización Gate 3 y autorización humana explícita:
 .venv\Scripts\python.exe -m politopus.runners.run_gate3_v2 --seal-prereg-v2
 .venv\Scripts\python.exe -m politopus.runners.run_gate3_v2 --execute-stage2-global --workers 4
 ```
@@ -116,4 +116,4 @@ En cuanto `manifesto-project.wzb.eu` vuelva a responder y se deposite el CSV/XLS
 
 ## Licencias y Atribución
 
-Los datos crudos manuales y con términos de uso restringidos (`ANES`, `MARPOR/MPDS`, `EAD 3.0`, `DPI2023`, `Stimson Mood`) se mantienen fuera del control de versiones mediante `.gitignore`. Cualquier producto derivado público que integre series de **V-Dem / V-Party** o **ParlGov** hereda la cláusula **CC BY-SA 4.0** con atribución completa según [`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md).
+Los datos crudos manuales y con términos de uso restringidos (`ANES`, `CIS España`, `MARPOR/MPDS`, `EAD 3.0`, `DPI2023`, `Stimson Mood`) se mantienen fuera del control de versiones mediante `.gitignore`. Cualquier producto derivado público que integre series de **V-Dem / V-Party** o **ParlGov** hereda la cláusula **CC BY-SA 4.0** con atribución completa según [`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md).

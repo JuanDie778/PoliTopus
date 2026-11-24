@@ -362,3 +362,10 @@ Esta extensión añade las fuentes abiertas y manuales de `Stage 2 Global` (`P0 
 - **Paneles Parquet `v2.0`:**
   - `data/canonical/panels/wdi_macro_controls_v2_0.parquet` (`2,978` filas, `48` países, `1960–2025`; espejo `s1_dev/`: `216` filas).
   - `data/canonical/panels/cabinet_episodes_v2_0.parquet` (`1,574` episodios, `48` países: `1,347` ParlGov + `227` DPI, `116` *caretaker*, `3` pacto `COL 1962/66/70`; espejo `s1_dev/`: `93` episodios).
+
+### 3.4 Archivos Manuales Descargados en Disco (`2026-11-24` — Pendientes de Ingesta `Gate 1 v2.0b`)
+
+*(Las tablas 3.1–3.3 preservan fielmente el manifiesto sellado de `wave = v2.0a_open`. Los archivos siguientes ya fueron depositados en `data/raw/manual/`, fuera de Git vía `.gitignore`, con `0` lectura de valores sustantivos `S2_OOS`, y se integrarán al ejecutarse `python -m etl.run_gate1 --v2` en Fase `B3`.)*
+
+- **`marpor_mpds` (`MPDataset_MPDS2025a_stata14.dta`):** `8,893,430` bytes (`2026-11-24`), formato Stata 14 soportado nativamente por `etl/connectors/marpor.py` (`MARPOR_MANUAL_GLOB = "*MPDS*.*"`). Al ejecutarse `Gate 1 v2.0b`, activará `wave = "v2.0b_marpor"`, emitirá `MARPOR_CABINET_SUPPLY`, `PARTY_POLES_MARPOR` y `GARZIA_AFFECT_ELECTION` (`3ch Tipo A`), y sustituirá al `100 %` `parlgov_family_pre1975_offline_fallback`.
+- **`esp_cis_barometer_series` (`esp_cis_official_series_1978_2026.csv` + `esp_cis_official_series_raw_json.zip`):** `3,312,996` bytes (`SHA-256 = f32ccc6bc412…`, `19,173 × 12`, `32/32` series oficiales CIS `1978–2026`: `vote_intention`, `pm_confidence`, `gov_management`, `ideology_scale_1_10` y `party_sympathy` `1986–2026`) más respaldo JSON íntegro (`94,551` bytes, `SHA-256 = b57d260280fb…`). Confirmado para activar la familia ya contratada `ESP_CIS_SYMPATHY_QUARTERLY` (`3` canales `Tipo A`, `q6_eligible = True`, `f1_prohibited = True`) en la ola `v2.0b` tras implementar su parser trimestral en `etl/connectors/esp_cis.py`.

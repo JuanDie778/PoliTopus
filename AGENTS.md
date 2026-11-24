@@ -37,7 +37,7 @@
 
 6. **SEGURIDAD, LICENCIAS Y HIGIENE DE DATOS CRUDOS:**
    - **PROHIBIDO** sortear CAPTCHAs, desafíos anti-bot (ej. Uniandes DataHub `/challenge`) o *paywalls*, y prohibido *scraping* frágil de portales JS.
-   - **PROHIBIDO** añadir archivos crudos de `data/raw/manual/` (`ANES`, `DPI2023`, `EAD 3.0`, `MARPOR`, `Mood5224`) ni claves `.env` al control de versiones git.
+   - **PROHIBIDO** añadir archivos crudos de `data/raw/manual/` (`ANES`, `CIS España`, `DPI2023`, `EAD 3.0`, `MARPOR`, `Mood5224`) ni claves `.env` al control de versiones git.
 
 ---
 
@@ -63,7 +63,14 @@ politopus/planes_v2.py    politopus/seismograph_v2.py    politopus/sync_v2.py   
 - Contrato `Gate 1 v2.0.3`: [`reports/data_steward/artifacts/gate1_v2_0_family_contracts_and_sources.json`](reports/data_steward/artifacts/gate1_v2_0_family_contracts_and_sources.json)
 - Contrato `Gate 3 v2.0.3`: [`reports/gate3_design/v2_0/gate3_contracts_v2_0.json`](reports/gate3_design/v2_0/gate3_contracts_v2_0.json)
 - Umbrales calibrados `Gate 2 v2.0`: [`reports/gate2_v2_0/gate2_v2_0_calibrated_thresholds.json`](reports/gate2_v2_0/gate2_v2_0_calibrated_thresholds.json)
-- Hoja de ruta: [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- Hoja de ruta y matriz de empalme: [`docs/ROADMAP.md`](docs/ROADMAP.md)
+
+### Activos Operativos y de Publicación Integrados (`Fase B2` — Mantener Sincronizados)
+- Verificador integral 1-clic: [`scripts/verify_reproducibility.py`](scripts/verify_reproducibility.py) (sellos `SHA-256`, `20` módulos, `4-way`, `PYTHONHASHSEED`, `S2_OOS=0`)
+- Auditoría ciega Nivel 1 (`47p`): [`scripts/audit_level1_coverage_readiness.py`](scripts/audit_level1_coverage_readiness.py) $\to$ [`reports/overnight/level1_coverage_readiness.md`](reports/overnight/level1_coverage_readiness.md)
+- Fronteras de potencia y sensibilidad: [`politopus/runners/run_gate2_power_v20.py`](politopus/runners/run_gate2_power_v20.py), [`politopus/runners/run_gate2_sensitivity_v20.py`](politopus/runners/run_gate2_sensitivity_v20.py)
+- Manuscrito y apéndice vivos pre-`Stage 2`: [`docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md`](docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md), [`docs/paper/APPENDIX_ORACLES_AND_REPLICATION.md`](docs/paper/APPENDIX_ORACLES_AND_REPLICATION.md)
+- Motor vectorial de figuras (`stdlib`, `0` dependencias): [`scripts/figures/build_all_figures.py`](scripts/figures/build_all_figures.py) $\to$ [`reports/figures_v2_preview/index.html`](reports/figures_v2_preview/index.html)
 
 ---
 
@@ -72,7 +79,7 @@ politopus/planes_v2.py    politopus/seismograph_v2.py    politopus/sync_v2.py   
 - **OS / Shell / Python:** Windows + PowerShell; usar siempre `.venv\Scripts\python.exe` y `.venv\Scripts\pytest.exe` (entorno `uv`, Python `3.12`).
 - **Presupuesto de RAM (`16 GB`) y BLAS:** en scripts paralelos con `ProcessPoolExecutor`, usar `--workers 4` como máximo y fijar `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `NUMEXPR_NUM_THREADS=1`; precalentar `get_topology_diagnostics(mode="auto")` en el hilo principal antes de abrir `ThreadPoolExecutor`.
 - **Determinismo:** prohibido usar `hash(str)` de Python para derivar semillas (varía con `PYTHONHASHSEED`); emplear `hashlib.blake2b` o `stateless_stage_rng(...)`.
-- **Finales de línea:** guardar archivos JSON, `.sha256` y Markdown generados con `LF` (`\n`).
+- **Finales de línea:** guardar archivos `.py`, `.md`, `.json`, `.sha256`, `.svg` y `.html` con `LF` (`\n`, garantizado por [`.gitattributes`](.gitattributes)).
 
 ---
 
@@ -86,8 +93,11 @@ git diff --stat stage1-usa-v1.2-complete..HEAD -- politopus/gate3/ docs/DATA_QUA
 Test-Path docs/PREREGISTRO_v2.0_GLOBAL.json     # Debe devolver False
 Test-Path reports/gate3_stage2_global           # Debe devolver False
 
-# 3. Correr batería v2.0 + AST + Red Team RT1–RT18 + contrato v1.2b
-.venv\Scripts\pytest.exe tests/test_gate1_v12b_anes.py tests/test_gate1_v20_global.py tests/test_gate2_v20_oracles_and_calibration.py tests/test_gate2_ast_quarantine.py tests/test_gate3_v20_redteam.py -q
+# 3. Verificador integral 1-clic (20 módulos, 6 sellos SHA-256, 4-way, PYTHONHASHSEED y S2_OOS=0)
+.venv\Scripts\python.exe scripts/verify_reproducibility.py
+
+# 4. Correr batería v2.0 + AST + Red Team RT1–RT18 + contrato v1.2b + suites Fase B2
+.venv\Scripts\pytest.exe tests/test_gate1_v12b_anes.py tests/test_gate1_v20_global.py tests/test_gate2_v20_oracles_and_calibration.py tests/test_gate2_v20_power_frontiers.py tests/test_gate2_v20_sensitivity.py tests/test_gate2_ast_quarantine.py tests/test_gate3_v20_redteam.py tests/test_v20b_marpor_e2e_rehearsal.py tests/test_gate3_v20_edge_cases_and_perf.py tests/test_figures_svg_generator.py -q
 ```
 
 Al reportar resultados, separa explícitamente lo **verificado en ejecución real** de cualquier supuesto o paso diferido, y confirma en cada informe el conteo `s2_oos_files_opened_count == 0`.
