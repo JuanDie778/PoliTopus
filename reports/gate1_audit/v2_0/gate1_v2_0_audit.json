@@ -4,7 +4,7 @@
     "s2_oos_state_values_printed_or_inspected": 0,
     "v12b_375_npz_bit_for_bit_preserved": true
   },
-  "canonical_manifest_v2_sha256": "4113d96b6be533bb17c1a2b5e93b8d1434660e8f7db13a009828d818af2c3d1d",
+  "canonical_manifest_v2_sha256": "5b6e2959990d08b1d61909fda6f14b28f7e62ffc3b09c9c8d9a1fd60e121a247",
   "connectors_level1": {
     "col_kit": {
       "cede_manual_detected": false,
@@ -35,26 +35,26 @@
         "AUT": "A",
         "BOL": "A",
         "BRA": "A",
-        "CAN": "B",
-        "CHE": "B",
+        "CAN": "A",
+        "CHE": "A",
         "CHL": "B",
         "COL": "B",
         "CRI": "A",
         "CZE": "B",
-        "DEU": "B",
-        "DNK": "B",
+        "DEU": "A",
+        "DNK": "A",
         "DOM": "A",
         "ECU": "B",
         "ESP": "A",
         "FIN": "A",
         "FRA": "A",
-        "GBR": "B",
-        "GRC": "B",
+        "GBR": "A",
+        "GRC": "A",
         "GTM": "B",
         "HND": "A",
         "HUN": "A",
         "IRL": "A",
-        "ITA": "B",
+        "ITA": "A",
         "LVA": "A",
         "MEX": "A",
         "NIC": "B",
@@ -66,7 +66,7 @@
         "PRT": "A",
         "PRY": "A",
         "SLV": "A",
-        "SVN": "B",
+        "SVN": "A",
         "SWE": "A",
         "URY": "A",
         "USA": "A",
@@ -74,13 +74,40 @@
       },
       "total_rows_selected_universe": 6199
     },
-    "esp_cis_status": "OPTIONAL_DEFERRED_NO_MANUAL_FILE",
+    "esp_cis": {
+      "anti_tony_blair_dynamic_marpor": true,
+      "cis_intersection_qtr_range": [
+        "1989Q4",
+        "2026Q4"
+      ],
+      "cis_intersection_quarters_total": 145,
+      "emitted_qtr_range": [
+        "1989Q4",
+        "2023Q1"
+      ],
+      "emitted_quarters_within_exec_timeline": 131,
+      "filename": "esp_cis_official_series_1978_2026.csv",
+      "ideology_scale_quarters": 166,
+      "ideology_scale_waves_parsed": 446,
+      "mapped_party_labels_matched_count": 51,
+      "present": true,
+      "status": "ingested_tipo_a_with_marpor",
+      "stock_causal_class": "A",
+      "stock_sign_sources": [
+        "marpor_rile"
+      ],
+      "vote_intention_quarters": 148,
+      "vote_intention_waves_parsed": 233,
+      "zero_interpolation": true
+    },
+    "esp_cis_status": "ingested_manual",
     "garzia_ap": {
-      "assembled_3ch_countries_count": 0,
+      "assembled_3ch_countries_count": 16,
+      "assembled_3ch_rows": 139,
       "present": true,
       "staged_countries_count": 18,
       "staged_rows": 189,
-      "status": "staged_awaiting_marpor_for_3ch_assembly",
+      "status": "assembled_3ch_tipo_a_with_marpor",
       "vparty_contamination": false
     },
     "gbr_mood": {
@@ -92,14 +119,13 @@
       "smoothing_causality": "BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS",
       "stock_causal_class": "B",
       "stock_sign_sources": [
-        "dpi_execrlc",
-        "parlgov_family_pre1975_offline_fallback",
-        "vparty_irt"
+        "marpor_rile",
+        "parlgov_family_pre1975_offline_fallback"
       ],
       "year_max": 2015,
       "year_min": 1945
     },
-    "marpor_status": "deferred_network_timeout"
+    "marpor_status": "ingested_manual"
   },
   "family_counts_level1": {
     "COL_ELECTORAL_COMPETITION": {
@@ -126,6 +152,30 @@
       "rc_npz_count": 24,
       "s1_dev_v20_npz_count": 2
     },
+    "ESP_CIS_SYMPATHY_QUARTERLY": {
+      "causal_classes": [
+        "A"
+      ],
+      "countries_rc_count": 1,
+      "countries_s1_dev_count": 0,
+      "espectral_rc": 0,
+      "panel_rc": 1,
+      "q6_eligible_any": true,
+      "rc_npz_count": 1,
+      "s1_dev_v20_npz_count": 0
+    },
+    "GARZIA_AFFECT_ELECTION": {
+      "causal_classes": [
+        "A"
+      ],
+      "countries_rc_count": 7,
+      "countries_s1_dev_count": 0,
+      "espectral_rc": 2,
+      "panel_rc": 5,
+      "q6_eligible_any": true,
+      "rc_npz_count": 7,
+      "s1_dev_v20_npz_count": 0
+    },
     "GBR_POLICY_MOOD_ANNUAL": {
       "causal_classes": [
         "B"
@@ -149,6 +199,30 @@
       "q6_eligible_any": false,
       "rc_npz_count": 50,
       "s1_dev_v20_npz_count": 5
+    },
+    "MARPOR_CABINET_SUPPLY": {
+      "causal_classes": [
+        "A"
+      ],
+      "countries_rc_count": 26,
+      "countries_s1_dev_count": 5,
+      "espectral_rc": 21,
+      "panel_rc": 5,
+      "q6_eligible_any": true,
+      "rc_npz_count": 26,
+      "s1_dev_v20_npz_count": 5
+    },
+    "PARTY_POLES_MARPOR": {
+      "causal_classes": [
+        "A"
+      ],
+      "countries_rc_count": 24,
+      "countries_s1_dev_count": 3,
+      "espectral_rc": 22,
+      "panel_rc": 2,
+      "q6_eligible_any": true,
+      "rc_npz_count": 24,
+      "s1_dev_v20_npz_count": 3
     },
     "VPARTY_CABINET_SUPPLY": {
       "causal_classes": [
@@ -195,7 +269,7 @@
       "year_min": 1960
     }
   },
-  "raw_manifest_v2_sha256": "ad8573ac80886091f5c2d7861d793eff06186e5267d4f99188217edece0dd58c",
+  "raw_manifest_v2_sha256": "c4caa056fff618e1b1821fbbdbeb77855c3100cbbb4aeebdc4d643ab061662ac",
   "red_team_v2": {
     "baseline_v1_v15_blocked": 15,
     "baseline_v1_v15_total": 15,
@@ -237,8 +311,8 @@
     "v16_v20_total": 5,
     "verdict": "PASS_ZERO_LEAKS"
   },
-  "splits_manifest_v2_sha256": "7c61743cda759bf4b513a70bfd1a37fe647f89615fc50d7c442b2a64d2d19ac4",
+  "splits_manifest_v2_sha256": "666e4b1c7b90389193b27d9b703295b9a9155e2fe9b291e9dd76db8c49fba546",
   "usa_stage2_role": "BENCHMARK_CALIBRADO_POST_STAGE1",
-  "v20_added_npz_count": 144,
-  "wave": "v2.0a_open"
+  "v20_added_npz_count": 210,
+  "wave": "v2.0b_marpor"
 }

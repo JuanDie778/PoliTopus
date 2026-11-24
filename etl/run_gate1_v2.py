@@ -28,7 +28,7 @@ import pandas as pd
 
 from etl.connectors.col_kit import extract_col_electoral_competition_long
 from etl.connectors.ead_approval import extract_ead_dyad_approval_long, probe_ead_v3
-from etl.connectors.esp_cis import probe_esp_cis
+from etl.connectors.esp_cis import extract_esp_cis_sympathy_long, probe_esp_cis
 from etl.connectors.garzia_ap import extract_garzia_staging_and_tensor, fetch_garzia_ap
 from etl.connectors.gbr_mood import extract_gbr_policy_mood_long, fetch_gbr_mood
 from etl.connectors.maddison import load_maddison_lookups
@@ -340,11 +340,13 @@ def run_gate1_v2_pipeline(
     marpor_probe = fetch_marpor_v2(root)
     raw_entries.extend(marpor_probe)
     raw_entries.extend(probe_ead_v3(root))
-    raw_entries.extend(probe_esp_cis(root))
+    esp_cis_probe = probe_esp_cis(root)
+    raw_entries.extend(esp_cis_probe)
 
     marpor_active = (
         explicit_mpds_file is not None and explicit_mpds_file.exists()
     ) or (bool(marpor_probe) and marpor_probe[0].get("status") in {"downloaded", "ingested_manual"})
+    esp_cis_active = bool(esp_cis_probe) and esp_cis_probe[0].get("status") == "ingested_manual"
     active_wave = "v2.0b_marpor" if marpor_active else "v2.0a_open"
 
     raw_manifest_v2 = {
@@ -445,6 +447,18 @@ def run_gate1_v2_pipeline(
         df_marpor_poles = extract_party_poles_marpor_v2(root, countries, explicit_file=explicit_mpds_file)
         df_marpor_supply = extract_marpor_cabinet_supply_v2(root, countries, explicit_file=explicit_mpds_file)
 
+    df_esp_cis = pd.DataFrame()
+    esp_cis_meta: Dict[str, Any] = {
+        "present": False,
+        "status": esp_cis_probe[0]["status"] if esp_cis_probe else "OPTIONAL_DEFERRED_NO_MANUAL_FILE",
+    }
+    if esp_cis_active and "ESP" in set(countries):
+        df_esp_cis, esp_cis_meta = extract_esp_cis_sympathy_long(
+            root,
+            exec_timelines.get("ESP", []),
+            explicit_mpds_file=explicit_mpds_file,
+        )
+
     df_garzia_staging, df_garzia_3ch, garzia_meta = extract_garzia_staging_and_tensor(
         root,
         countries,
@@ -474,12 +488,24 @@ def run_gate1_v2_pipeline(
     gbr_extra_meta = {
         "GBR": {"bloc_sign_sources": gbr_mood_meta.get("stock_sign_sources", [])}
     }
+    esp_cis_causal_overrides: Optional[Dict[str, Tuple[str, ...]]] = None
+    esp_cis_extra_meta: Optional[Dict[str, Dict[str, Any]]] = None
+    if not df_esp_cis.empty:
+        st_cc_esp = str(esp_cis_meta.get("stock_causal_class", "A"))
+        esp_cis_causal_overrides = {"ESP": ("A", "A", st_cc_esp)}
+        esp_cis_extra_meta = {
+            "ESP": {
+                "bloc_sign_sources": esp_cis_meta.get("stock_sign_sources", []),
+                "mapped_party_labels_matched_count": int(esp_cis_meta.get("mapped_party_labels_matched_count", 0)),
+            }
+        }
 
     family_jobs: List[Tuple[str, pd.DataFrame, Optional[Dict[str, Tuple[str, ...]]], Optional[Dict[str, Dict[str, Any]]]]] = [
         ("INST_EROSION_ANNUAL", df_f7_v2, None, None),
         ("EAD_DYAD_APPROVAL_QUARTERLY", df_ead_v2, ead_causal_overrides, ead_extra_meta),
         ("GBR_POLICY_MOOD_ANNUAL", df_gbr_mood, gbr_causal_overrides, gbr_extra_meta),
         ("COL_ELECTORAL_COMPETITION", df_col_comp, None, {"COL": {"frente_nacional_guard": "ideology_kind_none_1958_1974"}}),
+        ("ESP_CIS_SYMPATHY_QUARTERLY", df_esp_cis, esp_cis_causal_overrides, esp_cis_extra_meta),
         ("VPARTY_CABINET_SUPPLY", df_vparty_v2[df_vparty_v2["tensor_family"] == "VPARTY_CABINET_SUPPLY"] if not df_vparty_v2.empty else pd.DataFrame(), None, None),
         ("VPARTY_POLES", df_vparty_v2[df_vparty_v2["tensor_family"] == "VPARTY_POLES"] if not df_vparty_v2.empty else pd.DataFrame(), None, None),
         ("MARPOR_CABINET_SUPPLY", df_marpor_supply, None, None),
@@ -650,8 +676,9 @@ def run_gate1_v2_pipeline(
             "garzia_ap": garzia_meta,
             "gbr_mood": gbr_mood_meta,
             "col_kit": col_meta,
+            "esp_cis": esp_cis_meta,
             "marpor_status": marpor_probe[0]["status"] if marpor_probe else "deferred_network_timeout",
-            "esp_cis_status": probe_esp_cis(root)[0]["status"],
+            "esp_cis_status": esp_cis_probe[0]["status"] if esp_cis_probe else "OPTIONAL_DEFERRED_NO_MANUAL_FILE",
         },
         "red_team_v2": rt_v2,
     }

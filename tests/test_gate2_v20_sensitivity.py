@@ -35,13 +35,17 @@ def test_inmemory_zoh_deconvolution_matches_native_gbr_d3_channel() -> None:
     assert gbr.t_years.size == 51
 
     d8_raw = gbr.X_raw[:, gbr.channel_names.index("cab_exp_stock_ann_d8yr")]
-    d3_native_raw = gbr.X_raw[:, gbr.channel_names.index("cab_exp_stock_ann_d3yr")]
+    i_d3 = gbr.channel_names.index("cab_exp_stock_ann_d3yr")
+    d3_native_raw = gbr.X_raw[:, i_d3]
+    d3_native_unbounded = gbr.X[:, i_d3]
 
     u3, r3, logit3, bmass3 = build_inmemory_zoh_stock_from_d8(gbr.t_years, d8_raw, tau_half_yr=3.0)
     corr = float(np.corrcoef(r3, d3_native_raw)[0, 1])
     assert corr > 0.9999
     assert float(np.max(np.abs(r3 - d3_native_raw))) < 0.01
-    assert logit3 is True and bmass3 > 0.10
+    native_m6_logit = not bool(np.allclose(d3_native_unbounded, d3_native_raw, atol=1e-7))
+    assert logit3 is (bmass3 > 0.10)
+    assert logit3 is native_m6_logit
     assert u3.dtype == np.float64 and u3.flags["C_CONTIGUOUS"]
 
     u12, r12, logit12, bmass12 = build_inmemory_zoh_stock_from_d8(gbr.t_years, d8_raw, tau_half_yr=12.0)
