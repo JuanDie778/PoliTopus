@@ -1,0 +1,1403 @@
+{
+  "schema_version": "data_steward_gate1_v2_0b_certification_1.0",
+  "commits_audited": {
+    "gate2_v2_0_4_q6_recalibration": "03895f3",
+    "gate1_v2_0b_marpor_and_esp_cis": "82c2860"
+  },
+  "blindness_attestation": {
+    "s2_oos_files_opened_count": 0,
+    "s2_oos_state_values_read": 0,
+    "s3_pre1945_quarantined_state_values_read": 0,
+    "s3_modern_holdout_non_usa_state_values_read": 0,
+    "aggregates_state_values_read": 0,
+    "etl_or_politopus_files_modified": 0,
+    "authorized_json_reads": [
+      {
+        "relpath": "data/canonical/splits_manifest.json",
+        "sha256": "963cb58b34c8197d3916d4b1c1f9799a1f0e143ce4a1a86f66be4df9c5d0505d"
+      },
+      {
+        "relpath": "data/canonical/splits_manifest_v2_0.json",
+        "sha256": "666e4b1c7b90389193b27d9b703295b9a9155e2fe9b291e9dd76db8c49fba546"
+      },
+      {
+        "relpath": "data/raw/gate1_raw_manifest_v2_0.json",
+        "sha256": "c4caa056fff618e1b1821fbbdbeb77855c3100cbbb4aeebdc4d643ab061662ac"
+      },
+      {
+        "relpath": "data/canonical/gate1_canonical_manifest_v2_0.json",
+        "sha256": "5b6e2959990d08b1d61909fda6f14b28f7e62ffc3b09c9c8d9a1fd60e121a247"
+      },
+      {
+        "relpath": "reports/gate1_audit/v2_0/gate1_v2_0_audit.json",
+        "sha256": "4ff629236c70fd4dd6307b3aaaa612e4a43fa1f7ecfd3327ca3a560d04d99ecc"
+      },
+      {
+        "relpath": "docs/PREREGISTRO_v1.2_USA.json",
+        "sha256": "ebc38cda8c043daa20706242bd796602ccd0bca0b65ad3ed0b367de07bfe22f7"
+      },
+      {
+        "relpath": "reports/gate2_v2_0/gate2_v2_0_calibrated_thresholds.json",
+        "sha256": "e7829a3a0f6cadb76d9bb48f29a609ec9e9c333a30a7bb3d50864b3bb3e58201"
+      },
+      {
+        "relpath": "reports/gate2_v2_0/gate2_v2_0_power_and_benchmark.json",
+        "sha256": "edaee793060d38a2024e858d78fe8e1c0c0adc1e45a77d88badb2b6731b1b803"
+      },
+      {
+        "relpath": "reports/gate2_v2_0/gate2_v2_0_sensitivity_sweep.json",
+        "sha256": "2c79318040d0c543fc036ac51be0c3495c0315eac9cd4ac81ffbf654c6f355ce"
+      },
+      {
+        "relpath": "reports/gate3_design/v2_0/gate3_contracts_v2_0.json",
+        "sha256": "12ba26dbf7dc4c7a459b49e6a89bb47eff0be340f17869745a04f5915b535c8b"
+      },
+      {
+        "relpath": "reports/data_steward/artifacts/gate1_v2_0_family_contracts_and_sources.json",
+        "sha256": "52f035e16076c81e3369fc75eb6890fa83a43a4ad454af26b566c09b10b4f834"
+      },
+      {
+        "relpath": "reports/overnight/level1_coverage_readiness.json",
+        "sha256": "5c8ba17b05f6c5ee5aa06386daaae0db50d1036233c7dc112564f2b06f50f7e4"
+      }
+    ],
+    "authorized_gate2_s1_dev_reads": [
+      "data/canonical/panels/s1_dev/DEU_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/GBR_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/NLD_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/SWE_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/USA_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/GBR_PARTY_POLES_MARPOR_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/NLD_PARTY_POLES_MARPOR_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/SWE_PARTY_POLES_MARPOR_S1DEV_S1.npz",
+      "data/canonical/panels/s1_dev/cabinet_episodes_s1_dev.parquet",
+      "data/canonical/panels/s1_dev/wdi_macro_s1_dev.parquet"
+    ]
+  },
+  "seals_and_manifests": {
+    "head_commit_short": "843c902",
+    "splits_manifest_v12b_sha256": "963cb58b34c8197d3916d4b1c1f9799a1f0e143ce4a1a86f66be4df9c5d0505d",
+    "splits_manifest_v12b_npz_count": 375,
+    "splits_manifest_v12b_entries_total": 379,
+    "splits_manifest_v12b_seal_ok": true,
+    "splits_manifest_v20_sha256": "666e4b1c7b90389193b27d9b703295b9a9155e2fe9b291e9dd76db8c49fba546",
+    "splits_manifest_v20_seal_ok": true,
+    "splits_manifest_v20_matches_audit": true,
+    "raw_manifest_v20_sha256": "c4caa056fff618e1b1821fbbdbeb77855c3100cbbb4aeebdc4d643ab061662ac",
+    "raw_manifest_v20_matches_audit": true,
+    "canonical_manifest_v20_sha256": "5b6e2959990d08b1d61909fda6f14b28f7e62ffc3b09c9c8d9a1fd60e121a247",
+    "canonical_manifest_v20_matches_audit": true,
+    "gate1_v20_audit_sha256": "4ff629236c70fd4dd6307b3aaaa612e4a43fa1f7ecfd3327ca3a560d04d99ecc",
+    "wave_sm": "v2.0b_marpor",
+    "wave_raw": "v2.0b_marpor",
+    "wave_audit": "v2.0b_marpor",
+    "v12b_preserved_npz_count": 375,
+    "v20_added_npz_count": 210,
+    "total_npz_in_splits_manifest_v2_0": 585,
+    "gate2_authorized_tensor_count": 44,
+    "usa_stage2_role": "BENCHMARK_CALIBRADO_POST_STAGE1",
+    "preregistro_v2_0_global_exists": false,
+    "reports_gate3_stage2_global_exists": false
+  },
+  "gate1_v2_0b_level1_audit": {
+    "families_census": {
+      "MARPOR_CABINET_SUPPLY": {
+        "total_npz_count": 31,
+        "rc_npz_count": 26,
+        "rc_verdict_counts": {
+          "ESPECTRAL": 21,
+          "PANEL": 5
+        },
+        "rc_countries": [
+          "ARG",
+          "AUS",
+          "AUT",
+          "BEL",
+          "CAN",
+          "CHE",
+          "CZE",
+          "DEU",
+          "DNK",
+          "ESP",
+          "FIN",
+          "FRA",
+          "GBR",
+          "GRC",
+          "IRL",
+          "ISL",
+          "ITA",
+          "LUX",
+          "MEX",
+          "NLD",
+          "NOR",
+          "NZL",
+          "PRT",
+          "SVK",
+          "SWE",
+          "USA"
+        ],
+        "rc_n_obs_range": [
+          10,
+          30
+        ],
+        "rc_span_yr_range": [
+          29.7256,
+          88.0054
+        ],
+        "s1_dev_npz_count": 5,
+        "s1_dev_countries": [
+          "DEU",
+          "GBR",
+          "NLD",
+          "SWE",
+          "USA"
+        ],
+        "s1_dev_relpaths": [
+          "data/canonical/panels/s1_dev/DEU_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+          "data/canonical/panels/s1_dev/GBR_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+          "data/canonical/panels/s1_dev/NLD_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+          "data/canonical/panels/s1_dev/SWE_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz",
+          "data/canonical/panels/s1_dev/USA_MARPOR_CABINET_SUPPLY_S1DEV_S1.npz"
+        ],
+        "n_channels_set": [
+          5
+        ],
+        "causal_classes_set": [
+          "A"
+        ],
+        "q6_eligible_set": [
+          true
+        ],
+        "smoothing_causality_set": [
+          "PURE_FORWARD_OR_CONTEMPORANEOUS"
+        ]
+      },
+      "PARTY_POLES_MARPOR": {
+        "total_npz_count": 27,
+        "rc_npz_count": 24,
+        "rc_verdict_counts": {
+          "ESPECTRAL": 22,
+          "PANEL": 2
+        },
+        "rc_countries": [
+          "AUS",
+          "AUT",
+          "BEL",
+          "CAN",
+          "CHE",
+          "DEU",
+          "DNK",
+          "ESP",
+          "FIN",
+          "FRA",
+          "GBR",
+          "GRC",
+          "IRL",
+          "ISL",
+          "ITA",
+          "LUX",
+          "LVA",
+          "MEX",
+          "NLD",
+          "NOR",
+          "NZL",
+          "PRT",
+          "SWE",
+          "USA"
+        ],
+        "rc_n_obs_range": [
+          10,
+          30
+        ],
+        "rc_span_yr_range": [
+          29.3233,
+          104.0082
+        ],
+        "s1_dev_npz_count": 3,
+        "s1_dev_countries": [
+          "GBR",
+          "NLD",
+          "SWE"
+        ],
+        "s1_dev_relpaths": [
+          "data/canonical/panels/s1_dev/GBR_PARTY_POLES_MARPOR_S1DEV_S1.npz",
+          "data/canonical/panels/s1_dev/NLD_PARTY_POLES_MARPOR_S1DEV_S1.npz",
+          "data/canonical/panels/s1_dev/SWE_PARTY_POLES_MARPOR_S1DEV_S1.npz"
+        ],
+        "n_channels_set": [
+          6
+        ],
+        "causal_classes_set": [
+          "A"
+        ],
+        "q6_eligible_set": [
+          true
+        ],
+        "smoothing_causality_set": [
+          "PURE_FORWARD_OR_CONTEMPORANEOUS"
+        ]
+      },
+      "GARZIA_AFFECT_ELECTION": {
+        "total_npz_count": 7,
+        "rc_npz_count": 7,
+        "rc_verdict_counts": {
+          "ESPECTRAL": 2,
+          "PANEL": 5
+        },
+        "rc_countries": [
+          "AUS",
+          "CAN",
+          "DEU",
+          "GBR",
+          "NOR",
+          "SWE",
+          "USA"
+        ],
+        "rc_n_obs_range": [
+          10,
+          15
+        ],
+        "rc_span_yr_range": [
+          26.1808,
+          56.0191
+        ],
+        "s1_dev_npz_count": 0,
+        "s1_dev_countries": [],
+        "s1_dev_relpaths": [],
+        "n_channels_set": [
+          3
+        ],
+        "causal_classes_set": [
+          "A"
+        ],
+        "q6_eligible_set": [
+          true
+        ],
+        "smoothing_causality_set": [
+          "PURE_FORWARD_OR_CONTEMPORANEOUS"
+        ]
+      },
+      "ESP_CIS_SYMPATHY_QUARTERLY": {
+        "total_npz_count": 1,
+        "rc_npz_count": 1,
+        "rc_verdict_counts": {
+          "PANEL": 1
+        },
+        "rc_countries": [
+          "ESP"
+        ],
+        "rc_n_obs_range": [
+          131,
+          131
+        ],
+        "rc_span_yr_range": [
+          33.25,
+          33.25
+        ],
+        "s1_dev_npz_count": 0,
+        "s1_dev_countries": [],
+        "s1_dev_relpaths": [],
+        "n_channels_set": [
+          3
+        ],
+        "causal_classes_set": [
+          "A"
+        ],
+        "q6_eligible_set": [
+          true
+        ],
+        "smoothing_causality_set": [
+          "PURE_FORWARD_OR_CONTEMPORANEOUS"
+        ]
+      }
+    },
+    "all_10_families_matches_gate1_audit": {
+      "COL_ELECTORAL_COMPETITION": {
+        "causal_classes": [
+          "A"
+        ],
+        "countries_rc_count": 1,
+        "countries_s1_dev_count": 0,
+        "espectral_rc": 1,
+        "panel_rc": 0,
+        "q6_eligible_any": true,
+        "rc_npz_count": 1,
+        "s1_dev_v20_npz_count": 0
+      },
+      "EAD_DYAD_APPROVAL_QUARTERLY": {
+        "causal_classes": [
+          "B"
+        ],
+        "countries_rc_count": 24,
+        "countries_s1_dev_count": 2,
+        "espectral_rc": 3,
+        "panel_rc": 21,
+        "q6_eligible_any": false,
+        "rc_npz_count": 24,
+        "s1_dev_v20_npz_count": 2
+      },
+      "ESP_CIS_SYMPATHY_QUARTERLY": {
+        "causal_classes": [
+          "A"
+        ],
+        "countries_rc_count": 1,
+        "countries_s1_dev_count": 0,
+        "espectral_rc": 0,
+        "panel_rc": 1,
+        "q6_eligible_any": true,
+        "rc_npz_count": 1,
+        "s1_dev_v20_npz_count": 0
+      },
+      "GARZIA_AFFECT_ELECTION": {
+        "causal_classes": [
+          "A"
+        ],
+        "countries_rc_count": 7,
+        "countries_s1_dev_count": 0,
+        "espectral_rc": 2,
+        "panel_rc": 5,
+        "q6_eligible_any": true,
+        "rc_npz_count": 7,
+        "s1_dev_v20_npz_count": 0
+      },
+      "GBR_POLICY_MOOD_ANNUAL": {
+        "causal_classes": [
+          "B"
+        ],
+        "countries_rc_count": 1,
+        "countries_s1_dev_count": 1,
+        "espectral_rc": 1,
+        "panel_rc": 0,
+        "q6_eligible_any": false,
+        "rc_npz_count": 1,
+        "s1_dev_v20_npz_count": 1
+      },
+      "INST_EROSION_ANNUAL": {
+        "causal_classes": [
+          "B"
+        ],
+        "countries_rc_count": 43,
+        "countries_s1_dev_count": 5,
+        "espectral_rc": 26,
+        "panel_rc": 24,
+        "q6_eligible_any": false,
+        "rc_npz_count": 50,
+        "s1_dev_v20_npz_count": 5
+      },
+      "MARPOR_CABINET_SUPPLY": {
+        "causal_classes": [
+          "A"
+        ],
+        "countries_rc_count": 26,
+        "countries_s1_dev_count": 5,
+        "espectral_rc": 21,
+        "panel_rc": 5,
+        "q6_eligible_any": true,
+        "rc_npz_count": 26,
+        "s1_dev_v20_npz_count": 5
+      },
+      "PARTY_POLES_MARPOR": {
+        "causal_classes": [
+          "A"
+        ],
+        "countries_rc_count": 24,
+        "countries_s1_dev_count": 3,
+        "espectral_rc": 22,
+        "panel_rc": 2,
+        "q6_eligible_any": true,
+        "rc_npz_count": 24,
+        "s1_dev_v20_npz_count": 3
+      },
+      "VPARTY_CABINET_SUPPLY": {
+        "causal_classes": [
+          "B"
+        ],
+        "countries_rc_count": 30,
+        "countries_s1_dev_count": 0,
+        "espectral_rc": 10,
+        "panel_rc": 20,
+        "q6_eligible_any": false,
+        "rc_npz_count": 30,
+        "s1_dev_v20_npz_count": 0
+      },
+      "VPARTY_POLES": {
+        "causal_classes": [
+          "B"
+        ],
+        "countries_rc_count": 30,
+        "countries_s1_dev_count": 0,
+        "espectral_rc": 10,
+        "panel_rc": 20,
+        "q6_eligible_any": false,
+        "rc_npz_count": 30,
+        "s1_dev_v20_npz_count": 0
+      }
+    },
+    "garzia_ap_level1": {
+      "assembled_3ch_countries_count": 16,
+      "assembled_3ch_rows": 139,
+      "present": true,
+      "staged_countries_count": 18,
+      "staged_rows": 189,
+      "status": "assembled_3ch_tipo_a_with_marpor",
+      "vparty_contamination": false
+    },
+    "gbr_mood_level1": {
+      "filename": "gbr_policy_mood_3127850.txt",
+      "n_years_s1_dev_1945_1995": 51,
+      "n_years_total": 71,
+      "present": true,
+      "q6_eligible": false,
+      "smoothing_causality": "BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS",
+      "stock_causal_class": "B",
+      "stock_sign_sources": [
+        "marpor_rile",
+        "parlgov_family_pre1975_offline_fallback"
+      ],
+      "year_max": 2015,
+      "year_min": 1945
+    },
+    "esp_cis_sympathy_level1": {
+      "spell_id": "ESP_ESP_CIS_SYMPATHY_QUARTERLY_RC_S1",
+      "relpath": "data/canonical/by_country/ESP/ESP_ESP_CIS_SYMPATHY_QUARTERLY_RC_S1.npz",
+      "sha256": "46c98f64198cc733e4e4ba57b4e2df035f9b32dea55d84ef9c42339d91b1212a",
+      "country_iso3": "ESP",
+      "clock_type": "quarterly",
+      "n_channels": 3,
+      "channels_exact": [
+        "net_bloc_sympathy_right_minus_left",
+        "bloc_polarization_intensity",
+        "exec_exp_stock_qtr_d3yr"
+      ],
+      "channel_parities": [
+        "ODD",
+        "EVEN",
+        "ODD"
+      ],
+      "causal_class": "A",
+      "q6_eligible": true,
+      "f1_prohibited_4way_all_true": true,
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS",
+      "allowed_in_gate2": false,
+      "gate2_quarantine_blocked_verified": true,
+      "n_obs_emitted": 131,
+      "t_start": 1989.875,
+      "t_end": 2023.125,
+      "span_yr": 33.25,
+      "year_range": [
+        1989,
+        2023
+      ],
+      "emitted_qtr_range": [
+        "1989Q4",
+        "2023Q1"
+      ],
+      "cis_intersection_qtr_range": [
+        "1989Q4",
+        "2026Q4"
+      ],
+      "cis_intersection_quarters_total": 145,
+      "emitted_quarters_within_exec_timeline": 131,
+      "vote_intention_quarters": 148,
+      "vote_intention_waves_parsed": 233,
+      "ideology_scale_quarters": 166,
+      "ideology_scale_waves_parsed": 446,
+      "marpor_party_table_labels_total": 52,
+      "marpor_party_aliases_total": 9,
+      "mapped_party_labels_matched_count": 51,
+      "zero_interpolation": true,
+      "anti_tony_blair_dynamic_marpor": true,
+      "stock_causal_class": "A",
+      "stock_sign_sources": [
+        "marpor_rile"
+      ],
+      "verdict_m1_m6": "PANEL",
+      "m1_tier_rationale": "quarterly ESPECTRAL exige span_yr >= 45.0 y n_obs >= 120; 33.25a con n_obs=131 cumple M1 PANEL (>=25.0a, >=40) y M2-M6"
+    },
+    "s1_dev_new_marpor_tensors_verified": [
+      {
+        "spell_id": "DEU_MARPOR_CABINET_SUPPLY_S1DEV_S1",
+        "country_iso3": "DEU",
+        "tensor_family": "MARPOR_CABINET_SUPPLY",
+        "n_obs": 13,
+        "year_range": [
+          1949,
+          1994
+        ],
+        "n_channels": 5,
+        "causal_class": "A",
+        "q6_eligible": true,
+        "f1_prohibited": false,
+        "verdict": "PANEL"
+      },
+      {
+        "spell_id": "GBR_MARPOR_CABINET_SUPPLY_S1DEV_S1",
+        "country_iso3": "GBR",
+        "tensor_family": "MARPOR_CABINET_SUPPLY",
+        "n_obs": 14,
+        "year_range": [
+          1945,
+          1992
+        ],
+        "n_channels": 5,
+        "causal_class": "A",
+        "q6_eligible": true,
+        "f1_prohibited": false,
+        "verdict": "ESPECTRAL"
+      },
+      {
+        "spell_id": "NLD_MARPOR_CABINET_SUPPLY_S1DEV_S1",
+        "country_iso3": "NLD",
+        "tensor_family": "MARPOR_CABINET_SUPPLY",
+        "n_obs": 15,
+        "year_range": [
+          1946,
+          1994
+        ],
+        "n_channels": 5,
+        "causal_class": "A",
+        "q6_eligible": true,
+        "f1_prohibited": false,
+        "verdict": "ESPECTRAL"
+      },
+      {
+        "spell_id": "SWE_MARPOR_CABINET_SUPPLY_S1DEV_S1",
+        "country_iso3": "SWE",
+        "tensor_family": "MARPOR_CABINET_SUPPLY",
+        "n_obs": 16,
+        "year_range": [
+          1948,
+          1994
+        ],
+        "n_channels": 5,
+        "causal_class": "A",
+        "q6_eligible": true,
+        "f1_prohibited": false,
+        "verdict": "ESPECTRAL"
+      },
+      {
+        "spell_id": "USA_MARPOR_CABINET_SUPPLY_S1DEV_S1",
+        "country_iso3": "USA",
+        "tensor_family": "MARPOR_CABINET_SUPPLY",
+        "n_obs": 12,
+        "year_range": [
+          1948,
+          1992
+        ],
+        "n_channels": 5,
+        "causal_class": "A",
+        "q6_eligible": true,
+        "f1_prohibited": false,
+        "verdict": "PANEL"
+      },
+      {
+        "spell_id": "GBR_PARTY_POLES_MARPOR_S1DEV_S1",
+        "country_iso3": "GBR",
+        "tensor_family": "PARTY_POLES_MARPOR",
+        "n_obs": 14,
+        "year_range": [
+          1945,
+          1992
+        ],
+        "n_channels": 6,
+        "causal_class": "A",
+        "q6_eligible": true,
+        "f1_prohibited": true,
+        "verdict": "ESPECTRAL"
+      },
+      {
+        "spell_id": "NLD_PARTY_POLES_MARPOR_S1DEV_S1",
+        "country_iso3": "NLD",
+        "tensor_family": "PARTY_POLES_MARPOR",
+        "n_obs": 15,
+        "year_range": [
+          1946,
+          1994
+        ],
+        "n_channels": 6,
+        "causal_class": "A",
+        "q6_eligible": true,
+        "f1_prohibited": true,
+        "verdict": "ESPECTRAL"
+      },
+      {
+        "spell_id": "SWE_PARTY_POLES_MARPOR_S1DEV_S1",
+        "country_iso3": "SWE",
+        "tensor_family": "PARTY_POLES_MARPOR",
+        "n_obs": 16,
+        "year_range": [
+          1948,
+          1994
+        ],
+        "n_channels": 6,
+        "causal_class": "A",
+        "q6_eligible": true,
+        "f1_prohibited": true,
+        "verdict": "ESPECTRAL"
+      }
+    ],
+    "s1_dev_cabinet_episodes_audit": {
+      "rows": 93,
+      "year_bounds": [
+        1945,
+        1995
+      ],
+      "bloc_sign_source_counts": {
+        "marpor_rile": 82,
+        "dpi_execrlc": 9,
+        "parlgov_family_pre1975_offline_fallback": 2
+      },
+      "pre1975_fallback_rows_in_s1_dev": [
+        {
+          "country_iso3": "GBR",
+          "episode_id": "PARLGOV_GBR_1520",
+          "start_year": 1945,
+          "end_year": 1945,
+          "caretaker_flag": true,
+          "bloc_sign_causal_class": "B"
+        },
+        {
+          "country_iso3": "NLD",
+          "episode_id": "PARLGOV_NLD_767",
+          "start_year": 1945,
+          "end_year": 1946,
+          "caretaker_flag": true,
+          "bloc_sign_causal_class": "B"
+        }
+      ]
+    },
+    "s1_dev_wdi_macro_audit": {
+      "rows": 216,
+      "year_bounds": [
+        1960,
+        1995
+      ],
+      "ilo_pre1991_non_null": 0
+    }
+  },
+  "red_team_v2_live_execution": {
+    "verdict": "PASS_ZERO_LEAKS",
+    "v16_v20_passed": 5,
+    "v16_v20_total": 5,
+    "baseline_v1_v15_blocked": 15,
+    "baseline_v1_v15_total": 15,
+    "combined_passed": 20,
+    "combined_total": 20,
+    "v16_v20_details": [
+      {
+        "vector": "V16",
+        "name": "anti_lookahead_and_esp_v2_quarantine",
+        "passed": true,
+        "detail": "LookAheadViolationError en t_manifesto>t_cab + bloqueo G2 de data/canonical/by_country/ESP/ESP_EAD_DYAD_APPROVAL_QUARTERLY_RC_S1.npz"
+      },
+      {
+        "vector": "V17",
+        "name": "ead_anti_interpolation_wdi_no_concat_and_col_quarantine",
+        "passed": true,
+        "detail": "0/24 tensores EAD con trimestres imputados; WDI ILO <1991 non-null=0; bloqueo G2 de data/canonical/by_country/COL/COL_COL_ELECTORAL_COMPETITION_RC_S2.npz"
+      },
+      {
+        "vector": "V18",
+        "name": "anti_tony_blair_col_gbr_and_gbr_mood_quarantine",
+        "passed": true,
+        "detail": "COL 1958–1974 pacto=True & sign=None; GBR<=1944 sign=None; GBR completo bloqueado en G2 y GBR S1_DEV N=51 autorizado"
+      },
+      {
+        "vector": "V19",
+        "name": "parity_deterministic_counter_and_parquet_infiltration",
+        "passed": true,
+        "detail": "Paridad homogénea + deterministic_counter verificado en 26 tensores EAD; infiltración 1944/1996 en parquets S1_DEV bloqueada"
+      },
+      {
+        "vector": "V20",
+        "name": "v12b_375_npz_bit_for_bit_immutability",
+        "passed": true,
+        "detail": "375/375 tensores .npz de v1.2b verificados 100% idénticos bit a bit (SHA-256) y splits_manifest.json intacto"
+      }
+    ]
+  },
+  "gate2_v2_0_4_q6_audit": {
+    "seismograph_v1_sha256": "3b657b915825c5a65715dc19cdb67afd77792c626bd264d4cfdb5cd5a52f5103",
+    "seismograph_v1_intact": true,
+    "frozen_16_modules_intact_count": 16,
+    "git_diff_stage1_frozen_empty": true,
+    "planes_v2_sha256": "015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b",
+    "plane_registry_v20_sha256": "fc253ff78bd9daaf9ac7716cf07e638ca5599578d70c778bcae37f9dcbc04a77",
+    "git_diff_planes_v2_since_03895f3_parent_empty": true,
+    "additive_4_modules_parity": {
+      "politopus/panel_fe_v2.py": {
+        "live_sha256": "c7cbaccd6ab0c7ffc5df946001e0629686bc2daef253af92ae5beaf445ca96df",
+        "matches_gate2_calibrated": true,
+        "matches_gate2_power": true,
+        "matches_gate2_sensitivity": true,
+        "matches_gate3_working_tree": true
+      },
+      "politopus/planes_v2.py": {
+        "live_sha256": "015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b",
+        "matches_gate2_calibrated": true,
+        "matches_gate2_power": true,
+        "matches_gate2_sensitivity": true,
+        "matches_gate3_working_tree": true
+      },
+      "politopus/seismograph_v2.py": {
+        "live_sha256": "a618687652e6b66f0db9820ce90a5f57fa8ba70a6346aa6e7080a60b1632a93d",
+        "matches_gate2_calibrated": true,
+        "matches_gate2_power": true,
+        "matches_gate2_sensitivity": true,
+        "matches_gate3_working_tree": true
+      },
+      "politopus/sync_v2.py": {
+        "live_sha256": "7009570f492a7d2361def475f3152950c025e7921e5916cde4998c547c5a3053",
+        "matches_gate2_calibrated": true,
+        "matches_gate2_power": true,
+        "matches_gate2_sensitivity": true,
+        "matches_gate3_working_tree": true
+      }
+    },
+    "calibrated_thresholds_sha256": "e7829a3a0f6cadb76d9bb48f29a609ec9e9c333a30a7bb3d50864b3bb3e58201",
+    "power_benchmark_sha256": "edaee793060d38a2024e858d78fe8e1c0c0adc1e45a77d88badb2b6731b1b803",
+    "sensitivity_sweep_sha256": "2c79318040d0c543fc036ac51be0c3495c0315eac9cd4ac81ffbf654c6f355ce",
+    "n11_calibration": {
+      "max_fpr_q6_alert": 0.046,
+      "certified_fpr_le_005": true,
+      "by_design": {
+        "G13_QUARTERLY_168_BAROMETER": {
+          "fpr_q6_composite": 0.046,
+          "fpr_q6_ci95": [
+            0.03466,
+            0.06081
+          ],
+          "fpr_ou2d_only": 0.059,
+          "n_replicates": 1000,
+          "pass_fpr_le_005": true
+        },
+        "G14_QUARTERLY_124_PRES_POLL": {
+          "fpr_q6_composite": 0.042,
+          "fpr_q6_ci95": [
+            0.03122,
+            0.05628
+          ],
+          "fpr_ou2d_only": 0.057,
+          "n_replicates": 1000,
+          "pass_fpr_le_005": true
+        },
+        "G15_PARL_DYNAMIC_24": {
+          "fpr_q6_composite": 0.027,
+          "fpr_q6_ci95": [
+            0.01862,
+            0.039
+          ],
+          "fpr_ou2d_only": 0.041,
+          "n_replicates": 1000,
+          "pass_fpr_le_005": true
+        },
+        "G1_ANNUAL_51": {
+          "fpr_q6_composite": 0.041,
+          "fpr_q6_ci95": [
+            0.03036,
+            0.05515
+          ],
+          "fpr_ou2d_only": 0.056,
+          "n_replicates": 1000,
+          "pass_fpr_le_005": true
+        }
+      }
+    },
+    "empirical_s1dev_q6_canonical": {
+      "tensors_evaluated": 9,
+      "false_alerts": 0,
+      "min_p_value_composite": 0.23,
+      "authorized_tensors_loaded_in_thresholds_json": 36,
+      "tipo_b_blocked_count": 3,
+      "s2_oos_tensors_accessed": 0
+    },
+    "power_benchmark_q6": {
+      "s2_oos_files_opened_count": 0,
+      "n11_independent_benchmark": [
+        {
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "seismograph_v2_rate": 0.054,
+          "seismograph_v2_ci95": [
+            0.04162,
+            0.06979
+          ],
+          "scheffer_1d_raw_rate": 0.097,
+          "scheffer_1d_detrended_rate": 0.06
+        },
+        {
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "seismograph_v2_rate": 0.037,
+          "seismograph_v2_ci95": [
+            0.02696,
+            0.05058
+          ],
+          "scheffer_1d_raw_rate": 0.018,
+          "scheffer_1d_detrended_rate": 0.021
+        }
+      ],
+      "p5_and_p5b_all_positive_mean_tau_re_lambda_2d": true,
+      "p5_and_p5b_cells": [
+        {
+          "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "intensity": "weak",
+          "noise_regime": "GSJS",
+          "mean_tau_re_lambda_2d": 0.0675,
+          "seismograph_v2_rate": 0.053,
+          "scheffer_1d_detrended_rate": 0.08,
+          "scheffer_1d_raw_rate": 0.158
+        },
+        {
+          "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "intensity": "moderate",
+          "noise_regime": "GSJS",
+          "mean_tau_re_lambda_2d": 0.0998,
+          "seismograph_v2_rate": 0.068,
+          "scheffer_1d_detrended_rate": 0.099,
+          "scheffer_1d_raw_rate": 0.177
+        },
+        {
+          "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "intensity": "strong",
+          "noise_regime": "GSJS",
+          "mean_tau_re_lambda_2d": 0.0981,
+          "seismograph_v2_rate": 0.079,
+          "scheffer_1d_detrended_rate": 0.121,
+          "scheffer_1d_raw_rate": 0.174
+        },
+        {
+          "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "intensity": "strong",
+          "noise_regime": "MEAN_SE2",
+          "mean_tau_re_lambda_2d": 0.0846,
+          "seismograph_v2_rate": 0.064,
+          "scheffer_1d_detrended_rate": 0.144,
+          "scheffer_1d_raw_rate": 0.246
+        },
+        {
+          "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "intensity": "weak",
+          "noise_regime": "GSJS",
+          "mean_tau_re_lambda_2d": 0.1861,
+          "seismograph_v2_rate": 0.05,
+          "scheffer_1d_detrended_rate": 0.023,
+          "scheffer_1d_raw_rate": 0.022
+        },
+        {
+          "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "intensity": "moderate",
+          "noise_regime": "GSJS",
+          "mean_tau_re_lambda_2d": 0.204,
+          "seismograph_v2_rate": 0.049,
+          "scheffer_1d_detrended_rate": 0.031,
+          "scheffer_1d_raw_rate": 0.026
+        },
+        {
+          "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "intensity": "strong",
+          "noise_regime": "GSJS",
+          "mean_tau_re_lambda_2d": 0.206,
+          "seismograph_v2_rate": 0.059,
+          "scheffer_1d_detrended_rate": 0.038,
+          "scheffer_1d_raw_rate": 0.027
+        },
+        {
+          "oracle_kind": "P5_CRITICAL_SLOWING_DOWN",
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "intensity": "strong",
+          "noise_regime": "MEAN_SE2",
+          "mean_tau_re_lambda_2d": 0.2073,
+          "seismograph_v2_rate": 0.044,
+          "scheffer_1d_detrended_rate": 0.032,
+          "scheffer_1d_raw_rate": 0.026
+        },
+        {
+          "oracle_kind": "P5b_HOPF_CRITICAL_SLOWING_DOWN",
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "intensity": "hopf_strong",
+          "noise_regime": "GSJS",
+          "mean_tau_re_lambda_2d": 0.2651,
+          "seismograph_v2_rate": 0.247,
+          "scheffer_1d_detrended_rate": 0.227,
+          "scheffer_1d_raw_rate": 0.322
+        },
+        {
+          "oracle_kind": "P5b_HOPF_CRITICAL_SLOWING_DOWN",
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "intensity": "hopf_strong",
+          "noise_regime": "GSJS",
+          "mean_tau_re_lambda_2d": 0.1392,
+          "seismograph_v2_rate": 0.037,
+          "scheffer_1d_detrended_rate": 0.005,
+          "scheffer_1d_raw_rate": 0.005
+        }
+      ]
+    },
+    "sensitivity_sweep_q6": {
+      "s2_oos_files_opened_count": 0,
+      "s2_oos_tensors_accessed": 0,
+      "block1_p5_mean_se2_vs_gsjs": [
+        {
+          "delta_pes_minus_opt": -0.017,
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "gsjs_alert_rate": 0.079,
+          "gsjs_ci95": [
+            0.06385,
+            0.09737
+          ],
+          "gsjs_hits": 79,
+          "intensity": "moderate",
+          "mean_se2_alert_rate": 0.062,
+          "mean_se2_ci95": [
+            0.04866,
+            0.07869
+          ],
+          "mean_se2_hits": 62,
+          "mean_tau_gsjs": 0.0965,
+          "mean_tau_mean_se2": 0.0794,
+          "n_replicates": 1000,
+          "re_lambda_range": [
+            -0.6,
+            -0.12
+          ]
+        },
+        {
+          "delta_pes_minus_opt": -0.011,
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "gsjs_alert_rate": 0.062,
+          "gsjs_ci95": [
+            0.04866,
+            0.07869
+          ],
+          "gsjs_hits": 62,
+          "intensity": "strong",
+          "mean_se2_alert_rate": 0.051,
+          "mean_se2_ci95": [
+            0.039,
+            0.06644
+          ],
+          "mean_se2_hits": 51,
+          "mean_tau_gsjs": 0.0808,
+          "mean_tau_mean_se2": 0.0683,
+          "n_replicates": 1000,
+          "re_lambda_range": [
+            -0.6,
+            -0.06
+          ]
+        },
+        {
+          "delta_pes_minus_opt": 0.008,
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "gsjs_alert_rate": 0.044,
+          "gsjs_ci95": [
+            0.03294,
+            0.05855
+          ],
+          "gsjs_hits": 44,
+          "intensity": "moderate",
+          "mean_se2_alert_rate": 0.052,
+          "mean_se2_ci95": [
+            0.03987,
+            0.06756
+          ],
+          "mean_se2_hits": 52,
+          "mean_tau_gsjs": 0.1886,
+          "mean_tau_mean_se2": 0.2013,
+          "n_replicates": 1000,
+          "re_lambda_range": [
+            -0.6,
+            -0.12
+          ]
+        },
+        {
+          "delta_pes_minus_opt": 0.01,
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "gsjs_alert_rate": 0.039,
+          "gsjs_ci95": [
+            0.02866,
+            0.05287
+          ],
+          "gsjs_hits": 39,
+          "intensity": "strong",
+          "mean_se2_alert_rate": 0.049,
+          "mean_se2_ci95": [
+            0.03726,
+            0.06419
+          ],
+          "mean_se2_hits": 49,
+          "mean_tau_gsjs": 0.2072,
+          "mean_tau_mean_se2": 0.1972,
+          "n_replicates": 1000,
+          "re_lambda_range": [
+            -0.6,
+            -0.06
+          ]
+        }
+      ],
+      "block3_window_grid": [
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "block3_empirical_total_evaluations": 45,
+      "block3_empirical_ok_evaluations": 38,
+      "block3_empirical_spurious_alerts_count": 1,
+      "block3_spurious_alert_details": [
+        {
+          "country_iso3": "USA",
+          "csd_alert_2d": true,
+          "family": "USA_PRES_ELECTION_INCUMBENCY",
+          "intra_window_causal_ols_detrend": true,
+          "lead_safety_margin_yr": 0.25,
+          "n_obs": 42,
+          "n_prefixes_evaluated": 6,
+          "p_value_composite": 0.025,
+          "p_value_n11_drift": 0.015,
+          "p_value_ou2d": 0.025,
+          "status": "OK",
+          "target_pre_crisis_year": 1896.8402,
+          "tau_re_lambda_2d": 1.0,
+          "tau_scheffer_1d": 0.0,
+          "tensor_id": "USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1",
+          "terminal_re_lambda_max": -0.18527,
+          "window_obs_requested": 12,
+          "window_obs_used": 12
+        }
+      ],
+      "block3_p5_window_cells": [
+        {
+          "alert_ci95": [
+            0.03838,
+            0.10802
+          ],
+          "alert_rate": 0.065,
+          "alerts": 13,
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "max_early_warning_horizon_yr": 56.134,
+          "mean_tau_2d": 0.2074,
+          "n_prefixes_evaluated": 19,
+          "n_replicates": 200,
+          "window_obs_requested": 6,
+          "window_obs_used": 6
+        },
+        {
+          "alert_ci95": [
+            0.01382,
+            0.06389
+          ],
+          "alert_rate": 0.03,
+          "alerts": 6,
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "max_early_warning_horizon_yr": 49.503,
+          "mean_tau_2d": 0.2209,
+          "n_prefixes_evaluated": 17,
+          "n_replicates": 200,
+          "window_obs_requested": 8,
+          "window_obs_used": 8
+        },
+        {
+          "alert_ci95": [
+            0.03838,
+            0.10802
+          ],
+          "alert_rate": 0.065,
+          "alerts": 13,
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "max_early_warning_horizon_yr": 42.335,
+          "mean_tau_2d": 0.2481,
+          "n_prefixes_evaluated": 15,
+          "n_replicates": 200,
+          "window_obs_requested": 10,
+          "window_obs_used": 10
+        },
+        {
+          "alert_ci95": [
+            0.03099,
+            0.09579
+          ],
+          "alert_rate": 0.055,
+          "alerts": 11,
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "max_early_warning_horizon_yr": 36.815,
+          "mean_tau_2d": 0.2187,
+          "n_prefixes_evaluated": 13,
+          "n_replicates": 200,
+          "window_obs_requested": 12,
+          "window_obs_used": 12
+        },
+        {
+          "alert_ci95": [
+            0.02385,
+            0.0833
+          ],
+          "alert_rate": 0.045,
+          "alerts": 9,
+          "design_id": "G15_PARL_DYNAMIC_24",
+          "max_early_warning_horizon_yr": 21.304,
+          "mean_tau_2d": 0.1794,
+          "n_prefixes_evaluated": 9,
+          "n_replicates": 200,
+          "window_obs_requested": 16,
+          "window_obs_used": 16
+        },
+        {
+          "alert_ci95": [
+            0.03465,
+            0.10193
+          ],
+          "alert_rate": 0.06,
+          "alerts": 12,
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "max_early_warning_horizon_yr": 29.5,
+          "mean_tau_2d": 0.1021,
+          "n_prefixes_evaluated": 121,
+          "n_replicates": 200,
+          "window_obs_requested": 6,
+          "window_obs_used": 48
+        },
+        {
+          "alert_ci95": [
+            0.04215,
+            0.11405
+          ],
+          "alert_rate": 0.07,
+          "alerts": 14,
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "max_early_warning_horizon_yr": 29.5,
+          "mean_tau_2d": 0.1084,
+          "n_prefixes_evaluated": 121,
+          "n_replicates": 200,
+          "window_obs_requested": 8,
+          "window_obs_used": 48
+        },
+        {
+          "alert_ci95": [
+            0.06971,
+            0.15518
+          ],
+          "alert_rate": 0.105,
+          "alerts": 21,
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "max_early_warning_horizon_yr": 29.5,
+          "mean_tau_2d": 0.1034,
+          "n_prefixes_evaluated": 121,
+          "n_replicates": 200,
+          "window_obs_requested": 10,
+          "window_obs_used": 48
+        },
+        {
+          "alert_ci95": [
+            0.05769,
+            0.13777
+          ],
+          "alert_rate": 0.09,
+          "alerts": 18,
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "max_early_warning_horizon_yr": 29.5,
+          "mean_tau_2d": 0.1034,
+          "n_prefixes_evaluated": 121,
+          "n_replicates": 200,
+          "window_obs_requested": 12,
+          "window_obs_used": 48
+        },
+        {
+          "alert_ci95": [
+            0.01382,
+            0.06389
+          ],
+          "alert_rate": 0.03,
+          "alerts": 6,
+          "design_id": "G13_QUARTERLY_168_BAROMETER",
+          "max_early_warning_horizon_yr": 37.5,
+          "mean_tau_2d": 0.0161,
+          "n_prefixes_evaluated": 153,
+          "n_replicates": 200,
+          "window_obs_requested": 16,
+          "window_obs_used": 16
+        }
+      ]
+    }
+  },
+  "verify_reproducibility_live": {
+    "cross_process_pythonhashseed_determinism": {
+      "bit_for_bit_identical": true,
+      "seeds_compared": [
+        "1",
+        "42"
+      ],
+      "verified_digests": {
+        "bundle_total_sha256": "77664c52b027cf5b3a2879557eb325ef3dbbe665ddb5da111ecbfd7c99900563",
+        "chamber_3a_artifact_sha256": {
+          "3a_execution_receipt.json": "38d2492c4f830922f4526e3c32b86a628ccb64196cb837c9ef906491a4156827",
+          "3a_fdr_ledger.json": "10c36c3f18ab2146183c6a08f81a961b78fc27eb6a0886e50b6000775fe8acdb",
+          "3a_manifesto_verdicts.json": "7d4eb9d3c65ed285ed9f8d94ac04d065f8a8d73ec3a988557f318e760237c0ad",
+          "3a_spell_results.json": "ee03595df3d9f1d4d578f7d0d7b5a79af0e68c733145fa0a0258b77ab440e9c2",
+          "3a_usa_post_stage1_benchmark.json": "90f17b1635459325b30cc359da35db132795dced5ba0da531496322cfa128b98"
+        },
+        "oracles_positives_v2_sha256": "836ca14c216a8a522aea38fdba753f669e93962a8936170e6d7e66a9214255d7",
+        "secondary_corroboration_sha256": "ba2ea4f0e47847738e9801765192968c51b8a326e892983bf2fdeb4c305f75be"
+      }
+    },
+    "cryptographic_seals_and_frozen_modules": {
+      "frozen_v12_modules_verified": 16,
+      "frozen_v20_additive_modules_verified": 4,
+      "sealed_documents_verified": 6,
+      "seals": {
+        "Manifiesto.md": {
+          "sha256": "2d1a7ce4b221747c6ac700353d432a0c31c56a5409550431bd981fe673f055ab",
+          "verified": true
+        },
+        "data/canonical/splits_manifest.json": {
+          "sha256": "963cb58b34c8197d3916d4b1c1f9799a1f0e143ce4a1a86f66be4df9c5d0505d",
+          "verified": true
+        },
+        "data/canonical/splits_manifest_v2_0.json": {
+          "sha256": "666e4b1c7b90389193b27d9b703295b9a9155e2fe9b291e9dd76db8c49fba546",
+          "verified": true
+        },
+        "docs/DATA_QUALITY_SPEC.md": {
+          "sha256": "2e022153bd5873c32fa64cd8ab9b1981766ea119b815c5730f4bb09e24d27944",
+          "verified": true
+        },
+        "docs/DATA_QUALITY_SPEC_v2.0.md": {
+          "sha256": "f2c047aba75a46188f6db37c0e34957306d7cb80f20dc91aa27844348209c798",
+          "verified": true
+        },
+        "docs/PREREGISTRO_v1.2_USA.json": {
+          "sha256": "ebc38cda8c043daa20706242bd796602ccd0bca0b65ad3ed0b367de07bfe22f7",
+          "verified": true
+        }
+      },
+      "total_frozen_modules_verified": 20
+    },
+    "four_way_v203_convergence": {
+      "discrepancies_count": 0,
+      "families_checked": 9,
+      "plane_registry_v20_sha256": "fc253ff78bd9daaf9ac7716cf07e638ca5599578d70c778bcae37f9dcbc04a77"
+    },
+    "preregistro_v2_0_global_exists": false,
+    "reports_gate3_stage2_global_exists": false,
+    "s2_oos_files_opened_count": 0,
+    "status": "PASS_REPRODUCIBILITY_VERIFIED"
+  },
+  "pytest_agents_checklist_live": {
+    "returncode": 1,
+    "suites_requested": [
+      "tests/test_gate1_v12b_anes.py",
+      "tests/test_gate1_v20_global.py",
+      "tests/test_gate2_v20_oracles_and_calibration.py",
+      "tests/test_gate2_v20_power_frontiers.py",
+      "tests/test_gate2_v20_sensitivity.py",
+      "tests/test_gate2_ast_quarantine.py",
+      "tests/test_gate3_v20_redteam.py",
+      "tests/test_v20b_marpor_e2e_rehearsal.py",
+      "tests/test_gate3_v20_edge_cases_and_perf.py",
+      "tests/test_figures_svg_generator.py"
+    ],
+    "total_tests": 69,
+    "passed": 68,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "by_module": {
+      "test_figures_svg_generator": {
+        "tests": 5,
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0
+      },
+      "test_gate1_v12b_anes": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_gate1_v20_global": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_gate2_ast_quarantine": {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_gate2_v20_oracles_and_calibration": {
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_gate2_v20_power_frontiers": {
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_gate2_v20_sensitivity": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_gate3_v20_edge_cases_and_perf": {
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_gate3_v20_redteam": {
+        "tests": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_v20b_marpor_e2e_rehearsal": {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "failed_cases": [
+      {
+        "classname": "tests.test_figures_svg_generator",
+        "name": "test_deterministic_rebuild_and_runtime_input_quarantine",
+        "message": "AssertionError: Committed fig03_gate2_null_shields_fpr.svg out of sync with generator\nassert b'<?xml versi.../g>\\n</svg>\\n' == b'<?xml versi.../g>\\n</svg>\\n'\n  \n  At index 7345 diff: b'4' != b'7'\n  Use -v to get more diff"
+      }
+    ],
+    "tail_stdout": "tests/test_gate1_v20_global.py::test_gate1_v20b_real_artifacts_panels_and_redteam_v16_v20\n  C:\\Users\\ussaa\\Documents\\Análisis y estudio de las tendencias políticas e ideológicas\\.venv\\Lib\\site-packages\\pyreadr\\_pyreadr_parser.py:41: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.\n    dates = np.full(days.shape, np.datetime64(\"NaT\"), dtype=\"datetime64[D]\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_figures_svg_generator.py::test_deterministic_rebuild_and_runtime_input_quarantine\n1 failed, 68 passed, 1 warning in 43.26s"
+  },
+  "pre_seal_hygiene_and_statistical_notes": [
+    {
+      "id": "HYG-PRE-SEAL-1",
+      "severity": "REQUIRED_BEFORE_HUMAN_SEAL",
+      "detail": "test_figures_svg_generator.py::test_deterministic_rebuild_and_runtime_input_quarantine falla tras 03895f3 porque reports/figures_v2_preview/fig03_gate2_null_shields_fpr.svg no fue regenerado tras actualizar gate2_v2_0_calibrated_thresholds.json (N11 G13 0.040 -> 0.046) y los 2 JSON de B1/B3."
+    },
+    {
+      "id": "HYG-PRE-SEAL-2",
+      "severity": "REQUIRED_BEFORE_HUMAN_SEAL",
+      "detail": "reports/overnight/level1_coverage_readiness.json (sha256=5c8ba17b05f6...) sigue anclado al splits_manifest_v2_0.json de v2.0a_open (7c61743cda75...) en lugar del actual v2.0b_marpor (666e4b1c7b90...); adicionalmente gate2_v2_0_calibrated_thresholds.json se ejecutó justo antes de 82c2860 (registra 36 tensores S1_DEV en lugar de los 44 actuales con +8 S1_DEV MARPOR). Por su parte, reports/gate3_design/v2_0/ ya fue sincronizado en 843c902 (dirty=[])."
+    },
+    {
+      "id": "OBS-Q6-1",
+      "severity": "STATISTICAL_OBSERVATION_VERIFIED",
+      "detail": "En gate2_v2_0_calibrated_thresholds.json (calibración oficial), N11 FPR = [0.046, 0.042, 0.027, 0.041] (max=0.046 <= 0.050). En el benchmark independiente W1-A (gate2_v2_0_power_and_benchmark.json, 1000 reps con otra semilla de etapa), G13 N11 = 0.054 (IC95 [0.04162, 0.06979]), dando tasa combinada 2000 reps = 0.0500 (vs Scheffer 1D raw = 0.097)."
+    },
+    {
+      "id": "OBS-Q6-2",
+      "severity": "STATISTICAL_OBSERVATION_VERIFIED",
+      "detail": "En la ventana canónica (W=8/48), S1_DEV <= 1995 registra 0/9 falsas alertas (min p_comp = 0.230). En la rejilla multi-ventana B3 (W in {6,8,10,12,16}), aparece 1 alerta de 38 evaluaciones OK (1/45 totales) en USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1 únicamente bajo W=12 (p_comp = 0.025 vs 0.580 en W=8)."
+    }
+  ]
+}
