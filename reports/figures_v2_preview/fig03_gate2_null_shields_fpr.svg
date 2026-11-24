@@ -16,9 +16,9 @@
 .footer-text { font-size: 10px; font-weight: 400; fill: #64748B; }</style>
   <rect x="0.5" y="0.5" width="1219" height="719" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
   <g>
-    <text x="28" y="26" class="fig-kicker">GATE 2 v2.0 · CALIBRACIÓN DE ORÁCULOS NULOS ADVERSARIALES (1,000 RÉPLICAS POR CELDA)</text>
+    <text x="28" y="26" class="fig-kicker">GATE 2 v2.0.4 · CALIBRACIÓN DE ORÁCULOS NULOS ADVERSARIALES (1,000 RÉPLICAS POR CELDA)</text>
     <text x="28" y="49" class="fig-title">Supresión de Falsos Positivos bajo Confusores Mecánicos y Certificación N10_v2</text>
-    <text x="28" y="68" class="fig-subtitle">N7_WDI (79.9% → 0.6%), N12_ENP (73.1% → 3.8%), N8_Q5 (13.0% → 4.8%), N11_Q6 (≤ 4.0%) y N10_v2 (G9 5.2% vs G10–G14 ≤ 4.4%)</text>
+    <text x="28" y="68" class="fig-subtitle">N7_WDI (79.9% → 0.6%), N12_ENP (73.1% → 3.8%), N8_Q5 (13.0% → 4.8%), N11_Q6 (≤ 4.6%) y N10_v2 (G9 5.2% vs G10–G14 ≤ 4.4%)</text>
     <line x1="28" y1="80" x2="1192" y2="80" stroke="#E2E8F0" stroke-width="1.2" />
   </g>
   <g>
@@ -86,10 +86,10 @@
     <line x1="497" y1="597.74" x2="497" y2="579.29" stroke="#111827" stroke-width="1.4" />
     <line x1="493.2" y1="597.74" x2="500.8" y2="597.74" stroke="#111827" stroke-width="1.4" />
     <line x1="493.2" y1="579.29" x2="500.8" y2="579.29" stroke="#111827" stroke-width="1.4" />
-    <rect x="521" y="617.91" width="36" height="20.09" fill="#009E73" rx="2.5" />
-    <line x1="539" y1="623.18" x2="539" y2="610.88" stroke="#111827" stroke-width="1.4" />
-    <line x1="535.2" y1="623.18" x2="542.8" y2="623.18" stroke="#111827" stroke-width="1.4" />
-    <line x1="535.2" y1="610.88" x2="542.8" y2="610.88" stroke="#111827" stroke-width="1.4" />
+    <rect x="521" y="614.9" width="36" height="23.1" fill="#009E73" rx="2.5" />
+    <line x1="539" y1="620.59" x2="539" y2="607.46" stroke="#111827" stroke-width="1.4" />
+    <line x1="535.2" y1="620.59" x2="542.8" y2="620.59" stroke="#111827" stroke-width="1.4" />
+    <line x1="535.2" y1="607.46" x2="542.8" y2="607.46" stroke="#111827" stroke-width="1.4" />
   </g>
   <g>
     <text x="84" y="152" class="panel-title" text-anchor="start">A. Escudos de Panel y Sismógrafo (Sin vs Con Escudo v2.0)</text>
@@ -113,11 +113,11 @@
     <text x="373" y="554.53" class="annot" text-anchor="middle" style="fill: #D55E00; font-size: 10px">13.0%</text>
     <text x="419" y="597.33" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 10px">4.8%</text>
     <text x="497" y="572.29" class="annot" text-anchor="middle" style="fill: #D55E00; font-size: 10px">9.7%</text>
-    <text x="543" y="601.88" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 10px">4.0%</text>
+    <text x="543" y="598.46" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 10px">4.6%</text>
   </g>
   <g>
     <rect x="259" y="194" width="305" height="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" rx="5" />
-    <text x="411.5" y="211.8" class="annot" text-anchor="middle" style="fill: #1E293B; font-size: 10px; font-weight: 700">N11_Q6 por diseño: G13=2.2% · G14=3.4% · G15=4.0% · G1=2.9%</text>
+    <text x="411.5" y="211.8" class="annot" text-anchor="middle" style="fill: #1E293B; font-size: 10px; font-weight: 700">N11_Q6 por diseño: G13=4.6% · G14=4.2% · G15=2.7% · G1=4.1%</text>
   </g>
   <g>
     <rect x="668" y="176" width="520" height="462" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />

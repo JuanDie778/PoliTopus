@@ -1,42 +1,44 @@
-# Radiografía Ex-Ante Nivel 1 de Cobertura y Poder en 47 Países Vírgenes (`W1-B`)
+# Radiografía Ex-Ante Nivel 1 de Cobertura y Poder en 47 Países Vírgenes (`v2.0b_marpor` Real)
 
 - **Atestación de ceguera (`AGENTS.md`):** `s2_oos_files_opened_count = 0` (`0` archivos `.npz`, `0` archivos `.parquet`, `0` archivos `data/raw/` abiertos).
+- **Ola verificada en disco:** `wave = v2.0b_marpor` (`585` `.npz` totales = `375` `v1.2b` + `210` `v2.0`).
 - **Universo evaluado:** `47` países vírgenes (`PRIMARY_BLIND = 42` + `CONTINUATION_S1_FULL = 5` `['CRI', 'DEU', 'GBR', 'NLD', 'SWE']`; `USA` segregado como `BENCHMARK_CALIBRADO_POST_STAGE1`).
-- **Cobertura teórica `MARPOR` (`MARPOR_COUNTRY_TO_ISO3` sin `USA`):** `41/47` países (`WEST = 21/21`, `LATAM = 12/18`, `CEE = 8/8`); **`6` países sin `MARPOR`:** `GTM, HND, NIC, PRY, SLV, VEN`.
+- **Cobertura `MARPOR` en países no-USA:** `25/47` materializados en `MARPOR_CABINET_SUPPLY` (de `41/47` nominales en `MARPOR_COUNTRY_TO_ISO3`; **`6` sin `MARPOR`:** `GTM, HND, NIC, PRY, SLV, VEN`).
 
 ---
 
-## 1. Síntesis Comparativa `v2.0a_open` vs `v2.0b_marpor` por Pregunta (`Q1–Q6`)
+## 1. Síntesis Nivel 1: `v2.0a_open` vs `v2.0b_marpor` Real Observado (y Techo Nominal `41p`)
 
-| Pregunta / Sub-brazo | `v2.0a_open` (`47p`) | `v2.0b_marpor` Techo Nominal (`47p`) | `v2.0b_marpor` Piso Conservador (`47p`) | Desglose `PRIMARY_BLIND (42)` / `CONT_S1 (5)` en `v2.0b` (Techo -> Piso) |
-| :--- | :---: | :---: | :---: | :---: |
-| **`Q1` (`F1` Reloj Primario `n >= 10`)** | `32/47` | **`42/47`** | **`36/47`** | `37+5` -> `31+5` |
-| **`Q2` (`F2` Kuramoto + Triple Escudo `WDI`)** | `43/47` (`3/3` cestas) | **`43/47`** (`3/3` cestas) | **`43/47`** (`3/3` cestas) | `38+5` |
-| **`Q3A` (`ESP–COL` sin interpolación)** | `1` plano (`EAD`, no-FDR) | `1` seguro (`EAD`) + `1` cand. (`MARPOR`) | `1` seguro (`EAD`, `<10` años comunes `MARPOR`) | `ESP, COL` en `PRIMARY_BLIND` |
-| **`Q3B` (`F2` Permutación 3 Regímenes)** | `32/47` (`3/3` reg.) | **`42/47`** (`3/3` reg.) | **`36/47`** (`3/3` reg.) | `37+5` -> `31+5` |
-| **`Q4 Arm 4B.1` (`cabinet_episodes` `cloglog FE`)** | `47/47` (`1,446` ep.) | **`47/47`** | **`47/47`** | `42+5` |
-| **`Q4 Arm 4B.2` (Desgaste / `IQR` `EAD 3.0`)** | `23/47` | **`23/47`** | **`23/47`** | `20+3` |
-| **`Q4 Arm 4A` (`WWZ` deriva `Span >= 75a` si `F1`)** | `11/47` | **`11/47`** | **`11/47`** | `9+2` |
-| **`Q5` (`F3` Polarización / Afecto `Garzia`+`MARPOR`)** | `44/47` | **`46/47`** | **`46/47`** | `41+5` -> `41+5` |
-| **`Q5` (`F3` Erosión Institucional `join year_ref`)** | `39/47` | **`42/47`** | **`41/47`** | `37+5` -> `36+5` |
-| **`Q6` (`F4` Sismógrafo `Tipo A` `N_pref >= 11`)** | `23/47` (`26` c/sensor) | **`41/47`** | **`31/47`** | `36+5` -> `26+5` |
+| Pregunta / Sub-brazo | `v2.0a_open` (`47p`) | **`v2.0b_marpor` Real (`47p`)** | Techo Nominal `41p` | Desglose Real `PRIMARY_BLIND (42)` + `CONT_S1 (5)` y Salto `Tipo A` |
+| :--- | :---: | :---: | :---: | :--- |
+| **`Q1` (`F1` Reloj Primario `n >= 10`)** | `32/47` | **`33/47`** | `42/47` | `28+5` (`25` `MARPOR Tipo A` + `8` respaldo; `17` `G15 n>=18`) |
+| **`Q2` (`F2` Kuramoto + Triple Escudo `WDI`)** | `43/47` | **`43/47`** | `43/47` | `38+5` (`3/3` cestas; `31` `EAD` no-USA con signo `Tipo A`) |
+| **`Q3A` (`ESP–COL` `0` interpolación)** | `1` díada (`EAD`) | **`1` díada (`EAD` `1993–2021`)** | `1` (`EAD`) + cand. `MARPOR` | `ESP MARPOR n=13`, `COL MARPOR=None` (`0` dilución `F2`; `ESP_CIS n=131` activo) |
+| **`Q3B` (`F2` Permutación 3 Regímenes)** | `32/47` | **`33/47`** | `42/47` | `22 Prop + 4 May + 7 Pres` (`3/3` regímenes constitucionales) |
+| **`Q4 Arm 4B.1` (`cabinet_episodes` `cloglog FE`)** | `47/47` (`1,446` ep.) | **`47/47` (`1,446` ep.)** | `47/47` | `42+5` (`0` filas `pre1975_fallback` en tramos cubiertos por `MARPOR`) |
+| **`Q4 Arm 4B.2` (Desgaste / `IQR` `EAD 3.0`)** | `23/47` | **`23/47`** | `23/47` | `20+3` (`23/23` cubren pre y post-1996) |
+| **`Q4 Arm 4A` (`WWZ` `Span >= 75a` si `F1`)** | `11/47` | **`8/47`** | `11/47` | `7+1` |
+| **`Q5` (`F3` Polarización / Afecto)** | `44/47` | **`45/47`** | `46/47` | `40+5` (**`23/45` en `Tipo A` puro**: `6 GARZIA + 1 ESP_CIS + 16 PARTY_POLES`) |
+| **`Q5` (`F3` Erosión Inst. `join year_ref`)** | `39/47` | **`40/47`** | `42/47` | `35+5` (**`26/40` cruzados con ideología `Tipo A`**) |
+| **`Q6` (`F4` Sismógrafo `Tipo A` `n >= 11`)** | `23/47` (`26` c/s) | **`24/47` (`29` c/sensor)** | `41/47` | `20+4` (**`ESP` en `ESP_CIS n=131`**, `COL n=19`, `MEX` + `20 WEST` en `MARPOR`) |
 
 ---
 
-## 2. Cuatro Cuellos de Botella Estructurales Detectados Ex-Ante
+## 2. Cuatro Hallazgos y Cuellos de Botella Verificados en `v2.0b_marpor`
 
-### 2.1 `ESPECTRAL` vs `PANEL` y Frontera de Poder `SAFEGUARD-3` en `Q1` (`F1`)
-- En `v2.0a_open`, de los `32` países con reloj `F1`, `20` tienen veredicto `ESPECTRAL` y `12` caen en `PANEL`. En `EAD_DYAD_APPROVAL_QUARTERLY` (`23` países no-USA), solo **`2/23`** (`DNK, GBR`) son `ESPECTRAL` frente a **`21/23` `PANEL`**; en `VPARTY_CABINET_SUPPLY`, **`9/29` `ESPECTRAL`** vs **`20/29` `PANEL`**.
-- En `v2.0b_marpor`, únicamente **`19/47`** democracias parlamentarias largas alcanzan `n_obs >= 18` para mapear a `G15_PARL_DYNAMIC_24` (`GSJS = 0.854 >= 0.85`). Las democracias de tercera ola (`CEE_8`, `ESP`, `PRT`, `GRC`, `LATAM` post-1978/1990) mapean a `G4_ELECTORAL_16_MOD` o `G5_ELECTORAL_14_HIGH`, quedando sujetas al filtro `SAFEGUARD-3` (`underpowered_registry` si sensibilidad `< 0.85`).
-- Además, **`10` países `MARPOR`** tienen muestra electoral continua estimada `<= 10` (`CHL=9, PAN=9, PER=8, CZE=10, EST=9, HUN=10, LTU=9, POL=10, SVK=8, SVN=10`), situándose exactamente en el borde `n_obs >= 10` de `_evaluate_primary_f1_spell_v2`.
+### 2.1 `MARPOR` Real (`25` no-USA en `F1`) vs Techo Nominal (`41`) y Frontera `SAFEGUARD-3`
+- De los `41` países no-USA presentes en `MARPOR_COUNTRY_TO_ISO3`, **`25` emitieron `MARPOR_CABINET_SUPPLY`** cumpliendo simultáneamente `M1–M6` (`span >= 25 a`, `n_obs >= 10`) y cobertura de escaños ministeriales `ParlGov × PartyFacts >= 70 %` (`21/21 WEST`, `ARG, MEX` en `LATAM`, `CZE, SVK` en `CEE`).
+- De los `16` restantes, **`8` conservan reloj `F1` de respaldo** (`COL, CRI, DOM, ECU, LVA, POL, SVN`, más `VEN` entre los no-MARPOR = **`33/47` países totales en `Q1`**; `20 ESPECTRAL` y `13 PANEL`).
+- **`17/47`** democracias parlamentarias largas alcanzan `n_obs >= 18` para `G15_PARL_DYNAMIC_24` (`sens. GSJS = 0.854 >= 0.85`).
 
-### 2.2 Cobertura `Q6` (`Tipo A` Estricto) y Umbral `eval_end >= 11`
-- En `v2.0a_open`, `Q6` solo alcanza **`23/47`** países (`21 WEST`, **`1/18 LATAM` [`COL`]**, **`1/8 CEE` [`LVA`, `n=11`]**), porque `CZE, POL, SVN` quedan en `n=10 < 11` (`INSUFFICIENT_PREFIX_N`) y todas las series `EAD_DYAD` / `VDEM` / `VPARTY` están físicamente bloqueadas (`Tipo B`).
-- En `v2.0b_marpor`, `MARPOR_CABINET_SUPPLY` amplía el techo nominal `Tipo A` a **`41/47`** países (`12/18 LATAM`, `8/8 CEE`), pero el requisito *walk-forward* `eval_end >= min_prefix_obs(8) + 3 = 11` elecciones pre-quiebre deja un piso conservador de **`31/47`** países (`10` países `CEE`/`LATAM` tardíos con `< 11` elecciones estimadas).
+### 2.2 Salto Cualitativo en `Q6` (`Tipo A` Estricto, `v2.0.4`) y Borde `n_obs = 10`
+- **`29/47`** países poseen ahora un sensor `Tipo A` elegible en `Q6_SENSOR_PRIORITY_V2`, y **`24/47`** superan `n_obs >= 11` en muestra completa (`21 WEST`, `COL` [`COL_ELECTORAL_COMPETITION n=19`, intacto al no existir `COL MARPOR`], `MEX` [`MARPOR`] y `LVA` [`PARLGOV`]).
+- **`ESP` protagoniza el mayor salto de resolución en `Q6`:** pasa de serie electoral corta a **`ESP_CIS_SYMPATHY_QUARTERLY` (`n = 131` trimestres continuos `1989Q4–2023Q1`, `Tipo A`, ventana adaptativa `W = 39`)**.
+- Cinco países con sensor `Tipo A` quedan exactamente en `n_obs = 10 < 11` (`ARG:MARPOR_CABINET_SUPPLY, CZE:MARPOR_CABINET_SUPPLY, POL:PARLGOV_COMPETITION, SVK:MARPOR_CABINET_SUPPLY, SVN:PARLGOV_COMPETITION`), por lo que recibirán limpiamente `INSUFFICIENT_PREFIX_N` sin contaminar `F4 BH-FDR`.
 
-### 2.3 Intersección Exacta `ESP–COL` sin Interpolación en `Q3A`
-- **`EAD_DYAD_APPROVAL_QUARTERLY` (`1993–2021` común):** `ESP` (`1984–2021`, `n=142`) y `COL` (`1993–2021`, `n=104`) garantizan `>= 10` trimestres exactos sin interpolación, aportando comparación díada válida en `q3a_dyad_comparisons` (`enters_f2_fdr = False` por `AutoDowngradeTo3B`).
-- **`MARPOR_CABINET_SUPPLY` (único candidato `F2 BH-FDR` en `Q3A`):** `_match_exact_grid_zero_interpolation` exige **`>= 10` años electorales `year_ref` idénticos**. Con `~15` elecciones en `ESP` (`1977+`) y `~12` en `COL` post-Frente Nacional (`1978+`, ciclo fijo cada `4` años), solo coinciden ~`2–5` años calendario (`< 10`), por lo que el cruce electoral sin interpolación quedará bajo umbral salvo uso de malla trimestral `Tipo A` (`EXEC_APPROVAL_QUARTERLY`).
+### 2.3 Resolución Exacta de `Q3A` (`ESP–COL` Cero Interpolación)
+- **`MARPOR_CABINET_SUPPLY`:** `ESP` emitió `n = 13` elecciones (`1977–2019`), mientras `COL` no generó tramo `MARPOR_CABINET_SUPPLY` (`None`), evitando inyectar un contraste sub-umbral en `F2 BH-FDR`.
+- **`EAD_DYAD_APPROVAL_QUARTERLY` (`1993–2021` común):** `ESP` (`n = 142`) y `COL` (`n = 104`) garantizan `>= 10` trimestres exactos sin interpolación en `q3a_dyad_comparisons`.
 
 ### 2.4 Diagnóstico de los `6` Países sin Cobertura `MARPOR` (`GTM, HND, NIC, PRY, SLV, VEN`)
 

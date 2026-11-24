@@ -83,7 +83,7 @@
 | `G13_QUARTERLY_168_BAROMETER` | 12 | 48 | 121 | `29.50` | 200 | `0.0900` (`[0.0577, 0.1378]`) | `+0.1034` |
 | `G13_QUARTERLY_168_BAROMETER` | 16 | 16 | 153 | `37.50` | 200 | `0.0300` (`[0.0138, 0.0639]`) | `+0.0161` |
 
-### 3.2 Verificación de `0` Falsas Alertas en Tensores `Tipo A` Autorizados (`S1_DEV <= 1995`)
+### 3.2 Especificidad en Tensores `Tipo A` Autorizados (`S1_DEV <= 1995`: `0/9` en `W=8` Canónica, `1/38` Multi-Ventana)
 
 | Tensor `S1_DEV <= 1995` | País | `N` | Ventanas con estado `OK` | Ventanas `INSUFFICIENT_PREFIX_N` | Alertas Espurias (`p_comp <= 0.05`) | `min(p_comp)` |
 | :--- | :---: | ---: | :--- | :--- | ---: | ---: |

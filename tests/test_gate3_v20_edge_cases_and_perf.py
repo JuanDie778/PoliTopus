@@ -948,6 +948,35 @@ def test_perf_benchmark_47p_artifact_schema_and_budget() -> None:
     )
 
 
+def test_level1_coverage_readiness_synced_to_v20b_manifest() -> None:
+    """Garantiza que `level1_coverage_readiness.{json,md}` esté sincronizado con `v2.0b_marpor` y `S2_OOS == 0`."""
+    from scripts.audit_level1_coverage_readiness import (
+        build_level1_coverage_readiness,
+        render_level1_coverage_markdown,
+    )
+
+    json_path = DEFAULT_PROJECT_ROOT / "reports" / "overnight" / "level1_coverage_readiness.json"
+    md_path = DEFAULT_PROJECT_ROOT / "reports" / "overnight" / "level1_coverage_readiness.md"
+    assert json_path.is_file() and md_path.is_file()
+
+    raw_json = json_path.read_bytes()
+    raw_md = md_path.read_bytes()
+    assert b"\r\n" not in raw_json and b"\r\n" not in raw_md
+
+    committed = assert_strict_rfc8259_json_no_nan_inf(json_path)
+    fresh = build_level1_coverage_readiness(DEFAULT_PROJECT_ROOT)
+    assert fresh["s2_oos_files_opened_count"] == 0
+    assert committed == fresh, "level1_coverage_readiness.json fuera de sincronía con splits_manifest_v2_0.json"
+    assert raw_md.decode("utf-8") == render_level1_coverage_markdown(fresh)
+
+    u = committed["universe_47_summary"]
+    assert u["current_ingested_wave"] == "v2.0b_marpor"
+    assert u["marpor_materialized_cabinet_supply_virgin_count"] == 25
+    sm_sha = sha256_file(DEFAULT_PROJECT_ROOT / "data" / "canonical" / "splits_manifest_v2_0.json")
+    assert committed["blindness_attestation"]["authorized_json_inputs"][0]["sha256"] == sm_sha
+
+
+
 # ---------------------------------------------------------------------------
 # 2. Ejecutor Empírico de Benchmark 12p y 47p (`__main__`) -> JSON LF
 # ---------------------------------------------------------------------------

@@ -1,8 +1,8 @@
 # PoliTopus — Dinámica de Fases, Fricción Institucional y Umbrales en Tendencias Políticas e Ideológicas
 
 [![Stage 1 USA](https://img.shields.io/badge/Stage%201%20USA-Sellado%20(v1.2)-2ea44f)](#estado-actual-del-proyecto)
-[![Stage 2 Global](https://img.shields.io/badge/Stage%202%20(47%20Pa%C3%ADses)-Virgen%20%7C%20v2.0.3%20en%20seco-0969da)](#estado-actual-del-proyecto)
-[![Red Team](https://img.shields.io/badge/Red%20Team-20%2F20%20Gate%201%20%7C%2018%2F18%20Gate%203%20v2-6f42c1)](#verificaci%C3%B3n-y-pruebas)
+[![Stage 2 Global](https://img.shields.io/badge/Stage%202%20(47%20Pa%C3%ADses)-Virgen%20%7C%20v2.0.4%20%2B%20v2.0b%20listo-0969da)](#estado-actual-del-proyecto)
+[![Red Team](https://img.shields.io/badge/Red%20Team-20%2F20%20Gate%201%20%7C%2018%2F18%20Gate%203%20v2-6f42c1)](#instalaci%C3%B3n-cli-y-verificaci%C3%B3n)
 
 **PoliTopus** es una plataforma de investigación empírica reproducible en ciencia política cuantitativa, física estadística y sistemas dinámicos. Evalúa seis preguntas centrales (**`Q1–Q6`** en [`Manifiesto.md`](Manifiesto.md)) sobre ciclos termostáticos amortiguados frente a equilibrios puntuados, sincronización internacional neta de shocks macroeconómicos, desgaste ejecutivo frente a calcificación partidista, simetría o asimetría en la erosión institucional de extremos y señales tempranas causales (*Critical Slowing Down*) en un universo de **48 democracias** (`WEST_22`, `LATAM_18`, `CEE_8`).
 
@@ -16,11 +16,11 @@ Su diseño constitucional sigue el principio **"Ciencia antes que Dogma"**: sepa
 | :--- | :--- | :--- |
 | **`Stage 1: USA Pilot` (`v1.2`)** | **COMPLETADO, SELLADO E INMUTABLE** (`3A`, `3B`, `3C`, `INFORME_STAGE1_USA.md`, auditoría independiente `AUDIT_ECOSYSTEM_FOR_V2_0.md`) | `tag: stage1-usa-v1.2-complete` (`adbf587`), prereg `ebc38cda…`, **`0` archivos no-USA abiertos** |
 | **Constitución y Pliegos `v2.0.3`** | **CONVERGIDOS AL 100 % (`0` discrepancias)** entre `Auditor`, `Gate 3`, `planes_v2.py` y `registry_v2.py` | `Manifiesto.md` (`v2.0`), `plane_registry_v20_sha256 = fc253ff78bd9daaf…` |
-| **`Gate 1 v2.0a` (`wave = v2.0a_open`)** | **CERTIFICADO (`20/20 PASS_ZERO_LEAKS`)** con `EAD 3.0`, `ParlGov`, `DPI2023`, `V-Dem F7`, `V-Party`, `WDI CDN`, `Garzia` y `Bartle GBR` (`375/375` `.npz` `v1.2b` intactos) | `reports/data_steward/AUDIT_GATE1_V2_0A_CERTIFICATION.md` (`3df8228`), `splits_manifest_v2_0.json` |
-| **`Gate 2 v2.0` (Oráculos y Calibración)** | **CERTIFICADO (`1,000` réplicas/celda, `0` acceso `S2_OOS`)**: `N11 <= 0.040`, `N7 = 0.006`, `N12 = 0.038`, `N8 = 0.048`, `P2` invariante (`1.39e-17`), `N10_v2 -> AutoDowngradeTo3B` (`MARPOR` primario `F1`), `tau_1/2 = 8.0a / 3.0a` | `reports/gate2_v2_0/GATE2_V2_0_CALIBRATION_REPORT.md` |
-| **`Gate 3 v2.0` (`politopus/gate3_v2/`)** | **CERTIFICADO EN SECO (`18/18` Red Team `RT1–RT18` + `verify_reproducibility.py` + `148` tests verdes)** | `HEAD` en `master`, **`PREREGISTRO_v2.0_GLOBAL.json` NO sellado** |
-| **Fase B2 (Potencia, Radiografía `47p`, Paper y Figuras)** | **COMPLETADA (integrada en `master`)**: fronteras `P5..P8` + *baselines* (`Q2/Q4/Q5`), sensibilidad `S1_DEV`/`N10_v2`, radiografía `47p`, ensayo E2E `v2.0b`, benchmark `47p` (`0.617 GB` RAM), borrador paper/apéndice y `6` figuras `.svg` offline. **Pendiente pre-sello:** hotfix `v2.0.4` en `seismograph_v2.py` (`Q6`). | `reports/gate2_v2_0/gate2_v2_0_power_and_benchmark.md`, `docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md`, `reports/figures_v2_preview/index.html` |
-| **Datos crudos `v2.0b` (`MARPOR` + `CIS`)** | **DESBLOQUEADOS EN DISCO:** `MPDataset_MPDS2025a_stata14.dta` (`8.89 MB`) y `esp_cis_official_series_1978_2026.csv` (`32/32` series CIS) ya en `data/raw/manual/`; pendientes de parser `ESP_CIS_SYMPATHY_QUARTERLY` + ingesta `Gate 1 v2.0b` + hotfix `v2.0.4` (`Q6`). | **47 países no-USA permanecen 100 % vírgenes** (`wave = v2.0a_open` hasta correr `v2.0b`) |
+| **`Gate 1 v2.0b` (`wave = v2.0b_marpor`)** | **CERTIFICADO (`20/20 PASS_ZERO_LEAKS`)** con `MARPOR MPDS2025a`, `ESP_CIS_SYMPATHY_QUARTERLY` (`131` trim. `Tipo A`), `EAD 3.0`, `ParlGov`, `DPI2023`, `V-Dem F7`, `V-Party`, `WDI`, `Garzia 3ch` y `Bartle GBR` (`585` `.npz`: `375` `v1.2b` + `210` `v2.0`) | `reports/data_steward/AUDIT_GATE1_V2_0B_CERTIFICATION.md`, `splits_manifest_v2_0.json` (`666e4b1c…`) |
+| **`Gate 2 v2.0.4` (Oráculos y Calibración)** | **CERTIFICADO (`1,000` réplicas/celda, `0` acceso `S2_OOS`)**: `N11 <= 0.046` (`Q6 v2.0.4` $V_m$ sobre $X_{m-1}$, `P5b_Hopf = 0.247`), `N7 = 0.006`, `N12 = 0.038`, `N8 = 0.048`, `P2` invariante (`1.39e-17`), `N10_v2 -> AutoDowngradeTo3B`, `tau_1/2 = 8.0a / 3.0a` | `reports/gate2_v2_0/GATE2_V2_0_CALIBRATION_REPORT.md` |
+| **`Gate 3 v2.0` (`politopus/gate3_v2/`)** | **CERTIFICADO PRE-SELLO (`18/18` Red Team `RT1–RT18` + `verify_reproducibility.py` + `70/70` tests `AGENTS.md` §4)** | Anclas sincronizadas (`12ba26db…`), **`PREREGISTRO_v2.0_GLOBAL.json` NO sellado** |
+| **Fases B2 + B2.5 + B3 (Empalme Completo)** | **COMPLETADAS AL 100 % EN `master`:** fronteras `P5/P5b_Hopf/P6..P8` + *baselines*, sensibilidad `S1_DEV`/`N10_v2`, radiografía real `47p` (`v2.0b_marpor`), benchmark `47p` (`34–55 min`, `0.617 GB` RAM), manuscrito/apéndice y `6` figuras `.svg` + `index.html` sincronizados. | `reports/overnight/level1_coverage_readiness.md`, `docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md`, `reports/figures_v2_preview/index.html` |
+| **Siguiente Hito (`Fase C` — Puerta Humana)** | **47 países no-USA permanecen 100 % vírgenes (`s2_oos_files_opened_count == 0`)**; listo únicamente para inspección humana y autorización explícita de `--seal-prereg-v2` $\rightarrow$ `--execute-stage2-global --workers 4`. | Ver [`docs/ROADMAP.md`](docs/ROADMAP.md) |
 
 ---
 
@@ -40,7 +40,7 @@ Su diseño constitucional sigue el principio **"Ciencia antes que Dogma"**: sepa
   - **16 módulos congelados `v1.2`** (inmutables desde `Stage 1`) + **`politopus/gate3/`** (inmutable, `Stage 1 USA`).
   - **4 módulos aditivos `v2.0`**: `planes_v2.py`, `seismograph_v2.py`, `sync_v2.py`, `panel_fe_v2.py`.
   - **`politopus/gate3_v2/`**: tribunal confirmatorio ciego `Stage 2` (`chamber_3a_v2.py`, `chamber_3b_v2.py`, `fdr_v2.py`, `manifesto_q1_v2..q6_v2.py`, `seal_prereg_v2.py`, `vault_loader_v2.py`, `redteam_v2.py`).
-- **`data/`** — Datos crudos (`data/raw/`, binarios/manuales en `.gitignore`), *staging* y bóveda canónica (`data/canonical/`: `375` `.npz` `v1.2b` + `144` `.npz` `v2.0a`, paneles Parquet `v2.0` y espejos cuarentenados `panels/s1_dev/`).
+- **`data/`** — Datos crudos (`data/raw/`, binarios/manuales en `.gitignore`), *staging* y bóveda canónica (`data/canonical/`: `375` `.npz` `v1.2b` + `210` `.npz` `v2.0` = `585` `.npz` en `wave = v2.0b_marpor`, paneles Parquet `v2.0` y espejos cuarentenados `panels/s1_dev/`).
 - **`docs/`** y **`reports/`** — Especificaciones, catálogos, prerregistros sellados e informes auditables.
 - **`scripts/`** — Herramientas operativas reproducibles (`verify_reproducibility.py`, `audit_level1_coverage_readiness.py` y generador de figuras sin dependencias `scripts/figures/`).
 - **`tests/`** — Suites de regresión `v1.0–v1.2`, AST, `Gate 1 v2.0`, `Gate 2 v2.0` y `Gate 3 v2.0` (`RT1–RT18`).
@@ -56,9 +56,9 @@ Su diseño constitucional sigue el principio **"Ciencia antes que Dogma"**: sepa
 - **[`Manifiesto.md`](Manifiesto.md)** — Constitución científica `v2.0` (`Q1–Q6` y los 3 regímenes dinámicos).
 - **[`docs/ROADMAP.md`](docs/ROADMAP.md)** — Plan maestro (Fases A–E), bloqueos externos y tareas paralelizablemente seguras.
 - **[`docs/DATA_QUALITY_SPEC_v2.0.md`](docs/DATA_QUALITY_SPEC_v2.0.md)** (`sha256` en [`DATA_QUALITY_SPEC_v2.0.sha256`](docs/DATA_QUALITY_SPEC_v2.0.sha256)) — Norma técnica `Gate 1 / Gate 2 / Gate 3 v2.0`.
-- **[`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md)** — Catálogo completo de fuentes, licencias, citas y paneles Parquet (`v1.2 + v2.0a`).
+- **[`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md)** — Catálogo completo de fuentes, licencias, citas y paneles Parquet (`v1.2 + v2.0b_marpor`).
 - **[`reports/data_steward/PLIEGO_GATE1_V2_0_GLOBAL.md`](reports/data_steward/PLIEGO_GATE1_V2_0_GLOBAL.md)** y [`gate1_v2_0_family_contracts_and_sources.json`](reports/data_steward/artifacts/gate1_v2_0_family_contracts_and_sources.json) (`v2.0.3`) — Contrato de fuentes y familias `Gate 1 v2.0`.
-- **[`reports/data_steward/AUDIT_GATE1_V2_0A_CERTIFICATION.md`](reports/data_steward/AUDIT_GATE1_V2_0A_CERTIFICATION.md)** — Certificación independiente de `Gate 1 v2.0a`.
+- **[`reports/data_steward/AUDIT_GATE1_V2_0B_CERTIFICATION.md`](reports/data_steward/AUDIT_GATE1_V2_0B_CERTIFICATION.md)** (y histórico [`AUDIT_GATE1_V2_0A_CERTIFICATION.md`](reports/data_steward/AUDIT_GATE1_V2_0A_CERTIFICATION.md)) — Certificación independiente de `Gate 1 v2.0b_marpor` + `Gate 2 v2.0.4`.
 - **[`reports/gate2_v2_0/GATE2_V2_0_CALIBRATION_REPORT.md`](reports/gate2_v2_0/GATE2_V2_0_CALIBRATION_REPORT.md)** y [`gate2_v2_0_calibrated_thresholds.json`](reports/gate2_v2_0/gate2_v2_0_calibrated_thresholds.json) — Calibración de oráculos `Gate 2 v2.0` (`1,000` réplicas/celda).
 - **[`reports/gate3_design/v2_0/PLIEGO_GATE3_V2_0_GLOBAL.md`](reports/gate3_design/v2_0/PLIEGO_GATE3_V2_0_GLOBAL.md)** y [`gate3_contracts_v2_0.json`](reports/gate3_design/v2_0/gate3_contracts_v2_0.json) (`v2.0.3`) — Diseño confirmatorio `Stage 2`.
 - **[`docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md`](docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md)** y [`APPENDIX_ORACLES_AND_REPLICATION.md`](docs/paper/APPENDIX_ORACLES_AND_REPLICATION.md) — Borrador académico pre-Stage 2 (`6/6` marcadores `{{STAGE2::Q*_VERDICT}}`) y apéndice cuantitativo/replicación.
@@ -99,16 +99,15 @@ uv sync
 .venv\Scripts\python.exe -m politopus.runners.run_gate2_v20 --full --workers 4
 ```
 
-### Activación de la Ola `v2.0b_marpor` + `CIS España` (`v2.0a_open → v2.0b_marpor`)
+### Acto Humano Único de Apertura (`Fase C`: Sello y Disparo de `Stage 2 Global`)
 
-`MPDataset_MPDS2025a_stata14.dta` y `esp_cis_official_series_1978_2026.csv` ya están depositados en `data/raw/manual/` (fuera de Git vía `.gitignore`). Tras implementar el parser trimestral de `ESP_CIS_SYMPATHY_QUARTERLY` y cerrar el hotfix `v2.0.4` de `Q6`:
+Con `wave = "v2.0b_marpor"` ya ingerida y certificada (`splits_manifest_v2_0.json = 666e4b1c…`) y `Gate 2 v2.0.4` + `Gate 3 v2.0` sincronizados, los dos comandos siguientes están **estrictamente reservados para ejecución con autorización humana explícita** (`AGENTS.md` §1.3):
 
 ```powershell
-# Re-ingesta idempotente v2.0 (enciende MARPOR_CABINET_SUPPLY, PARTY_POLES_MARPOR, GARZIA 3ch, ESP_CIS_SYMPATHY_QUARTERLY y signo MARPOR)
-.venv\Scripts\python.exe -m etl.run_gate1 --v2
-
-# Solo tras auditoría independiente de v2.0b, sincronización Gate 3 y autorización humana explícita:
+# 1. Sello criptográfico inmutable de PREREGISTRO_v2.0_GLOBAL.json (+ .sha256)
 .venv\Scripts\python.exe -m politopus.runners.run_gate3_v2 --seal-prereg-v2
+
+# 2. Disparo único confirmatorio sobre los 47 países vírgenes (~34–55 min, ~0.617 GB RAM pico)
 .venv\Scripts\python.exe -m politopus.runners.run_gate3_v2 --execute-stage2-global --workers 4
 ```
 

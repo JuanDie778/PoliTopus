@@ -232,7 +232,7 @@
 - **Orientación de Escala y Signo:** rile en [-100, +100] (< 0 izquierda, > 0 derecha) con SE analítico de Benoit-Laver-Mikhaylov.
 - **Licencia y Redistribución:** Términos de Uso del Manifesto Project (WZB / IfDem): gratuito para investigación y docencia; prohibido redistribuir el archivo crudo MPDS en repositorios públicos (mantener en .gitignore).
 - **Cita Académica Oficial:** Lehmann, Pola, Simon Franzmann, et al. 2025/2026. 'The Manifesto Data Collection. Manifesto Project (MRG/CMP/MARPOR).' Berlin: WZB / Göttingen: IfDem. https://doi.org/10.25522/manifesto.mpds.2025a
-- **Estado en Disco (`data/raw/`):** `deferred_api_key` (`sin archivo local`)
+- **Estado en Disco (`data/raw/`):** `ingested_manual` (`data/raw/manual/MPDataset_MPDS2025a_stata14.dta`, `8,893,430` bytes, `SHA-256 = 91b075c58c91…`)
 
 ### `stimson_mood` — Stimson Public Policy Mood (Mood5224.xlsx, USA 1952–2024)
 - **URL / Origen:** https://stimson.web.unc.edu/data/
@@ -303,24 +303,24 @@
 
 ---
 
-## 3. Extensión `Gate 1 v2.0a` (`wave = v2.0a_open`, Contrato `v2.0.3`)
+## 3. Extensión `Gate 1 v2.0b` (`wave = v2.0b_marpor`, Contrato `v2.0.3`)
 
-Esta extensión añade las fuentes abiertas y manuales de `Stage 2 Global` (`P0 + P1 [ESP/COL] + P2 [GBR]`) manteniendo intactos bit a bit los `375` tensores `.npz` de `v1.2b` (`V20 = PASS`).
+Esta extensión completa la ingesta abierta y manual de `Stage 2 Global` (`P0 + P1 [ESP/COL] + P2 [GBR] + MARPOR MPDS2025a + CIS España 1978–2026`) manteniendo intactos bit a bit los `375` tensores `.npz` de `v1.2b` (`V20 = PASS`, `20/20` Red Team `V1–V20 = PASS_ZERO_LEAKS`).
 
 ### 3.1 Matriz de Fuentes Nuevas y Ampliadas (`data/raw/gate1_raw_manifest_v2_0.json`)
 
-| `source_id` | Reloj | Clase (`M4`) | `smoothing_causality` | Acceso | Estado Real (`v2.0a`) | Bytes | SHA-256 (12c) | Licencia |
+| `source_id` | Reloj | Clase (`M4`) | `smoothing_causality` | Acceso | Estado Real (`v2.0b`) | Bytes | SHA-256 (12c) | Licencia |
 | :--- | :---: | :---: | :--- | :---: | :---: | ---: | :---: | :--- |
 | `wdi_pop` *(CDN ZIP)* | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 90,337 | `f9340a4c8ffa` | CC BY 4.0 |
 | `wdi_gdp_growth` *(CDN ZIP)* | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 140,770 | `a8928df6f268` | CC BY 4.0 |
 | `wdi_cpi_inflation` | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 114,880 | `09f784d70cf4` | CC BY 4.0 |
 | `wdi_unemp_ilo` (`1991+`) | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 47,579 | `dab4a9cd5934` | CC BY 4.0 |
 | `wdi_unemp_nat` (`pre-1991`) | `annual` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** | 39,392 | `27e989e29820` | CC BY 4.0 |
-| `garzia_affective_polarization` | `electoral` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** *(staging `189` filas)* | 19,154 | `5c43b6fc3a81` | CC0 1.0 |
+| `garzia_affective_polarization` | `electoral` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `open_script` | **downloaded** (`139` filas `3ch`) | 19,154 | `5c43b6fc3a81` | CC0 1.0 |
 | `gbr_bartle_policy_mood` | `annual` | `B` | `BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS` | `open_script` | **downloaded** (`N=51` en `S1_DEV`) | 9,294 | `fc4dad0810c4` | CC0 1.0 |
 | `ead_v3_approval` | `quarterly` | `B` | `BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD` | `manual` | **ingested_manual** (`4,718` filas reales) | 898,433 | `9f627185e0f8` | Open Academic (EAP) |
-| `marpor_mpds` *(v2.0 plug-and-play)* | `electoral` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `manual_or_api_key` | **deferred_network_timeout** | 0 | `—` | MARPOR Academic ToU |
-| `esp_cis_barometer_series` | `quarterly` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `manual` | **OPTIONAL_DEFERRED_NO_MANUAL_FILE** | 0 | `—` | CIS Open Academic |
+| `marpor_mpds` (`MPDS2025a`) | `electoral` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `manual_or_api_key` | **ingested_manual** (`26+24 RC`) | 8,893,430 | `91b075c58c91` | MARPOR Academic ToU |
+| `esp_cis_barometer_series` | `quarterly` | `A` | `PURE_FORWARD_OR_CONTEMPORANEOUS` | `manual` | **ingested_manual** (`131` trim. `ESP`) | 3,312,996 | `f32ccc6bc412` | CIS Open Academic |
 
 ### 3.2 Fichas Documentales de Nuevas Fuentes `v2.0`
 
@@ -334,14 +334,14 @@ Esta extensión añade las fuentes abiertas y manuales de `Stage 2 Global` (`P0 
 #### `ead_v3_approval` — Executive Approval Database v3.0 (`EAD 3.0 Quarterly_11282023.csv`)
 - **URL / Origen:** `https://www.executiveapproval.org/download/` (OSF `https://osf.io/kmw7q/`), depositado manualmente en `data/raw/manual/EAD 3.0 Quarterly_11282023.csv` (mantenido fuera de git vía `.gitignore`).
 - **Reloj y Clasificación Causal (`M4`):** `quarterly` (`Gap_Limit = 1.0` año) · **`Tipo B`** (`BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD`, físicamente bloqueado en `Q6` por `CausalClassViolationError`).
-- **Reglas de Extracción (`etl/connectors/ead_approval.py`):** filtro estricto anti-interpolación `(app_marginals_obs > 0) & (neg_marginals_obs > 0)` (`1,481` filas imputadas eliminadas de `6,199`; `4,718` filas genuinas retenidas); desambiguación semipresidencial determinista (`FRA -> France_Pres`, `POL/PRT/CZE/FIN -> *_Exec`); emisión de `5` canales (`signed_ead_unsmoothed_qtr` primario `Q1/Q3`, `raw_net_ead_unsmoothed_qtr` y `exec_unsigned_tenure_qtr_sawtooth` habilitados para `Q4 Arm 4B.2`, `exec_exp_stock_qtr_d8yr`, y `signed_ead_smoothed_qtr` sensibilidad).
+- **Reglas de Extracción (`etl/connectors/ead_approval.py`):** filtro estricto anti-interpolación `(app_marginals_obs > 0) & (neg_marginals_obs > 0)` (`1,481` filas imputadas eliminadas de `6,199`; `4,718` filas genuinas retenidas); desambiguación semipresidencial determinista (`FRA -> France_Pres`, `POL/PRT/CZE/FIN -> *_Exec`); emisión de `5` canales (`signed_ead_unsmoothed_qtr` primario `Q1/Q3`, `raw_net_ead_unsmoothed_qtr` y `exec_unsigned_tenure_qtr_sawtooth` habilitados para `Q4 Arm 4B.2`, `exec_exp_stock_qtr_d8yr`, y `signed_ead_smoothed_qtr` sensibilidad). En `v2.0b_marpor`, `32` países en `EAD` (`31` no-USA + `USA`) llevan signo ejecutivo `Tipo A` dinámico (`marpor_rile` o `dpi_execrlc`).
 - **Licencia y Cita:** Datos académicos públicos con atribución obligatoria — Carlin, Ryan E., Jonathan Hartlyn, Timothy Hellwig, Gregory J. Love, Cecilia Martínez-Gallardo, Matthew M. Singer, Juan S. Gómez-Cruces, and Hilal Sert. 2023. *Executive Approval Database 3.0*. www.executiveapproval.org.
-- **Cobertura Canónica (`v2.0a`):** `24` países `RC` (`3 ESPECTRAL + 21 PANEL`, incl. `ESP`, `COL`, `GBR`) + `2` cortes `S1_DEV <= 1995` (`USA`, `GBR`).
+- **Cobertura Canónica (`v2.0b`):** `24` países `RC` (`3 ESPECTRAL + 21 PANEL`, incl. `ESP`, `COL`, `GBR`) + `2` cortes `S1_DEV <= 1995` (`USA`, `GBR`).
 
 #### `garzia_affective_polarization` — Garzia, Ferreira da Silva & Maye (2023) Longitudinal Affective Polarization
 - **URL / Origen:** Harvard Dataverse `doi:10.7910/DVN/3D97LV` (`https://dataverse.harvard.edu/api/access/datafile/6933572`).
 - **Reloj y Clasificación Causal (`M4`):** `electoral` (`Gap_Limit = 8.0` años) · **`Tipo A`** (`PURE_FORWARD_OR_CONTEMPORANEOUS`, `q6_eligible = True`).
-- **Variables y Estado `v2.0a`:** `pap_electorate` y `lap_electorate` (termómetros post-electorales contemporáneos en `18` democracias `WEST_22`, incl. `ESP 1979–2019` y `GBR 1964–2019`; `189` filas en `data/staging/garzia_ap_staging_v2_0.parquet`, `vparty_contamination = False`). Auto-ensambla `GARZIA_AFFECT_ELECTION` de `3` canales (`marpor_rile_center`, `pap_electorate`, `lap_electorate`) al depositar `MPDataset_MPDS*.csv` (`v2.0b_marpor`).
+- **Variables y Estado `v2.0b`:** `pap_electorate` y `lap_electorate` ensamblados con `marpor_rile_center` en `GARZIA_AFFECT_ELECTION` (`3` canales `Tipo A`, `139` filas en `16` países sobre `189` filas de *staging*, `vparty_contamination = False`), emitiendo **`7` tensores `RC`** (`2 ESPECTRAL` [`DEU, GBR`] + `5 PANEL` [`AUS, CAN, NOR, SWE, USA`]).
 - **Licencia y Cita:** CC0 1.0 Public Domain Dedication — Garzia, Diego, Frederico Ferreira da Silva, and Simon Maye. 2023. *Affective Polarization in Comparative and Longitudinal Perspective*. Public Opinion Quarterly / Harvard Dataverse `doi:10.7910/DVN/3D97LV`.
 
 #### `gbr_bartle_policy_mood` — British Policy Mood 1945–2015 (Bartle, Dellepiane-Avellaneda & McGann 2019)
@@ -351,21 +351,25 @@ Esta extensión añade las fuentes abiertas y manuales de `Stage 2 Global` (`P0 
 - **Licencia y Cita:** CC0 1.0 Public Domain Dedication — Bartle, John, Sebastian Dellepiane-Avellaneda, and Anthony McGann. 2019. *Policy accommodation versus electoral turnover: policy representation in Britain, 1945–2015*. Journal of Public Policy / Harvard Dataverse `doi:10.7910/DVN/RKHLSH`.
 
 #### `col_cede_and_vparty` (`COL_ELECTORAL_COMPETITION`) — Kit Nacional Colombia
-- **Origen Activo (`v2.0a`):** escrutinios electorales crudos `v2pavote` en `data/raw/vparty/vparty.RData` (`28` elecciones `COL 1931–2018`, `Tipo A` puro, `enp_votes`, `top2_concentration`, `ideology_kind = "none"` para cumplir Anti-Tony-Blair durante el Frente Nacional `1958–1974`). Incluye *hook* automático si se deposita manualmente `data/raw/manual/col_cede*.*` (`Uniandes DataHub doi:10.71590/R2KLKI`, prohibido automatizar por puerta anti-bot).
+- **Origen Activo (`v2.0b`):** escrutinios electorales crudos `v2pavote` en `data/raw/vparty/vparty.RData` (`28` elecciones `COL 1931–2018`, `Tipo A` puro, `enp_votes`, `top2_concentration`, `ideology_kind = "none"` para cumplir Anti-Tony-Blair durante el Frente Nacional `1958–1974`). Incluye *hook* automático si se deposita manualmente `data/raw/manual/col_cede*.*` (`Uniandes DataHub doi:10.71590/R2KLKI`, prohibido automatizar por puerta anti-bot).
 
-#### `marpor_mpds` (Estado Plug-and-Play `v2.0a → v2.0b`)
-- **Estado actual (`v2.0a_open`):** `deferred_network_timeout` (`manifesto-project.wzb.eu` sin respuesta temporal). El conector `etl/connectors/marpor.py` v2.0 está **100 % implementado y probado con *fixture* sintético** (`MARPOR_CABINET_SUPPLY`, `PARTY_POLES_MARPOR` con `galtan` y `p10/p90`, puente `ParlGov × PartyFacts >= 70%` escaños, `LookAheadViolationError`). Depositar `MPDataset_MPDS*.csv/.xlsx/.dta` en `data/raw/manual/` y ejecutar `python -m etl.run_gate1 --v2` activa automáticamente `wave = "v2.0b_marpor"` sin cambios de código y reemplaza al `100%` el respaldo temporal `v2.0a` (`VPARTY_CABINET_SUPPLY`, `VPARTY_POLES` y `parlgov_family_pre1975_offline_fallback`).
+#### `marpor_mpds` — Manifesto Project Dataset (`MPDataset_MPDS2025a_stata14.dta`)
+- **Estado Activo (`v2.0b_marpor`):** `ingested_manual` (`8,893,430` bytes, `SHA-256 = 91b075c58c91…`, mantenido fuera de git vía `.gitignore`).
+- **Reglas de Extracción (`etl/connectors/marpor.py`):** cruce `ParlGov × PartyFacts` exigiendo cobertura `>= 70 %` de escaños ministeriales/parlamentarios, cero *look-ahead* (`t_manifesto <= t_cab`, `LookAheadViolationError` `V16`) y clasificación estricta `M1–M6`.
+- **Cobertura Canónica (`v2.0b`):**
+  - `MARPOR_CABINET_SUPPLY` (`5` canales `Tipo A`, `q6_eligible = True`, reloj primario `F1` en `Cámara 3A`): **`26` países `RC`** (`21 ESPECTRAL` + `5 PANEL`) + **`5` cortes `S1_DEV <= 1995`** (`DEU, GBR, NLD, SWE, USA`).
+  - `PARTY_POLES_MARPOR` (`6` canales `Tipo A` con `galtan` y cuantiles `p10/p90`, `f1_prohibited = True`): **`24` países `RC`** (`22 ESPECTRAL` + `2 PANEL`) + **`3` cortes `S1_DEV <= 1995`** (`GBR, NLD, SWE`).
 
-### 3.3 Resumen de Artefactos Canónicos `v2.0a` (Nivel 1, Cero Lectura `S2_OOS`)
+#### `esp_cis_barometer_series` (`ESP_CIS_SYMPATHY_QUARTERLY`) — Series Históricas Oficiales CIS España (`1978–2026`)
+- **URL / Origen:** Banco de Datos del Centro de Investigaciones Sociológicas (`https://www.cis.es/`), depositado manualmente en `data/raw/manual/esp_cis_official_series_1978_2026.csv` (`3,312,996` bytes, `SHA-256 = f32ccc6bc412…`, respaldo JSON `b57d260280fb…`, fuera de git vía `.gitignore`).
+- **Reloj y Clasificación Causal (`M4`):** `quarterly` (`Gap_Limit = 1.0` año) · **`Tipo A`** (`PURE_FORWARD_OR_CONTEMPORANEOUS`, `q6_eligible = True`, `f1_prohibited = True`, `0` interpolación).
+- **Reglas de Extracción (`etl/connectors/esp_cis.py`):** intersección trimestral estricta entre intención directa de voto (`vote_intention`, `233` oleadas en `148` trimestres, ponderada dinámicamente por el manifiesto `MARPOR rile(t_e <= t)` vigente sin anacronismos Anti-Tony-Blair; `51/52` etiquetas partidistas cruzadas) y autoubicación ideológica (`ideology_scale_1_10`, `446` oleadas en `166` trimestres, masa extrema `(1+2+9+10)`), acoplada con `exec_exp_stock_qtr_d3yr` (`stock_sign_sources = ["marpor_rile"]`).
+- **Cobertura Canónica (`v2.0b`):** `1` tensor `RC` (`ESP_ESP_CIS_SYMPATHY_QUARTERLY_RC_S1.npz`, `SHA-256 = 46c98f64198c…`), **`131` trimestres continuos observados (`1989Q4–2023Q1`, `33.25` años, veredicto `PANEL`)**, bloqueado en `Gate 2` (`V16`).
+- **Licencia y Cita:** Datos públicos del CIS con atribución obligatoria — Centro de Investigaciones Sociológicas (CIS). 2026. *Series temporales de barómetros mensuales (intención de voto y autoubicación ideológica, 1978–2026)*. Madrid: CIS.
 
-- **Tensores `.npz`:** `375` preservados `v1.2b` (`splits_manifest.json`) + `144` añadidos `v2.0a` (`INST_EROSION_ANNUAL`: `50 RC + 5 S1_DEV`; `EAD_DYAD_APPROVAL_QUARTERLY`: `24 RC + 2 S1_DEV`; `GBR_POLICY_MOOD_ANNUAL`: `1 RC + 1 S1_DEV`; `COL_ELECTORAL_COMPETITION`: `1 RC`; respaldos `Tipo B` `VPARTY_CABINET_SUPPLY`: `30 RC` y `VPARTY_POLES`: `30 RC`) = **`519` `.npz`** sellados en `data/canonical/splits_manifest_v2_0.json`.
+### 3.3 Resumen de Artefactos Canónicos `v2.0b_marpor` (Nivel 1, Cero Lectura `S2_OOS`)
+
+- **Tensores `.npz`:** `375` preservados `v1.2b` (`splits_manifest.json`) + `210` añadidos `v2.0` (`MARPOR_CABINET_SUPPLY`: `26 RC + 5 S1_DEV`; `PARTY_POLES_MARPOR`: `24 RC + 3 S1_DEV`; `GARZIA_AFFECT_ELECTION`: `7 RC`; `ESP_CIS_SYMPATHY_QUARTERLY`: `1 RC`; `INST_EROSION_ANNUAL`: `50 RC + 5 S1_DEV`; `EAD_DYAD_APPROVAL_QUARTERLY`: `24 RC + 2 S1_DEV`; `GBR_POLICY_MOOD_ANNUAL`: `1 RC + 1 S1_DEV`; `COL_ELECTORAL_COMPETITION`: `1 RC`; respaldos `Tipo B` `VPARTY_CABINET_SUPPLY`: `30 RC` y `VPARTY_POLES`: `30 RC`) = **`585` `.npz`** sellados en `data/canonical/splits_manifest_v2_0.json` (`SHA-256 = 666e4b1c7b90…`; `44` tensores autorizados en `Gate 2`).
 - **Paneles Parquet `v2.0`:**
   - `data/canonical/panels/wdi_macro_controls_v2_0.parquet` (`2,978` filas, `48` países, `1960–2025`; espejo `s1_dev/`: `216` filas).
-  - `data/canonical/panels/cabinet_episodes_v2_0.parquet` (`1,574` episodios, `48` países: `1,347` ParlGov + `227` DPI, `116` *caretaker*, `3` pacto `COL 1962/66/70`; espejo `s1_dev/`: `93` episodios).
-
-### 3.4 Archivos Manuales Descargados en Disco (`2026-11-24` — Pendientes de Ingesta `Gate 1 v2.0b`)
-
-*(Las tablas 3.1–3.3 preservan fielmente el manifiesto sellado de `wave = v2.0a_open`. Los archivos siguientes ya fueron depositados en `data/raw/manual/`, fuera de Git vía `.gitignore`, con `0` lectura de valores sustantivos `S2_OOS`, y se integrarán al ejecutarse `python -m etl.run_gate1 --v2` en Fase `B3`.)*
-
-- **`marpor_mpds` (`MPDataset_MPDS2025a_stata14.dta`):** `8,893,430` bytes (`2026-11-24`), formato Stata 14 soportado nativamente por `etl/connectors/marpor.py` (`MARPOR_MANUAL_GLOB = "*MPDS*.*"`). Al ejecutarse `Gate 1 v2.0b`, activará `wave = "v2.0b_marpor"`, emitirá `MARPOR_CABINET_SUPPLY`, `PARTY_POLES_MARPOR` y `GARZIA_AFFECT_ELECTION` (`3ch Tipo A`), y sustituirá al `100 %` `parlgov_family_pre1975_offline_fallback`.
-- **`esp_cis_barometer_series` (`esp_cis_official_series_1978_2026.csv` + `esp_cis_official_series_raw_json.zip`):** `3,312,996` bytes (`SHA-256 = f32ccc6bc412…`, `19,173 × 12`, `32/32` series oficiales CIS `1978–2026`: `vote_intention`, `pm_confidence`, `gov_management`, `ideology_scale_1_10` y `party_sympathy` `1986–2026`) más respaldo JSON íntegro (`94,551` bytes, `SHA-256 = b57d260280fb…`). Confirmado para activar la familia ya contratada `ESP_CIS_SYMPATHY_QUARTERLY` (`3` canales `Tipo A`, `q6_eligible = True`, `f1_prohibited = True`) en la ola `v2.0b` tras implementar su parser trimestral en `etl/connectors/esp_cis.py`.
+  - `data/canonical/panels/cabinet_episodes_v2_0.parquet` (`1,574` episodios, `48` países: `1,347` ParlGov + `227` DPI, `1,446` competitivos no-USA, `116` *caretaker*, `3` pacto `COL 1962/66/70`, `0` filas `parlgov_family_pre1975_offline_fallback` en eras cubiertas por `MARPOR`; espejo `s1_dev/`: `93` episodios con `82 marpor_rile`).

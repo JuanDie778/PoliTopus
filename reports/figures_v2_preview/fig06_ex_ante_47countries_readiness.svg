@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="740" viewBox="0 0 1220 740" role="img" aria-label="Preparación Ex-Ante Nivel 1 de los 47 Países Globales (v2.0a_open vs v2.0b_marpor)">
-  <title>Preparación Ex-Ante Nivel 1 de los 47 Países Globales (v2.0a_open vs v2.0b_marpor)</title>
-  <desc>Cobertura Nivel 1 sobre los 47 países no-USA vírgenes por pregunta Q1-Q6 y desbloqueo regional LATAM/CEE mediante MARPOR.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="740" viewBox="0 0 1220 740" role="img" aria-label="Preparación Ex-Ante Nivel 1 de los 47 Países Globales (v2.0a_open vs v2.0b_marpor Real)">
+  <title>Preparación Ex-Ante Nivel 1 de los 47 Países Globales (v2.0a_open vs v2.0b_marpor Real)</title>
+  <desc>Cobertura Nivel 1 real observada sobre los 47 países no-USA vírgenes por pregunta Q1-Q6 en wave=v2.0b_marpor.</desc>
   <style>text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1E293B; }
 .fig-kicker { font-size: 11px; font-weight: 700; fill: #0072B2; letter-spacing: 0.6px; }
 .fig-title { font-size: 18px; font-weight: 700; fill: #111827; }
@@ -16,19 +16,19 @@
 .footer-text { font-size: 10px; font-weight: 400; fill: #64748B; }</style>
   <rect x="0.5" y="0.5" width="1219" height="739" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
   <g>
-    <text x="28" y="26" class="fig-kicker">OLA 1 (W1-B) · RADIOGRAFÍA EX-ANTE NIVEL 1 DE LOS 47 PAÍSES VÍRGENES (0 ARCHIVOS S2_OOS ABIERTOS)</text>
-    <text x="28" y="49" class="fig-title">Cobertura Estadística Q1–Q6 bajo Ola Actual (v2.0a_open) vs Salto MARPOR (v2.0b_marpor)</text>
-    <text x="28" y="68" class="fig-subtitle">42 países PRIMARY_BLIND + 5 CONTINUATION_S1_FULL = 47 países (USA = benchmark post-Stage 1)</text>
+    <text x="28" y="26" class="fig-kicker">OLA v2.0b_marpor REAL · RADIOGRAFÍA EX-ANTE NIVEL 1 DE LOS 47 PAÍSES VÍRGENES (0 ARCHIVOS S2_OOS ABIERTOS)</text>
+    <text x="28" y="49" class="fig-title">Cobertura Estadística Q1–Q6 Verificada en Manifiesto v2.0b_marpor (vs Línea Base v2.0a_open)</text>
+    <text x="28" y="68" class="fig-subtitle">42 países PRIMARY_BLIND + 5 CONTINUATION_S1_FULL = 47 países (25 MARPOR Tipo A en F1 + ESP_CIS n=131)</text>
     <line x1="28" y1="80" x2="1192" y2="80" stroke="#E2E8F0" stroke-width="1.2" />
   </g>
   <g>
     <rect x="28" y="92" width="1160" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6" />
     <rect x="40" y="102" width="14" height="11" fill="#56B4E9" rx="2" />
-    <text x="64" y="111.5" class="legend-text" text-anchor="start">Ola actual v2.0a_open</text>
+    <text x="64" y="111.5" class="legend-text" text-anchor="start">Línea base v2.0a_open</text>
     <rect x="326" y="102" width="14" height="11" fill="#0072B2" rx="2" />
-    <text x="350" y="111.5" class="legend-text" text-anchor="start">v2.0b_marpor conservador (n≥10/11)</text>
+    <text x="350" y="111.5" class="legend-text" text-anchor="start">v2.0b_marpor real observado</text>
     <polygon points="619,101.25 625.25,107.5 619,113.75 612.75,107.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
-    <text x="636" y="111.5" class="legend-text" text-anchor="start">v2.0b_marpor techo nominal (+ IC 95 % Wilson)</text>
+    <text x="636" y="111.5" class="legend-text" text-anchor="start">Techo nominal MARPOR 41p (+ IC 95 %)</text>
     <line x1="898" y1="107.5" x2="916" y2="107.5" stroke="#CC79A7" stroke-width="2.4" stroke-dasharray="5,3" />
     <circle cx="907" cy="107.5" r="4" fill="#CC79A7" stroke="#FFFFFF" stroke-width="1.3" />
     <text x="922" y="111.5" class="legend-text" text-anchor="start">Frontera mínima Q5 (15/47 = 31.9 %)</text>
@@ -61,7 +61,7 @@
   </g>
   <g>
     <rect x="266" y="192" width="237.72" height="11" fill="#56B4E9" rx="2" />
-    <rect x="266" y="205" width="267.44" height="11" fill="#0072B2" rx="2" />
+    <rect x="266" y="205" width="245.15" height="11" fill="#0072B2" rx="2" />
     <line x1="536.26" y1="210.5" x2="598.99" y2="210.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="536.26" y1="207.5" x2="536.26" y2="213.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="598.99" y1="207.5" x2="598.99" y2="213.5" stroke="#009E73" stroke-width="1.4" />
@@ -73,7 +73,7 @@
     <line x1="603.42" y1="268.5" x2="603.42" y2="274.5" stroke="#009E73" stroke-width="1.4" />
     <polygon points="585.44,265.85 591.19,271.6 585.44,277.35 579.69,271.6" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
     <rect x="266" y="314" width="237.72" height="11" fill="#56B4E9" rx="2" />
-    <rect x="266" y="327" width="267.44" height="11" fill="#0072B2" rx="2" />
+    <rect x="266" y="327" width="245.15" height="11" fill="#0072B2" rx="2" />
     <line x1="536.26" y1="332.5" x2="598.99" y2="332.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="536.26" y1="329.5" x2="536.26" y2="335.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="598.99" y1="329.5" x2="598.99" y2="335.5" stroke="#009E73" stroke-width="1.4" />
@@ -91,19 +91,19 @@
     <line x1="485.12" y1="451.5" x2="485.12" y2="457.5" stroke="#009E73" stroke-width="1.4" />
     <polygon points="436.86,448.85 442.61,454.6 436.86,460.35 431.11,454.6" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
     <rect x="266" y="497" width="326.87" height="11" fill="#56B4E9" rx="2" />
-    <rect x="266" y="510" width="341.72" height="11" fill="#0072B2" rx="2" />
+    <rect x="266" y="510" width="334.29" height="11" fill="#0072B2" rx="2" />
     <line x1="576.35" y1="515.5" x2="613.84" y2="515.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="576.35" y1="512.5" x2="576.35" y2="518.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="613.84" y1="512.5" x2="613.84" y2="518.5" stroke="#009E73" stroke-width="1.4" />
     <polygon points="607.72,509.85 613.47,515.6 607.72,521.35 601.97,515.6" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
     <rect x="266" y="558" width="289.72" height="11" fill="#56B4E9" rx="2" />
-    <rect x="266" y="571" width="304.58" height="11" fill="#0072B2" rx="2" />
+    <rect x="266" y="571" width="297.15" height="11" fill="#0072B2" rx="2" />
     <line x1="536.26" y1="576.5" x2="598.99" y2="576.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="536.26" y1="573.5" x2="536.26" y2="579.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="598.99" y1="573.5" x2="598.99" y2="579.5" stroke="#009E73" stroke-width="1.4" />
     <polygon points="578.01,570.85 583.76,576.6 578.01,582.35 572.26,576.6" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
     <rect x="266" y="619" width="170.86" height="11" fill="#56B4E9" rx="2" />
-    <rect x="266" y="632" width="230.29" height="11" fill="#0072B2" rx="2" />
+    <rect x="266" y="632" width="178.29" height="11" fill="#0072B2" rx="2" />
     <line x1="527.26" y1="637.5" x2="594.26" y2="637.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="527.26" y1="634.5" x2="527.26" y2="640.5" stroke="#009E73" stroke-width="1.4" />
     <line x1="594.26" y1="634.5" x2="594.26" y2="640.5" stroke="#009E73" stroke-width="1.4" />
@@ -111,7 +111,7 @@
   </g>
   <g>
     <text x="266" y="150" class="panel-title" text-anchor="start">A. Países Calificados por Pregunta / Brazo (sobre 47)</text>
-    <text x="266" y="166" class="panel-subtitle" text-anchor="start">Barras: v2.0a vs v2.0b cons. · Rombo: techo v2.0b (+IC 95 %)</text>
+    <text x="266" y="166" class="panel-subtitle" text-anchor="start">Barras: v2.0a vs v2.0b real · Rombo: techo 41p (+IC 95 %)</text>
     <text x="266" y="679" class="tick-label" text-anchor="middle">0%</text>
     <text x="353.29" y="679" class="tick-label" text-anchor="middle">25%</text>
     <text x="440.58" y="679" class="tick-label" text-anchor="middle">50%</text>
@@ -119,21 +119,21 @@
     <text x="615.15" y="679" class="tick-label" text-anchor="middle">100% (47)</text>
     <text x="472" y="700" class="axis-label" text-anchor="middle">Proporción de países cubiertos (% de N = 47)</text>
     <text x="256" y="208.3" class="tick-label" text-anchor="end" style="font-weight: 600">Q1 · Reloj Primario F1 (1/país)</text>
-    <text x="611.66" y="189.5" class="annot" text-anchor="end" style="font-size: 9.4px">32 → 36/47 (techo 42)</text>
+    <text x="611.66" y="189.5" class="annot" text-anchor="end" style="font-size: 9.4px">32 → 33/47 (techo 42)</text>
     <text x="256" y="269.3" class="tick-label" text-anchor="end" style="font-weight: 600">Q2 · Kuramoto + Escudo WDI</text>
     <text x="611.66" y="250.5" class="annot" text-anchor="end" style="font-size: 9.4px">43 → 43/47</text>
     <text x="256" y="330.3" class="tick-label" text-anchor="end" style="font-weight: 600">Q3b · Permutación Constitucional</text>
-    <text x="611.66" y="311.5" class="annot" text-anchor="end" style="font-size: 9.4px">32 → 36/47 (techo 42)</text>
+    <text x="611.66" y="311.5" class="annot" text-anchor="end" style="font-size: 9.4px">32 → 33/47 (techo 42)</text>
     <text x="256" y="391.3" class="tick-label" text-anchor="end" style="font-weight: 600">Q4 · 4B.1 Supervivencia Gabinete</text>
     <text x="611.66" y="372.5" class="annot" text-anchor="end" style="font-size: 9.4px">47 → 47/47</text>
     <text x="256" y="452.3" class="tick-label" text-anchor="end" style="font-weight: 600">Q4 · 4B.2 Desgaste EAD Trimestral</text>
     <text x="491.12" y="452.5" class="annot" text-anchor="start" style="font-size: 9.5px">23 → 23/47</text>
     <text x="256" y="513.3" class="tick-label" text-anchor="end" style="font-weight: 600">Q5 · Polarización / Afecto (DK)</text>
-    <text x="611.66" y="494.5" class="annot" text-anchor="end" style="font-size: 9.4px">44 → 46/47</text>
+    <text x="611.66" y="494.5" class="annot" text-anchor="end" style="font-size: 9.4px">44 → 45/47 (techo 46)</text>
     <text x="256" y="574.3" class="tick-label" text-anchor="end" style="font-weight: 600">Q5 · Erosión Inst. (join exacto)</text>
-    <text x="611.66" y="555.5" class="annot" text-anchor="end" style="font-size: 9.4px">39 → 41/47 (techo 42)</text>
+    <text x="611.66" y="555.5" class="annot" text-anchor="end" style="font-size: 9.4px">39 → 40/47 (techo 42)</text>
     <text x="256" y="635.3" class="tick-label" text-anchor="end" style="font-weight: 600">Q6 · Sismógrafo Tipo A (n ≥ 11)</text>
-    <text x="611.66" y="616.5" class="annot" text-anchor="end" style="font-size: 9.4px">23 → 31/47 (techo 41)</text>
+    <text x="611.66" y="616.5" class="annot" text-anchor="end" style="font-size: 9.4px">23 → 24/47 (techo 41)</text>
   </g>
   <g>
     <rect x="748" y="174" width="440" height="488" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
@@ -165,53 +165,53 @@
     <line x1="783.53" y1="354.14" x2="789.13" y2="354.14" stroke="#111827" stroke-width="1.4" />
     <line x1="783.53" y1="297.82" x2="789.13" y2="297.82" stroke="#111827" stroke-width="1.4" />
     <rect x="804.33" y="520.37" width="16" height="141.63" fill="#E69F00" stroke="#E69F00" stroke-width="1" rx="1.5" fill-opacity="0.38" />
-    <rect x="822.33" y="398.98" width="16" height="263.02" fill="#E69F00" rx="1.5" />
-    <line x1="830.33" y1="483.09" x2="830.33" y2="343.34" stroke="#111827" stroke-width="1.4" />
-    <line x1="827.53" y1="483.09" x2="833.13" y2="483.09" stroke="#111827" stroke-width="1.4" />
-    <line x1="827.53" y1="343.34" x2="833.13" y2="343.34" stroke="#111827" stroke-width="1.4" />
+    <rect x="822.33" y="520.37" width="16" height="141.63" fill="#E69F00" rx="1.5" />
+    <line x1="830.33" y1="588.05" x2="830.33" y2="438.46" stroke="#111827" stroke-width="1.4" />
+    <line x1="827.53" y1="588.05" x2="833.13" y2="588.05" stroke="#111827" stroke-width="1.4" />
+    <line x1="827.53" y1="438.46" x2="833.13" y2="438.46" stroke="#111827" stroke-width="1.4" />
     <rect x="848.33" y="479.91" width="16" height="182.09" fill="#009E73" stroke="#009E73" stroke-width="1" rx="1.5" fill-opacity="0.38" />
-    <rect x="866.33" y="297.82" width="16" height="364.18" fill="#009E73" rx="1.5" />
-    <line x1="874.33" y1="415.96" x2="874.33" y2="297.82" stroke="#111827" stroke-width="1.4" />
-    <line x1="871.53" y1="415.96" x2="877.13" y2="415.96" stroke="#111827" stroke-width="1.4" />
-    <line x1="871.53" y1="297.82" x2="877.13" y2="297.82" stroke="#111827" stroke-width="1.4" />
+    <rect x="866.33" y="434.39" width="16" height="227.61" fill="#009E73" rx="1.5" />
+    <line x1="874.33" y1="550.66" x2="874.33" y2="347.66" stroke="#111827" stroke-width="1.4" />
+    <line x1="871.53" y1="550.66" x2="877.13" y2="550.66" stroke="#111827" stroke-width="1.4" />
+    <line x1="871.53" y1="347.66" x2="877.13" y2="347.66" stroke="#111827" stroke-width="1.4" />
     <rect x="907" y="315.16" width="16" height="346.84" fill="#0072B2" stroke="#0072B2" stroke-width="1" rx="1.5" fill-opacity="0.38" />
     <rect x="925" y="297.82" width="16" height="364.18" fill="#0072B2" rx="1.5" />
     <line x1="933" y1="354.14" x2="933" y2="297.82" stroke="#111827" stroke-width="1.4" />
     <line x1="930.2" y1="354.14" x2="935.8" y2="354.14" stroke="#111827" stroke-width="1.4" />
     <line x1="930.2" y1="297.82" x2="935.8" y2="297.82" stroke="#111827" stroke-width="1.4" />
     <rect x="951" y="398.98" width="16" height="263.02" fill="#E69F00" stroke="#E69F00" stroke-width="1" rx="1.5" fill-opacity="0.38" />
-    <rect x="969" y="378.75" width="16" height="283.25" fill="#E69F00" rx="1.5" />
-    <line x1="977" y1="462.48" x2="977" y2="330.6" stroke="#111827" stroke-width="1.4" />
-    <line x1="974.2" y1="462.48" x2="979.8" y2="462.48" stroke="#111827" stroke-width="1.4" />
-    <line x1="974.2" y1="330.6" x2="979.8" y2="330.6" stroke="#111827" stroke-width="1.4" />
+    <rect x="969" y="398.98" width="16" height="263.02" fill="#E69F00" rx="1.5" />
+    <line x1="977" y1="483.09" x2="977" y2="343.34" stroke="#111827" stroke-width="1.4" />
+    <line x1="974.2" y1="483.09" x2="979.8" y2="483.09" stroke="#111827" stroke-width="1.4" />
+    <line x1="974.2" y1="343.34" x2="979.8" y2="343.34" stroke="#111827" stroke-width="1.4" />
     <rect x="995" y="388.87" width="16" height="273.13" fill="#009E73" stroke="#009E73" stroke-width="1" rx="1.5" fill-opacity="0.38" />
-    <rect x="1013" y="343.34" width="16" height="318.66" fill="#009E73" rx="1.5" />
-    <line x1="1021" y1="469.31" x2="1021" y2="305.98" stroke="#111827" stroke-width="1.4" />
-    <line x1="1018.2" y1="469.31" x2="1023.8" y2="469.31" stroke="#111827" stroke-width="1.4" />
-    <line x1="1018.2" y1="305.98" x2="1023.8" y2="305.98" stroke="#111827" stroke-width="1.4" />
+    <rect x="1013" y="388.87" width="16" height="273.13" fill="#009E73" rx="1.5" />
+    <line x1="1021" y1="512.95" x2="1021" y2="323.85" stroke="#111827" stroke-width="1.4" />
+    <line x1="1018.2" y1="512.95" x2="1023.8" y2="512.95" stroke="#111827" stroke-width="1.4" />
+    <line x1="1018.2" y1="323.85" x2="1023.8" y2="323.85" stroke="#111827" stroke-width="1.4" />
     <rect x="1053.67" y="297.82" width="16" height="364.18" fill="#0072B2" stroke="#0072B2" stroke-width="1" rx="1.5" fill-opacity="0.38" />
     <rect x="1071.67" y="297.82" width="16" height="364.18" fill="#0072B2" rx="1.5" />
     <line x1="1079.67" y1="354.14" x2="1079.67" y2="297.82" stroke="#111827" stroke-width="1.4" />
     <line x1="1076.87" y1="354.14" x2="1082.47" y2="354.14" stroke="#111827" stroke-width="1.4" />
     <line x1="1076.87" y1="297.82" x2="1082.47" y2="297.82" stroke="#111827" stroke-width="1.4" />
     <rect x="1097.67" y="641.77" width="16" height="20.23" fill="#E69F00" stroke="#E69F00" stroke-width="1" rx="1.5" fill-opacity="0.38" />
-    <rect x="1115.67" y="419.21" width="16" height="242.79" fill="#E69F00" rx="1.5" />
-    <line x1="1123.67" y1="502.67" x2="1123.67" y2="357.1" stroke="#111827" stroke-width="1.4" />
-    <line x1="1120.87" y1="502.67" x2="1126.47" y2="502.67" stroke="#111827" stroke-width="1.4" />
-    <line x1="1120.87" y1="357.1" x2="1126.47" y2="357.1" stroke="#111827" stroke-width="1.4" />
+    <rect x="1115.67" y="601.3" width="16" height="60.7" fill="#E69F00" rx="1.5" />
+    <line x1="1123.67" y1="640.74" x2="1123.67" y2="519.16" stroke="#111827" stroke-width="1.4" />
+    <line x1="1120.87" y1="640.74" x2="1126.47" y2="640.74" stroke="#111827" stroke-width="1.4" />
+    <line x1="1120.87" y1="519.16" x2="1126.47" y2="519.16" stroke="#111827" stroke-width="1.4" />
     <rect x="1141.67" y="616.48" width="16" height="45.52" fill="#009E73" stroke="#009E73" stroke-width="1" rx="1.5" fill-opacity="0.38" />
-    <rect x="1159.67" y="297.82" width="16" height="364.18" fill="#009E73" rx="1.5" />
-    <line x1="1167.67" y1="415.96" x2="1167.67" y2="297.82" stroke="#111827" stroke-width="1.4" />
-    <line x1="1164.87" y1="415.96" x2="1170.47" y2="415.96" stroke="#111827" stroke-width="1.4" />
-    <line x1="1164.87" y1="297.82" x2="1170.47" y2="297.82" stroke="#111827" stroke-width="1.4" />
+    <rect x="1159.67" y="434.39" width="16" height="227.61" fill="#009E73" rx="1.5" />
+    <line x1="1167.67" y1="550.66" x2="1167.67" y2="347.66" stroke="#111827" stroke-width="1.4" />
+    <line x1="1164.87" y1="550.66" x2="1170.47" y2="550.66" stroke="#111827" stroke-width="1.4" />
+    <line x1="1164.87" y1="347.66" x2="1170.47" y2="347.66" stroke="#111827" stroke-width="1.4" />
   </g>
   <g>
-    <text x="748" y="150" class="panel-title" text-anchor="start">B. Desbloqueo Regional v2.0a → v2.0b Techo Nominal</text>
-    <text x="748" y="166" class="panel-subtitle" text-anchor="start">MARPOR rescata LATAM_18 (Q1: 39→72 %, Q6: 6→67 %) y CEE_8 (→100 %)</text>
+    <text x="748" y="150" class="panel-title" text-anchor="start">B. Cobertura Regional Real Observada (v2.0a → v2.0b_marpor)</text>
+    <text x="748" y="166" class="panel-subtitle" text-anchor="start">25 relojes MARPOR Tipo A + ESP_CIS (n=131) + 29 sensores Tipo A en Q6</text>
     <text x="821.33" y="679" class="tick-label" text-anchor="middle">Q1 · Reloj Primario F1</text>
     <text x="968" y="679" class="tick-label" text-anchor="middle">Q5 · Erosión Inst.</text>
-    <text x="1114.67" y="679" class="tick-label" text-anchor="middle">Q6 · Sismógrafo Tipo A</text>
-    <text x="968" y="700" class="axis-label" text-anchor="middle">Preguntas con mayor ganancia de muestra bajo v2.0b_marpor</text>
+    <text x="1114.67" y="679" class="tick-label" text-anchor="middle">Q6 · Sensor Tipo A</text>
+    <text x="968" y="700" class="axis-label" text-anchor="middle">Preguntas con actualización directa Tipo A en v2.0b_marpor</text>
     <text x="739" y="665.8" class="tick-label" text-anchor="end">0%</text>
     <text x="739" y="574.76" class="tick-label" text-anchor="end">25%</text>
     <text x="739" y="483.71" class="tick-label" text-anchor="end">50%</text>
@@ -219,14 +219,14 @@
     <text x="739" y="301.62" class="tick-label" text-anchor="end">100%</text>
     <text x="702" y="418" class="axis-label" text-anchor="middle" transform="rotate(-90 702 418)">Cobertura regional (%)</text>
     <text x="777.33" y="292.32" class="annot" text-anchor="middle" style="fill: #0072B2; font-size: 9px">21→21</text>
-    <text x="821.33" y="337.84" class="annot" text-anchor="middle" style="fill: #E69F00; font-size: 9px">7→13</text>
-    <text x="865.33" y="292.32" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 9px">4→8</text>
+    <text x="821.33" y="432.96" class="annot" text-anchor="middle" style="fill: #E69F00; font-size: 9px">7→7</text>
+    <text x="865.33" y="342.16" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 9px">4→5</text>
     <text x="924" y="292.32" class="annot" text-anchor="middle" style="fill: #0072B2; font-size: 9px">20→21</text>
-    <text x="968" y="325.1" class="annot" text-anchor="middle" style="fill: #E69F00; font-size: 9px">13→14</text>
-    <text x="1012" y="300.48" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 9px">6→7</text>
+    <text x="968" y="337.84" class="annot" text-anchor="middle" style="fill: #E69F00; font-size: 9px">13→13</text>
+    <text x="1012" y="318.35" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 9px">6→6</text>
     <text x="1070.67" y="292.32" class="annot" text-anchor="middle" style="fill: #0072B2; font-size: 9px">21→21</text>
-    <text x="1114.67" y="351.6" class="annot" text-anchor="middle" style="fill: #E69F00; font-size: 9px">1→12</text>
-    <text x="1158.67" y="292.32" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 9px">1→8</text>
+    <text x="1114.67" y="513.66" class="annot" text-anchor="middle" style="fill: #E69F00; font-size: 9px">1→3</text>
+    <text x="1158.67" y="342.16" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 9px">1→5</text>
   </g>
   <g>
     <rect x="760" y="184" width="424" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6" />

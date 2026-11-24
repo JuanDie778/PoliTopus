@@ -770,9 +770,9 @@ def build_fig03_gate2_null_shields_fpr(
         "Tasas de falsos positivos FPR (%) e IC 95% Wilson antes y después de los escudos v2.0 en N7_WDI, N12_ENP, N8_Q5, N11_Q6 y N10_v2.",
     )
     canvas.add_header(
-        "GATE 2 v2.0 · CALIBRACIÓN DE ORÁCULOS NULOS ADVERSARIALES (1,000 RÉPLICAS POR CELDA)",
+        "GATE 2 v2.0.4 · CALIBRACIÓN DE ORÁCULOS NULOS ADVERSARIALES (1,000 RÉPLICAS POR CELDA)",
         "Supresión de Falsos Positivos bajo Confusores Mecánicos y Certificación N10_v2",
-        "N7_WDI (79.9% → 0.6%), N12_ENP (73.1% → 3.8%), N8_Q5 (13.0% → 4.8%), N11_Q6 (≤ 4.0%) y N10_v2 (G9 5.2% vs G10–G14 ≤ 4.4%)",
+        f"N7_WDI (79.9% → 0.6%), N12_ENP (73.1% → 3.8%), N8_Q5 (13.0% → 4.8%), N11_Q6 (≤ {float(n11_max_cell['fpr_q6_composite']) * 100.0:.1f}%) y N10_v2 (G9 5.2% vs G10–G14 ≤ 4.4%)",
     )
 
     canvas.add_legend(
@@ -1050,9 +1050,9 @@ def build_fig04_power_and_benchmarks(
         "Comparación en 4 paneles (Q2, Q4, Q5, Q6) de GSJS y MEAN_SE2 frente a Kuramoto crudo, cloglog sin ENP, OLS cuadrático y Scheffer 1D.",
     )
     canvas.add_header(
-        "OLAS 1–2 (W1-A + W2-A) · FRONTERAS DE POTENCIA POSITIVA Y ROBUSTEZ PESIMISTA (1,000 REPS/CELDA)",
-        "Potencia Positiva de PoliTopus v2.0 (GSJS y MEAN_SE2) frente a Baselines Clásicos",
-        "Equilibrio tamaño-potencia (FPR ≤ 5 % bajo nulos N7/N12/N8/N11 + alta sensibilidad direccional en Q2, Q4 y Q5)",
+        "OLAS 1–2 (W1-A + W2-A, v2.0.4) · FRONTERAS DE POTENCIA POSITIVA Y ROBUSTEZ PESIMISTA (1,000 REPS/CELDA)",
+        "Potencia Positiva de PoliTopus v2.0.4 (GSJS y MEAN_SE2) frente a Baselines Clásicos",
+        "Equilibrio tamaño-potencia (FPR ≤ 5 % calibrado bajo nulos N7/N12/N8/N11 + recuperación direccional en Q2, Q4, Q5 y Q6)",
     )
 
     canvas.add_legend(
@@ -1296,7 +1296,7 @@ def build_fig04_power_and_benchmarks(
                 parent=box_4c.layer_annot,
             )
 
-    # --- 4D: Q6 Seismograph vs Scheffer 1D ---
+    # --- 4D: Q6 Seismograph v2.0.4 vs Scheffer 1D (N11 + P5 + P5b_Hopf) ---
     q6_g13 = {
         c["intensity"]: c
         for c in g2_power["q6_seismograph_vs_scheffer1d"]["cells"]
@@ -1307,19 +1307,25 @@ def build_fig04_power_and_benchmarks(
         for c in g2_sens["block1_mean_se2_pessimistic_bound"]["p5_csd_cells"]
         if c["design_id"] == "G13_QUARTERLY_168_BAROMETER"
     }
-    order_q6 = ["null_n11", "weak", "moderate", "strong"]
+    order_q6 = ["null_n11", "weak", "moderate", "strong", "hopf_strong"]
 
-    box_4d = PlotBox(canvas, 682, 494, 506, 232, -0.3, 3.3, 0.0, 24.0)
+    box_4d = PlotBox(canvas, 682, 494, 506, 232, -0.35, 4.35, 0.0, 39.0)
     box_4d.draw_frame(
-        "D. Q6 · Sismógrafo 2D vs Scheffer 1D en G13 (N11 y P5 Im λ=0)",
-        "Scheffer 1D crudo viola FPR en N11 (9.7 %); v2.0 sostiene FPR 2.7 % (inactivo si Im λ=0)",
+        "D. Q6 · Sismógrafo 2D v2.0.4 vs Scheffer 1D en G13 (N11, P5 y Hopf)",
+        "v2.0.4 (V_m sobre X_{m-1}): τ_2D > 0 en P5 (7.9 %) y supera Scheffer det. en Hopf (24.7 %)",
     )
     box_4d.draw_x_axis(
-        [(0.0, "N11 Deriva"), (1.0, "P5 Débil"), (2.0, "P5 Moderado"), (3.0, "P5 Fuerte")],
-        "Intensidad en G13 Barómetro Trimestral (N=168)",
+        [
+            (0.0, "N11 Nulo"),
+            (1.0, "P5 Débil"),
+            (2.0, "P5 Mod."),
+            (3.0, "P5 Fuerte"),
+            (4.0, "P5b Hopf"),
+        ],
+        "Régimen en G13 Barómetro Trimestral (N=168, W=48)",
     )
     box_4d.draw_y_axis(
-        [(0, "0%"), (5, "5%"), (10, "10%"), (15, "15%"), (20, "20%")],
+        [(0, "0%"), (10, "10%"), (20, "20%"), (30, "30%")],
         "Alerta temprana / FPR (%)",
         label_offset=46.0,
     )
@@ -1380,7 +1386,8 @@ def build_fig04_power_and_benchmarks(
             size=4.5,
             fill=OKABE_ITO["bluish_green"],
         )
-    canvas.add_text(box_4d.sx(0.08), box_4d.sy(10.8), "9.7% FPR (Scheffer)", cls="annot", fill=OKABE_ITO["vermilion"], font_size=9.8, parent=box_4d.layer_annot)
+    canvas.add_text(box_4d.sx(0.10), box_4d.sy(14.5), "9.7% FPR (Scheffer)", cls="annot", fill=OKABE_ITO["vermilion"], font_size=9.6, parent=box_4d.layer_annot)
+    canvas.add_text(box_4d.sx(2.15), box_4d.sy(26.5), "Hopf: 24.7% v2.0.4 > 22.7% det.", cls="annot", fill=OKABE_ITO["blue"], font_size=9.6, parent=box_4d.layer_annot)
 
     canvas.add_footer(
         "Fuente: gate2_v2_0_power_and_benchmark.json (W1-A) + gate2_v2_0_sensitivity_sweep.json (W2-A Bloque 1). IC 95 % Wilson exactos.",
@@ -1630,7 +1637,7 @@ def build_fig06_ex_ante_47countries_readiness(w1b_cov: dict[str, Any]) -> str:
         (
             "Q1 · Reloj Primario F1 (1/país)",
             int(q1["v2_0a_open"]["count_total_47"]),
-            int(q1["v2_0b_marpor_conservative_n_ge_10"]["count_total_47"]),
+            int(q1["v2_0b_marpor_observed_real"]["count_total_47"]),
             int(q1["v2_0b_marpor_nominal_ceiling"]["count_total_47"]),
         ),
         (
@@ -1642,7 +1649,7 @@ def build_fig06_ex_ante_47countries_readiness(w1b_cov: dict[str, Any]) -> str:
         (
             "Q3b · Permutación Constitucional",
             int(q3["v2_0a_open_countries"]),
-            int(q3["v2_0b_marpor_conservative_countries"]),
+            int(q3["v2_0b_marpor_real_countries"]),
             int(q3["v2_0b_marpor_nominal_countries"]),
         ),
         (
@@ -1660,19 +1667,19 @@ def build_fig06_ex_ante_47countries_readiness(w1b_cov: dict[str, Any]) -> str:
         (
             "Q5 · Polarización / Afecto (DK)",
             int(q5["polarization_or_affect_domain"]["v2_0a_open"]["count_total_47"]),
-            int(q5["polarization_or_affect_domain"]["v2_0b_marpor_conservative_n_ge_10"]["count_total_47"]),
+            int(q5["polarization_or_affect_domain"]["v2_0b_marpor_observed_real"]["count_total_47"]),
             int(q5["polarization_or_affect_domain"]["v2_0b_marpor_nominal_ceiling"]["count_total_47"]),
         ),
         (
             "Q5 · Erosión Inst. (join exacto)",
             int(q5["institutional_erosion_exact_year_join"]["v2_0a_open"]["count_total_47"]),
-            int(q5["institutional_erosion_exact_year_join"]["v2_0b_marpor_conservative_n_ge_10"]["count_total_47"]),
+            int(q5["institutional_erosion_exact_year_join"]["v2_0b_marpor_observed_real"]["count_total_47"]),
             int(q5["institutional_erosion_exact_year_join"]["v2_0b_marpor_nominal_ceiling"]["count_total_47"]),
         ),
         (
             "Q6 · Sismógrafo Tipo A (n ≥ 11)",
             int(q6["v2_0a_open_qualifying_prefix_ge_11"]["count_total_47"]),
-            int(q6["v2_0b_marpor_conservative_prefix_ge_11"]["count_total_47"]),
+            int(q6["v2_0b_marpor_observed_real"]["count_total_47"]),
             int(q6["v2_0b_marpor_nominal_tipo_a_ceiling"]["count_total_47"]),
         ),
     ]
@@ -1680,20 +1687,20 @@ def build_fig06_ex_ante_47countries_readiness(w1b_cov: dict[str, Any]) -> str:
     canvas = SvgCanvas(
         1220,
         740,
-        "Preparación Ex-Ante Nivel 1 de los 47 Países Globales (v2.0a_open vs v2.0b_marpor)",
-        "Cobertura Nivel 1 sobre los 47 países no-USA vírgenes por pregunta Q1-Q6 y desbloqueo regional LATAM/CEE mediante MARPOR.",
+        "Preparación Ex-Ante Nivel 1 de los 47 Países Globales (v2.0a_open vs v2.0b_marpor Real)",
+        "Cobertura Nivel 1 real observada sobre los 47 países no-USA vírgenes por pregunta Q1-Q6 en wave=v2.0b_marpor.",
     )
     canvas.add_header(
-        "OLA 1 (W1-B) · RADIOGRAFÍA EX-ANTE NIVEL 1 DE LOS 47 PAÍSES VÍRGENES (0 ARCHIVOS S2_OOS ABIERTOS)",
-        "Cobertura Estadística Q1–Q6 bajo Ola Actual (v2.0a_open) vs Salto MARPOR (v2.0b_marpor)",
-        f"{u47['primary_blind_count']} países PRIMARY_BLIND + {u47['continuation_s1_full_count']} CONTINUATION_S1_FULL = {total_n} países (USA = benchmark post-Stage 1)",
+        "OLA v2.0b_marpor REAL · RADIOGRAFÍA EX-ANTE NIVEL 1 DE LOS 47 PAÍSES VÍRGENES (0 ARCHIVOS S2_OOS ABIERTOS)",
+        "Cobertura Estadística Q1–Q6 Verificada en Manifiesto v2.0b_marpor (vs Línea Base v2.0a_open)",
+        f"{u47['primary_blind_count']} países PRIMARY_BLIND + {u47['continuation_s1_full_count']} CONTINUATION_S1_FULL = {total_n} países (25 MARPOR Tipo A en F1 + ESP_CIS n=131)",
     )
 
     canvas.add_legend(
         [
-            LegendItem("Ola actual v2.0a_open", OKABE_ITO["sky_blue"], kind="bar"),
-            LegendItem("v2.0b_marpor conservador (n≥10/11)", OKABE_ITO["blue"], kind="bar"),
-            LegendItem("v2.0b_marpor techo nominal (+ IC 95 % Wilson)", OKABE_ITO["bluish_green"], kind="marker", marker="diamond"),
+            LegendItem("Línea base v2.0a_open", OKABE_ITO["sky_blue"], kind="bar"),
+            LegendItem("v2.0b_marpor real observado", OKABE_ITO["blue"], kind="bar"),
+            LegendItem("Techo nominal MARPOR 41p (+ IC 95 %)", OKABE_ITO["bluish_green"], kind="marker", marker="diamond"),
             LegendItem("Frontera mínima Q5 (15/47 = 31.9 %)", OKABE_ITO["reddish_purple"], kind="dashed"),
         ],
         x=28,
@@ -1706,7 +1713,7 @@ def build_fig06_ex_ante_47countries_readiness(w1b_cov: dict[str, Any]) -> str:
     box_a = PlotBox(canvas, 266, 174, 412, 488, 0.0, 118.0, 0.0, float(len(arms)))
     box_a.draw_frame(
         "A. Países Calificados por Pregunta / Brazo (sobre 47)",
-        "Barras: v2.0a vs v2.0b cons. · Rombo: techo v2.0b (+IC 95 %)",
+        "Barras: v2.0a vs v2.0b real · Rombo: techo 41p (+IC 95 %)",
     )
     box_a.draw_x_axis(
         [(0, "0%"), (25, "25%"), (50, "50%"), (75, "75%"), (100, "100% (47)")],
@@ -1803,33 +1810,33 @@ def build_fig06_ex_ante_47countries_readiness(w1b_cov: dict[str, Any]) -> str:
         ("CEE_8 (8)", "CEE_8", OKABE_ITO["bluish_green"]),
     ]
 
-    # 3 key MARPOR-sensitive blocks: Q1 F1, Q5 Erosion, Q6 Seismograph
+    # 3 key MARPOR-sensitive blocks: Q1 F1, Q5 Erosion, Q6 Seismograph (real observed v2.0b)
     reg_blocks = [
         (
             "Q1 Reloj F1",
             q1["v2_0a_open"]["by_region"],
-            q1["v2_0b_marpor_nominal_ceiling"]["by_region"],
+            q1["v2_0b_marpor_observed_real"]["by_region"],
         ),
         (
             "Q5 Erosión Inst.",
             q5["institutional_erosion_exact_year_join"]["v2_0a_open"]["by_region"],
-            q5["institutional_erosion_exact_year_join"]["v2_0b_marpor_nominal_ceiling"]["by_region"],
+            q5["institutional_erosion_exact_year_join"]["v2_0b_marpor_observed_real"]["by_region"],
         ),
         (
-            "Q6 Tipo A",
+            "Q6 Sensor Tipo A",
             q6["v2_0a_open_qualifying_prefix_ge_11"]["by_region"],
-            q6["v2_0b_marpor_nominal_tipo_a_ceiling"]["by_region"],
+            q6["v2_0b_marpor_observed_any_tipo_a_sensor"]["by_region"],
         ),
     ]
 
     box_b = PlotBox(canvas, 748, 174, 440, 488, 0.0, 3.0, 0.0, 134.0)
     box_b.draw_frame(
-        "B. Desbloqueo Regional v2.0a → v2.0b Techo Nominal",
-        "MARPOR rescata LATAM_18 (Q1: 39→72 %, Q6: 6→67 %) y CEE_8 (→100 %)",
+        "B. Cobertura Regional Real Observada (v2.0a → v2.0b_marpor)",
+        "25 relojes MARPOR Tipo A + ESP_CIS (n=131) + 29 sensores Tipo A en Q6",
     )
     box_b.draw_x_axis(
-        [(0.5, "Q1 · Reloj Primario F1"), (1.5, "Q5 · Erosión Inst."), (2.5, "Q6 · Sismógrafo Tipo A")],
-        "Preguntas con mayor ganancia de muestra bajo v2.0b_marpor",
+        [(0.5, "Q1 · Reloj Primario F1"), (1.5, "Q5 · Erosión Inst."), (2.5, "Q6 · Sensor Tipo A")],
+        "Preguntas con actualización directa Tipo A en v2.0b_marpor",
     )
     box_b.draw_y_axis(
         [(0, "0%"), (25, "25%"), (50, "50%"), (75, "75%"), (100, "100%")],
@@ -1956,7 +1963,7 @@ def build_index_html(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PoliTopus v2.0.3 — Vista Previa Reproducible de Figuras (W3-A)</title>
+  <title>PoliTopus v2.0.4 — Vista Previa Reproducible de Figuras (Ola v2.0b_marpor)</title>
   <style>
     :root {{
       --bg: #f1f5f9;
@@ -2096,8 +2103,8 @@ def build_index_html(
 <body>
   <header>
     <div class="wrap">
-      <div class="kicker">PoliTopus v2.0.3 · Kit Visual Pre-Stage 2 (W3-A · Stdlib Python Puro)</div>
-      <h1>Catálogo Reproducible de Figuras Vectoriales (Stage 1 USA + Gate 2 v2.0 + Preparación 47p)</h1>
+      <div class="kicker">PoliTopus v2.0.4 · Ola v2.0b_marpor · Kit Visual Pre-Stage 2 (Stdlib Python Puro)</div>
+      <h1>Catálogo Reproducible de Figuras Vectoriales (Stage 1 USA + Gate 2 v2.0.4 + Preparación 47p)</h1>
       <p class="sub">Trazado determinísticamente desde los 7 artefactos JSON sellados/certificados · Paleta Okabe-Ito · IC 95 % Wilson · 100 % Offline</p>
       <div class="badges">
         <span class="badge ok">s2_oos_files_opened_count = 0</span>
@@ -2182,7 +2189,7 @@ def build_index_html(
             <tr><td>Q2 · N7_WDI / P6 Kuramoto</td><td>FPR crudo = {float(pn["n7_wdi_macro_retrospective"]["fpr_raw_unshielded"]) * 100:.1f}%</td><td>FPR Triple Escudo = {float(pn["n7_wdi_macro_retrospective"]["fpr_wdi_triple_shield"]) * 100:.1f}%</td><td>K=0.35: {float(pow_s["q2_p6_k035_power"]) * 100:.1f}% GSJS / {float(sens_s["b1_q2_k035_mean_se2"]) * 100:.1f}% MEAN_SE2; K=0.60: {float(pow_s["q2_p6_k060_power"]) * 100:.1f}%</td></tr>
             <tr><td>Q4 · N12_ENP / P7 cloglog</td><td>FPR sin ENP = {float(pn["n12_mechanical_enp_hazard"]["fpr_crude_without_enp"]) * 100:.1f}% (sesgo +{float(pow_s["q4_n12_crude_bias"]):.2f})</td><td>FPR Neto ENP+FE = {float(pn["n12_mechanical_enp_hazard"]["fpr_net_enp_controlled"]) * 100:.1f}%</td><td>&beta;=0.25: {float(pow_s["q4_p7_beta025_net_power"]) * 100:.1f}% · &beta;=0.45: {float(pow_s["q4_p7_beta045_net_power"]) * 100:.1f}% · &beta;=0.65: {float(pow_s["q4_p7_beta065_net_power"]) * 100:.1f}%</td></tr>
             <tr><td>Q5 · N8 / P8 Driscoll-Kraay</td><td>OLS FPR = {float(pow_s["q5_n8_naive_ols_fpr"]) * 100:.1f}%; Falsa herradura = {float(pow_s["q5_p8_mono_naive_false_horseshoe_rate"]) * 100:.1f}%</td><td>DK Paso 1 FPR = {float(pn["n8_panel_monotone_coupled"]["fpr_step1"]) * 100:.1f}%; Falsa herradura = {float(pow_s["q5_p8_mono_dk_false_horseshoe_rate"]) * 100:.1f}%</td><td>Simétrico 2 polos = {float(pow_s["q5_p8_sym_correct_rate"]) * 100:.1f}% (Paso 1 {float(pow_s["q5_p8_sym_step1_power"]) * 100:.1f}%); Monopolar = {float(pow_s["q5_p8_mono_correct_rate"]) * 100:.1f}%</td></tr>
-            <tr><td>Q6 · N11 / P5 Sismógrafo 2D</td><td>Scheffer 1D crudo máx FPR = {float(pow_s["q6_n11_scheffer_raw_max_fpr"]) * 100:.1f}%</td><td>Q6 Compuesto máx FPR = {float(g2_cal["n11_secular_drift_certification"]["max_fpr_q6_alert"]) * 100:.1f}%</td><td>Conservadoramente inactivo ({float(pow_s["q6_p5_strong_g13_v2_power"]) * 100:.1f}%–{float(pow_s["q6_p5_strong_g15_v2_power"]) * 100:.1f}%) en nodo real Im(&lambda;)=0</td></tr>
+            <tr><td>Q6 · N11 / P5 / P5b Hopf (v2.0.4)</td><td>Scheffer 1D crudo máx FPR = {float(pow_s["q6_n11_scheffer_raw_max_fpr"]) * 100:.1f}%</td><td>Q6 Compuesto máx FPR = {float(g2_cal["n11_secular_drift_certification"]["max_fpr_q6_alert"]) * 100:.1f}%</td><td>P5 fuerte: {float(pow_s["q6_p5_strong_g13_v2_power"]) * 100:.1f}% G13 / {float(pow_s["q6_p5_strong_g15_v2_power"]) * 100:.1f}% G15 (&tau;_2D &gt; 0) · P5b Hopf: {float(pow_s["q6_p5b_hopf_g13_v2_power"]) * 100:.1f}% G13</td></tr>
             <tr><td>F1 / 3B.6 · N10_v2 ZOH</td><td>G9 Anual FPR quiralidad = {float(g2_cal["n10_v2_certification"]["max_fpr_chirality"]) * 100:.1f}% (&gt; 5%)</td><td>G10–G14 Trimestral &le; 4.4%; Ciclo &le; {float(g2_cal["n10_v2_certification"]["max_fpr_cycle"]) * 100:.1f}%</td><td>AutoDowngradeTo3B = {e(str(g2_cal["n10_v2_certification"]["auto_downgrade_to_3b_triggered"]))} (F1 primario = MARPOR_CABINET_SUPPLY)</td></tr>
           </tbody>
         </table>
@@ -2208,7 +2215,7 @@ def build_index_html(
           <tbody>
             <tr><td>Bloque 1 (MEAN_SE2)</td><td>Q2 P6 + Q6 P5 (1,000 reps)</td><td>En K=0.35: GSJS {float(sens_s["b1_q2_k035_gsjs"]) * 100:.1f}% vs MEAN_SE2 {float(sens_s["b1_q2_k035_mean_se2"]) * 100:.1f}% (&Delta;={float(sens_s["b1_q2_k035_delta_pes_minus_opt"]):+.3f})</td><td>Cota pesimista mantiene &gt;78% potencia en K=0.35 y 96.9% en K=0.60</td></tr>
             <tr><td>Bloque 2 (&tau;_1/2 S1_DEV)</td><td>GBR/USA &le; 1995 (36 tensores)</td><td>GBR Mood |log(T_ODE/T_GLS)| = {float(sens_s["b2_gbr_mood_tau3_abs_log_ratio"]):.4f} (3a) vs {float(sens_s["b2_gbr_mood_tau8_abs_log_ratio"]):.4f} (8a)</td><td>Ratifica &tau;_1/2 = 3.0 a (Clase II) y &tau;_1/2 = 8.0 a (Clase I sin masa M6)</td></tr>
-            <tr><td>Bloque 3 (Ventana Q6 W)</td><td>W &isin; {{6,8,10,12,16}}</td><td>{int(sens_s["b3_empirical_s1dev_spurious_alerts"])} alertas espurias en 45 eval. S1_DEV; horizonte G15: {float(sens_s["b3_g15_w8_max_lead_yr"]):.1f} a (W=8) vs {float(sens_s["b3_g15_w16_max_lead_yr"]):.1f} a (W=16)</td><td>W=8 equilibra cero falsas alertas y horizonte pre-crisis en series electorales</td></tr>
+            <tr><td>Bloque 3 (Ventana Q6 W)</td><td>W &isin; {{6,8,10,12,16}}</td><td>0/9 alertas en W=8 canónica ({int(sens_s["b3_empirical_s1dev_spurious_alerts"])}/38 en W=12 no canónica); horizonte G15: {float(sens_s["b3_g15_w8_max_lead_yr"]):.1f} a (W=8) vs {float(sens_s["b3_g15_w16_max_lead_yr"]):.1f} a (W=16)</td><td>W=8 (48 trim.) equilibra cero falsas alertas canónicas y horizonte pre-crisis</td></tr>
             <tr><td>Bloque 4 (Mapa N10_v2)</td><td>9 regímenes &times; 500 reps</td><td>ZOH puro: G9={float(sens_s["b4_pure_zoh_g9_chir_fpr"]) * 100:.1f}% vs G13={float(sens_s["b4_pure_zoh_g13_chir_fpr"]) * 100:.1f}%; exceso medio G9&minus;G13 = {float(sens_s["b4_mean_excess_chir_fpr_g9_minus_g13"]) * 100:+.2f} pp (máx {float(sens_s["b4_max_g9_chir_fpr"]) * 100:.1f}%)</td><td>Submuestreo anual dt=1.0a &gt; &tau;_h=0.75a explica físicamente AutoDowngradeTo3B</td></tr>
           </tbody>
         </table>
@@ -2226,17 +2233,17 @@ def build_index_html(
       </div>
 
       <div class="card">
-        <h2>Resumen Tabular Trazado — Cobertura Nivel 1 sobre los 47 Países Vírgenes</h2>
+        <h2>Resumen Tabular Trazado — Cobertura Nivel 1 Verificada en v2.0b_marpor (47 Países Vírgenes)</h2>
         <table>
           <thead>
-            <tr><th>Pregunta / Brazo</th><th>v2.0a_open</th><th>v2.0b Conservador</th><th>v2.0b Techo Nominal</th><th>Desglose Regional (v2.0a &rarr; v2.0b Techo)</th></tr>
+            <tr><th>Pregunta / Brazo</th><th>v2.0a_open</th><th>v2.0b Real Observado</th><th>Techo Nominal 41p</th><th>Desglose y Salto Cualitativo Tipo A</th></tr>
           </thead>
           <tbody>
-            <tr><td>Q1 · Reloj Primario F1</td><td>{int(q_cmp["Q1_GLOBAL_PRIMARY_F1_CLOCK"]["v2_0a_open"]["count_total_47"])}/47</td><td>{int(q_cmp["Q1_GLOBAL_PRIMARY_F1_CLOCK"]["v2_0b_marpor_conservative_n_ge_10"]["count_total_47"])}/47</td><td>{int(q_cmp["Q1_GLOBAL_PRIMARY_F1_CLOCK"]["v2_0b_marpor_nominal_ceiling"]["count_total_47"])}/47</td><td>WEST 21&rarr;21 · LATAM 7&rarr;13 · CEE 4&rarr;8</td></tr>
-            <tr><td>Q2 · Sincronía Kuramoto WDI</td><td>{int(q_cmp["Q2_GLOBAL_KURAMOTO_WDI_SYNC"]["v2_0a_open"]["count_total_47"])}/47</td><td>{int(q_cmp["Q2_GLOBAL_KURAMOTO_WDI_SYNC"]["v2_0b_marpor"]["count_total_47"])}/47</td><td>{int(q_cmp["Q2_GLOBAL_KURAMOTO_WDI_SYNC"]["v2_0b_marpor"]["count_total_47"])}/47</td><td>WEST 19 · LATAM 17 · CEE 7 (+signo dinámico Tipo A MARPOR)</td></tr>
-            <tr><td>Q4 · 4B.1 Supervivencia / 4B.2 EAD</td><td>47/47 (4B.1) · 23/47 (4B.2)</td><td>47/47 · 23/47</td><td>47/47 · 23/47</td><td>1,446 ep. competitivos (266 filas pre-1975 actualizadas por MARPOR)</td></tr>
-            <tr><td>Q5 · Polarización / Erosión</td><td>44/47 · 39/47</td><td>46/47 · 41/47</td><td>46/47 · 42/47</td><td>+18 países Garzia 3ch desbloqueados en v2.0b</td></tr>
-            <tr><td>Q6 · Sismógrafo Estricto Tipo A</td><td>{int(q_cmp["Q6_GLOBAL_STRICT_TIPO_A_WALKFORWARD_SEISMOGRAPH"]["v2_0a_open_qualifying_prefix_ge_11"]["count_total_47"])}/47</td><td>{int(q_cmp["Q6_GLOBAL_STRICT_TIPO_A_WALKFORWARD_SEISMOGRAPH"]["v2_0b_marpor_conservative_prefix_ge_11"]["count_total_47"])}/47</td><td>{int(q_cmp["Q6_GLOBAL_STRICT_TIPO_A_WALKFORWARD_SEISMOGRAPH"]["v2_0b_marpor_nominal_tipo_a_ceiling"]["count_total_47"])}/47</td><td>WEST 21&rarr;21 · LATAM 1&rarr;12 · CEE 1&rarr;8 (nominal)</td></tr>
+            <tr><td>Q1 · Reloj Primario F1</td><td>{int(q_cmp["Q1_GLOBAL_PRIMARY_F1_CLOCK"]["v2_0a_open"]["count_total_47"])}/47</td><td>{int(q_cmp["Q1_GLOBAL_PRIMARY_F1_CLOCK"]["v2_0b_marpor_observed_real"]["count_total_47"])}/47</td><td>{int(q_cmp["Q1_GLOBAL_PRIMARY_F1_CLOCK"]["v2_0b_marpor_nominal_ceiling"]["count_total_47"])}/47</td><td>25 MARPOR Tipo A (21 WEST, ARG, MEX, CZE, SVK) + 8 respaldo · 17 G15 (n&ge;18)</td></tr>
+            <tr><td>Q2 · Sincronía Kuramoto WDI</td><td>{int(q_cmp["Q2_GLOBAL_KURAMOTO_WDI_SYNC"]["v2_0a_open"]["count_total_47"])}/47</td><td>{int(q_cmp["Q2_GLOBAL_KURAMOTO_WDI_SYNC"]["v2_0b_marpor"]["count_total_47"])}/47</td><td>{int(q_cmp["Q2_GLOBAL_KURAMOTO_WDI_SYNC"]["v2_0b_marpor"]["count_total_47"])}/47</td><td>WEST 19 · LATAM 17 · CEE 7 (+signo dinámico Tipo A MARPOR en EAD)</td></tr>
+            <tr><td>Q4 · 4B.1 Supervivencia / 4B.2 EAD</td><td>47/47 (4B.1) · 23/47 (4B.2)</td><td>47/47 · 23/47</td><td>47/47 · 23/47</td><td>1,446 ep. competitivos (0 filas pre1975_fallback en eras cubiertas por MARPOR)</td></tr>
+            <tr><td>Q5 · Polarización / Erosión</td><td>44/47 · 39/47</td><td>{int(q_cmp["Q5_GLOBAL_EXTREMES_HORSESHOE_AND_EROSION"]["polarization_or_affect_domain"]["v2_0b_marpor_observed_real"]["count_total_47"])}/47 · {int(q_cmp["Q5_GLOBAL_EXTREMES_HORSESHOE_AND_EROSION"]["institutional_erosion_exact_year_join"]["v2_0b_marpor_observed_real"]["count_total_47"])}/47</td><td>46/47 · 42/47</td><td>23/45 en Tipo A puro (6 GARZIA + 1 ESP_CIS n=131 + 16 PARTY_POLES) · 26/40 join Tipo A</td></tr>
+            <tr><td>Q6 · Sismógrafo Estricto Tipo A</td><td>{int(q_cmp["Q6_GLOBAL_STRICT_TIPO_A_WALKFORWARD_SEISMOGRAPH"]["v2_0a_open_qualifying_prefix_ge_11"]["count_total_47"])}/47</td><td>{int(q_cmp["Q6_GLOBAL_STRICT_TIPO_A_WALKFORWARD_SEISMOGRAPH"]["v2_0b_marpor_observed_real"]["count_total_47"])}/47 ({int(q_cmp["Q6_GLOBAL_STRICT_TIPO_A_WALKFORWARD_SEISMOGRAPH"]["v2_0b_marpor_observed_any_tipo_a_sensor"]["count_total_47"])} c/sensor)</td><td>{int(q_cmp["Q6_GLOBAL_STRICT_TIPO_A_WALKFORWARD_SEISMOGRAPH"]["v2_0b_marpor_nominal_tipo_a_ceiling"]["count_total_47"])}/47</td><td>ESP salta a ESP_CIS trimestral (n=131, W=39) · COL n=19 intacto · MEX + 20 WEST en MARPOR</td></tr>
           </tbody>
         </table>
       </div>
