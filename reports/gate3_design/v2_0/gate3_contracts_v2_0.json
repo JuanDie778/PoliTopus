@@ -1,7 +1,7 @@
 {
   "schema_version": "gate3_contracts_v2.0.3",
   "project": "PoliTopus",
-  "design_status": "STAGE2_GLOBAL_47_SYNCED_GATE1_143D02B_AND_GATE2_44EE564_UNSEALED",
+  "design_status": "STAGE2_GLOBAL_47_SYNCED_GATE1_V20B_82C2860_AND_GATE2_V204_03895F3_UNSEALED",
   "constitutional_anchor": {
     "manifesto_file": "Manifiesto.md",
     "manifesto_version": "2.0",
@@ -24,28 +24,39 @@
   },
   "gate1_v2_0a_and_gate2_v2_0_verified_anchors": {
     "gate1_v2_0a_git_commit": "143d02b",
+    "gate1_v2_0b_marpor_git_commit": "82c2860",
     "gate2_v2_0_git_commit": "44ee564",
+    "gate2_v2_0_4_q6_recalibration_git_commit": "03895f3",
     "splits_manifest_v2_0_relpath": "data/canonical/splits_manifest_v2_0.json",
-    "splits_manifest_v2_0_sha256": "7c61743cda759bf4b513a70bfd1a37fe647f89615fc50d7c442b2a64d2d19ac4",
-    "current_ingested_wave": "v2.0a_open",
+    "splits_manifest_v2_0_sha256": "666e4b1c7b90389193b27d9b703295b9a9155e2fe9b291e9dd76db8c49fba546",
+    "gate2_v2_0_calibrated_thresholds_relpath": "reports/gate2_v2_0/gate2_v2_0_calibrated_thresholds.json",
+    "gate2_v2_0_calibrated_thresholds_sha256": "e7829a3a0f6cadb76d9bb48f29a609ec9e9c333a30a7bb3d50864b3bb3e58201",
+    "current_ingested_wave": "v2.0b_marpor",
     "required_wave_for_default_seal": "v2.0b_marpor",
     "plane_registry_v20_sha256": "fc253ff78bd9daaf9ac7716cf07e638ca5599578d70c778bcae37f9dcbc04a77",
     "additive_v20_engine_sha256": {
       "politopus/panel_fe_v2.py": "c7cbaccd6ab0c7ffc5df946001e0629686bc2daef253af92ae5beaf445ca96df",
       "politopus/planes_v2.py": "015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b",
-      "politopus/seismograph_v2.py": "39bf942b4bfe939d0641d6e5c5ac290459b640c9489fcd52beed8a61348b0b79",
+      "politopus/seismograph_v2.py": "a618687652e6b66f0db9820ce90a5f57fa8ba70a6346aa6e7080a60b1632a93d",
       "politopus/sync_v2.py": "7009570f492a7d2361def475f3152950c025e7921e5916cde4998c547c5a3053"
     },
     "certified_gate2_v2_0_decisions": {
       "replicas_per_cell": 1000,
       "master_seed": 20261120,
+      "seismograph_v2_version": "v2.0.4",
       "n10_v2_max_fpr_cycle": 0.017,
       "n10_v2_max_fpr_chirality": 0.052,
       "auto_downgrade_to_3b_triggered": true,
       "signed_approval_promoted_to_3a": false,
       "f1_primary_family_in_3a": "MARPOR_CABINET_SUPPLY",
       "n11_secular_drift_certified": true,
-      "n11_max_fpr_q6_alert": 0.04,
+      "n11_max_fpr_q6_alert": 0.046,
+      "n11_fpr_q6_composite_by_design": {
+        "G13_QUARTERLY_168_BAROMETER": 0.046,
+        "G14_QUARTERLY_124_PRES_POLL": 0.042,
+        "G15_PARL_DYNAMIC_24": 0.027,
+        "G1_ANNUAL_51": 0.041
+      },
       "p2_thermostat_scale_invariance_certified": true,
       "p2_target_zeta_eff": 0.07439713,
       "panel_nulls_certified": true,
