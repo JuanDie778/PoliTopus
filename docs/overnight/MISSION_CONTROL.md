@@ -52,9 +52,9 @@
 
 | Ola | Subtareas | Estado | Checkpoint Auditor | Commits SHA |
 | :---: | :--- | :---: | :---: | :--- |
-| **Ola 1** (`WAVE_1.md`) | `W1-A` (`worker-compute`), `W1-B` + `W1-C` (`worker-qa`), `W1-D` (`worker-paper`) | `[ ]` | `[ ]` | `—` |
-| **Ola 2** (`WAVE_2.md`) | `W2-A` (`worker-compute`), `W2-B` + `W2-C` (`worker-qa`), `W2-D` (`worker-paper`) | `[ ]` | `[ ]` | `—` |
-| **Ola 3** (`WAVE_3.md`) | `W3-A` (`worker-viz`), `W3-B` (`worker-qa`), `W3-C` (`worker-auditor`) | `[ ]` | `[ ]` | `—` |
+| **Ola 1** (`WAVE_1.md`) | `W1-A` (`worker-compute`), `W1-B` + `W1-C` (`worker-qa`), `W1-D` (`worker-paper`) | `[x]` | `[x]` (`#14`) | `92bad40`, `a580b90`, `0d2d4cf` |
+| **Ola 2** (`WAVE_2.md`) | `W2-A` (`worker-compute`), `W2-B` + `W2-C` (`worker-qa`), `W2-D` (`worker-paper`) | `[x]` | `[x]` (`#27`) | `c5eecc4`, `7ddf7bb`, `703c91f` |
+| **Ola 3** (`WAVE_3.md`) | `W3-A` (`worker-viz`), `W3-B` (`worker-qa`), `W3-C` (`worker-auditor`) | `[x]` | `[x]` (`#34`) | `c8cda6e` + handoff |
 
 ---
 
