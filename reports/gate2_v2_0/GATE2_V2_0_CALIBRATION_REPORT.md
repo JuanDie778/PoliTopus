@@ -8,7 +8,7 @@
 - **Réplicas por celda de certificación:** `1000` (modo `full`, semilla maestra `20261120`)
 - **SHA-256 `PLANE_REGISTRY_V20`:** `fc253ff78bd9daaf9ac7716cf07e638ca5599578d70c778bcae37f9dcbc04a77`
 - **`R-G2-V2-1` (`N10_v2` + `AutoDowngradeTo3B`):** `max_fpr_cycle = 0.0170`, `max_fpr_chirality = 0.0520` → **`signed_approval_promoted_to_3a = False`** (`auto_downgrade_to_3b_triggered = True`, reloj primario F1 recomendado: `MARPOR_CABINET_SUPPLY`)
-- **`R-G2-V2-2` (`N11_SECULAR_DRIFT_NONCRITICAL` Q6):** `max_fpr_q6 = 0.0400` → **`PASS`**
+- **`R-G2-V2-2` (`N11_SECULAR_DRIFT_NONCRITICAL` Q6):** `max_fpr_q6 = 0.0460` → **`PASS`**
 - **`R-G2-V2-4` (`P2_THERMOSTAT_V2_SCALED` invarianza de escala):** `max_zeta_drift = 1.39e-17`, `max_sigma_inf_drift = 8.88e-16` → **`PASS`**
 - **`R-G2-V2-7` (Nulos de Panel `Q2/Q4/Q5`):** `N7_WDI = 0.0060` (vs crudo `0.7990`), `N12_ENP = 0.0380` (vs crudo `0.7310`), `N8_Panel Q5 = 0.0480` → **`PASS`**
 - **`R-G2-V2-3` (Calibración `tau_1/2` en `USA + GBR S1_DEV <= 1995`):** Clase I = `8.0 a`, Clase II = `3.0 a` (`d3yr_minimizes_abs_log_T_ratio (0.5705 <= 0.5892)`)
@@ -29,10 +29,10 @@
 
 | Arquetipo | `N_rep` | `FPR Compuesto Q6` (`IC95% Wilson`) | `FPR Solo OU2D (sin N11)` | Estado |
 | :--- | ---: | :--- | ---: | :---: |
-| `G13_QUARTERLY_168_BAROMETER` | 1000 | `0.0220` (`[0.0146, 0.0331]`) | `0.0360` | `PASS` |
-| `G14_QUARTERLY_124_PRES_POLL` | 1000 | `0.0340` (`[0.0244, 0.0471]`) | `0.0460` | `PASS` |
-| `G15_PARL_DYNAMIC_24` | 1000 | `0.0400` (`[0.0295, 0.0540]`) | `0.0460` | `PASS` |
-| `G1_ANNUAL_51` | 1000 | `0.0290` (`[0.0203, 0.0413]`) | `0.0360` | `PASS` |
+| `G13_QUARTERLY_168_BAROMETER` | 1000 | `0.0460` (`[0.0347, 0.0608]`) | `0.0590` | `PASS` |
+| `G14_QUARTERLY_124_PRES_POLL` | 1000 | `0.0420` (`[0.0312, 0.0563]`) | `0.0570` | `PASS` |
+| `G15_PARL_DYNAMIC_24` | 1000 | `0.0270` (`[0.0186, 0.0390]`) | `0.0410` | `PASS` |
+| `G1_ANNUAL_51` | 1000 | `0.0410` (`[0.0304, 0.0551]`) | `0.0560` | `PASS` |
 
 ## 3. Certificación de Nulos de Panel (`R-G2-V2-7`: `Q2`, `Q4`, `Q5`)
 
@@ -79,15 +79,15 @@
 
 | Tensor | País | Familia | `N` | Prefijos | `tau_2d` | `p_OU2D` | `p_N11` | `p_comp` | Alerta `Q6` |
 | :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| `DEU_PARLGOV_COMPETITION_S1DEV_S2` | `DEU` | `PARLGOV_COMPETITION` | 13 | 6 | `+0.2000` | `0.4550` | `0.4800` | `0.4800` | `False` |
-| `GBR_PARLGOV_COMPETITION_S1DEV_S2` | `GBR` | `PARLGOV_COMPETITION` | 14 | 4 | `-0.3333` | `0.7950` | `0.8600` | `0.8600` | `False` |
-| `NLD_PARLGOV_COMPETITION_S1DEV_S2` | `NLD` | `PARLGOV_COMPETITION` | 15 | 8 | `-0.2857` | `0.8550` | `0.8650` | `0.8650` | `False` |
-| `SWE_PARLGOV_COMPETITION_S1DEV_S1` | `SWE` | `PARLGOV_COMPETITION` | 16 | 9 | `-0.7222` | `0.9700` | `0.9700` | `0.9700` | `False` |
-| `USA_USA_ANES_PARTY_AFFECT_LIKES_S1DEV_S1` | `USA` | `USA_ANES_PARTY_AFFECT_LIKES` | 17 | 10 | `-0.1111` | `0.9350` | `0.9250` | `0.9350` | `False` |
-| `USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2` | `USA` | `USA_EXEC_APPROVAL_QUARTERLY` | 196 | 43 | `-0.0742` | `0.6650` | `0.6250` | `0.6650` | `False` |
-| `USA_USA_EXEC_COMPETITION_BIENNIAL_S1LONG_S1` | `USA` | `USA_EXEC_COMPETITION_BIENNIAL` | 70 | 11 | `+0.0909` | `0.4700` | `0.3300` | `0.4700` | `False` |
-| `USA_USA_HOUSE_POPVOTE_BIENNIAL_S1LONG_S1` | `USA` | `USA_HOUSE_POPVOTE_BIENNIAL` | 48 | 8 | `-0.2143` | `0.6950` | `0.6350` | `0.6950` | `False` |
-| `USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1` | `USA` | `USA_PRES_ELECTION_INCUMBENCY` | 42 | 5 | `+0.6000` | `0.1800` | `0.1450` | `0.1800` | `False` |
+| `DEU_PARLGOV_COMPETITION_S1DEV_S2` | `DEU` | `PARLGOV_COMPETITION` | 13 | 6 | `-0.0667` | `0.5300` | `0.1450` | `0.5300` | `False` |
+| `GBR_PARLGOV_COMPETITION_S1DEV_S2` | `GBR` | `PARLGOV_COMPETITION` | 14 | 4 | `+0.3333` | `0.4350` | `0.1300` | `0.4350` | `False` |
+| `NLD_PARLGOV_COMPETITION_S1DEV_S2` | `NLD` | `PARLGOV_COMPETITION` | 15 | 8 | `-0.0714` | `0.5050` | `0.5150` | `0.5150` | `False` |
+| `SWE_PARLGOV_COMPETITION_S1DEV_S1` | `SWE` | `PARLGOV_COMPETITION` | 16 | 9 | `-0.3333` | `0.7900` | `0.7750` | `0.7900` | `False` |
+| `USA_USA_ANES_PARTY_AFFECT_LIKES_S1DEV_S1` | `USA` | `USA_ANES_PARTY_AFFECT_LIKES` | 17 | 10 | `-0.4222` | `0.5000` | `0.3950` | `0.5000` | `False` |
+| `USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2` | `USA` | `USA_EXEC_APPROVAL_QUARTERLY` | 196 | 19 | `-0.4386` | `0.6850` | `0.8350` | `0.8350` | `False` |
+| `USA_USA_EXEC_COMPETITION_BIENNIAL_S1LONG_S1` | `USA` | `USA_EXEC_COMPETITION_BIENNIAL` | 70 | 11 | `+0.2000` | `0.3300` | `0.5300` | `0.5300` | `False` |
+| `USA_USA_HOUSE_POPVOTE_BIENNIAL_S1LONG_S1` | `USA` | `USA_HOUSE_POPVOTE_BIENNIAL` | 48 | 8 | `+0.3571` | `0.2300` | `0.2250` | `0.2300` | `False` |
+| `USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1` | `USA` | `USA_PRES_ELECTION_INCUMBENCY` | 42 | 5 | `+0.2000` | `0.4250` | `0.5800` | `0.5800` | `False` |
 
 ## 7. Hashes SHA-256 de los 4 Módulos Aditivos `v2.0` (Base para Futuro Sello `v2.0`)
 
@@ -95,5 +95,5 @@
 | :--- | :--- |
 | `politopus/panel_fe_v2.py` | `c7cbaccd6ab0c7ffc5df946001e0629686bc2daef253af92ae5beaf445ca96df` |
 | `politopus/planes_v2.py` | `015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b` |
-| `politopus/seismograph_v2.py` | `39bf942b4bfe939d0641d6e5c5ac290459b640c9489fcd52beed8a61348b0b79` |
+| `politopus/seismograph_v2.py` | `a618687652e6b66f0db9820ce90a5f57fa8ba70a6346aa6e7080a60b1632a93d` |
 | `politopus/sync_v2.py` | `7009570f492a7d2361def475f3152950c025e7921e5916cde4998c547c5a3053` |

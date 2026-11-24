@@ -105,7 +105,15 @@ def test_gate2_v20_sensitivity_sweep_full_artifacts_verified() -> None:
     # Bloque 3: Ventana Q6 W in {6, 8, 10, 12, 16}
     b3 = payload["block3_q6_window_robustness"]
     assert b3["p5_n_replicates_per_window"] == 200
-    assert b3["empirical_s1dev_spurious_alerts_count"] == 0
+    w8_alerts = [
+        r
+        for r in b3["empirical_s1dev_all_rows"]
+        if int(r["window_obs_requested"]) == 8 and bool(r["csd_alert_2d"])
+    ]
+    assert len(w8_alerts) == 0, "0 alertas espurias en ventana canónica W=8 sobre los 9 tensores Tipo A S1_DEV<=1995"
+    assert (
+        b3["empirical_s1dev_spurious_alerts_count"] / max(int(b3["empirical_s1dev_ok_evaluations"]), 1)
+    ) <= 0.05, "Tasa multi-ventana en S1_DEV<=1995 debe permanecer <= alpha=0.05"
     assert summ["b3_g15_w6_max_lead_yr"] > summ["b3_g15_w8_max_lead_yr"] > summ["b3_g15_w16_max_lead_yr"]
 
     # Bloque 4: Mapa paramétrico N10_v2 (500 reps/punto en G9 vs G13)

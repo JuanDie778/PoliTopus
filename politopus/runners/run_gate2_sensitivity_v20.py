@@ -533,6 +533,15 @@ def render_gate2_sensitivity_v20_markdown(payload: Mapping[str, Any]) -> str:
     b3 = payload["block3_q6_window_robustness"]
     b4 = payload["block4_n10_v2_parametric_map"]
 
+    p5_g13_s = next(
+        (c for c in b1["p5_csd_cells"] if c["design_id"] == "G13_QUARTERLY_168_BAROMETER" and c["intensity"] == "strong"),
+        b1["p5_csd_cells"][0],
+    )
+    p5_g15_s = next(
+        (c for c in b1["p5_csd_cells"] if c["design_id"] == "G15_PARL_DYNAMIC_24" and c["intensity"] == "strong"),
+        b1["p5_csd_cells"][-1],
+    )
+
     lines: List[str] = [
         "# Barrido Extendido de Sensibilidad y Cota Pesimista `MEAN_SE2` — `Gate 2 v2.0` (`W2-A`)",
         "",
@@ -541,7 +550,7 @@ def render_gate2_sensitivity_v20_markdown(payload: Mapping[str, Any]) -> str:
         "",
         "## Síntesis de los 4 Bloques de Robustez",
         "",
-        f"1. **Bloque 1 (`MEAN_SE2` vs `GSJS`, `{b1['n_replicates_per_cell']}` reps/celda):** en `Q2` (`P6_KURAMOTO_WDI_COUPLED`), la potencia del Triple Escudo pasa de `{summ['b1_q2_k015_gsjs']:.4f} -> {summ['b1_q2_k015_mean_se2']:.4f}` (`K=0.15`), `{summ['b1_q2_k035_gsjs']:.4f} -> {summ['b1_q2_k035_mean_se2']:.4f}` (`K=0.35`, `Delta = {summ['b1_q2_k035_delta_pes_minus_opt']:+.4f}`) y `{summ['b1_q2_k060_gsjs']:.4f} -> {summ['b1_q2_k060_mean_se2']:.4f}` (`K=0.60`, retención prácticamente intacta bajo acoplamiento fuerte). En `Q6` (`P5` sobreamortiguado), tanto `GSJS` como `MEAN_SE2` permanecen conservadoramente acotados (`<= 0.035`).",
+        f"1. **Bloque 1 (`MEAN_SE2` vs `GSJS`, `{b1['n_replicates_per_cell']}` reps/celda):** en `Q2` (`P6_KURAMOTO_WDI_COUPLED`), la potencia del Triple Escudo pasa de `{summ['b1_q2_k015_gsjs']:.4f} -> {summ['b1_q2_k015_mean_se2']:.4f}` (`K=0.15`), `{summ['b1_q2_k035_gsjs']:.4f} -> {summ['b1_q2_k035_mean_se2']:.4f}` (`K=0.35`, `Delta = {summ['b1_q2_k035_delta_pes_minus_opt']:+.4f}`) y `{summ['b1_q2_k060_gsjs']:.4f} -> {summ['b1_q2_k060_mean_se2']:.4f}` (`K=0.60`, retención prácticamente intacta bajo acoplamiento fuerte). En `Q6` (`P5` fuerte, `v2.0.4`), `G13` pasa de `{p5_g13_s['gsjs_alert_rate']:.4f} -> {p5_g13_s['mean_se2_alert_rate']:.4f}` (`Delta = {p5_g13_s['delta_pes_minus_opt']:+.4f}`) y `G15` de `{p5_g15_s['gsjs_alert_rate']:.4f} -> {p5_g15_s['mean_se2_alert_rate']:.4f}` (`Delta = {p5_g15_s['delta_pes_minus_opt']:+.4f}`).",
         f"2. **Bloque 2 (`tau_1/2 in {{1, 2, 3, 5, 8, 12}} a` en `S1_DEV <= 1995`):** deconvolución ZOH en memoria verificada sobre `GBR_POLICY_MOOD_ANNUAL_S1DEV` (`corr(d3_inmem, d3_native) = {b2['gbr_d3_deconvolution_pearson_r']:.6f}`). En Clase II (`GBR N=51`), `tau_1/2 = 3.0 a` minimiza `|log(T_ODE/T_GLS)| = {summ['b2_gbr_mood_tau3_abs_log_ratio']:.4f}` (frente a `{summ['b2_gbr_mood_tau8_abs_log_ratio']:.4f}` en `8.0 a` y `{summ['b2_gbr_mood_tau12_abs_log_ratio']:.4f}` en `12.0 a`) sin activar doble integración en anti-fase; en Clase I (`EAD` flujo instantáneo), `tau_1/2 = 8.0 a` estabiliza el acoplamiento con memoria ejecutiva lenta sin saturar fronteras `M6` (`boundary_mass = 0.0`).",
         f"3. **Bloque 3 (Ventana `W in {{6, 8, 10, 12, 16}}` en `Q6`):** sobre los tensores empíricos `Tipo A` autorizados de `S1_DEV <= 1995`, se verifican **`{b3['empirical_s1dev_spurious_alerts_count']}` falsas alertas** en `{b3['empirical_s1dev_total_evaluations']}` evaluaciones (`{b3['empirical_s1dev_ok_evaluations']}` activas + `{b3['empirical_s1dev_insufficient_n_evaluations']}` `INSUFFICIENT_PREFIX_N`). En `G15_PARL_DYNAMIC_24` (`P5`, `{b3['p5_n_replicates_per_window']}` reps/ventana), el horizonte máximo de antelación cae linealmente de `{summ['b3_g15_w6_max_lead_yr']:.2f} a` (`W=6`) a `{summ['b3_g15_w16_max_lead_yr']:.2f} a` (`W=16`), justificando `W=8` (`{summ['b3_g15_w8_max_lead_yr']:.2f} a` de horizonte).",
         f"4. **Bloque 4 (Mapa paramétrico `N10_v2`, `{b4['n_replicates_per_point']}` reps/punto en `G9` vs `G13`):** sin luna de miel ni desgaste (`h_0=0, beta_w=0`), `FPR_chir` cae a `{summ['b4_pure_zoh_g9_chir_fpr']:.4f}` (`G9`) y `{summ['b4_pure_zoh_g13_chir_fpr']:.4f}` (`G13`). Al activar desgaste + luna de miel (`tau_h = 0.75 a < dt_G9 = 1.0 a`), el submuestreo anual de `G9` aliasa el pico inicial y eleva `FPR_chir` hasta `{summ['b4_max_g9_chir_fpr']:.4f}` (punto canónico `{summ['b4_canonical_g9_chir_fpr']:.4f}` vs `{summ['b4_canonical_g13_chir_fpr']:.4f}` en `G13`, exceso medio `Delta_G9_G13 = {summ['b4_mean_excess_chir_fpr_g9_minus_g13']:+.4f}`).",

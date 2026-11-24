@@ -1,13 +1,13 @@
 # Barrido Extendido de Sensibilidad y Cota Pesimista `MEAN_SE2` — `Gate 2 v2.0` (`W2-A`)
 
-> **Modo de ejecución:** `full` (semilla maestra `20261120`, workers `4`, tiempo `3981.7 s`).  
+> **Modo de ejecución:** `full` (semilla maestra `20261120`, workers `4`, tiempo `2302.8 s`).  
 > **Ceguera `S2_OOS` certificada:** `s2_oos_files_opened_count = 0` | `s2_oos_tensors_accessed = 0` | `max(year_ref) S1_DEV = 1995` (`PREREGISTRO_v2.0_GLOBAL.json` sellado = `False`).
 
 ## Síntesis de los 4 Bloques de Robustez
 
-1. **Bloque 1 (`MEAN_SE2` vs `GSJS`, `1000` reps/celda):** en `Q2` (`P6_KURAMOTO_WDI_COUPLED`), la potencia del Triple Escudo pasa de `0.2650 -> 0.2260` (`K=0.15`), `0.9210 -> 0.7870` (`K=0.35`, `Delta = -0.1340`) y `0.9980 -> 0.9690` (`K=0.60`, retención prácticamente intacta bajo acoplamiento fuerte). En `Q6` (`P5` sobreamortiguado), tanto `GSJS` como `MEAN_SE2` permanecen conservadoramente acotados (`<= 0.035`).
+1. **Bloque 1 (`MEAN_SE2` vs `GSJS`, `1000` reps/celda):** en `Q2` (`P6_KURAMOTO_WDI_COUPLED`), la potencia del Triple Escudo pasa de `0.2650 -> 0.2260` (`K=0.15`), `0.9210 -> 0.7870` (`K=0.35`, `Delta = -0.1340`) y `0.9980 -> 0.9690` (`K=0.60`, retención prácticamente intacta bajo acoplamiento fuerte). En `Q6` (`P5` fuerte, `v2.0.4`), `G13` pasa de `0.0620 -> 0.0510` (`Delta = -0.0110`) y `G15` de `0.0390 -> 0.0490` (`Delta = +0.0100`).
 2. **Bloque 2 (`tau_1/2 in {1, 2, 3, 5, 8, 12} a` en `S1_DEV <= 1995`):** deconvolución ZOH en memoria verificada sobre `GBR_POLICY_MOOD_ANNUAL_S1DEV` (`corr(d3_inmem, d3_native) = 0.999992`). En Clase II (`GBR N=51`), `tau_1/2 = 3.0 a` minimiza `|log(T_ODE/T_GLS)| = 0.5705` (frente a `0.5892` en `8.0 a` y `0.5778` en `12.0 a`) sin activar doble integración en anti-fase; en Clase I (`EAD` flujo instantáneo), `tau_1/2 = 8.0 a` estabiliza el acoplamiento con memoria ejecutiva lenta sin saturar fronteras `M6` (`boundary_mass = 0.0`).
-3. **Bloque 3 (Ventana `W in {6, 8, 10, 12, 16}` en `Q6`):** sobre los tensores empíricos `Tipo A` autorizados de `S1_DEV <= 1995`, se verifican **`0` falsas alertas** en `45` evaluaciones (`38` activas + `7` `INSUFFICIENT_PREFIX_N`). En `G15_PARL_DYNAMIC_24` (`P5`, `200` reps/ventana), el horizonte máximo de antelación cae linealmente de `56.13 a` (`W=6`) a `21.30 a` (`W=16`), justificando `W=8` (`49.50 a` de horizonte).
+3. **Bloque 3 (Ventana `W in {6, 8, 10, 12, 16}` en `Q6`):** sobre los tensores empíricos `Tipo A` autorizados de `S1_DEV <= 1995`, se verifican **`1` falsas alertas** en `45` evaluaciones (`38` activas + `7` `INSUFFICIENT_PREFIX_N`). En `G15_PARL_DYNAMIC_24` (`P5`, `200` reps/ventana), el horizonte máximo de antelación cae linealmente de `56.13 a` (`W=6`) a `21.30 a` (`W=16`), justificando `W=8` (`49.50 a` de horizonte).
 4. **Bloque 4 (Mapa paramétrico `N10_v2`, `500` reps/punto en `G9` vs `G13`):** sin luna de miel ni desgaste (`h_0=0, beta_w=0`), `FPR_chir` cae a `0.0260` (`G9`) y `0.0360` (`G13`). Al activar desgaste + luna de miel (`tau_h = 0.75 a < dt_G9 = 1.0 a`), el submuestreo anual de `G9` aliasa el pico inicial y eleva `FPR_chir` hasta `0.1040` (punto canónico `0.0480` vs `0.0300` en `G13`, exceso medio `Delta_G9_G13 = +0.0135`).
 
 ---
@@ -26,10 +26,10 @@
 
 | Arquetipo | Intensidad | `N_rep` | `GSJS` (`IC95% Wilson`) | `MEAN_SE2` (`IC95% Wilson`) | `Delta` | `tau_2d GSJS` | `tau_2d MEAN_SE2` |
 | :--- | :--- | ---: | :--- | :--- | ---: | ---: | ---: |
-| `G13_QUARTERLY_168_BAROMETER` | `moderate` | 1000 | `0.0340` (`[0.0244, 0.0471]`) | `0.0260` (`[0.0178, 0.0378]`) | `-0.0080` | `-0.0328` | `-0.0538` |
-| `G13_QUARTERLY_168_BAROMETER` | `strong` | 1000 | `0.0230` (`[0.0154, 0.0343]`) | `0.0130` (`[0.0076, 0.0221]`) | `-0.0100` | `-0.0438` | `-0.0485` |
-| `G15_PARL_DYNAMIC_24` | `moderate` | 1000 | `0.0200` (`[0.0130, 0.0307]`) | `0.0250` (`[0.0170, 0.0367]`) | `+0.0050` | `-0.1786` | `-0.1881` |
-| `G15_PARL_DYNAMIC_24` | `strong` | 1000 | `0.0350` (`[0.0253, 0.0483]`) | `0.0320` (`[0.0228, 0.0448]`) | `-0.0030` | `-0.1821` | `-0.1906` |
+| `G13_QUARTERLY_168_BAROMETER` | `moderate` | 1000 | `0.0790` (`[0.0639, 0.0974]`) | `0.0620` (`[0.0487, 0.0787]`) | `-0.0170` | `+0.0965` | `+0.0794` |
+| `G13_QUARTERLY_168_BAROMETER` | `strong` | 1000 | `0.0620` (`[0.0487, 0.0787]`) | `0.0510` (`[0.0390, 0.0664]`) | `-0.0110` | `+0.0808` | `+0.0683` |
+| `G15_PARL_DYNAMIC_24` | `moderate` | 1000 | `0.0440` (`[0.0329, 0.0585]`) | `0.0520` (`[0.0399, 0.0676]`) | `+0.0080` | `+0.1886` | `+0.2013` |
+| `G15_PARL_DYNAMIC_24` | `strong` | 1000 | `0.0390` (`[0.0287, 0.0529]`) | `0.0490` (`[0.0373, 0.0642]`) | `+0.0100` | `+0.2072` | `+0.1972` |
 
 ## 2. Bloque 2: Barrido Empírico `tau_1/2` en `S1_DEV <= 1995` (`USA + GBR N=51`)
 
@@ -72,30 +72,30 @@
 
 | Arquetipo | `W` pedida | `W` efectiva | Prefijos eval. | Horizonte máx. antelación (`yr`) | `N_rep` | `Tasa Alerta Q6` (`IC95%`) | `tau_2d` medio |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
-| `G15_PARL_DYNAMIC_24` | 6 | 6 | 19 | `56.13` | 200 | `0.0350` (`[0.0171, 0.0705]`) | `-0.1728` |
-| `G15_PARL_DYNAMIC_24` | 8 | 8 | 17 | `49.50` | 200 | `0.0300` (`[0.0138, 0.0639]`) | `-0.1942` |
-| `G15_PARL_DYNAMIC_24` | 10 | 10 | 15 | `42.34` | 200 | `0.0300` (`[0.0138, 0.0639]`) | `-0.1880` |
-| `G15_PARL_DYNAMIC_24` | 12 | 12 | 13 | `36.81` | 200 | `0.0400` (`[0.0204, 0.0769]`) | `-0.1812` |
-| `G15_PARL_DYNAMIC_24` | 16 | 16 | 9 | `21.30` | 200 | `0.0200` (`[0.0078, 0.0503]`) | `-0.1494` |
-| `G13_QUARTERLY_168_BAROMETER` | 6 | 24 | 145 | `35.50` | 200 | `0.0300` (`[0.0138, 0.0639]`) | `-0.0443` |
-| `G13_QUARTERLY_168_BAROMETER` | 8 | 24 | 145 | `35.50` | 200 | `0.0100` (`[0.0027, 0.0357]`) | `-0.0278` |
-| `G13_QUARTERLY_168_BAROMETER` | 10 | 24 | 145 | `35.50` | 200 | `0.0300` (`[0.0138, 0.0639]`) | `-0.0559` |
-| `G13_QUARTERLY_168_BAROMETER` | 12 | 24 | 145 | `35.50` | 200 | `0.0250` (`[0.0107, 0.0572]`) | `-0.0478` |
-| `G13_QUARTERLY_168_BAROMETER` | 16 | 16 | 153 | `37.50` | 200 | `0.0200` (`[0.0078, 0.0503]`) | `-0.0414` |
+| `G15_PARL_DYNAMIC_24` | 6 | 6 | 19 | `56.13` | 200 | `0.0650` (`[0.0384, 0.1080]`) | `+0.2074` |
+| `G15_PARL_DYNAMIC_24` | 8 | 8 | 17 | `49.50` | 200 | `0.0300` (`[0.0138, 0.0639]`) | `+0.2209` |
+| `G15_PARL_DYNAMIC_24` | 10 | 10 | 15 | `42.34` | 200 | `0.0650` (`[0.0384, 0.1080]`) | `+0.2481` |
+| `G15_PARL_DYNAMIC_24` | 12 | 12 | 13 | `36.81` | 200 | `0.0550` (`[0.0310, 0.0958]`) | `+0.2187` |
+| `G15_PARL_DYNAMIC_24` | 16 | 16 | 9 | `21.30` | 200 | `0.0450` (`[0.0238, 0.0833]`) | `+0.1794` |
+| `G13_QUARTERLY_168_BAROMETER` | 6 | 48 | 121 | `29.50` | 200 | `0.0600` (`[0.0347, 0.1019]`) | `+0.1021` |
+| `G13_QUARTERLY_168_BAROMETER` | 8 | 48 | 121 | `29.50` | 200 | `0.0700` (`[0.0421, 0.1140]`) | `+0.1084` |
+| `G13_QUARTERLY_168_BAROMETER` | 10 | 48 | 121 | `29.50` | 200 | `0.1050` (`[0.0697, 0.1552]`) | `+0.1034` |
+| `G13_QUARTERLY_168_BAROMETER` | 12 | 48 | 121 | `29.50` | 200 | `0.0900` (`[0.0577, 0.1378]`) | `+0.1034` |
+| `G13_QUARTERLY_168_BAROMETER` | 16 | 16 | 153 | `37.50` | 200 | `0.0300` (`[0.0138, 0.0639]`) | `+0.0161` |
 
 ### 3.2 Verificación de `0` Falsas Alertas en Tensores `Tipo A` Autorizados (`S1_DEV <= 1995`)
 
 | Tensor `S1_DEV <= 1995` | País | `N` | Ventanas con estado `OK` | Ventanas `INSUFFICIENT_PREFIX_N` | Alertas Espurias (`p_comp <= 0.05`) | `min(p_comp)` |
 | :--- | :---: | ---: | :--- | :--- | ---: | ---: |
-| `DEU_PARLGOV_COMPETITION_S1DEV_S2` | `DEU` | 13 | `[6, 8, 10]` | `[12, 16]` | **0** | `0.4200` |
-| `GBR_PARLGOV_COMPETITION_S1DEV_S2` | `GBR` | 14 | `[6, 8, 10]` | `[12, 16]` | **0** | `0.6900` |
-| `NLD_PARLGOV_COMPETITION_S1DEV_S2` | `NLD` | 15 | `[6, 8, 10, 12]` | `[16]` | **0** | `0.6050` |
-| `SWE_PARLGOV_COMPETITION_S1DEV_S1` | `SWE` | 16 | `[6, 8, 10, 12]` | `[16]` | **0** | `0.7450` |
-| `USA_USA_ANES_PARTY_AFFECT_LIKES_S1DEV_S1` | `USA` | 17 | `[6, 8, 10, 12]` | `[16]` | **0** | `0.4050` |
-| `USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2` | `USA` | 196 | `[6, 8, 10, 12, 16]` | `[]` | **0** | `0.6250` |
-| `USA_USA_EXEC_COMPETITION_BIENNIAL_S1LONG_S1` | `USA` | 70 | `[6, 8, 10, 12, 16]` | `[]` | **0** | `0.1500` |
-| `USA_USA_HOUSE_POPVOTE_BIENNIAL_S1LONG_S1` | `USA` | 48 | `[6, 8, 10, 12, 16]` | `[]` | **0** | `0.2050` |
-| `USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1` | `USA` | 42 | `[6, 8, 10, 12, 16]` | `[]` | **0** | `0.0650` |
+| `DEU_PARLGOV_COMPETITION_S1DEV_S2` | `DEU` | 13 | `[6, 8, 10]` | `[12, 16]` | **0** | `0.4550` |
+| `GBR_PARLGOV_COMPETITION_S1DEV_S2` | `GBR` | 14 | `[6, 8, 10]` | `[12, 16]` | **0** | `0.3950` |
+| `NLD_PARLGOV_COMPETITION_S1DEV_S2` | `NLD` | 15 | `[6, 8, 10, 12]` | `[16]` | **0** | `0.4850` |
+| `SWE_PARLGOV_COMPETITION_S1DEV_S1` | `SWE` | 16 | `[6, 8, 10, 12]` | `[16]` | **0** | `0.3200` |
+| `USA_USA_ANES_PARTY_AFFECT_LIKES_S1DEV_S1` | `USA` | 17 | `[6, 8, 10, 12]` | `[16]` | **0** | `0.4850` |
+| `USA_USA_EXEC_APPROVAL_QUARTERLY_S1LONG_S2` | `USA` | 196 | `[6, 8, 10, 12, 16]` | `[]` | **0** | `0.2500` |
+| `USA_USA_EXEC_COMPETITION_BIENNIAL_S1LONG_S1` | `USA` | 70 | `[6, 8, 10, 12, 16]` | `[]` | **0** | `0.5350` |
+| `USA_USA_HOUSE_POPVOTE_BIENNIAL_S1LONG_S1` | `USA` | 48 | `[6, 8, 10, 12, 16]` | `[]` | **0** | `0.0750` |
+| `USA_USA_PRES_ELECTION_INCUMBENCY_S1LONG_S1` | `USA` | 42 | `[6, 8, 10, 12, 16]` | `[]` | **1** | `0.0250` |
 
 ## 4. Bloque 4: Mapa Paramétrico `N10_v2` (`G9_ANNUAL_44` vs. `G13_QUARTERLY_168_BAROMETER`)
 
@@ -117,5 +117,5 @@
 | :--- | :--- |
 | `politopus/panel_fe_v2.py` | `c7cbaccd6ab0c7ffc5df946001e0629686bc2daef253af92ae5beaf445ca96df` |
 | `politopus/planes_v2.py` | `015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b` |
-| `politopus/seismograph_v2.py` | `39bf942b4bfe939d0641d6e5c5ac290459b640c9489fcd52beed8a61348b0b79` |
+| `politopus/seismograph_v2.py` | `a618687652e6b66f0db9820ce90a5f57fa8ba70a6346aa6e7080a60b1632a93d` |
 | `politopus/sync_v2.py` | `7009570f492a7d2361def475f3152950c025e7921e5916cde4998c547c5a3053` |

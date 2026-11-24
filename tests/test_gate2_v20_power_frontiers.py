@@ -14,6 +14,7 @@ from oracles.positives_v2 import (
     TARGET_ZETA_EFF_V2,
     generate_p2_thermostat_v2_scaled,
     generate_p5_critical_slowing_down,
+    generate_p5b_hopf_critical_slowing_down,
     generate_p6_kuramoto_wdi_coupled,
     generate_p7_cloglog_era_acceleration,
     generate_p8_panel_horseshoe_regimes,
@@ -87,6 +88,47 @@ def test_p5_critical_slowing_down_invariants_and_validation() -> None:
     with pytest.raises(ValueError):
         generate_p5_critical_slowing_down(
             g15, "GSJS", np.random.default_rng(1), re_lambda_start=-0.10, re_lambda_end=-0.50
+        )
+
+
+def test_p5b_hopf_critical_slowing_down_invariants_and_positive_tau() -> None:
+    """Verifica `generate_p5b_hopf_critical_slowing_down` (`G13` y `G15`, `GSJS`/`MEAN_SE2`) y `tau_2d > 0` medio."""
+    archs = {d.design_id: d for d in default_v20_archetypes()}
+    for did in ("G13_QUARTERLY_168_BAROMETER", "G15_PARL_DYNAMIC_24"):
+        des = archs[did]
+        for reg in ("GSJS", "MEAN_SE2"):
+            samp = generate_p5b_hopf_critical_slowing_down(des, reg, np.random.default_rng(701))
+            assert samp.oracle_id == "P5b_HOPF_CRITICAL_SLOWING_DOWN"
+            assert samp.X_obs.shape == (des.n_obs, 2)
+            assert np.all(np.isfinite(samp.X_obs))
+            assert samp.truth.is_null is False
+            assert samp.truth.true_eigenvalues_real == (-0.60, -0.06)
+            assert samp.truth.true_eigenvalues_imag == (-0.45, 0.45)
+            assert float(samp.truth.extra["d_re_lambda_dt"]) > 0.0
+
+    g13 = archs["G13_QUARTERLY_168_BAROMETER"]
+    taus = []
+    for k in range(16):
+        s_hp = generate_p5b_hopf_critical_slowing_down(g13, "GSJS", np.random.default_rng(8100 + k))
+        r_v2 = evaluate_causal_seismograph_v2(
+            s_hp.t_years,
+            s_hp.X_obs,
+            family="EXEC_APPROVAL_QUARTERLY",
+            causal_class="A",
+            channel_causal_classes=("A", "A"),
+            smoothing_causality="PURE_FORWARD_OR_CONTEMPORANEOUS",
+            n_surrogates=19,
+            rng=np.random.default_rng(8200 + k),
+        )
+        assert r_v2["status"] == "OK"
+        taus.append(float(r_v2["tau_re_lambda_2d"]))
+    assert float(np.mean(taus)) > 0.0
+
+    with pytest.raises(ValueError):
+        generate_p5b_hopf_critical_slowing_down(g13, "GSJS", np.random.default_rng(1), omega_rad_per_yr=-0.1)
+    with pytest.raises(ValueError):
+        generate_p5b_hopf_critical_slowing_down(
+            g13, "GSJS", np.random.default_rng(1), re_lambda_start=-0.06, re_lambda_end=-0.60
         )
 
 
@@ -238,6 +280,23 @@ def test_gate2_v20_power_and_benchmark_full_artifacts_verified() -> None:
     # Q6: seismograph_v2 mantiene FPR <= 0.055 bajo deriva secular N11 frente a inflación en Scheffer 1D Perm
     assert summ["q6_n11_v2_max_fpr"] <= 0.055
     assert summ["q6_n11_scheffer_raw_max_fpr"] > summ["q6_n11_v2_max_fpr"]
+
+    # Q6 v2.0.4: presencia de P5b_HOPF (G13 y G15) y tau_2d medio positivo en P5 fuerte y P5b_HOPF
+    q6_cells = payload["q6_seismograph_vs_scheffer1d"]["cells"]
+    p5b_cells = [c for c in q6_cells if c["oracle_kind"] == "P5b_HOPF_CRITICAL_SLOWING_DOWN"]
+    assert {c["design_id"] for c in p5b_cells} == {"G13_QUARTERLY_168_BAROMETER", "G15_PARL_DYNAMIC_24"}
+    assert all(float(c["mean_tau_re_lambda_2d"]) > 0.0 for c in p5b_cells)
+    p5_strong_g13 = next(
+        c
+        for c in q6_cells
+        if c["oracle_kind"] == "P5_CRITICAL_SLOWING_DOWN"
+        and c["design_id"] == "G13_QUARTERLY_168_BAROMETER"
+        and c["intensity"] == "strong"
+        and c["noise_regime"] == "GSJS"
+    )
+    assert float(p5_strong_g13["mean_tau_re_lambda_2d"]) > 0.0
+    assert float(summ["q6_p5b_hopf_g13_mean_tau_2d"]) > 0.0
+    assert float(summ["q6_p5b_hopf_g15_mean_tau_2d"]) > 0.0
 
     # Inmutabilidad de los 4 módulos aditivos v2.0 y de gate2_v2_0_calibrated_thresholds.json
     cal_data = json.loads(cal_p.read_text(encoding="utf-8"))

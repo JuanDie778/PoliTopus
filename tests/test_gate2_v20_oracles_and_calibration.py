@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from oracles.nulls import simulate_linear_sde_2d_exact
 from oracles.nulls_v2 import (
     generate_n7_wdi_macro_retrospective,
     generate_n8_panel_monotone_coupled,
@@ -15,7 +16,13 @@ from oracles.nulls_v2 import (
     generate_n11_secular_drift_noncritical,
     generate_n12_mechanical_enp_hazard,
 )
-from oracles.positives_v2 import TARGET_ZETA_EFF_V2, generate_p2_thermostat_v2_scaled, p2_thermostat_v2_matrices
+from oracles.positives_v2 import (
+    TARGET_ZETA_EFF_V2,
+    generate_p2_thermostat_v2_scaled,
+    generate_p5_critical_slowing_down,
+    generate_p5b_hopf_critical_slowing_down,
+    p2_thermostat_v2_matrices,
+)
 from oracles.sampling_v2 import default_v20_archetypes, n10_v2_target_archetypes
 from politopus.data_access import PoliTensorND
 from politopus.panel_fe_v2 import (
@@ -37,7 +44,11 @@ from politopus.runners.run_gate2_v20 import (
     load_authorized_gate2_v20_tensor,
 )
 from politopus.seismograph import CausalClassViolationError
-from politopus.seismograph_v2 import evaluate_causal_seismograph_v2
+from politopus.seismograph_v2 import (
+    _compute_batch_re_lambda_trajectories,
+    _compute_observed_causal_trajectories,
+    evaluate_causal_seismograph_v2,
+)
 from politopus.sync_v2 import UnempRegimeConcatenationError, evaluate_kuramoto_wdi_triple_shield_v2
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -163,6 +174,88 @@ def test_seismograph_v2_blocks_tipo_b_and_dyad_ratios_g3_v2_rt14() -> None:
     )
     assert out["status"] == "OK"
     assert out["p_value_composite"] >= max(out["p_value_ou2d"], out["p_value_n11_drift"]) - 1e-9
+
+
+def test_seismograph_v204_lagged_jacobian_sign_parity_and_positive_tau() -> None:
+    """Regresión v2.0.4: `Re(lambda_max) < 0` en OU 2D estable, paridad `< 1e-12`, ventana 48/8 y `tau_2d > 0` medio en P5/Hopf."""
+    archs = {d.design_id: d for d in default_v20_archetypes()}
+    g13 = archs["G13_QUARTERLY_168_BAROMETER"]
+    g15 = archs["G15_PARL_DYNAMIC_24"]
+
+    # 1. OU 2D estable -> Re(lambda_max) estimado estrictamente negativo y paridad exacta < 1e-12
+    A_stable = np.array([[-0.50, -0.20], [0.20, -0.65]], dtype=np.float64)
+    Q_stable = np.diag([0.50, 0.50]).astype(np.float64)
+    rng_ou = np.random.default_rng(20261124)
+    X_ou = simulate_linear_sde_2d_exact(g13.t_years, A_stable, Q_stable, rng_ou)
+
+    obs_traj = _compute_observed_causal_trajectories(g13.t_years, X_ou, min_prefix=48, win_obs=48)
+    batch_re = _compute_batch_re_lambda_trajectories(g13.t_years, X_ou[None, :, :], min_prefix=48, win_obs=48)[0]
+    assert float(np.max(np.abs(obs_traj["re_lambda_max"] - batch_re))) < 1e-12
+    assert float(np.mean(obs_traj["re_lambda_max"])) < 0.0
+    assert float(obs_traj["re_lambda_max"][-1]) < 0.0
+
+    # Ventana adaptativa trimestral (n >= 80 -> 48) vs electoral corto (n < 80 -> 8)
+    res_g13 = evaluate_causal_seismograph_v2(
+        g13.t_years,
+        X_ou,
+        family="EXEC_APPROVAL_QUARTERLY",
+        causal_class="A",
+        channel_causal_classes=("A", "A"),
+        smoothing_causality="PURE_FORWARD_OR_CONTEMPORANEOUS",
+        n_surrogates=29,
+        rng=np.random.default_rng(77),
+    )
+    assert res_g13["status"] == "OK"
+    assert res_g13["window_obs_used"] == 48
+    assert float(res_g13["terminal_re_lambda_max"]) < 0.0
+
+    # 2. tau_re_lambda_2d medio > 0 en P5 (sobreamortiguado) y P5b_HOPF (oscilatorio) sobre G13
+    taus_p5 = []
+    taus_hopf = []
+    for k in range(24):
+        s_p5 = generate_p5_critical_slowing_down(g13, "GSJS", np.random.default_rng(1000 + k), intensity="strong")
+        r_p5 = evaluate_causal_seismograph_v2(
+            s_p5.t_years,
+            s_p5.X_obs,
+            family="EXEC_APPROVAL_QUARTERLY",
+            causal_class="A",
+            channel_causal_classes=("A", "A"),
+            smoothing_causality="PURE_FORWARD_OR_CONTEMPORANEOUS",
+            n_surrogates=19,
+            rng=np.random.default_rng(2000 + k),
+        )
+        taus_p5.append(float(r_p5["tau_re_lambda_2d"]))
+
+        s_hp = generate_p5b_hopf_critical_slowing_down(g13, "GSJS", np.random.default_rng(3000 + k))
+        r_hp = evaluate_causal_seismograph_v2(
+            s_hp.t_years,
+            s_hp.X_obs,
+            family="EXEC_APPROVAL_QUARTERLY",
+            causal_class="A",
+            channel_causal_classes=("A", "A"),
+            smoothing_causality="PURE_FORWARD_OR_CONTEMPORANEOUS",
+            n_surrogates=19,
+            rng=np.random.default_rng(4000 + k),
+        )
+        taus_hopf.append(float(r_hp["tau_re_lambda_2d"]))
+
+    assert float(np.mean(taus_p5)) > 0.0
+    assert float(np.mean(taus_hopf)) > 0.0
+
+    # Ventana sin expandir en n < 80 (G15, N=24)
+    s_g15 = generate_p5b_hopf_critical_slowing_down(g15, "GSJS", np.random.default_rng(5001))
+    r_g15 = evaluate_causal_seismograph_v2(
+        s_g15.t_years,
+        s_g15.X_obs,
+        family="MARPOR_CABINET_SUPPLY",
+        causal_class="A",
+        channel_causal_classes=("A", "A"),
+        smoothing_causality="PURE_FORWARD_OR_CONTEMPORANEOUS",
+        n_surrogates=19,
+        rng=np.random.default_rng(5002),
+    )
+    assert r_g15["status"] == "OK"
+    assert r_g15["window_obs_used"] == 8
 
 
 def test_sync_v2_blocks_ilo_pre1991_and_panel_fe_v2_anti_blair_and_null_hygiene() -> None:

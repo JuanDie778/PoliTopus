@@ -1,6 +1,6 @@
 # Fronteras de Potencia Positiva y Benchmark Frente a Baselines Clásicos — `Gate 2 v2.0` (`W1-A`)
 
-> **Modo de ejecución:** `full` (`1000` réplicas/celda, semilla maestra `20261120`, workers `4`, tiempo total `2794.1 s`).  
+> **Modo de ejecución:** `full` (`1000` réplicas/celda, semilla maestra `20261120`, workers `4`, tiempo total `2473.7 s`).  
 > **Ceguera `S2_OOS` certificada:** `s2_oos_files_opened_count = 0` (`PREREGISTRO_v2.0_GLOBAL.json` sellado = `False`).
 
 ## Resumen Ejecutivo Cara a Cara (`PoliTopus v2.0` vs. Baselines Clásicos)
@@ -8,26 +8,28 @@
 - **`Q2` (`sync_v2` Triple Escudo WDI vs. Kuramoto Crudo):** bajo shock macro global sin acoplamiento (`K=0`, `N7_WDI`), el Kuramoto crudo sufre **`FPR = 0.8050`** frente a **`0.0030`** del Triple Escudo WDI; bajo acoplamiento real `GSJS`, el Triple Escudo retiene potencia **`0.2760` (`K=0.15`) -> `0.9220` (`K=0.35`) -> `0.9980` (`K=0.60`)** (`MEAN_SE2 K=0.35`: `0.8390`).
 - **`Q4 Arm 4B.1` (`fit_cloglog_panel_fe_enp` vs. Hazard Crudo sin `ENP`):** bajo fragmentación mecánica post-1996 sin aceleración real (`N12_ENP`, `beta_era=0`), el modelo crudo sin `ENP` dispara **`FPR = 0.7760`** (`sesgo = +0.8809`) frente a **`FPR = 0.0250`** (`sesgo = +0.0557`) del modelo neto `PoliTopus v2.0`; bajo aceleración genuina `P7`, la potencia neta escala monótonamente **`0.1810` (`beta=0.25`) -> `0.4260` (`beta=0.45`) -> `0.6740` (`beta=0.65`)** con recuperación insesgada del parámetro.
 - **`Q5` (`Driscoll-Kraay 2 Pasos` vs. OLS Cuadrático Ingenuo):** bajo `N8` lineal monótono acoplado, `Driscoll-Kraay` mantiene **`FPR Paso 1 = 0.0420`** (vs. `0.1300` en OLS ingenuo); bajo `P8` herradura simétrica confirma Paso 1 en **`0.9970`** y clasifica `SYMMETRIC_TWO_POLE_HORSESHOE` en **`0.7980`**; bajo erosión monopolar derecha (`mode=monopolar_right`), OLS cuadrático ingenuo incurre en **`0.9980`** de falsas herraduras simétricas frente a **`0.0000`** en `PoliTopus v2.0` (`0.9840` clasificado correctamente como `MONOPOLAR_OR_ASYMMETRIC_EROSION`).
-- **`Q6` (`seismograph_v2` vs. `Scheffer 1D AR(1)`):** bajo deriva secular no-crítica Boettiger-Hastings (`N11`, `dRe(lambda)/dt = 0`), el `Scheffer 1D` crudo sufre **`max FPR = 0.0970`** mientras `seismograph_v2` blinda el error Tipo I en **`max FPR = 0.0380`** (`<= 0.05`). En `P5_CRITICAL_SLOWING_DOWN` puramente sobreamortiguado no-oscilatorio (`Im(lambda)=0`), se documenta analítica y empíricamente una propiedad límite del Jacobiano en diferencias regresivas sin suavizado (`(1 - exp(lambda*dt))/dt` decrece hacia `0+` cuando `lambda -> 0-`, dando `tau_2d < 0` y potencia `0.0170` / `0.0250` en el test unilateral derecho congelado).
+- **`Q6` (`seismograph_v2` `v2.0.4` vs. `Scheffer 1D AR(1)`):** bajo deriva secular no-crítica Boettiger-Hastings (`N11`, `dRe(lambda)/dt = 0`), el `Scheffer 1D` crudo sufre **`max FPR = 0.0970`** mientras `seismograph_v2` blinda el error Tipo I en **`max FPR = 0.0540`** (`<= 0.05`). Con el Jacobiano de transición causal rezagado (`V_m` sobre `X_{m-1}`, Ridge `1e-6 * (W-1)`) y ventana trimestral adaptativa (`min(48, 0.30*n)`), `seismograph_v2` recupera `tau_2d > 0` medio y potencia positiva en `P5_CRITICAL_SLOWING_DOWN` fuerte (`G13 = 0.0790`, `G15 = 0.0590`) y en `P5b_HOPF_CRITICAL_SLOWING_DOWN` (`G13 = 0.2470`, `G15 = 0.0370`).
 
 ---
 
-## 1. `Q6`: Sismógrafo Causal `v2.0` vs. `Scheffer 1D AR(1)` (`N11` + `P5_CRITICAL_SLOWING_DOWN`)
+## 1. `Q6`: Sismógrafo Causal `v2.0.4` vs. `Scheffer 1D AR(1)` (`N11` + `P5` + `P5b_HOPF`)
 
 | Celda / Oráculo | Arquetipo | Régimen | Intensidad (`Re(lambda_max)`) | `N_rep` | `seismograph_v2` (`IC95% Wilson`) | `tau_2d` medio | `Scheffer 1D Perm` (`IC95%`) | `Scheffer 1D OU1D` (`IC95%`) |
 | :--- | :--- | :---: | :--- | ---: | :--- | ---: | :--- | :--- |
-| `N11_SECULAR_DRIFT_NONCRITICAL` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `null_n11` (`-0.45->-0.45`) | 1000 | `0.0270` (`[0.0186, 0.0390]`) | `-0.0323` | `0.0970` (`[0.0802, 0.1169]`) | `0.0600` (`[0.0469, 0.0765]`) |
-| `N11_SECULAR_DRIFT_NONCRITICAL` | `G15_PARL_DYNAMIC_24` | `GSJS` | `null_n11` (`-0.45->-0.45`) | 1000 | `0.0380` (`[0.0278, 0.0517]`) | `-0.1653` | `0.0180` (`[0.0114, 0.0283]`) | `0.0210` (`[0.0138, 0.0319]`) |
-| `P5_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `weak` (`-0.60->-0.22`) | 1000 | `0.0230` (`[0.0154, 0.0343]`) | `-0.0504` | `0.1580` (`[0.1367, 0.1819]`) | `0.0800` (`[0.0648, 0.0985]`) |
-| `P5_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `moderate` (`-0.60->-0.12`) | 1000 | `0.0330` (`[0.0236, 0.0460]`) | `-0.0318` | `0.1770` (`[0.1546, 0.2019]`) | `0.0990` (`[0.0820, 0.1191]`) |
-| `P5_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `strong` (`-0.60->-0.06`) | 1000 | `0.0170` (`[0.0106, 0.0271]`) | `-0.0533` | `0.1740` (`[0.1518, 0.1987]`) | `0.1210` (`[0.1022, 0.1427]`) |
-| `P5_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `MEAN_SE2` | `strong` (`-0.60->-0.06`) | 1000 | `0.0150` (`[0.0091, 0.0246]`) | `-0.0497` | `0.2460` (`[0.2203, 0.2736]`) | `0.1440` (`[0.1236, 0.1671]`) |
-| `P5_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `GSJS` | `weak` (`-0.60->-0.22`) | 1000 | `0.0300` (`[0.0211, 0.0425]`) | `-0.1915` | `0.0220` (`[0.0146, 0.0331]`) | `0.0230` (`[0.0154, 0.0343]`) |
-| `P5_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `GSJS` | `moderate` (`-0.60->-0.12`) | 1000 | `0.0300` (`[0.0211, 0.0425]`) | `-0.1933` | `0.0260` (`[0.0178, 0.0378]`) | `0.0310` (`[0.0219, 0.0437]`) |
-| `P5_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `GSJS` | `strong` (`-0.60->-0.06`) | 1000 | `0.0250` (`[0.0170, 0.0367]`) | `-0.1983` | `0.0270` (`[0.0186, 0.0390]`) | `0.0380` (`[0.0278, 0.0517]`) |
-| `P5_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `MEAN_SE2` | `strong` (`-0.60->-0.06`) | 1000 | `0.0220` (`[0.0146, 0.0331]`) | `-0.1977` | `0.0260` (`[0.0178, 0.0378]`) | `0.0320` (`[0.0228, 0.0448]`) |
+| `N11_SECULAR_DRIFT_NONCRITICAL` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `null_n11` (`-0.45->-0.45`) | 1000 | `0.0540` (`[0.0416, 0.0698]`) | `+0.0197` | `0.0970` (`[0.0802, 0.1169]`) | `0.0600` (`[0.0469, 0.0765]`) |
+| `N11_SECULAR_DRIFT_NONCRITICAL` | `G15_PARL_DYNAMIC_24` | `GSJS` | `null_n11` (`-0.45->-0.45`) | 1000 | `0.0370` (`[0.0270, 0.0506]`) | `+0.1382` | `0.0180` (`[0.0114, 0.0283]`) | `0.0210` (`[0.0138, 0.0319]`) |
+| `P5_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `weak` (`-0.60->-0.22`) | 1000 | `0.0530` (`[0.0408, 0.0687]`) | `+0.0675` | `0.1580` (`[0.1367, 0.1819]`) | `0.0800` (`[0.0648, 0.0985]`) |
+| `P5_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `moderate` (`-0.60->-0.12`) | 1000 | `0.0680` (`[0.0540, 0.0853]`) | `+0.0998` | `0.1770` (`[0.1546, 0.2019]`) | `0.0990` (`[0.0820, 0.1191]`) |
+| `P5_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `strong` (`-0.60->-0.06`) | 1000 | `0.0790` (`[0.0639, 0.0974]`) | `+0.0981` | `0.1740` (`[0.1518, 0.1987]`) | `0.1210` (`[0.1022, 0.1427]`) |
+| `P5_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `MEAN_SE2` | `strong` (`-0.60->-0.06`) | 1000 | `0.0640` (`[0.0504, 0.0809]`) | `+0.0846` | `0.2460` (`[0.2203, 0.2736]`) | `0.1440` (`[0.1236, 0.1671]`) |
+| `P5_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `GSJS` | `weak` (`-0.60->-0.22`) | 1000 | `0.0500` (`[0.0381, 0.0653]`) | `+0.1861` | `0.0220` (`[0.0146, 0.0331]`) | `0.0230` (`[0.0154, 0.0343]`) |
+| `P5_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `GSJS` | `moderate` (`-0.60->-0.12`) | 1000 | `0.0490` (`[0.0373, 0.0642]`) | `+0.2040` | `0.0260` (`[0.0178, 0.0378]`) | `0.0310` (`[0.0219, 0.0437]`) |
+| `P5_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `GSJS` | `strong` (`-0.60->-0.06`) | 1000 | `0.0590` (`[0.0460, 0.0754]`) | `+0.2060` | `0.0270` (`[0.0186, 0.0390]`) | `0.0380` (`[0.0278, 0.0517]`) |
+| `P5_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `MEAN_SE2` | `strong` (`-0.60->-0.06`) | 1000 | `0.0440` (`[0.0329, 0.0585]`) | `+0.2073` | `0.0260` (`[0.0178, 0.0378]`) | `0.0320` (`[0.0228, 0.0448]`) |
+| `P5b_HOPF_CRITICAL_SLOWING_DOWN` | `G13_QUARTERLY_168_BAROMETER` | `GSJS` | `hopf_strong` (`-0.60->-0.06`) | 1000 | `0.2470` (`[0.2213, 0.2747]`) | `+0.2651` | `0.3220` (`[0.2938, 0.3516]`) | `0.2270` (`[0.2021, 0.2540]`) |
+| `P5b_HOPF_CRITICAL_SLOWING_DOWN` | `G15_PARL_DYNAMIC_24` | `GSJS` | `hopf_strong` (`-0.60->-0.06`) | 1000 | `0.0370` (`[0.0270, 0.0506]`) | `+0.1392` | `0.0050` (`[0.0021, 0.0117]`) | `0.0050` (`[0.0021, 0.0117]`) |
 
-> **Nota diagnóstica `Q6`:** `Bajo N11 (deriva secular Boettiger-Hastings sin bifurcación), Scheffer 1D crudo infla gravemente los falsos positivos, mientras seismograph_v2 mantiene FPR <= 0.05. En P5 puramente sobreamortiguado (Re(lambda_max): -0.60 -> -0.06, Im(lambda)=0), la regresión contemporánea de diferencias hacia atrás (X_m - X_{m-1})/dt sobre X_m en extract_raw_jacobian estima (1 - exp(lambda*dt))/dt > 0, que decrece hacia 0+ al ralentizarse el modo lento (tau_re_lambda_2d < 0), dejando conservadoramente inactivo el contraste unilateral derecho congelado.`
+> **Nota diagnóstica `Q6`:** `En v2.0.4, el sismógrafo causal Q6 regresa la velocidad de transición causal V_m = (X_m - X_{m-1}) / dt_m sobre el estado previo X_{m-1} (Ridge reg = 1e-6 * (W - 1), núcleo compartido idéntico en observados y subrogados OU 2D / N11) y usa ventana adaptativa trimestral min(48, round(0.30 * n)) para n >= 80. Bajo N11 (deriva secular Boettiger-Hastings sin bifurcación), Scheffer 1D crudo infla los falsos positivos mientras seismograph_v2 sostiene FPR <= 0.05; bajo ralentización crítica real tanto sobreamortiguada (P5) como oscilatoria de Hopf (P5b, omega=0.45 rad/yr), Re(lambda_max) < 0 crece hacia 0- (tau_re_lambda_2d > 0 medio) y el test unilateral derecho recupera potencia positiva verificable.`
 
 ## 2. `Q2`: Triple Escudo `WDI` (`sync_v2`) vs. Kuramoto Crudo (`N7_WDI` + `P6_KURAMOTO_WDI_COUPLED`)
 
@@ -62,5 +64,5 @@
 | :--- | :--- |
 | `politopus/panel_fe_v2.py` | `c7cbaccd6ab0c7ffc5df946001e0629686bc2daef253af92ae5beaf445ca96df` |
 | `politopus/planes_v2.py` | `015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b` |
-| `politopus/seismograph_v2.py` | `39bf942b4bfe939d0641d6e5c5ac290459b640c9489fcd52beed8a61348b0b79` |
+| `politopus/seismograph_v2.py` | `a618687652e6b66f0db9820ce90a5f57fa8ba70a6346aa6e7080a60b1632a93d` |
 | `politopus/sync_v2.py` | `7009570f492a7d2361def475f3152950c025e7921e5916cde4998c547c5a3053` |

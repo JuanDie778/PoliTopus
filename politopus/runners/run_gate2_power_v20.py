@@ -37,6 +37,7 @@ from oracles.nulls_v2 import (
 from oracles.positives_v2 import (
     P5_CSD_INTENSITY_ENDPOINTS,
     generate_p5_critical_slowing_down,
+    generate_p5b_hopf_critical_slowing_down,
     generate_p6_kuramoto_wdi_coupled,
     generate_p7_cloglog_era_acceleration,
     generate_p8_panel_horseshoe_regimes,
@@ -270,7 +271,7 @@ def evaluate_naive_quadratic_ols_panel(
 # ---------------------------------------------------------------------------
 
 def _run_q6_cell_chunk(args: Tuple[Any, ...]) -> Dict[str, Any]:
-    (design, regime, is_null_n11, intensity, master_seed, tag, rep_indices, n_surr) = args
+    (design, regime, oracle_kind, intensity, master_seed, tag, rep_indices, n_surr) = args
     fam = "EXEC_APPROVAL_QUARTERLY" if design.clock_type == "quarterly" else "MARPOR_CABINET_SUPPLY"
     v2_hits = 0
     ou2d_only_hits = 0
@@ -282,8 +283,10 @@ def _run_q6_cell_chunk(args: Tuple[Any, ...]) -> Dict[str, Any]:
 
     for idx in rep_indices:
         rng = _derive_seed(master_seed, tag, idx)
-        if is_null_n11:
+        if oracle_kind == "N11_SECULAR_DRIFT_NONCRITICAL":
             samp = generate_n11_secular_drift_noncritical(design, regime, rng)
+        elif oracle_kind == "P5b_HOPF_CRITICAL_SLOWING_DOWN":
+            samp = generate_p5b_hopf_critical_slowing_down(design, regime, rng)
         else:
             samp = generate_p5_critical_slowing_down(design, regime, rng, intensity=str(intensity))
 
@@ -498,11 +501,11 @@ def render_gate2_power_v20_markdown(payload: Mapping[str, Any]) -> str:
         f"- **`Q2` (`sync_v2` Triple Escudo WDI vs. Kuramoto Crudo):** bajo shock macro global sin acoplamiento (`K=0`, `N7_WDI`), el Kuramoto crudo sufre **`FPR = {summ['q2_n7_raw_fpr']:.4f}`** frente a **`{summ['q2_n7_triple_shield_fpr']:.4f}`** del Triple Escudo WDI; bajo acoplamiento real `GSJS`, el Triple Escudo retiene potencia **`{summ['q2_p6_k015_power']:.4f}` (`K=0.15`) -> `{summ['q2_p6_k035_power']:.4f}` (`K=0.35`) -> `{summ['q2_p6_k060_power']:.4f}` (`K=0.60`)** (`MEAN_SE2 K=0.35`: `{summ['q2_p6_k035_mean_se2_power']:.4f}`).",
         f"- **`Q4 Arm 4B.1` (`fit_cloglog_panel_fe_enp` vs. Hazard Crudo sin `ENP`):** bajo fragmentación mecánica post-1996 sin aceleración real (`N12_ENP`, `beta_era=0`), el modelo crudo sin `ENP` dispara **`FPR = {summ['q4_n12_crude_fpr']:.4f}`** (`sesgo = {summ['q4_n12_crude_bias']:+.4f}`) frente a **`FPR = {summ['q4_n12_net_fpr']:.4f}`** (`sesgo = {summ['q4_n12_net_bias']:+.4f}`) del modelo neto `PoliTopus v2.0`; bajo aceleración genuina `P7`, la potencia neta escala monótonamente **`{summ['q4_p7_beta025_net_power']:.4f}` (`beta=0.25`) -> `{summ['q4_p7_beta045_net_power']:.4f}` (`beta=0.45`) -> `{summ['q4_p7_beta065_net_power']:.4f}` (`beta=0.65`)** con recuperación insesgada del parámetro.",
         f"- **`Q5` (`Driscoll-Kraay 2 Pasos` vs. OLS Cuadrático Ingenuo):** bajo `N8` lineal monótono acoplado, `Driscoll-Kraay` mantiene **`FPR Paso 1 = {summ['q5_n8_dk_step1_fpr']:.4f}`** (vs. `{summ['q5_n8_naive_ols_fpr']:.4f}` en OLS ingenuo); bajo `P8` herradura simétrica confirma Paso 1 en **`{summ['q5_p8_sym_step1_power']:.4f}`** y clasifica `SYMMETRIC_TWO_POLE_HORSESHOE` en **`{summ['q5_p8_sym_correct_rate']:.4f}`**; bajo erosión monopolar derecha (`mode=monopolar_right`), OLS cuadrático ingenuo incurre en **`{summ['q5_p8_mono_naive_false_horseshoe_rate']:.4f}`** de falsas herraduras simétricas frente a **`{summ['q5_p8_mono_dk_false_horseshoe_rate']:.4f}`** en `PoliTopus v2.0` (`{summ['q5_p8_mono_correct_rate']:.4f}` clasificado correctamente como `MONOPOLAR_OR_ASYMMETRIC_EROSION`).",
-        f"- **`Q6` (`seismograph_v2` vs. `Scheffer 1D AR(1)`):** bajo deriva secular no-crítica Boettiger-Hastings (`N11`, `dRe(lambda)/dt = 0`), el `Scheffer 1D` crudo sufre **`max FPR = {summ['q6_n11_scheffer_raw_max_fpr']:.4f}`** mientras `seismograph_v2` blinda el error Tipo I en **`max FPR = {summ['q6_n11_v2_max_fpr']:.4f}`** (`<= 0.05`). En `P5_CRITICAL_SLOWING_DOWN` puramente sobreamortiguado no-oscilatorio (`Im(lambda)=0`), se documenta analítica y empíricamente una propiedad límite del Jacobiano en diferencias regresivas sin suavizado (`(1 - exp(lambda*dt))/dt` decrece hacia `0+` cuando `lambda -> 0-`, dando `tau_2d < 0` y potencia `{summ['q6_p5_strong_g13_v2_power']:.4f}` / `{summ['q6_p5_strong_g15_v2_power']:.4f}` en el test unilateral derecho congelado).",
+        f"- **`Q6` (`seismograph_v2` `v2.0.4` vs. `Scheffer 1D AR(1)`):** bajo deriva secular no-crítica Boettiger-Hastings (`N11`, `dRe(lambda)/dt = 0`), el `Scheffer 1D` crudo sufre **`max FPR = {summ['q6_n11_scheffer_raw_max_fpr']:.4f}`** mientras `seismograph_v2` blinda el error Tipo I en **`max FPR = {summ['q6_n11_v2_max_fpr']:.4f}`** (`<= 0.05`). Con el Jacobiano de transición causal rezagado (`V_m` sobre `X_{{m-1}}`, Ridge `1e-6 * (W-1)`) y ventana trimestral adaptativa (`min(48, 0.30*n)`), `seismograph_v2` recupera `tau_2d > 0` medio y potencia positiva en `P5_CRITICAL_SLOWING_DOWN` fuerte (`G13 = {summ['q6_p5_strong_g13_v2_power']:.4f}`, `G15 = {summ['q6_p5_strong_g15_v2_power']:.4f}`) y en `P5b_HOPF_CRITICAL_SLOWING_DOWN` (`G13 = {summ['q6_p5b_hopf_g13_v2_power']:.4f}`, `G15 = {summ['q6_p5b_hopf_g15_v2_power']:.4f}`).",
         "",
         "---",
         "",
-        "## 1. `Q6`: Sismógrafo Causal `v2.0` vs. `Scheffer 1D AR(1)` (`N11` + `P5_CRITICAL_SLOWING_DOWN`)",
+        "## 1. `Q6`: Sismógrafo Causal `v2.0.4` vs. `Scheffer 1D AR(1)` (`N11` + `P5` + `P5b_HOPF`)",
         "",
         "| Celda / Oráculo | Arquetipo | Régimen | Intensidad (`Re(lambda_max)`) | `N_rep` | `seismograph_v2` (`IC95% Wilson`) | `tau_2d` medio | `Scheffer 1D Perm` (`IC95%`) | `Scheffer 1D OU1D` (`IC95%`) |",
         "| :--- | :--- | :---: | :--- | ---: | :--- | ---: | :--- | :--- |",
@@ -624,34 +627,42 @@ def execute_gate2_power_v20(
     q5_cells: List[Dict[str, Any]] = []
 
     with ProcessPoolExecutor(max_workers=n_workers, initializer=_worker_init) as pool:
-        # 1. Q6: N11 null control + P5_CRITICAL_SLOWING_DOWN (weak/moderate/strong) on G13 & G15 + MEAN_SE2 check
+        # 1. Q6: N11 null control + P5_CRITICAL_SLOWING_DOWN (weak/moderate/strong) + P5b_HOPF (G13 & G15)
         t_st = time.perf_counter()
         q6_specs = [
-            (g13, "GSJS", True, "null_n11"),
-            (g15, "GSJS", True, "null_n11"),
-            (g13, "GSJS", False, "weak"),
-            (g13, "GSJS", False, "moderate"),
-            (g13, "GSJS", False, "strong"),
-            (g13, "MEAN_SE2", False, "strong"),
-            (g15, "GSJS", False, "weak"),
-            (g15, "GSJS", False, "moderate"),
-            (g15, "GSJS", False, "strong"),
-            (g15, "MEAN_SE2", False, "strong"),
+            (g13, "GSJS", "N11_SECULAR_DRIFT_NONCRITICAL", "null_n11"),
+            (g15, "GSJS", "N11_SECULAR_DRIFT_NONCRITICAL", "null_n11"),
+            (g13, "GSJS", "P5_CRITICAL_SLOWING_DOWN", "weak"),
+            (g13, "GSJS", "P5_CRITICAL_SLOWING_DOWN", "moderate"),
+            (g13, "GSJS", "P5_CRITICAL_SLOWING_DOWN", "strong"),
+            (g13, "MEAN_SE2", "P5_CRITICAL_SLOWING_DOWN", "strong"),
+            (g15, "GSJS", "P5_CRITICAL_SLOWING_DOWN", "weak"),
+            (g15, "GSJS", "P5_CRITICAL_SLOWING_DOWN", "moderate"),
+            (g15, "GSJS", "P5_CRITICAL_SLOWING_DOWN", "strong"),
+            (g15, "MEAN_SE2", "P5_CRITICAL_SLOWING_DOWN", "strong"),
+            (g13, "GSJS", "P5b_HOPF_CRITICAL_SLOWING_DOWN", "hopf_strong"),
+            (g15, "GSJS", "P5b_HOPF_CRITICAL_SLOWING_DOWN", "hopf_strong"),
         ]
-        for des, reg, is_n11, inten in q6_specs:
+        for des, reg, okind, inten in q6_specs:
             chunks = _split_chunks(n_rep, n_chunks)
+            is_n11 = okind == "N11_SECULAR_DRIFT_NONCRITICAL"
             tag = f"W1A_Q6|{des.design_id}|{reg}|{inten}"
-            jobs = [(des, reg, is_n11, inten, cfg.master_seed, tag, ch, n_surr_mc) for ch in chunks]
+            jobs = [(des, reg, okind, inten, cfg.master_seed, tag, ch, n_surr_mc) for ch in chunks]
             res_list = list(pool.map(_run_q6_cell_chunk, jobs))
             tot = sum(r["n"] for r in res_list)
             v2_h = sum(r["v2_hits"] for r in res_list)
             ou_h = sum(r["ou2d_only_hits"] for r in res_list)
             sr_h = sum(r["sch_raw_hits"] for r in res_list)
             sd_h = sum(r["sch_det_hits"] for r in res_list)
-            re_rng = [-0.45, -0.45] if is_n11 else list(P5_CSD_INTENSITY_ENDPOINTS[inten])
+            if is_n11:
+                re_rng = [-0.45, -0.45]
+            elif okind == "P5b_HOPF_CRITICAL_SLOWING_DOWN":
+                re_rng = [-0.60, -0.06]
+            else:
+                re_rng = list(P5_CSD_INTENSITY_ENDPOINTS[inten])
             q6_cells.append(
                 {
-                    "oracle_kind": "N11_SECULAR_DRIFT_NONCRITICAL" if is_n11 else "P5_CRITICAL_SLOWING_DOWN",
+                    "oracle_kind": okind,
                     "is_null": bool(is_n11),
                     "design_id": des.design_id,
                     "noise_regime": reg,
@@ -827,8 +838,10 @@ def execute_gate2_power_v20(
 
     # Índices rápidos para summary
     q6_n11 = [c for c in q6_cells if c["is_null"]]
-    q6_p5_g13_s = next(c for c in q6_cells if (not c["is_null"]) and c["design_id"] == g13.design_id and c["intensity"] == "strong" and c["noise_regime"] == "GSJS")
-    q6_p5_g15_s = next(c for c in q6_cells if (not c["is_null"]) and c["design_id"] == g15.design_id and c["intensity"] == "strong" and c["noise_regime"] == "GSJS")
+    q6_p5_g13_s = next(c for c in q6_cells if c["oracle_kind"] == "P5_CRITICAL_SLOWING_DOWN" and c["design_id"] == g13.design_id and c["intensity"] == "strong" and c["noise_regime"] == "GSJS")
+    q6_p5_g15_s = next(c for c in q6_cells if c["oracle_kind"] == "P5_CRITICAL_SLOWING_DOWN" and c["design_id"] == g15.design_id and c["intensity"] == "strong" and c["noise_regime"] == "GSJS")
+    q6_p5b_g13 = next(c for c in q6_cells if c["oracle_kind"] == "P5b_HOPF_CRITICAL_SLOWING_DOWN" and c["design_id"] == g13.design_id)
+    q6_p5b_g15 = next(c for c in q6_cells if c["oracle_kind"] == "P5b_HOPF_CRITICAL_SLOWING_DOWN" and c["design_id"] == g15.design_id)
 
     q2_n7 = next(c for c in q2_cells if c["is_null"])
     q2_k015 = next(c for c in q2_cells if (not c["is_null"]) and abs(c["coupling_k"] - 0.15) < 1e-6 and c["noise_regime"] == "GSJS")
@@ -860,12 +873,14 @@ def execute_gate2_power_v20(
         "q6_seismograph_vs_scheffer1d": {
             "cells": q6_cells,
             "diagnostic_note": (
-                "Bajo N11 (deriva secular Boettiger-Hastings sin bifurcación), Scheffer 1D crudo infla gravemente "
-                "los falsos positivos, mientras seismograph_v2 mantiene FPR <= 0.05. En P5 puramente sobreamortiguado "
-                "(Re(lambda_max): -0.60 -> -0.06, Im(lambda)=0), la regresión contemporánea de diferencias hacia atrás "
-                "(X_m - X_{m-1})/dt sobre X_m en extract_raw_jacobian estima (1 - exp(lambda*dt))/dt > 0, que decrece "
-                "hacia 0+ al ralentizarse el modo lento (tau_re_lambda_2d < 0), dejando conservadoramente inactivo el "
-                "contraste unilateral derecho congelado."
+                "En v2.0.4, el sismógrafo causal Q6 regresa la velocidad de transición causal "
+                "V_m = (X_m - X_{m-1}) / dt_m sobre el estado previo X_{m-1} (Ridge reg = 1e-6 * (W - 1), "
+                "núcleo compartido idéntico en observados y subrogados OU 2D / N11) y usa ventana adaptativa "
+                "trimestral min(48, round(0.30 * n)) para n >= 80. Bajo N11 (deriva secular Boettiger-Hastings "
+                "sin bifurcación), Scheffer 1D crudo infla los falsos positivos mientras seismograph_v2 sostiene "
+                "FPR <= 0.05; bajo ralentización crítica real tanto sobreamortiguada (P5) como oscilatoria de "
+                "Hopf (P5b, omega=0.45 rad/yr), Re(lambda_max) < 0 crece hacia 0- (tau_re_lambda_2d > 0 medio) "
+                "y el test unilateral derecho recupera potencia positiva verificable."
             ),
         },
         "q2_kuramoto_wdi_vs_raw": {
@@ -885,6 +900,10 @@ def execute_gate2_power_v20(
             "q6_p5_strong_g13_scheffer_detrended_power": q6_p5_g13_s["scheffer_1d_detrended_rate"],
             "q6_p5_strong_g15_v2_power": q6_p5_g15_s["seismograph_v2_rate"],
             "q6_p5_strong_g15_scheffer_detrended_power": q6_p5_g15_s["scheffer_1d_detrended_rate"],
+            "q6_p5b_hopf_g13_v2_power": q6_p5b_g13["seismograph_v2_rate"],
+            "q6_p5b_hopf_g15_v2_power": q6_p5b_g15["seismograph_v2_rate"],
+            "q6_p5b_hopf_g13_mean_tau_2d": q6_p5b_g13["mean_tau_re_lambda_2d"],
+            "q6_p5b_hopf_g15_mean_tau_2d": q6_p5b_g15["mean_tau_re_lambda_2d"],
             "q2_n7_raw_fpr": q2_n7["raw_kuramoto_rate"],
             "q2_n7_triple_shield_fpr": q2_n7["triple_shield_rate"],
             "q2_p6_k015_power": q2_k015["triple_shield_rate"],

@@ -631,3 +631,164 @@ def generate_p8_panel_horseshoe_regimes(
         truth=truth,
     )
 
+
+def _hopf_stationary_cov_2x2(
+    alpha: float,
+    omega: float,
+    q1: float,
+    q2: float,
+) -> Tuple[float, float, float]:
+    """Solución analítica cerrada de `A Sigma + Sigma A^T = -diag(q1, q2)` para `A = [[alpha, -omega], [omega, alpha]]`."""
+    abs_a = max(abs(float(alpha)), 1e-9)
+    s_sum = (float(q1) + float(q2)) / (2.0 * abs_a)
+    denom = 2.0 * (float(alpha) * float(alpha) + float(omega) * float(omega))
+    dq = float(q1) - float(q2)
+    s_diff = (abs_a * dq) / max(denom, 1e-15)
+    s11 = 0.5 * (s_sum + s_diff)
+    s22 = 0.5 * (s_sum - s_diff)
+    s12 = (float(omega) * dq) / max(2.0 * denom, 1e-15)
+    return (s11, s12, s22)
+
+
+def generate_p5b_hopf_critical_slowing_down(
+    design: GridDesign,
+    regime: str,
+    rng: np.random.Generator,
+    *,
+    re_lambda_start: float = -0.60,
+    re_lambda_end: float = -0.06,
+    omega_rad_per_yr: float = 0.45,
+    delta_1_sd: float = 1.8,
+    delta_2_sd: float = -1.4,
+    eta_sigma: float = 0.35,
+    b0_var: Tuple[float, float] = (0.55, 0.45),
+) -> OracleSample:
+    """
+    `P5b_HOPF_CRITICAL_SLOWING_DOWN` (`Q6` / `v2.0.4`):
+      SDE 2D oscilatoria acoplada en aproximación a bifurcación de Hopf
+      (`Re(lambda(t)): -0.60 -> -0.06`, `omega = 0.45 rad/yr`, `dRe(lambda)/dt > 0`),
+      superpuesta a deriva secular suave Boettiger & Hastings (2012) y ruido dual
+      `GSJS` / `MEAN_SE2`.
+    """
+    lam_start = float(re_lambda_start)
+    lam_end = float(re_lambda_end)
+    omega = float(omega_rad_per_yr)
+    if not (lam_start < lam_end < -1e-5):
+        raise ValueError(
+            f"generate_p5b_hopf_critical_slowing_down exige lam_start < lam_end < 0 "
+            f"(recibido {lam_start} -> {lam_end})."
+        )
+    if not (math.isfinite(omega) and omega > 0.0):
+        raise ValueError(
+            f"generate_p5b_hopf_critical_slowing_down exige omega_rad_per_yr > 0 (recibido {omega})."
+        )
+
+    t = ensure_f64_c(design.t_years)
+    n = t.size
+    span = max(float(t[-1] - t[0]), 1e-6)
+    tau = (t - float(t[0])) / span
+
+    q1 = max(float(b0_var[0]), 1e-8)
+    q2 = max(float(b0_var[1]), 1e-8)
+
+    s11_0, s12_0, s22_0 = _hopf_stationary_cov_2x2(lam_start, omega, q1, q2)
+    sig_u1 = math.sqrt(max(s11_0, 1e-12))
+    sig_u2 = math.sqrt(max(s22_0, 1e-12))
+    l00_0 = math.sqrt(max(s11_0, 0.0))
+    l10_0 = s12_0 / l00_0 if l00_0 > 1e-15 else 0.0
+    l11_0 = math.sqrt(max(s22_0 - l10_0 * l10_0, 0.0))
+
+    z0 = rng.standard_normal(2)
+    u0 = l00_0 * float(z0[0])
+    u1 = l10_0 * float(z0[0]) + l11_0 * float(z0[1])
+
+    U = np.empty((n, 2), dtype=np.float64)
+    U[0, 0] = u0
+    U[0, 1] = u1
+
+    for i in range(n - 1):
+        dt_i = float(t[i + 1] - t[i])
+        n_sub = max(2, int(math.ceil(dt_i / 0.05)))
+        h = dt_i / float(n_sub)
+        eps_sub = rng.standard_normal((n_sub, 2))
+        c_wh = math.cos(omega * h)
+        s_wh = math.sin(omega * h)
+
+        for s in range(n_sub):
+            t_mid = float(t[i]) + (s + 0.5) * h
+            tau_mid = float(np.clip((t_mid - float(t[0])) / span, 0.0, 1.0))
+            lam_m = lam_start + (lam_end - lam_start) * tau_mid
+            infl = max(1.0 + float(eta_sigma) * tau_mid, 1e-6)
+
+            s11_m, s12_m, s22_m = _hopf_stationary_cov_2x2(lam_m, omega, q1 * infl, q2 * infl)
+            e_ah = math.exp(lam_m * h)
+            f00 = e_ah * c_wh
+            f01 = -e_ah * s_wh
+            f10 = e_ah * s_wh
+            f11 = e_ah * c_wh
+
+            # F @ Sigma_m @ F^T
+            fs00 = f00 * s11_m + f01 * s12_m
+            fs01 = f00 * s12_m + f01 * s22_m
+            fs10 = f10 * s11_m + f11 * s12_m
+            fs11 = f10 * s12_m + f11 * s22_m
+
+            c00 = max(s11_m - (fs00 * f00 + fs01 * f01), 0.0)
+            c10 = s12_m - (fs10 * f00 + fs11 * f01)
+            c11 = max(s22_m - (fs10 * f10 + fs11 * f11), 0.0)
+
+            l00 = math.sqrt(c00)
+            l10 = c10 / l00 if l00 > 1e-15 else 0.0
+            l11 = math.sqrt(max(c11 - l10 * l10, 0.0))
+
+            e0 = float(eps_sub[s, 0])
+            e1 = float(eps_sub[s, 1])
+            nu0 = f00 * u0 + f01 * u1 + l00 * e0
+            nu1 = f10 * u0 + f11 * u1 + l10 * e0 + l11 * e1
+            u0, u1 = nu0, nu1
+
+        U[i + 1, 0] = u0
+        U[i + 1, 1] = u1
+
+    psi = 0.65 * tau + 0.35 * np.tanh(3.0 * (tau - 0.5))
+    mu_1 = float(delta_1_sd) * sig_u1 * psi
+    mu_2 = float(delta_2_sd) * sig_u2 * psi
+    X_clean = ensure_f64_c(np.column_stack((mu_1 + U[:, 0], mu_2 + U[:, 1])))
+    X_obs, se_obs = apply_dual_noise(X_clean, t, design=design, regime=regime, rng=rng)
+
+    d_re_dt = (lam_end - lam_start) / span
+    t_orb = 2.0 * math.pi / omega
+    truth = AnalyticalTruth(
+        oracle_id="P5b_HOPF_CRITICAL_SLOWING_DOWN",
+        is_null=False,
+        has_true_cycle=True,
+        has_true_chirality=True,
+        has_true_horseshoe=False,
+        true_period_yr=t_orb,
+        true_eigenvalues_real=(lam_start, lam_end),
+        true_eigenvalues_imag=(-omega, omega),
+        true_lz_sign=1,
+        pair_mode=design.pair_mode,
+        notes=(
+            f"Aproximación crítica a bifurcación de Hopf 2D "
+            f"(Re(lambda) {lam_start:.2f} -> {lam_end:.2f}, omega={omega:.2f} rad/yr, "
+            f"T={t_orb:.2f} yr, dRe/dt={d_re_dt:.5f}/yr) con deriva secular Boettiger-Hastings."
+        ),
+        extra={
+            "re_lambda_start": round(lam_start, 6),
+            "re_lambda_end": round(lam_end, 6),
+            "omega_rad_per_yr": round(omega, 6),
+            "d_re_lambda_dt": round(d_re_dt, 8),
+        },
+    )
+    return OracleSample(
+        "P5b_HOPF_CRITICAL_SLOWING_DOWN",
+        design.design_id,
+        regime,
+        t,
+        X_clean,
+        X_obs,
+        se_obs,
+        truth,
+    )
+

@@ -1,4 +1,4 @@
-"""Sismógrafo causal `v2.0` (`Q6` / `R-G2-V2-2` / `G3-V2-RT6` / `G3-V2-RT14`) estrictamente `Tipo A`.
+"""Sismógrafo causal `v2.0.4` (`Q6` / `R-G2-V2-2` / `G3-V2-RT6` / `G3-V2-RT14`) estrictamente `Tipo A`.
 
 Preserva intacto `politopus/seismograph.py` (`Stage 1`) e introduce los tres blindajes de `Stage 2`:
   1. **Candado estricto `Tipo A` y anti-*dyad-ratios* (`CausalClassViolationError`):**
@@ -6,8 +6,11 @@ Preserva intacto `politopus/seismograph.py` (`Stage 1`) e introduce los tres bli
      `channel_causal_classes != 'A'`, `smoothing_causality != 'PURE_FORWARD_OR_CONTEMPORANEOUS'`,
      `wsindy_derivative_allowed` con algún `False`, o familia vetada (`EAD_DYAD_APPROVAL_QUARTERLY`,
      `GBR_POLICY_MOOD_ANNUAL`, `INST_EROSION_ANNUAL`, `VDEM_*`, `VPARTY_*`, `USA_MOOD_*`, etc.).
-  2. **Detrending OLS lineal estrictamente causal intra-ventana (`W_k = [t_{s_k}, t_{k-1}]`):**
-     cero datos `> t_{k-1}` y margen de seguridad `lead_safety_margin_yr = 0.25` antes del quiebre.
+  2. **Jacobiano de transición causal rezagado con detrending OLS intra-ventana (`W_k = [t_{s_k}, t_{k-1}]`):**
+     regresa la velocidad de transición `V_m = (X_m - X_{m-1}) / dt_m` sobre el estado previo
+     `X_{m-1}` (100 % causal, cero datos futuros) con el mismo núcleo vectorizado Ridge
+     (`reg = 1e-6 * (W - 1)`) en observados y subrogados (`paridad < 1e-12`), más margen
+     `lead_safety_margin_yr = 0.25` antes del quiebre.
   3. **Nulo compuesto anti-deriva secular (`Boettiger & Hastings 2012`, `N11_SECULAR_DRIFT_NONCRITICAL`):**
      `p_composite = max(p_ou2d_stationary, p_n11_secular_drift)`, donde los subrogados `N11_drift`
      ajustan causalmente la deriva suave de media y la inflación de varianza con matriz restauradora
@@ -23,7 +26,6 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from politopus.engine_bridge import get_topology_diagnostics
 from politopus.seismograph import CausalClassViolationError
 from politopus.surrogates import fit_ou_1d_exact_mle, ou_2d_reversible_batch
 
@@ -106,16 +108,6 @@ def _causal_window_ols_detrend_batch(t_w: np.ndarray, X_batch: np.ndarray) -> np
     return X_c - t_c[None, :, None] * slopes[:, None, :]
 
 
-def _causal_backward_velocity_2d(t_w: np.ndarray, X_w: np.ndarray) -> np.ndarray:
-    vel = np.zeros_like(X_w)
-    if t_w.size < 2:
-        return vel
-    dt = np.maximum(np.diff(t_w), 1e-9)[:, None]
-    vel[1:] = (X_w[1:] - X_w[:-1]) / dt
-    vel[0] = vel[1]
-    return np.ascontiguousarray(vel, dtype=np.float64)
-
-
 def _kendall_tau_trend_1d(y: np.ndarray) -> float:
     m = y.size
     if m < 3:
@@ -143,45 +135,6 @@ def _kendall_tau_trend_batch(Y_mat: np.ndarray) -> np.ndarray:
     return conc / max(float(pairs), 1.0)
 
 
-def _compute_observed_causal_trajectories(
-    t: np.ndarray,
-    X: np.ndarray,
-    cls_td: Any,
-    min_prefix: int,
-    win_obs: int,
-) -> Dict[str, np.ndarray]:
-    """Trayectorias causales `Re(lambda_max)` y `-theta_OU` con detrending OLS intra-ventana."""
-    n = t.size
-    re_list: List[float] = []
-    scheffer_list: List[float] = []
-    cut_times: List[float] = []
-
-    for end_k in range(int(min_prefix), n + 1):
-        s_k = max(0, end_k - int(win_obs))
-        t_w = t[s_k:end_k]
-        X_w = _causal_window_ols_detrend_2d(t_w, X[s_k:end_k])
-        V_w = _causal_backward_velocity_2d(t_w, X_w)
-
-        sx = max(float(np.std(X_w[:, 0])), 1e-12)
-        sy = max(float(np.std(X_w[:, 1])), 1e-12)
-        Xw_std = np.column_stack(
-            ((X_w[:, 0] - float(np.mean(X_w[:, 0]))) / sx, (X_w[:, 1] - float(np.mean(X_w[:, 1]))) / sy)
-        )
-        Vw_std = np.column_stack((V_w[:, 0] / sx, V_w[:, 1] / sy))
-        rep_j = cls_td.extract_raw_jacobian(Xw_std, Vw_std, has_volume=True)
-        re_list.append(float(rep_j["re_lambda_max"]))
-
-        th_ou, _ = fit_ou_1d_exact_mle(t_w, X_w[:, 0])
-        scheffer_list.append(-float(th_ou))
-        cut_times.append(float(t[end_k - 1]))
-
-    return {
-        "cut_times": np.asarray(cut_times, dtype=np.float64),
-        "re_lambda_max": np.asarray(re_list, dtype=np.float64),
-        "scheffer_neg_theta": np.asarray(scheffer_list, dtype=np.float64),
-    }
-
-
 def _compute_batch_re_lambda_trajectories(
     t: np.ndarray,
     X_batch: np.ndarray,
@@ -189,8 +142,10 @@ def _compute_batch_re_lambda_trajectories(
     win_obs: int,
 ) -> np.ndarray:
     """
-    Calcula exactamente `Re(lambda_max)` de `TopologyDiagnostics.extract_raw_jacobian`
-    con detrending OLS intra-ventana de forma vectorizada para `X_batch` `(B, N, 2)`.
+    Estima causalmente `Re(lambda_max)` en cada ventana `W_k` tras detrending OLS intra-ventana
+    regresando la velocidad de transición `V_m = (X_m - X_{m-1}) / dt_m` (`m = 1..W-1`) sobre el
+    estado previo `X_{m-1}` (100 % causal, cero datos futuros) con Ridge vectorizado
+    (`reg = 1e-6 * (W - 1)`), compartido exactamente entre serie observada y subrogados `OU 2D`/`N11`.
     Devuelve matriz `(B, M)` con `M = N - min_prefix + 1`.
     """
     b_cnt, n, _ = X_batch.shape
@@ -205,21 +160,21 @@ def _compute_batch_re_lambda_trajectories(
             continue
         X_w = _causal_window_ols_detrend_batch(t_w, X_batch[:, s_k:end_k, :])  # (B, W, 2)
 
-        dt = np.maximum(np.diff(t_w), 1e-9)[None, :, None]
-        V_w = np.empty_like(X_w)
-        V_w[:, 1:, :] = (X_w[:, 1:, :] - X_w[:, :-1, :]) / dt
-        V_w[:, 0, :] = V_w[:, 1, :]
+        n_tr = w_len - 1
+        dt = np.maximum(np.diff(t_w), 1e-9)[None, :, None]  # (1, W-1, 1)
+        X_prev = X_w[:, :-1, :]  # (B, W-1, 2)
+        V_tr = (X_w[:, 1:, :] - X_prev) / dt  # (B, W-1, 2)
 
-        mu = np.mean(X_w, axis=1, keepdims=True)
-        sig = np.maximum(np.std(X_w, axis=1, keepdims=True), 1e-12)
-        Z = (X_w - mu) / sig  # (B, W, 2)
-        Zd = V_w / sig  # (B, W, 2)
+        mu_prev = np.mean(X_prev, axis=1, keepdims=True)
+        sig_prev = np.maximum(np.std(X_prev, axis=1, keepdims=True), 1e-12)
+        Z_prev = (X_prev - mu_prev) / sig_prev  # (B, W-1, 2)
+        Zd = V_tr / sig_prev  # (B, W-1, 2)
 
-        ones = np.ones((b_cnt, w_len, 1), dtype=np.float64)
-        Theta = np.concatenate((ones, Z), axis=2)  # (B, W, 3)
+        ones = np.ones((b_cnt, n_tr, 1), dtype=np.float64)
+        Theta = np.concatenate((ones, Z_prev), axis=2)  # (B, W-1, 3)
 
         G = np.einsum("bwi,bwj->bij", Theta, Theta)  # (B, 3, 3)
-        reg_val = 1e-9 * float(w_len)
+        reg_val = 1e-6 * float(n_tr)
         G[:, 1, 1] += reg_val
         G[:, 2, 2] += reg_val
         RHS = np.einsum("bwi,bwj->bij", Theta, Zd)  # (B, 3, 2)
@@ -243,6 +198,33 @@ def _compute_batch_re_lambda_trajectories(
         re_mat[:, col_idx] = re_max
 
     return re_mat
+
+
+def _compute_observed_causal_trajectories(
+    t: np.ndarray,
+    X: np.ndarray,
+    min_prefix: int,
+    win_obs: int,
+) -> Dict[str, np.ndarray]:
+    """Trayectorias causales `Re(lambda_max)` (núcleo vectorizado compartido) y `-theta_OU`."""
+    n = t.size
+    re_obs = _compute_batch_re_lambda_trajectories(t, X[None, :, :], min_prefix, win_obs)[0]
+    scheffer_list: List[float] = []
+    cut_times: List[float] = []
+
+    for end_k in range(int(min_prefix), n + 1):
+        s_k = max(0, end_k - int(win_obs))
+        t_w = t[s_k:end_k]
+        X_w = _causal_window_ols_detrend_2d(t_w, X[s_k:end_k])
+        th_ou, _ = fit_ou_1d_exact_mle(t_w, X_w[:, 0])
+        scheffer_list.append(-float(th_ou))
+        cut_times.append(float(t[end_k - 1]))
+
+    return {
+        "cut_times": np.asarray(cut_times, dtype=np.float64),
+        "re_lambda_max": np.ascontiguousarray(re_obs, dtype=np.float64),
+        "scheffer_neg_theta": np.asarray(scheffer_list, dtype=np.float64),
+    }
 
 
 def _generate_causal_n11_drift_surrogates(
@@ -335,7 +317,7 @@ def evaluate_causal_seismograph_v2(
     eff_min_p = int(min_prefix_obs)
     # Adaptar ventana en series trimestrales largas sin mirar datos futuros
     if n >= 80 and eff_win < 16:
-        eff_win = min(24, max(eff_win, int(round(0.20 * n))))
+        eff_win = min(48, max(eff_win, int(round(0.30 * n))))
         eff_min_p = max(eff_min_p, eff_win)
 
     eval_end = n
@@ -370,9 +352,9 @@ def evaluate_causal_seismograph_v2(
 
     t_eval = t[:eval_end]
     X_eval = Xp[:eval_end]
-    cls_td, _ = get_topology_diagnostics(mode=bridge_mode)
+    _ = bridge_mode  # preservado por compatibilidad de API v2.0
 
-    obs_traj = _compute_observed_causal_trajectories(t_eval, X_eval, cls_td, eff_min_p, eff_win)
+    obs_traj = _compute_observed_causal_trajectories(t_eval, X_eval, eff_min_p, eff_win)
     tau_2d_obs = _kendall_tau_trend_1d(obs_traj["re_lambda_max"])
     tau_1d_obs = _kendall_tau_trend_1d(obs_traj["scheffer_neg_theta"])
 
