@@ -1,0 +1,757 @@
+{
+  "anchors": {
+    "contracts_v2_relpath": "reports/gate3_design/v2_0/gate3_contracts_v2_0.json",
+    "contracts_v2_sha256": "12ba26dbf7dc4c7a459b49e6a89bb47eff0be340f17869745a04f5915b535c8b",
+    "frozen_engine_v20_sha256": {
+      "politopus/config.py": "c06d84db277a5d570e7f5aecfc7025cda0ef1507d71fe5ad659865aa36718155",
+      "politopus/data_access.py": "f3583369df7f7d4c1ddc0f3fe0ef77a8e4be2d82aa00de1572cff4bfdb9d9439",
+      "politopus/decision.py": "643b3c039c98db2a9505360f0ffc43902033ef0de8a331a92f25beda121f9491",
+      "politopus/engine_bridge.py": "4eb359dfe381d95027c7b62bf149e26790f1c4b63b6861cc039e5c1720f78182",
+      "politopus/extremes.py": "9b4b0a5622f716a3395f86631c46db11874e31225254a9120f11fe540cb3ea70",
+      "politopus/geometry.py": "8f40c3be394d31b5944aa9340e7bcb4dd273d6b5b44a0a5fb8ec2b5c880e4de6",
+      "politopus/io_utils.py": "0064c8d33d8849f0afa64b4c5ef13d52e7129c1547e33b1f4cd2969bdcf7e995",
+      "politopus/noise.py": "2387475714fba8df529cc82fd8c69ceb6d2bff260c6ef83efab8eda801ecc0b4",
+      "politopus/panel_fe_v2.py": "c7cbaccd6ab0c7ffc5df946001e0629686bc2daef253af92ae5beaf445ca96df",
+      "politopus/pipeline.py": "42e008a03c71e0b7104b29995131c404bd7ac6ba772c6058b66fddb18dbe5724",
+      "politopus/planes.py": "780ef70b6502067194cceb727c3a7bbf1cba4f20c085e70a7c3b00003e7d6b7a",
+      "politopus/planes_v2.py": "015a5b6ed8b9e8d1a4b3e0c52d8d0e3c67f42ff0effa984e838ec7be6eeef74b",
+      "politopus/seismograph.py": "3b657b915825c5a65715dc19cdb67afd77792c626bd264d4cfdb5cd5a52f5103",
+      "politopus/seismograph_v2.py": "a618687652e6b66f0db9820ce90a5f57fa8ba70a6346aa6e7080a60b1632a93d",
+      "politopus/smoothing.py": "446cabef0008b8379709054d500ae57f87cf42b5fa5ee2bb25ee68aa859fd325",
+      "politopus/spectral.py": "51abea632c09cc36b3bf2fd4ded462902d189c6e3ef786ffa774b3b661ddd687",
+      "politopus/surrogates.py": "c9cf3baf0da70a8466aa789f31b1fbe0572cebcdabbf3711aa81a4749d24af85",
+      "politopus/sync.py": "4802258d57e8223037ecc8201ea4391d0986b4284dea6d0723aaf8e01d504fa0",
+      "politopus/sync_v2.py": "7009570f492a7d2361def475f3152950c025e7921e5916cde4998c547c5a3053",
+      "politopus/wsindy.py": "2f9414e6d36b8ff43a84175405fba01fb7b01da5b2f9763a48b288530800abf1"
+    },
+    "gate2_v2_thresholds_relpath": "reports/gate2_v2_0/gate2_v2_0_calibrated_thresholds.json",
+    "gate2_v2_thresholds_sha256": "e7829a3a0f6cadb76d9bb48f29a609ec9e9c333a30a7bb3d50864b3bb3e58201",
+    "kinetopus_pinned_sha256": {
+      "blender.py": "f86e59e7a226a8a56685307d07e27a71588250063166ffc64741b2055e240014",
+      "nervous.py": "76a64c695e12393bc77c83174b7bf47d1dcb82e7cfdc477714103f01ccbf171b",
+      "topology.py": "30f5817b22277486460c93ba8e1917151f7786aa67298838d368fe7bfbba4210"
+    },
+    "manifesto_v2_sha256": "2d1a7ce4b221747c6ac700353d432a0c31c56a5409550431bd981fe673f055ab",
+    "plane_registry_v20_sha256": "fc253ff78bd9daaf9ac7716cf07e638ca5599578d70c778bcae37f9dcbc04a77",
+    "splits_manifest_v2_relpath": "data/canonical/splits_manifest_v2_0.json",
+    "splits_manifest_v2_sha256": "666e4b1c7b90389193b27d9b703295b9a9155e2fe9b291e9dd76db8c49fba546"
+  },
+  "frozen_gate2_config": {
+    "alpha_level": 0.05,
+    "bag_complex_prob_conjugate": 0.85,
+    "bag_complex_prob_kinematic": 0.75,
+    "chirality_alpha": 0.022,
+    "chirality_n_surrogates": 199,
+    "config_version": "gate2_v1.2",
+    "conventional_eta_opt": 0.1,
+    "conventional_eta_pes": 0.5,
+    "cycle_kinematic_gls_alpha": 0.028,
+    "esindy_inclusion_prob": 0.6,
+    "esindy_n_bags": 60,
+    "extremes_alpha": 0.02,
+    "extremes_hac_max_lags": 0,
+    "extremes_n_surrogates": 249,
+    "extremes_vertex_quantile_bounds": [
+      0.1,
+      0.9
+    ],
+    "fdr_q_gate3": 0.05,
+    "gls_bg_floor": 0.08,
+    "gls_daniell_half_bins": 4,
+    "gls_min_cycles_in_span": 1.75,
+    "gls_n_surrogates": 199,
+    "gls_nyquist_factor": 0.55,
+    "gls_oversample": 8,
+    "kuramoto_alpha": 0.025,
+    "kuramoto_min_countries": 3,
+    "kuramoto_n_surrogates": 299,
+    "master_seed": 20261120,
+    "min_lz_conjugate_2d": 0.05,
+    "min_lz_kinematic": 0.1,
+    "min_r_cycles_for_detection": 2.0,
+    "min_winding_conjugate_2d": 1.15,
+    "min_winding_kinematic": 1.35,
+    "neff_floor": 2.0,
+    "operating_point_r_cycles": 3.2,
+    "operating_point_zeta": 0.08,
+    "period_concordance_max_ratio": 1.65,
+    "seismograph_min_prefix_obs": 8,
+    "seismograph_n_surrogates": 199,
+    "seismograph_window_obs": 8,
+    "sensitivity_min_threshold": 0.85,
+    "spline_lambda_grid_size": 25,
+    "spline_lambda_log10_max": -0.5,
+    "spline_lambda_log10_min": -5.5,
+    "spline_lambda_scale": 1.0,
+    "wsindy_min_nobs": 28,
+    "wsindy_n_test_funcs": 28,
+    "wsindy_ridge": 1e-05,
+    "wsindy_stlsq_thresholds": [
+      0.05,
+      0.14,
+      0.28
+    ],
+    "wsindy_support_frac": 0.16,
+    "wsindy_test_poly_p": 4,
+    "wwz_decay_c": 0.045,
+    "wwz_drift_alpha": 0.017,
+    "wwz_drift_n_surrogates": 199,
+    "wwz_n_freqs": 48
+  },
+  "gate2_v2_0_certification": {
+    "auto_downgrade_to_3b_triggered": true,
+    "class_i_tau_half_yr": 8.0,
+    "class_ii_selected_tau_half_yr": 3.0,
+    "ead_arm_4b2_enabled": true,
+    "ead_primary_plane_id": "v2_ead_dyad_unsmoothed_vs_stock_d8yr",
+    "ead_q6_blocked": true,
+    "f1_primary_family_in_3a": "MARPOR_CABINET_SUPPLY",
+    "n10_v2_max_fpr_chirality": 0.052,
+    "n10_v2_max_fpr_cycle": 0.017,
+    "n11_max_fpr_q6_alert": 0.046,
+    "signed_approval_promoted_to_3a": false
+  },
+  "gate3_analysis_plan": {
+    "epistemic_pools": [
+      "PRIMARY_BLIND",
+      "CONTINUATION_S1_FULL"
+    ],
+    "fdr_q_threshold": 0.05,
+    "monte_carlo_protocol": {
+      "b_base": 999,
+      "b_max": 4999,
+      "escalation_p_threshold": 0.05,
+      "min_resolvable_p": 0.0002,
+      "mode": "besag_clifford_two_stage"
+    }
+  },
+  "oracle_validation_summary": {
+    "all_nulls_fpr_le_005": true,
+    "sensitivity_by_design_regime": {
+      "G10_QUARTERLY_149": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.998,
+          "mean_sensitivity_ref": 0.9453,
+          "min_sensitivity_ref": 0.907,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.974,
+          "mean_sensitivity_ref": 0.9333,
+          "min_sensitivity_ref": 0.89,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G11_QUARTERLY_196_IRR": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.998,
+          "mean_sensitivity_ref": 0.9403,
+          "min_sensitivity_ref": 0.917,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.998,
+          "mean_sensitivity_ref": 0.9365,
+          "min_sensitivity_ref": 0.904,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G12_ELECTORAL_42": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.983,
+          "mean_sensitivity_ref": 0.8293,
+          "min_sensitivity_ref": 0.575,
+          "passes_085": false,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "BAJO_FRONTERA_GSJS",
+          "q2_classification": "BAJO_FRONTERA_GSJS",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.556,
+          "mean_sensitivity_ref": 0.7625,
+          "min_sensitivity_ref": 0.436,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G13_QUARTERLY_168_BAROMETER": {
+        "GSJS": {
+          "chirality_sensitivity_ref": 1.0,
+          "mean_sensitivity_ref": 0.913
+        },
+        "MEAN_SE2": {
+          "chirality_sensitivity_ref": 0.999,
+          "mean_sensitivity_ref": 0.917
+        }
+      },
+      "G14_QUARTERLY_124_PRES_POLL": {
+        "GSJS": {
+          "chirality_sensitivity_ref": 0.997,
+          "mean_sensitivity_ref": 0.916
+        },
+        "MEAN_SE2": {
+          "chirality_sensitivity_ref": 0.997,
+          "mean_sensitivity_ref": 0.916
+        }
+      },
+      "G15_PARL_DYNAMIC_24": {
+        "GSJS": {
+          "chirality_sensitivity_ref": 0.995,
+          "mean_sensitivity_ref": 0.854
+        },
+        "MEAN_SE2": {
+          "chirality_sensitivity_ref": 0.995,
+          "mean_sensitivity_ref": 0.854
+        }
+      },
+      "G1_ANNUAL_51": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.996,
+          "mean_sensitivity_ref": 0.9213,
+          "min_sensitivity_ref": 0.881,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.094,
+          "mean_sensitivity_ref": 0.4105,
+          "min_sensitivity_ref": 0.332,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G2_BIENNIAL_26": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.994,
+          "mean_sensitivity_ref": 0.8968,
+          "min_sensitivity_ref": 0.836,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.992,
+          "mean_sensitivity_ref": 0.9028,
+          "min_sensitivity_ref": 0.866,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G3_BIENNIAL_22": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.959,
+          "mean_sensitivity_ref": 0.8995,
+          "min_sensitivity_ref": 0.842,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.505,
+          "mean_sensitivity_ref": 0.8053,
+          "min_sensitivity_ref": 0.726,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G4_ELECTORAL_16_MOD": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.829,
+          "mean_sensitivity_ref": 0.7777,
+          "min_sensitivity_ref": 0.666,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "BAJO_FRONTERA_GSJS",
+          "q2_classification": "BAJO_FRONTERA_GSJS",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.272,
+          "mean_sensitivity_ref": 0.3755,
+          "min_sensitivity_ref": 0.273,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G5_ELECTORAL_14_HIGH": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.72,
+          "mean_sensitivity_ref": 0.5468,
+          "min_sensitivity_ref": 0.382,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "BAJO_FRONTERA_GSJS",
+          "q2_classification": "BAJO_FRONTERA_GSJS",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.245,
+          "mean_sensitivity_ref": 0.1482,
+          "min_sensitivity_ref": 0.101,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G6_SYNTH_IRREG_40": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.992,
+          "mean_sensitivity_ref": 0.899,
+          "min_sensitivity_ref": 0.806,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.552,
+          "mean_sensitivity_ref": 0.8273,
+          "min_sensitivity_ref": 0.704,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G7_BIENNIAL_70": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.994,
+          "mean_sensitivity_ref": 0.87,
+          "min_sensitivity_ref": 0.677,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.999,
+          "mean_sensitivity_ref": 0.8725,
+          "min_sensitivity_ref": 0.692,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G8_BIENNIAL_32": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.995,
+          "mean_sensitivity_ref": 0.8868,
+          "min_sensitivity_ref": 0.827,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.464,
+          "mean_sensitivity_ref": 0.7997,
+          "min_sensitivity_ref": 0.714,
+          "passes_085": false,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "NO_ROBUSTO_PESIMISTA",
+          "q2_classification": "NO_ROBUSTO_PESIMISTA",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      },
+      "G9_ANNUAL_44": {
+        "GSJS": {
+          "h1c_horseshoe_sensitivity": 0.99,
+          "mean_sensitivity_ref": 0.9205,
+          "min_sensitivity_ref": 0.871,
+          "passes_085": true,
+          "passes_h1c_085": true,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        },
+        "MEAN_SE2": {
+          "h1c_horseshoe_sensitivity": 0.789,
+          "mean_sensitivity_ref": 0.9012,
+          "min_sensitivity_ref": 0.852,
+          "passes_085": true,
+          "passes_h1c_085": false,
+          "pessimistic_flag": "ROBUSTO",
+          "q2_classification": "ROBUSTO",
+          "ref_cycle_oracles": [
+            "P1_DAMPED",
+            "P2_THERMOSTAT",
+            "P3_HOPF",
+            "P6_BOUNDED_LOGIT"
+          ]
+        }
+      }
+    }
+  },
+  "plane_registry_v2_0": [
+    {
+      "channel_parities": [
+        "ODD",
+        "ODD"
+      ],
+      "channels": [
+        "composite_supply_rile",
+        "parl_rile_weighted"
+      ],
+      "coupling_class": "KINEMATIC_DYNAMIC_SUPPLY",
+      "derived": null,
+      "derived_names": null,
+      "family": "MARPOR_CABINET_SUPPLY",
+      "hypotheses": [
+        "H1a",
+        "H1d"
+      ],
+      "pair_mode": "ideology_kinematic",
+      "plane_id": "v2_marpor_cabinet_supply_2d",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS"
+    },
+    {
+      "channel_parities": [
+        "ODD",
+        "EVEN"
+      ],
+      "channels": [
+        "marpor_rile_center",
+        "marpor_rile_dispersion"
+      ],
+      "coupling_class": "IDEOLOGY_POLARIZATION_POLES",
+      "derived": null,
+      "derived_names": null,
+      "family": "PARTY_POLES_MARPOR",
+      "hypotheses": [
+        "H1c",
+        "H1d"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "v2_party_poles_marpor_2d",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS"
+    },
+    {
+      "channel_parities": [
+        "UNSIGNED_INDEX",
+        "UNSIGNED_INDEX"
+      ],
+      "channels": [
+        "v2x_horacc",
+        "v2x_libdem"
+      ],
+      "coupling_class": "INSTITUTIONAL_GUARD_F7",
+      "derived": null,
+      "derived_names": null,
+      "family": "INST_EROSION_ANNUAL",
+      "hypotheses": [
+        "Q1_F7_GUARD",
+        "H1c_JOIN_OUTCOME"
+      ],
+      "pair_mode": "institutional_polarization",
+      "plane_id": "v2_inst_erosion_horacc_libdem_2d",
+      "smoothing_causality": "FULL_SAMPLE_IRT_RETROSPECTIVE"
+    },
+    {
+      "channel_parities": [
+        "ODD",
+        "EVEN"
+      ],
+      "channels": [
+        "marpor_rile_center",
+        "pap_electorate"
+      ],
+      "coupling_class": "IDEOLOGY_AFFECT_CITIZEN",
+      "derived": null,
+      "derived_names": null,
+      "family": "GARZIA_AFFECT_ELECTION",
+      "hypotheses": [
+        "H1c",
+        "H1d"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "v2_garzia_rile_vs_pap_2d",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS"
+    },
+    {
+      "channel_parities": [
+        "ODD",
+        "ODD"
+      ],
+      "channels": [
+        "signed_exec_approval_qtr",
+        "exec_exp_stock_qtr_d8yr"
+      ],
+      "coupling_class": "CLASS_I_INSTANT_APPROVAL_FLOW_X_SLOW_STOCK",
+      "derived": null,
+      "derived_names": null,
+      "family": "EXEC_APPROVAL_QUARTERLY",
+      "hypotheses": [
+        "H1a",
+        "H1b",
+        "H1d"
+      ],
+      "pair_mode": "conjugate_2d",
+      "plane_id": "v2_exec_signed_approval_vs_stock_d8yr",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS"
+    },
+    {
+      "channel_parities": [
+        "ODD",
+        "ODD"
+      ],
+      "channels": [
+        "signed_ead_unsmoothed_qtr",
+        "exec_exp_stock_qtr_d8yr"
+      ],
+      "coupling_class": "CLASS_I_CORROBORATION_DYAD_B",
+      "derived": null,
+      "derived_names": null,
+      "family": "EAD_DYAD_APPROVAL_QUARTERLY",
+      "hypotheses": [
+        "Q1_Q3_SECONDARY_CORROBORATION"
+      ],
+      "pair_mode": "conjugate_2d",
+      "plane_id": "v2_ead_dyad_unsmoothed_vs_stock_d8yr",
+      "smoothing_causality": "BILATERAL_DYAD_RATIOS_FORWARD_BACKWARD"
+    },
+    {
+      "channel_parities": [
+        "ODD",
+        "EVEN"
+      ],
+      "channels": [
+        "net_bloc_sympathy_right_minus_left",
+        "bloc_polarization_intensity"
+      ],
+      "coupling_class": "IDEOLOGY_AFFECT_CITIZEN",
+      "derived": null,
+      "derived_names": null,
+      "family": "ESP_CIS_SYMPATHY_QUARTERLY",
+      "hypotheses": [
+        "H1c",
+        "H1d"
+      ],
+      "pair_mode": "ideology_polarization",
+      "plane_id": "v2_esp_cis_sympathy_vs_intensity_2d",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS"
+    },
+    {
+      "channel_parities": [
+        "UNSIGNED_INDEX",
+        "UNSIGNED_INDEX"
+      ],
+      "channels": [
+        "enp_votes",
+        "top2_concentration"
+      ],
+      "coupling_class": "COMPETITION_NON_IDEOLOGICAL",
+      "derived": null,
+      "derived_names": null,
+      "family": "COL_ELECTORAL_COMPETITION",
+      "hypotheses": [
+        "Q3_Q4_COMPETITION",
+        "H1d"
+      ],
+      "pair_mode": "competition_2d",
+      "plane_id": "v2_col_electoral_competition_2d",
+      "smoothing_causality": "PURE_FORWARD_OR_CONTEMPORANEOUS"
+    },
+    {
+      "channel_parities": [
+        "ODD",
+        "ODD"
+      ],
+      "channels": [
+        "gbr_mood_right_50_minus_mood180u",
+        "cab_exp_stock_ann_d3yr"
+      ],
+      "coupling_class": "CLASS_II_INTEGRATED_POLICY_MOOD_X_FAST_OR_DIRECT_SUPPLY",
+      "derived": null,
+      "derived_names": null,
+      "family": "GBR_POLICY_MOOD_ANNUAL",
+      "hypotheses": [
+        "H1a_CORROBORATION",
+        "H1b"
+      ],
+      "pair_mode": "conjugate_2d",
+      "plane_id": "v2_gbr_mood_vs_cab_stock_d3yr",
+      "smoothing_causality": "BILATERAL_DYAD_RATIOS_UNSMOOTHED_BACKWARD_PASS"
+    }
+  ],
+  "prereg_version": "PREREGISTRO_v2.0_GLOBAL",
+  "schema_version": "preregistro_v2.0.3",
+  "stage_contract": {
+    "active_questions": [
+      "Q1_GLOBAL",
+      "Q2_GLOBAL",
+      "Q3_GLOBAL",
+      "Q4_GLOBAL",
+      "Q5_GLOBAL",
+      "Q6_GLOBAL"
+    ],
+    "active_wave": "v2.0b_marpor",
+    "cli_scope_required": "global",
+    "stage_id": "STAGE2_GLOBAL_47",
+    "usa_excluded_from_stage2_fdr": true,
+    "usa_stage2_role": "BENCHMARK_CALIBRADO_POST_STAGE1",
+    "wave_override_reason": null,
+    "wave_override_used": false
+  }
+}
