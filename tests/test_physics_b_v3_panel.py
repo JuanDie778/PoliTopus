@@ -19,7 +19,9 @@ from scripts.physics_b_v3_panel import (
     ConstructValidityErrorV3,
     SignMultiplicationBannedError,
     StratificationGuardError,
+    _filter_competitive_episodes_v3,
     _simulate_panel_dataset,
+    build_calibration_markdown,
     compute_bh_fdr_ledger_v3,
     deterministic_seed_v3,
     dumps_strict_json_v3,
@@ -442,3 +444,139 @@ def test_verified_1000mc_calibration_artifact_meets_all_gates() -> None:
     assert bn["fpr_H_B2_snap_elections_heterogeneous_null"] <= 0.05
     assert bn["power_H_B1b_at_M9_theta2_26"] >= 0.85
     assert bn["power_H_B1b_at_M8_excl_che_theta2_26"] >= 0.85
+
+
+def test_hardening1_h_b2_fail_closed_is_executive_contest_required() -> None:
+    t_el = np.arange(1948.0, 2024.0, 4.0)
+    s_el = np.where((np.arange(t_el.size) // 2) % 2 == 0, 1.0, -1.0)
+    base = {
+        "country_iso3": "DEU",
+        "stratum": "PARL_NO_TERM_LIMIT",
+        "has_exec_term_limit": False,
+        "t_elec": t_el,
+        "bloc_signs": s_el,
+    }
+    bad_variants = [
+        dict(base),  # clave ausente
+        {**base, "is_executive_contest": None},
+        {**base, "is_executive_contest": True},  # escalar en lugar de secuencia
+        {**base, "is_executive_contest": np.ones(t_el.size - 1, dtype=bool)},  # longitud incompatible
+        {**base, "is_executive_contest": ["True"] * t_el.size},  # dtype string no booleano
+        {**base, "is_executive_contest": [True] * (t_el.size - 1) + [None]},  # objeto con None
+        {**base, "is_executive_contest": np.array([True] * (t_el.size - 1) + [False], dtype=bool)},
+    ]
+    for bad_rec in bad_variants:
+        with pytest.raises(StratificationGuardError):
+            evaluate_h_b2_weibull_hazard_panel([bad_rec])
+
+
+def test_hardening1_h_b3_fail_closed_is_vote_change_diff_required() -> None:
+    t_el = np.arange(1950.0, 2010.0, 4.0)
+    base = {
+        "country_iso3": "DEU",
+        "t_elec": t_el,
+        "delta_v_inc": np.zeros(t_el.size),
+        "pre_tenure_yr": np.full(t_el.size, 4.0),
+        "pre_abs_e4": np.full(t_el.size, 0.5),
+    }
+    for bad_rec in (
+        dict(base),  # clave ausente
+        {**base, "is_vote_change_diff": None},
+        {**base, "is_vote_change_diff": False},
+        {**base, "is_vote_change_diff": 1},
+        {**base, "is_vote_change_diff": "True"},
+    ):
+        with pytest.raises(ConstructValidityErrorV3):
+            evaluate_h_b3_vote_loss_panel([bad_rec])
+
+
+def test_hardening1_bh_fdr_require_canonical_6_and_dichotomous_h_b4() -> None:
+    valid_6 = [
+        {"id": "PB-1", "hypothesis": "H_B1a", "p_value": 0.001, "direction_ok": True},
+        {"id": "PB-2", "hypothesis": "H_B1b", "p_value": 0.005, "direction_ok": True},
+        {"id": "PB-3", "hypothesis": "H_B2", "p_value": 0.004, "direction_ok": True},
+        {"id": "PB-4", "hypothesis": "H_B3a", "p_value": 0.002, "direction_ok": True},
+        {"id": "PB-5", "hypothesis": "H_B3b", "p_value": 0.003, "direction_ok": True},
+        {"id": "PB-6", "hypothesis": "H_B4", "p_value": 0.010, "direction_ok": True},
+    ]
+    led = compute_bh_fdr_ledger_v3(valid_6, require_canonical_6=True)
+    assert led["m_endpoints"] == 6
+    assert led["hypothesis_verdicts"]["H_B4"] == "CONFIRMADA"
+
+    valid_6_b4_fail = valid_6[:5] + [{"id": "PB-6", "hypothesis": "H_B4", "p_value": 0.45, "direction_ok": True}]
+    led2 = compute_bh_fdr_ledger_v3(valid_6_b4_fail, require_canonical_6=True)
+    assert led2["hypothesis_verdicts"]["H_B4"] == "REFUTADA"
+
+    for bad_eps in (
+        [],
+        valid_6[:5],
+        valid_6 + [{"id": "PB-7", "hypothesis": "EXTRA", "p_value": 0.001, "direction_ok": True}],
+        valid_6[:5] + [{"id": "PB-99", "hypothesis": "H_B4", "p_value": 0.001, "direction_ok": True}],
+    ):
+        with pytest.raises(ValueError):
+            compute_bh_fdr_ledger_v3(bad_eps, require_canonical_6=True)
+
+
+def test_hardening4_unconditional_anti_blair_window_exclusion() -> None:
+    rows = [
+        {
+            "country_iso3": "COL",
+            "start_year": 1966,
+            "episode_duration_yr": 4.0,
+            "era_post1996_flag": False,
+            "turnover_or_termination_event": True,
+            "enp_parliament_seats": 2.0,
+            "caretaker_flag": False,
+            "constitutional_pact_turnover": False,
+            "cabinet_ideology_bloc_sign": None,
+        },
+        {
+            "country_iso3": "GBR",
+            "start_year": 1935,
+            "episode_duration_yr": 5.0,
+            "era_post1996_flag": False,
+            "turnover_or_termination_event": True,
+            "enp_parliament_seats": 2.2,
+            "caretaker_flag": False,
+            "constitutional_pact_turnover": False,
+            "cabinet_ideology_bloc_sign": None,
+        },
+        {
+            "country_iso3": "USA",
+            "start_year": 1928,
+            "episode_duration_yr": 4.0,
+            "era_post1996_flag": False,
+            "turnover_or_termination_event": True,
+            "enp_parliament_seats": 2.0,
+            "caretaker_flag": False,
+            "constitutional_pact_turnover": False,
+            "cabinet_ideology_bloc_sign": None,
+        },
+        {
+            "country_iso3": "COL",
+            "start_year": 1978,
+            "episode_duration_yr": 4.0,
+            "era_post1996_flag": False,
+            "turnover_or_termination_event": True,
+            "enp_parliament_seats": 2.3,
+            "caretaker_flag": False,
+            "constitutional_pact_turnover": False,
+            "cabinet_ideology_bloc_sign": -1.0,
+        },
+    ]
+    kept, exc = _filter_competitive_episodes_v3(rows, exclude_usa=False)
+    assert len(kept) == 1
+    assert kept[0]["country_iso3"] == "COL" and kept[0]["start_year"] == 1978
+    assert exc["anti_blair_window"] == 3
+
+
+def test_hardening3_calibration_report_displays_pb6_two_sided_column() -> None:
+    json_path = ROOT / "reports" / "physics_b_v3_prep" / "physics_b_v3_calibration_1000mc.json"
+    md_path = ROOT / "reports" / "physics_b_v3_prep" / "PHYSICS_B_V3_CALIBRATION_REPORT.md"
+    payload = json.loads(json_path.read_text(encoding="utf-8"))
+    expected_md = build_calibration_markdown(payload)
+    actual_md = md_path.read_text(encoding="utf-8")
+    assert actual_md == expected_md
+    assert "`H_B4` Cox `2-col` (`PB-6`)" in actual_md
+    assert "`0.9990`" in actual_md
+    assert "`0.0140`" in actual_md

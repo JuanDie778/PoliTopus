@@ -53,6 +53,7 @@ ALLOWED_SANDBOX_ISO3 = frozenset({"ESP", "GBR", "NOR", "USA"})
 DEFAULT_ALPHA_CALIBRATED = 0.020  # umbral calibrado exacto (4/200 en B=199) para garantizar FPR <= 0.035 (< 0.05) en 58 celdas nulas a 1,000 MC
 DEFAULT_ALPHA_NOMINAL = 0.05
 MASTER_SEED_V3 = 20261130
+CANONICAL_PRIMARY_ENDPOINT_IDS_V3 = frozenset({"PB-1", "PB-2", "PB-3", "PB-4", "PB-5", "PB-6"})
 
 
 class StratificationGuardError(ValueError):
@@ -813,22 +814,47 @@ def evaluate_h_b2_weibull_hazard_panel(
         iso = str(rec["country_iso3"]).upper()
         stratum = str(rec.get("stratum", "PARL_NO_TERM_LIMIT"))
         has_limit = bool(rec.get("has_exec_term_limit", False))
+        te_raw = np.ascontiguousarray(rec["t_elec"], dtype=np.float64)
+        sb_raw = np.ascontiguousarray(rec["bloc_signs"], dtype=np.float64)
         if enforce_stratification_guard:
             if stratum != required_stratum or (required_stratum == "PARL_NO_TERM_LIMIT" and has_limit):
                 raise StratificationGuardError(
                     f"Bloqueo H_B2: país '{iso}' (stratum='{stratum}', has_exec_term_limit={has_limit}) "
                     f"no pertenece al estrato requerido '{required_stratum}'."
                 )
-            if "is_executive_contest" in rec:
-                contest_mask = np.asarray(rec["is_executive_contest"], dtype=bool)
-                if not bool(np.all(contest_mask)):
-                    raise StratificationGuardError(
-                        f"Bloqueo H_B2: país '{iso}' contiene elecciones intermedias sin disputa ejecutiva "
-                        "(corrige el bug bienal USA_HOUSE_POST1933 del piloto)."
-                    )
+        # Guarda fail-closed obligatoria: 'is_executive_contest' presente, no-None, misma longitud que t_elec y 100% True
+        if "is_executive_contest" not in rec or rec["is_executive_contest"] is None:
+            raise StratificationGuardError(
+                f"Bloqueo H_B2 (fail-closed): país '{iso}' omite la máscara obligatoria 'is_executive_contest'."
+            )
+        raw_contest = rec["is_executive_contest"]
+        if isinstance(raw_contest, (bool, np.bool_, int, float, str, bytes)):
+            raise StratificationGuardError(
+                f"Bloqueo H_B2 (fail-closed): 'is_executive_contest' en '{iso}' debe ser secuencia booleana "
+                f"1D de longitud {te_raw.size}."
+            )
+        contest_arr = np.asarray(raw_contest)
+        if contest_arr.ndim != 1 or contest_arr.size != te_raw.size:
+            raise StratificationGuardError(
+                f"Bloqueo H_B2 (fail-closed): 'is_executive_contest' en '{iso}' tiene forma {contest_arr.shape} "
+                f"incompatible con t_elec ({te_raw.size},)."
+            )
+        if contest_arr.dtype == object:
+            if not all(isinstance(v, (bool, np.bool_)) and bool(v) for v in contest_arr.tolist()):
+                raise StratificationGuardError(
+                    f"Bloqueo H_B2 (fail-closed): 'is_executive_contest' en '{iso}' contiene valores no booleanos o False."
+                )
+        elif contest_arr.dtype.kind == "b":
+            if not bool(np.all(contest_arr)):
+                raise StratificationGuardError(
+                    f"Bloqueo H_B2: país '{iso}' contiene elecciones intermedias sin disputa ejecutiva "
+                    "(corrige el bug bienal USA_HOUSE_POST1933 del piloto)."
+                )
+        else:
+            raise StratificationGuardError(
+                f"Bloqueo H_B2 (fail-closed): 'is_executive_contest' en '{iso}' exige dtype booleano (recibido {contest_arr.dtype})."
+            )
 
-        te_raw = np.ascontiguousarray(rec["t_elec"], dtype=np.float64)
-        sb_raw = np.ascontiguousarray(rec["bloc_signs"], dtype=np.float64)
         dt_arr, d_pre, flips = _extract_bloc_transitions(te_raw, sb_raw)
         if flips.size < 5 or int(np.sum(flips)) < 1 or int(np.sum(1.0 - flips)) < 1:
             continue
@@ -1023,10 +1049,11 @@ def evaluate_h_b3_vote_loss_panel(
     c_era_idx = 0
 
     for rec in country_votes:
-        if rec.get("is_vote_change_diff") is False:
+        v_diff_flag = rec.get("is_vote_change_diff")
+        if not (isinstance(v_diff_flag, (bool, np.bool_)) and bool(v_diff_flag)):
             raise ConstructValidityErrorV3(
-                f"Bloqueo H_B3: país '{rec.get('country_iso3')}' pasó nivel de voto en lugar de Delta V_inc "
-                "(corrige bug L1674 dv_pres no usado del piloto)."
+                f"Bloqueo H_B3 (fail-closed): país '{rec.get('country_iso3')}' requiere 'is_vote_change_diff=True' "
+                f"(recibido {v_diff_flag!r}; prohíbe nivel crudo y omisión silenciosa, corrige bug L1674 dv_pres del piloto)."
             )
         dv = np.asarray(rec["delta_v_inc"], dtype=np.float64)
         ten = np.asarray(rec["pre_tenure_yr"], dtype=np.float64)
@@ -1164,14 +1191,16 @@ def _filter_competitive_episodes_v3(
     *,
     exclude_usa: bool = True,
 ) -> Tuple[List[Mapping[str, Any]], Dict[str, int]]:
-    """Aplica guarda Anti-Tony-Blair completa (COL 1958–1974, GBR <= 1944, USA <= 1932) y filtro competitivo."""
+    """Aplica guarda Anti-Tony-Blair completa e incondicional (COL 1958–1974, GBR <= 1944, USA <= 1932) y filtro competitivo."""
     n_ct = 0
     n_pact = 0
     n_usa = 0
+    n_anti_blair = 0
     kept: List[Mapping[str, Any]] = []
     for r in episodes:
         iso = str(r.get("country_iso3", "")).strip().upper()
-        s_yr = int(r.get("start_year", 0))
+        s_yr_raw = r.get("start_year", 0)
+        s_yr = int(s_yr_raw) if s_yr_raw is not None else 0
         b_sign = r.get("cabinet_ideology_bloc_sign")
         anti_blair_window = (
             (iso == "COL" and 1958 <= s_yr <= 1974)
@@ -1180,10 +1209,11 @@ def _filter_competitive_episodes_v3(
         )
         if anti_blair_window and b_sign is not None:
             is_finite_sign = False
-            try:
-                is_finite_sign = math.isfinite(float(b_sign))
-            except (TypeError, ValueError):
-                is_finite_sign = False
+            if not isinstance(b_sign, bool):
+                try:
+                    is_finite_sign = math.isfinite(float(b_sign))
+                except (TypeError, ValueError):
+                    is_finite_sign = False
             if is_finite_sign:
                 raise ConstructValidityErrorV3(
                     f"Bloqueo Anti-Tony-Blair v3.0: episodio {iso} {s_yr} con signo ideológico {b_sign}."
@@ -1192,16 +1222,17 @@ def _filter_competitive_episodes_v3(
         is_ct = bool(r.get("caretaker_flag", False))
         is_pact = bool(r.get("constitutional_pact_turnover", False))
         is_usa = bool(exclude_usa and iso == "USA")
-        if is_ct or is_pact or is_usa:
+        if is_ct or is_pact or is_usa or anti_blair_window:
             n_ct += int(is_ct)
             n_pact += int(is_pact)
             n_usa += int(is_usa)
+            n_anti_blair += int(anti_blair_window)
             continue
         dur = float(r.get("episode_duration_yr", 0.0))
         if not math.isfinite(dur) or dur <= 0.0:
             continue
         kept.append(r)
-    return kept, {"caretaker": n_ct, "pact": n_pact, "usa": n_usa}
+    return kept, {"caretaker": n_ct, "pact": n_pact, "usa": n_usa, "anti_blair_window": n_anti_blair}
 
 
 def _fit_stratified_cox_ph_lin_wei(
@@ -1695,15 +1726,24 @@ def compute_bh_fdr_ledger_v3(
     *,
     alpha_cal: float = DEFAULT_ALPHA_CALIBRATED,
     q_fdr: float = 0.05,
+    require_canonical_6: bool = False,
 ) -> Dict[str, Any]:
     """
     Aplica el procedimiento step-up Benjamini-Hochberg (`BH-FDR`) exacto sobre los `m = 6`
     endpoints primarios `PB-1..PB-6` y evalúa los criterios *kill-switch* preregistrados
     (`KS-HOOKE`, `KS-MARKOV`, `KS-TOTAL`).
     Cada entrada de `endpoints` requiere: `id` (único no vacío), `hypothesis`, `p_value`, `direction_ok` (bool).
+    Si `require_canonical_6=True` (obligatorio en el runner confirmatorio), exige exactamente
+    `len(endpoints) == 6` y el conjunto exacto de IDs `{"PB-1", "PB-2", "PB-3", "PB-4", "PB-5", "PB-6"}`.
+    `H_B4` es estrictamente dicotómica (`CONFIRMADA` / `REFUTADA`) sobre `PB-6` global bilateral.
     """
     m = len(endpoints)
     if m == 0:
+        if require_canonical_6:
+            raise ValueError(
+                "Libro mayor confirmatorio BH-FDR v3.0 exige exactamente los 6 endpoints canónicos "
+                f"{sorted(CANONICAL_PRIMARY_ENDPOINT_IDS_V3)}; recibidos 0."
+            )
         return {
             "m_endpoints": 0,
             "alpha_cal": float(alpha_cal),
@@ -1736,6 +1776,14 @@ def compute_bh_fdr_ledger_v3(
         pv, ok_p = _sanitize_ledger_p_value(e.get("p_value", 1.0))
         p_raw.append(pv)
         p_valid.append(ok_p)
+
+    if require_canonical_6 and (m != 6 or seen_ids != CANONICAL_PRIMARY_ENDPOINT_IDS_V3):
+        missing = sorted(CANONICAL_PRIMARY_ENDPOINT_IDS_V3 - seen_ids)
+        extra = sorted(seen_ids - CANONICAL_PRIMARY_ENDPOINT_IDS_V3)
+        raise ValueError(
+            "Libro mayor confirmatorio BH-FDR v3.0 exige exactamente los 6 endpoints canónicos "
+            f"{sorted(CANONICAL_PRIMARY_ENDPOINT_IDS_V3)} (m={m}, faltantes={missing}, sobrantes={extra})."
+        )
 
     order = sorted(range(m), key=lambda i: p_raw[i])
     q_vals = [1.0] * m
@@ -2246,7 +2294,7 @@ def run_v3_calibration_battery(
 ) -> Dict[str, Any]:
     """
     Ejecuta la batería completa de calibración de panel `v3.0` (5 nulos adversarios + 1 positivo)
-    a `n_mc` réplicas Monte Carlo (default `1,000`, `B = 199` exacto para malla `alpha = 0.025`), certificando:
+    a `n_mc` réplicas Monte Carlo (default `1,000`, `B = 199` exacto para malla `alpha = 0.020`, `4/200`), certificando:
       - `FPR <= 0.05` (meta margen de seguridad `<= 0.035`) en TODOS los brazos nulos relevantes
         (incluyendo los 3 contrastes secundarios `pre/post-1996` sobre desgaste, voto y hazard).
       - `Power >= 0.85` en TODOS los 4 brazos primarios bajo `P1_PHYSICS_B_MODERATE`.
@@ -2478,8 +2526,8 @@ def build_calibration_markdown(payload: Dict[str, Any]) -> str:
         "",
         "## 1. Matriz de Tasas de Detección (`FPR` en 5 Nulos Adversarios · Potencia en Positivo)",
         "",
-        "| Oráculo | Tipo | `H_B1a` Wear | `H_B1b` Hooke `θ₂` | `H_B2` Weibull `k` | `H_B3a` Tenure | `H_B3b` Hooke `ΔV` | `H_B3` Marg `|E₄|` | `H_B4` Cox PH | `H_B4` Weibull FE | Puerta |",
-        "| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |",
+        "| Oráculo | Tipo | `H_B1a` Wear | `H_B1b` Hooke `θ₂` | `H_B2` Weibull `k` | `H_B3a` Tenure | `H_B3b` Hooke `ΔV` | `H_B3` Marg `|E₄|` | `H_B4` Cox `2-col` (`PB-6`) | `H_B4` Cox `1-col` | `H_B4` Weibull FE | Puerta |",
+        "| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |",
     ]
     for oid, rec in payload["oracles"].items():
         rt = rec["rates"]
@@ -2489,7 +2537,8 @@ def build_calibration_markdown(payload: Dict[str, Any]) -> str:
             f"| `{oid}` | {kind} | `{rt['H_B1a_base_wear']['rate']:.4f}` | `{rt['H_B1b_hooke_theta2']['rate']:.4f}` | "
             f"`{rt['H_B2_weibull_hazard']['rate']:.4f}` | `{rt['H_B3a_cost_of_ruling']['rate']:.4f}` | "
             f"`{rt['H_B3b_hooke_vote_loss']['rate']:.4f}` | `{rt['H_B3_marginal_e4']['rate']:.4f}` | "
-            f"`{rt['H_B4_cox_ph_accel']['rate']:.4f}` | `{rt['H_B4_weibull_fe_accel']['rate']:.4f}` | **{st}** |"
+            f"`{rt['H_B4_cox_ph_two_sided']['rate']:.4f}` | `{rt['H_B4_cox_ph_accel']['rate']:.4f}` | "
+            f"`{rt['H_B4_weibull_fe_accel']['rate']:.4f}` | **{st}** |"
         )
 
     lines.extend([

@@ -9,14 +9,14 @@
 
 ## 1. Matriz de Tasas de Detección (`FPR` en 5 Nulos Adversarios · Potencia en Positivo)
 
-| Oráculo | Tipo | `H_B1a` Wear | `H_B1b` Hooke `θ₂` | `H_B2` Weibull `k` | `H_B3a` Tenure | `H_B3b` Hooke `ΔV` | `H_B3` Marg `|E₄|` | `H_B4` Cox PH | `H_B4` Weibull FE | Puerta |
-| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| `N1_MARKOV_MEMORYLESS` | NULO | `0.0130` | `0.0090` | `0.0190` | `0.0260` | `0.0150` | `0.0210` | `0.0120` | `0.0120` | **PASS** |
-| `N2_CONST_FRICTION_NO_HOOKE` | NULO | `1.0000` | `0.0140` | `0.0140` | `1.0000` | `0.0160` | `1.0000` | `0.0170` | `0.0130` | **PASS** |
-| `N3_HYBRID_EXOG_STEP` | NULO | `0.0130` | `0.0170` | `0.0210` | `0.0160` | `0.0140` | `0.0200` | `0.0070` | `0.0080` | **PASS** |
-| `N4_SLUTSKY_DYAD` | NULO | `0.0190` | `0.0140` | `0.0270` | `0.0160` | `0.0160` | `0.0100` | `0.0180` | `0.0160` | **PASS** |
-| `N5_CENSORING_SEPARATION_TRAP` | NULO | `0.0210` | `0.0170` | `0.0270` | `0.0160` | `0.0120` | `0.0130` | `0.0180` | `0.0130` | **PASS** |
-| `P1_PHYSICS_B_MODERATE` | POSITIVO | `1.0000` | `1.0000` | `0.9870` | `1.0000` | `0.9760` | `1.0000` | `1.0000` | `1.0000` | **PASS** |
+| Oráculo | Tipo | `H_B1a` Wear | `H_B1b` Hooke `θ₂` | `H_B2` Weibull `k` | `H_B3a` Tenure | `H_B3b` Hooke `ΔV` | `H_B3` Marg `|E₄|` | `H_B4` Cox `2-col` (`PB-6`) | `H_B4` Cox `1-col` | `H_B4` Weibull FE | Puerta |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `N1_MARKOV_MEMORYLESS` | NULO | `0.0130` | `0.0090` | `0.0190` | `0.0260` | `0.0150` | `0.0210` | `0.0140` | `0.0120` | `0.0120` | **PASS** |
+| `N2_CONST_FRICTION_NO_HOOKE` | NULO | `1.0000` | `0.0140` | `0.0140` | `1.0000` | `0.0160` | `1.0000` | `0.0210` | `0.0170` | `0.0130` | **PASS** |
+| `N3_HYBRID_EXOG_STEP` | NULO | `0.0130` | `0.0170` | `0.0210` | `0.0160` | `0.0140` | `0.0200` | `0.0180` | `0.0070` | `0.0080` | **PASS** |
+| `N4_SLUTSKY_DYAD` | NULO | `0.0190` | `0.0140` | `0.0270` | `0.0160` | `0.0160` | `0.0100` | `0.0140` | `0.0180` | `0.0160` | **PASS** |
+| `N5_CENSORING_SEPARATION_TRAP` | NULO | `0.0210` | `0.0170` | `0.0270` | `0.0160` | `0.0120` | `0.0130` | `0.0130` | `0.0180` | `0.0130` | **PASS** |
+| `P1_PHYSICS_B_MODERATE` | POSITIVO | `1.0000` | `1.0000` | `0.9870` | `1.0000` | `0.9760` | `1.0000` | `0.9990` | `1.0000` | `1.0000` | **PASS** |
 
 *Nota sobre `N2_CONST_FRICTION_NO_HOOKE`: este nulo adversario inyecta desgaste constante no-ideológico (`wear = -3.0/yr`, `theta2 = 0`) y coste de gobernar en duración (`psi_ten = 0.40`, `psi_hooke = 0`). Por diseño, `H_B1a` y `H_B3a` DEBEN detectar la fricción base (~100%), mientras que los brazos Hooke (`H_B1b`, `H_B3b`), `H_B2` (`k=1`) y `H_B4` (`beta_era=0`) deben permanecer `<= 0.035`.*
 

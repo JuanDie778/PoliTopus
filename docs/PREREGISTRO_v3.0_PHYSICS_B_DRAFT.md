@@ -62,13 +62,13 @@ Todos los estimadores están implementados y congelables desde [`scripts/physics
   con efectos fijos de país $\alpha_c$, control de luna de miel inicial $A_{c,m,0}$, covarianza CR1 por clúster país y Wild Cluster Bootstrap-t restringido (pesos de Webb de 6 puntos): $p_{\text{B1b}} = \max(p_{t,\text{CR1}},\, p_{\text{wild-t}})$.
 
 ### `H_B2` — Envejecimiento No-Markoviano de Alternancia Electoral (`Weibull k > 1`, Parlamentario sin Límite)
-- **Unidad de análisis:** Transiciones estrictamente en **elecciones competitivas con disputa ejecutiva** (`is_executive_contest == True`, bloqueando elecciones intermedias sin cambio ejecutivo posible vía `StratificationGuardError`), restringidas al estrato `PARL_NO_TERM_LIMIT` (`M = 18` países vírgenes `MARPOR_CABINET_SUPPLY`, `n_obs >= 10`).
+- **Unidad de análisis:** Transiciones estrictamente en **elecciones competitivas con disputa ejecutiva** (regla *fail-closed* obligatoria: la clave `is_executive_contest` debe estar presente, no ser `None`, tener longitud idéntica a `t_elec` y ser `100 % True`; cualquier omisión, descalce o fila intermedia `False` lanza `StratificationGuardError`), restringidas al estrato `PARL_NO_TERM_LIMIT` (`M = 18` países vírgenes `MARPOR_CABINET_SUPPLY`, `n_obs >= 10`).
 - **Endpoint Primario `E_B2`:** Verosimilitud discreta-exacta de intervalo Weibull sin sesgo de discretización:
   $$H_{c,j}(k, \alpha_c) = e^{\alpha_c}\!\Big(d_{c,j}^k - (d_{c,j} - \Delta t_{c,j})^k\Big), \qquad P(\text{flip}_{c,j}=1) = 1 - e^{-H_{c,j}}.$$
   Se contrasta $H_0: k = 1$ (Markov exacto sin memoria) vs. $H_1: k > 1$ mediante el estadístico de score eficiente de Rao por clúster país $t_{\text{score}}$ calibrado contra simulaciones Markov exactas por país (que neutralizan el sesgo finito tipo Nickell en $k$): $p_{\text{B2}} = \max(p_{t,\,M-1},\, p_{\text{Markov-sim}})$, reportando además el estimador puntual corregido por sesgo `k_weibull_bc`.
 
 ### `H_B3` — Coste Electoral de Gobernar y Pérdida de Voto Hooke (`ΔV_inc`, `ParlGov ∩ MARPOR`)
-- **Unidad de análisis:** Cambio de cuota electoral del gabinete saliente no-*caretaker* $\Delta V_{\text{inc}}(t_e) = V_{\text{inc}}(t_e) - V_{\text{inc}}(t_{e-1})$ (`is_vote_change_diff == True`, prohibiendo nivel crudo vía `ConstructValidityErrorV3`), en `M = 18` democracias parlamentarias vírgenes sin límite.
+- **Unidad de análisis:** Cambio de cuota electoral del gabinete saliente no-*caretaker* $\Delta V_{\text{inc}}(t_e) = V_{\text{inc}}(t_e) - V_{\text{inc}}(t_{e-1})$ (regla *fail-closed* obligatoria: todo registro debe declarar explícitamente `is_vote_change_diff=True`; cualquier omisión, `None`, `False` o valor no booleano lanza `ConstructValidityErrorV3`), en `M = 18` democracias parlamentarias vírgenes sin límite.
 - **Endpoint Primario `E_B3a` (Coste electoral en duración):**
   $$\Delta V_{c,e} = \alpha_c - \psi_{\text{ten}} T_{\text{bloc}}(t_{c,e}^-) + \varepsilon_{c,e}, \qquad H_1: \psi_{\text{ten}} > 0.$$
 - **Endpoint Primario `E_B3b` (Pérdida de voto Hooke por exposición ideológica acumulada $|E_4|$):**
@@ -76,20 +76,20 @@ Todos los estimadores están implementados y congelables desde [`scripts/physics
   controlando explícitamente por duración lineal y cóncava para que una fricción puramente no-ideológica (`N2_CONST_FRICTION_NO_HOOKE`) jamás genere falsos positivos (`FPR = 0.0160`). Inferencia por CR1 + Wild Cluster Bootstrap-t restringido (`Webb-6`).
 
 ### `H_B4` — Integridad Termostática `Pre-1996 vs Post-1996` (Supervivencia Real con Censura por la Derecha)
-- **Unidad de análisis:** Panel competitivo de episodios de gabinete (`cabinet_episodes_v2_0.parquet`, `M = 44` países vírgenes; exclusión obligatoria de `caretaker_flag`, `constitutional_pact_turnover`, `USA` y bloqueo Anti-Tony-Blair completo `COL 1958–1974`, `GBR <= 1944`, `USA <= 1932`).
-- **Endpoint Primario `E_B4` (Cox PH estratificado por país con covariables `ENP`, minoría y coalición):**
+- **Unidad de análisis:** Panel competitivo de episodios de gabinete (`cabinet_episodes_v2_0.parquet`, `M = 44` países vírgenes; exclusión obligatoria de `caretaker_flag`, `constitutional_pact_turnover`, `USA` y bloqueo Anti-Tony-Blair incondicional `COL 1958–1974`, `GBR <= 1944`, `USA <= 1932`: lanza `ConstructValidityErrorV3` ante signo ideológico finito y excluye incondicionalmente la ventana bajo `anti_blair_window` incluso cuando `cabinet_ideology_bloc_sign is None` y `constitutional_pact_turnover is False`).
+- **Endpoint Primario `E_B4` (`PB-6`, Cox PH estratificado por país con covariables `ENP`, minoría y coalición):**
   $$h_c(t \mid X_{c,i}) = h_{0,c}(t)\exp\!\big(\beta_{\text{era}} \mathbb{I}[\text{post1996}] + \beta_{\text{enp}} \text{ENP}_{c,i} + \beta_{\text{min}} \text{Min}_{c,i} + \beta_{\text{coal}} \text{Coal}_{c,i}\big),$$
-  con covarianza robusta por clúster país de Lin–Wei (1989) + Score Wild Bootstrap centrado (`p_two_sided_combined` para cambio estructural bilateral y `p_one_sided_accel_combined` para aceleración post-1996), corroborado por Weibull PH/AFT FE con perfil cerrado exacto.
-- **Contrastes Secundarios `Pre-1996 vs Post-1996` (estrictamente sobre países con `>= 2` obs. en ambas eras):**
-  1. Desgaste intralegislatura `EAD` (`era_post1996_wear_contrast`, `M = 20`, `FPR = 0.009 – 0.016`).
-  2. Pérdida de voto incumbente `ΔV_inc` (`era_post1996_vote_contrast`, controlando por duración, `FPR = 0.007 – 0.015`).
-  3. Hazard electoral de alternancia (`era_post1996_hazard_contrast`, controlando por $\ln(d_{\text{pre}})$ y $\ln(\Delta t)$, `FPR = 0.011 – 0.021`).
+  con covarianza robusta por clúster país de Lin–Wei (1989) + Score Wild Bootstrap centrado (`p_two_sided_combined` bilateral como contraste confirmatorio único de `PB-6` y `p_one_sided_accel_combined` como diagnóstico direccional).
+- **Diagnósticos de Homogeneidad de `H_B4` (estrictamente fuera de `BH-FDR`, no alteran el veredicto dicotómico):**
+  1. Estratificación por fuente institucional: `ParlGov (26)` vs `DPI (18)`.
+  2. Corroboración paramétrica `Weibull PH/AFT FE` con perfil cerrado exacto y censura real.
+  3. Tres contrastes de era `Pre-1996 vs Post-1996` sobre países con `>= 2` obs. en ambas eras: desgaste intralegislatura `EAD` (`era_post1996_wear_contrast`, `M = 20`, `FPR = 0.009 – 0.016`), pérdida de voto incumbente `ΔV_inc` (`era_post1996_vote_contrast`, `FPR = 0.007 – 0.015`) y hazard electoral de alternancia (`era_post1996_hazard_contrast`, `FPR = 0.011 – 0.021`).
 
 ---
 
 ## 4. Libro Mayor `BH-FDR` Confirmatorio y Reglas Simétricas de Decisión
 
-El contraste confirmatorio `v3.0` comprende exactamente **`m = 6` endpoints primarios** en un único libro mayor `BH-FDR` global (`compute_bh_fdr_ledger_v3`, $q_{\text{BH}} \le 0.05$, requiriendo además $p_{\text{cal}} \le \alpha_{\text{cal}} = 0.020$ en la dirección física preregistrada):
+El contraste confirmatorio `v3.0` comprende exactamente **`m = 6` endpoints primarios** en un único libro mayor `BH-FDR` global (`compute_bh_fdr_ledger_v3(..., require_canonical_6=True)`, exigiendo conjunto exacto `{"PB-1", "PB-2", "PB-3", "PB-4", "PB-5", "PB-6"}`, $q_{\text{BH}} \le 0.05$ y $p_{\text{cal}} \le \alpha_{\text{cal}} = 0.020$ en la dirección física preregistrada; valores `NaN`/`None`/`< 0` fallan en cerrado a `p = 1.0`):
 
 | ID | Hipótesis | Endpoint Primario | Estrato / `M` Vírgenes | Clase Causal | Dirección `H1` |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -100,9 +100,9 @@ El contraste confirmatorio `v3.0` comprende exactamente **`m = 6` endpoints prim
 | `PB-5` | `H_B3b` | Pérdida electoral Hooke por `|E_4|` (`psi_Hooke`) | `PARL_NO_TERM_LIMIT` (`M = 18`) | `Tipo A` | `psi_Hooke > 0` |
 | `PB-6` | `H_B4` | Cambio estructural de supervivencia `post-1996` (`Cox PH β_era`) | `44` países competitivos | `Tipo A` | Bilateral ($\beta_{\text{era}} \neq 0$) |
 
-### Reglas Simétricas de Veredicto por Hipótesis
-- **`CONFIRMADA`:** El/los endpoints primarios de la hipótesis superan simultáneamente $p_{\text{cal}} \le 0.020$ y $q_{\text{BH}} \le 0.05$ con signo preregistrado, y mantienen estabilidad direccional en la sensibilidad estricta (excluyendo semi-presidenciales / corroboración Weibull FE).
-- **`MATIZADA`:** En `H_B1` o `H_B3`, se confirma exactamente uno de los dos sub-endpoints primarios (típicamente la fricción base no-ideológica `H_B1a` / `H_B3a` sin la aceleración proporcional ideológica Hooke `H_B1b` / `H_B3b`, o viceversa, la proporcionalidad ideológica Hooke sin efecto medio base significativo); o en `H_B4`, cambia la supervivencia en un estrato (ParlGov vs DPI) sin homogeneidad global.
+### Reglas Simétricas de Veredicto por Hipótesis (`1A` — `H_B4` Estrictamente Dicotómica)
+- **`CONFIRMADA`:** El/los endpoints primarios de la hipótesis superan simultáneamente $p_{\text{cal}} \le 0.020$ y $q_{\text{BH}} \le 0.05$ con dirección preregistrada (`PB-1 ∧ PB-2` para `H_B1`; `PB-3` para `H_B2`; `PB-4 ∧ PB-5` para `H_B3`; `PB-6` bilateral global sobre los `44` países para `H_B4`).
+- **`MATIZADA`:** Exclusivamente en `H_B1` o `H_B3`, cuando se confirma exactamente uno de sus dos sub-endpoints primarios (`H_B1a` vs `H_B1b`, o `H_B3a` vs `H_B3b`). Las hipótesis de endpoint único (`H_B2` sobre `PB-3` y `H_B4` sobre `PB-6` global bilateral) son **estrictamente dicotómicas (`CONFIRMADA` / `REFUTADA`)**; la estratificación `ParlGov (26)` vs `DPI (18)`, la corroboración `Weibull FE` y los `3` contrastes de era (`wear`, `vote`, `hazard`) se reportan como diagnósticos de homogeneidad sin crear una categoría `MATIZADA` para `H_B4`.
 - **`REFUTADA`:** No se satisfacen simultáneamente $p_{\text{cal}} \le 0.020$ y $q_{\text{BH}} \le 0.05$ pese a potencia calibrada $\ge 85\%$, o el signo observado contradice la dirección física preregistrada.
 
 ### Brazos Exploratorios Secundarios (STRICTLY EXCLUDED de `BH-FDR` Primario)
@@ -139,15 +139,22 @@ Fuente verificada: [`reports/physics_b_v3_prep/physics_b_v3_calibration_1000mc.j
 2. **Falsación del Envejecimiento Electoral (`KS-MARKOV`):** Si `PB-3` (`H_B2`) falla en el estrato `PARL_NO_TERM_LIMIT` (`M = 18`, potencia `95.3%`), se rechaza la existencia de memoria/acumulación electoral no-markoviana universal en sistemas parlamentarios.
 3. **Colapso Total de Física B (`KS-TOTAL`):** Si $\le 1$ de los `5` mecanismos direccionales (`PB-1..PB-5`) sobrevive a `BH-FDR` ($q \le 0.05$), se da por concluida la línea de termostato híbrido macro-político en esta escala temporal.
 
-### 6.2 *Kill-Switches* Técnicos (Aborto Antes de Publicar Veredicto)
-- Cualquier violación de cuarentena (`non_sandbox_files_opened_count != 0` durante calibración o infiltración de `{ESP, GBR, NOR, USA}` en el pool confirmatorio de `44` países) invalida la ejecución.
-- Cualquier aparición de `s(t) * raw_net`, inclusión de `PRES_TERM_LIMITED` en `H_B2` primario, filas intermedias `is_executive_contest == False`, nivel crudo en `H_B3`, o violación Anti-Tony-Blair (`COL 1958–1974`, `GBR <= 1944`, `ParlGov left_right`) dispara aborto inmediato.
+### 6.2 *Kill-Switches* Técnicos y Arquitectura del Runner Confirmatorio `v3.0` (`RT-V3-01..RT-V3-14`)
+- **Runner aditivo aislado (`2A`):** El protocolo confirmatorio se implementa íntegramente bajo [`scripts/physics_b_v3/`](../scripts/physics_b_v3/) (`SCHEMA_VERSION_V3 = "physics_b_v3.0.0"`) y el orquestador CLI [`scripts/run_physics_b_v3.py`](../scripts/run_physics_b_v3.py), con **`0` bytes modificados** en `politopus/`, `tests/test_gate2_ast_quarantine.py`, `data/`, `etl/`, `oracles/` ni artefactos sellados de `Stage 1`/`Stage 2`.
+- **Única puerta de E/S (`vault_loader_v3.py`):** Todo acceso a `np.load`, `pandas`, `pyarrow` y `etl` queda confinado por AST (`RT-V3-12`) a `scripts/physics_b_v3/vault_loader_v3.py`, exigiendo físicamente `PREREGISTRO_v3.0_PHYSICS_B.json` + `.sha256` + verificación `zero_retuning` antes de abrir cualquier archivo virgen.
+- **Disparo único inmutable (`chamber_3a_v3.py`):** Cualquier intento de re-ejecución sobre un directorio ya sellado aborta con `MasterRunV3AlreadySealedError` (`RT-V3-03`); en ejecución confirmatoria usa `B = 999` (bootstrap y Markov), ordenación `sorted()`, semillas `BLAKE2b` (cero `hash()`), `require_canonical_6=True`, y segrega físicamente `3a_v3_secondary_exploratory.json` (`BRAZO_EXPLORATORIO_SECUNDARIO_V3`, excluido de `BH-FDR`).
+- **Guardas *fail-closed* verificadas por `14` vectores Red Team (`RT-V3-01..RT-V3-14`, `0` archivos vírgenes abiertos):**
+  - `RT-V3-01..RT-V3-03`: bloqueo sin sello o sin `--confirm-human-seal` (`PreregV3SealError`), adulteración de 1 byte en sello o código congelado (`ZeroRetuningV3ViolationError`), y bloqueo de re-ejecución (`MasterRunV3AlreadySealedError`).
+  - `RT-V3-04..RT-V3-05`: bloqueo de infiltración sandbox `{ESP, GBR, NOR, USA}` (`SandboxContaminationErrorV3`) y prohibición absoluta de `s(t) * raw_net` (`SignMultiplicationBannedError`).
+  - `RT-V3-06..RT-V3-09`: bloqueo *fail-closed* en `H_B2` si falta `is_executive_contest` o contiene `False`/descalce de longitud o mezcla `PRES_TERM_LIMITED`/`FRA`/`CHE` (`StratificationGuardError`); bloqueo *fail-closed* en `H_B3` si `is_vote_change_diff` no es `True` (`ConstructValidityErrorV3`); y exclusión incondicional Anti-Tony-Blair (`COL 1958–1974`, `GBR <= 1944`, `USA <= 1932`) incluso con `sign=None, pact=False` (más `ConstructValidityErrorV3` ante signo finito).
+  - `RT-V3-10..RT-V3-14`: `BH-FDR` *fail-closed* ante `NaN`/`None`/`< 0`, duplicados o conjunto `!= {PB-1..PB-6}`; bloqueo al sellar ante calibración alterada (`FPR > 0.035`, `Power < 0.85` o ceguera rota, `OracleV3FPRViolationError`); aislamiento AST estático (`0` `ParlGov left_right`, `0` `hash()`); determinismo bit a bit (`PYTHONHASHSEED=1` vs `9999`) en E2E sintético (`seal -> 3A -> compile-report`); y segregación estricta de brazos exploratorios secundarios (`m_endpoints == 6`).
 
 ---
 
 ## 7. Lista de Verificación para Firma Humana (PENDIENTE — NO SELLADO)
 
-- [ ] Revisión humana de los `4` brazos primarios (`H_B1..H_B4`) y del cuello de botella `M = 9` en `H_B1b`.
+- [ ] Revisión humana de los `4` brazos primarios (`H_B1..H_B4`), regla dicotómica `H_B4` (`1A`) y cuello de botella `M = 9` en `H_B1b`.
 - [ ] Revisión humana de `docs/POSTMORTEM_STAGE2_ERRATA_DRAFT.md`.
 - [ ] Revisión visual de los `4` países del sandbox y oráculos en la pestaña **"Física B"** de PoliTopus Studio (`python app/server.py`).
-- [ ] Autorización humana explícita para congelar el código de `v3.0`, emitir `docs/PREREGISTRO_v3.0_PHYSICS_B.json` + `.sha256` y ejecutar el contraste único sobre los `44` países vírgenes.
+- [ ] Verificación de preflight en seco (`python scripts/run_physics_b_v3.py --dry-run` — `14/14` Red Team `RT-V3-01..RT-V3-14`, `non_sandbox_files_opened_count == 0`).
+- [ ] Autorización humana explícita para emitir el sello (`python scripts/run_physics_b_v3.py --seal-prereg-v3 --confirm-human-seal`) y ejecutar el disparo único confirmatorio (`python scripts/run_physics_b_v3.py --execute-v3-global`).
