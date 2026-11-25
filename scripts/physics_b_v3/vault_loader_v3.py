@@ -296,6 +296,20 @@ def project_step_forcing_to_grid_v3(
     m = ts.size
     if m == 0:
         raise ValueError("Secuencia de forzamiento vacía.")
+    finite_t = np.isfinite(ts)
+    if not bool(np.all(finite_t)):
+        ts = ts[finite_t]
+        us = us[finite_t]
+        ss = ss[finite_t]
+        m = int(ts.size)
+        if m == 0:
+            nan_arr = np.full(n, math.nan, dtype=np.float64)
+            return {
+                "u": nan_arr.copy(),
+                "s": nan_arr.copy(),
+                "e_tau": nan_arr.copy(),
+                "t_bloc": nan_arr.copy(),
+            }
     if m >= 2 and bool(np.any(np.diff(ts) < 0.0)):
         ord_s = np.argsort(ts, kind="mergesort")
         ts = ts[ord_s]
@@ -385,16 +399,34 @@ def _build_parlgov_incumbent_vote_loss_v3(
     """Reconstruye `Delta V_inc(t_e)` estrictamente en primeras diferencias (`is_vote_change_diff=True`)."""
     sh = shares_df[shares_df["country_iso3"] == iso].copy()
     cb = cabs_df[(cabs_df["country_iso3"] == iso) & (~cabs_df["caretaker_flag"].astype(bool))].copy()
-    cb = cb.sort_values("start_t_years").reset_index(drop=True)
+    cb_sort_cols = ["start_t_years", "cabinet_id"] if "cabinet_id" in cb.columns else ["start_t_years"]
+    cb = cb.sort_values(cb_sort_cols, kind="mergesort").reset_index(drop=True)
 
     elec_map: Dict[int, Tuple[float, Dict[int, float]]] = {}
     for eid, grp in sh.groupby("election_id"):
-        t_yr = float(grp["t_years"].iloc[0])
+        t_yr = math.nan
+        for raw_t in grp["t_years"]:
+            try:
+                cand_t = float(raw_t)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(cand_t):
+                t_yr = cand_t
+                break
+        if not math.isfinite(t_yr):
+            continue
         p_map: Dict[int, float] = {}
         for r in grp.itertuples(index=False):
+            try:
+                vs_f = float(r.eff_vote_share)
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(vs_f):
+                continue
             pid = int(r.parlgov_party_id)
-            p_map[pid] = p_map.get(pid, 0.0) + float(r.eff_vote_share)
-        elec_map[int(eid)] = (t_yr, p_map)
+            p_map[pid] = p_map.get(pid, 0.0) + vs_f
+        if p_map:
+            elec_map[int(eid)] = (t_yr, p_map)
 
     sorted_elecs = sorted(elec_map.items(), key=lambda kv: (kv[1][0], kv[0]))
     t_mp = np.ascontiguousarray(marpor_forcing["t_elec"], dtype=np.float64)
@@ -419,11 +451,10 @@ def _build_parlgov_incumbent_vote_loss_v3(
         if not math.isfinite(te_f):
             continue
         for idx_e, (_, (t_pg, _)) in enumerate(sorted_elecs):
-            if not math.isfinite(t_pg):
-                continue
             diff = abs(t_pg - te_f)
             if diff < 0.65:
-                candidate_pairs.append((diff, k, idx_e))
+                # Cuantización a 1e-9 años (~0.03 s) para evitar ruido IEEE-754 en empates equidistantes
+                candidate_pairs.append((round(diff, 9), k, idx_e))
     candidate_pairs.sort()
 
     used_mp: set[int] = set()
@@ -431,6 +462,13 @@ def _build_parlgov_incumbent_vote_loss_v3(
     matched_pairs: List[Tuple[int, int]] = []
     for _, k, idx_e in candidate_pairs:
         if k in used_mp or idx_e in used_pg:
+            continue
+        te_k = float(t_mp[k])
+        t_pg_e = float(sorted_elecs[idx_e][1][0])
+        if any(
+            (te_k - float(t_mp[kp])) * (t_pg_e - float(sorted_elecs[ip][1][0])) < 0.0
+            for kp, ip in matched_pairs
+        ):
             continue
         used_mp.add(k)
         used_pg.add(idx_e)
@@ -451,7 +489,7 @@ def _build_parlgov_incumbent_vote_loss_v3(
             continue
         v_prev = sum(map_prev.get(pid, 0.0) for pid in inc_party_ids)
         v_cur = sum(map_cur.get(pid, 0.0) for pid in inc_party_ids)
-        if v_prev > 1.0:
+        if math.isfinite(v_prev) and math.isfinite(v_cur) and v_prev > 1.0:
             dv_out[k] = float(v_cur - v_prev)
 
     proj_pre = project_step_forcing_to_grid_v3(

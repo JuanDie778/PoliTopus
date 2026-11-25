@@ -51,7 +51,7 @@ Fuente auditada con ceguera absoluta: [`reports/physics_b_v3_prep/level1_readine
 
 ## 3. Las `4` Hipótesis Primarias y Endpoints Confirmatorios (`v3.0`)
 
-Todos los estimadores están implementados y congelables desde [`scripts/physics_b_v3_panel.py`](../scripts/physics_b_v3_panel.py) con nivel calibrado exacto $\alpha_{\text{cal}} = 0.020$ (`B = 199` exacto en malla `4/200`, certificando `FPR <= 0.0270 <= 0.035 < 0.050` en las `58` celdas nulas a `1,000` réplicas adversas).
+Todos los estimadores están implementados y congelables desde [`scripts/physics_b_v3_panel.py`](../scripts/physics_b_v3_panel.py) con nivel calibrado exacto $\alpha_{\text{cal}} = 0.020$ (`B = 199` exacto en malla `4/200`, certificando `FPR <= 0.0270 <= 0.035 < 0.050` en las `57` celdas nulas a `1,000` réplicas adversas más `1` estrés de elecciones anticipadas a `300` MC).
 
 ### `H_B1` — Desgaste Intralegislatura y Proporcionalidad Hooke (Sin Saltos Electorales, Cero `s(t)·raw_net`)
 - **Unidad de análisis:** Estadístico suficiente a nivel de mandato $w_{c,m} = \overline{(A_{i+4}-A_i)/\Delta t}$ calculado estrictamente sobre pares $(i, i+4)$ con `mandate_id[i+4] == mandate_id[i]` y ventana de hueco acotada $\Delta t \in [0.50, 2.00]$ años (cero saltos entre mandatos, cero interpolación; `raw_net_ead_unsmoothed_qtr` sin signo).
@@ -118,12 +118,12 @@ Todo resultado abajo llevará la etiqueta obligatoria `BRAZO_EXPLORATORIO_SECUND
 
 Fuente verificada: [`reports/physics_b_v3_prep/physics_b_v3_calibration_1000mc.json`](../reports/physics_b_v3_prep/physics_b_v3_calibration_1000mc.json) (`elapsed = 276.32 s`, `workers = 4`, `B = 199` exacto en malla `4/200`, `alpha_cal = 0.020`, `non_sandbox_files_opened_count = 0`).
 
-- **Puerta `FPR <= 0.05` (y margen de seguridad `<= 0.035`) en los `5` nulos adversarios (`5,000` paneles nulos, `58` celdas nulas incluyendo contrastes de era):** **`PASS`** (`max_null_fpr_observed = 0.0270`).
+- **Puerta `FPR <= 0.05` (y margen de seguridad `<= 0.035`) en los `5` nulos adversarios (`5,000` paneles nulos, `57` celdas nulas a `1,000` MC incluyendo contrastes de era, más `1` estrés de elecciones anticipadas a `300` MC):** **`PASS`** (`max_null_fpr_observed = 0.0270`).
   - `N1_MARKOV_MEMORYLESS`: `0.008 – 0.026`
-  - `N2_CONST_FRICTION_NO_HOOKE`: Hooke `H_B1b = 0.014`, `H_B2 = 0.014`, Hooke `H_B3b = 0.016`, Cox `H_B4 2-col (PB-6) = 0.021` (`1-col = 0.017`), contrastes de era `0.013 – 0.018` (mientras detecta fricción base real `H_B1a = 1.000`, `H_B3a = 1.000`)
+  - `N2_CONST_FRICTION_NO_HOOKE`: Hooke `H_B1b = 0.014`, `H_B2 = 0.014`, Hooke `H_B3b = 0.016`, Cox `H_B4 2-col (PB-6) = 0.021` (`1-col = 0.017`), Weibull `H_B4 = 0.013`, contrastes de era `0.013 – 0.018` (mientras detecta fricción base real `H_B1a = 1.000`, `H_B3a = 1.000`, `H_B3` marginal `|E₄| = 1.000`)
   - `N3_HYBRID_EXOG_STEP` (escalón Markov pegajoso `p_turn = 0.35` + opinión pública OU continua persistente sin reinicio): `0.007 – 0.021`
   - `N4_SLUTSKY_DYAD`: `0.007 – 0.027`
-  - `N5_CENSORING_SEPARATION_TRAP`: Cox `H_B4 2-col (PB-6) = 0.013` (`1-col = 0.018`, mediana $\beta_{\text{era}} = -0.0020$), Weibull `H_B4 = 0.013` (mediana $-0.0034$), frente a `-3.009` en el estimador congelado de `Stage 2`
+  - `N5_CENSORING_SEPARATION_TRAP`: rango global `0.009 – 0.027`; Cox `H_B4 2-col (PB-6) = 0.013` (`1-col = 0.018`, mediana $\beta_{\text{era}} = -0.0020$), Weibull `H_B4 = 0.013` (mediana $-0.0034$), frente a `-3.009` en el estimador congelado de `Stage 2`
   - Estrés adicional `H_B2` nulo con elecciones anticipadas heterogéneas (`dt ∈ [1.5, 5.0]` años, `300` MC): `FPR = 0.0167`
 - **Puerta de Potencia `>= 85%` (`P1_PHYSICS_B_MODERATE`: `wear = -2.5`, `θ₂ = +2.6`, `k = 1.48`, `ψ_ten = 0.40`, `ψ_Hooke = 5.0`, `β_era = +0.38`):** **`PASS`**
   - Panel estándar (`M = 21 / 24 / 30`, `1,000` MC): **`97.6% – 100.0%`** en todos los brazos.

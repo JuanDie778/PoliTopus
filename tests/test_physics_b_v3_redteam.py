@@ -900,3 +900,114 @@ def test_parlgov_snap_election_1to1_matching_prevents_duplicate_vote_loss() -> N
     }
     res_d = _build_parlgov_incumbent_vote_loss_v3("GRC", shares_idx0, cabs_df, mp_d)
     assert np.isnan(res_d["delta_v_inc"][0])
+
+    # Caso E: filas ParlGov con t_years=NaN (al inicio, medio o desordenadas) jamás corrompen map_prev ni idx_e==0
+    cabs_e = pd.DataFrame(
+        [
+            {"country_iso3": "GRC", "caretaker_flag": False, "start_t_years": 2005.0, "cabinet_party_specs": [(10, 1, 150.0)]},
+            {"country_iso3": "GRC", "caretaker_flag": False, "start_t_years": 2009.8, "cabinet_party_specs": [(10, 1, 160.0)]},
+        ]
+    )
+    mp_e = {
+        "t_elec": np.array([2009.76, 2012.45], dtype=np.float64),
+        "u_rel": np.array([-0.6, 0.7], dtype=np.float64),
+        "s_rel": np.array([-1.0, 1.0], dtype=np.float64),
+    }
+    for rows_nan in (
+        [
+            {"country_iso3": "GRC", "election_id": 1, "t_years": 2009.75, "parlgov_party_id": 10, "eff_vote_share": 44.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": float("nan"), "parlgov_party_id": 10, "eff_vote_share": 99.0},
+            {"country_iso3": "GRC", "election_id": 3, "t_years": 2012.46, "parlgov_party_id": 10, "eff_vote_share": 29.0},
+        ],
+        [
+            {"country_iso3": "GRC", "election_id": 1, "t_years": float("nan"), "parlgov_party_id": 10, "eff_vote_share": 99.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": 2009.75, "parlgov_party_id": 10, "eff_vote_share": 44.0},
+            {"country_iso3": "GRC", "election_id": 3, "t_years": 2012.46, "parlgov_party_id": 10, "eff_vote_share": 29.0},
+        ],
+        [
+            {"country_iso3": "GRC", "election_id": 3, "t_years": 2012.46, "parlgov_party_id": 10, "eff_vote_share": 29.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": float("nan"), "parlgov_party_id": 10, "eff_vote_share": 99.0},
+            {"country_iso3": "GRC", "election_id": 1, "t_years": 2009.75, "parlgov_party_id": 10, "eff_vote_share": 44.0},
+        ],
+    ):
+        res_e = _build_parlgov_incumbent_vote_loss_v3("GRC", pd.DataFrame(rows_nan), cabs_e, mp_e)
+        assert np.isnan(res_e["delta_v_inc"][0])
+        assert res_e["delta_v_inc"][1] == pytest.approx(-15.0)
+
+    # Caso F: empates matemáticamente equidistantes (±0.10 yr) desempatan determinísticamente a k menor pese a ruido float64
+    for t_center in (2012.15, 2012.35, 2012.45, 2012.65):
+        shares_tie = pd.DataFrame(
+            [
+                {"country_iso3": "GRC", "election_id": 1, "t_years": 2009.75, "parlgov_party_id": 10, "eff_vote_share": 44.0},
+                {"country_iso3": "GRC", "election_id": 2, "t_years": t_center, "parlgov_party_id": 10, "eff_vote_share": 29.0},
+            ]
+        )
+        mp_tie = {
+            "t_elec": np.array([2009.76, round(t_center - 0.10, 2), round(t_center + 0.10, 2)], dtype=np.float64),
+            "u_rel": np.array([-0.6, 0.5, 0.7], dtype=np.float64),
+            "s_rel": np.array([-1.0, 1.0, 1.0], dtype=np.float64),
+        }
+        res_tie = _build_parlgov_incumbent_vote_loss_v3("GRC", shares_tie, cabs_e, mp_tie)
+        dv_tie = res_tie["delta_v_inc"]
+        assert int(np.sum(np.isfinite(dv_tie))) == 1
+        assert dv_tie[1] == pytest.approx(-15.0)
+        assert np.isnan(dv_tie[2])
+
+    # Caso G: prohibición de cruce cronológico (una elección MARPOR anterior jamás se empareja con ParlGov posterior cruzando un par previo)
+    shares_cross = pd.DataFrame(
+        [
+            {"country_iso3": "GRC", "election_id": 1, "t_years": 2008.00, "parlgov_party_id": 10, "eff_vote_share": 50.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": 2012.30, "parlgov_party_id": 10, "eff_vote_share": 40.0},
+            {"country_iso3": "GRC", "election_id": 3, "t_years": 2012.60, "parlgov_party_id": 10, "eff_vote_share": 25.0},
+        ]
+    )
+    mp_cross = {
+        "t_elec": np.array([2008.00, 2012.00, 2012.44], dtype=np.float64),
+        "u_rel": np.array([-0.5, 0.5, 0.8], dtype=np.float64),
+        "s_rel": np.array([-1.0, 1.0, 1.0], dtype=np.float64),
+    }
+    res_cross = _build_parlgov_incumbent_vote_loss_v3("GRC", shares_cross, cabs_e, mp_cross)
+    dv_cross = res_cross["delta_v_inc"]
+    assert np.isnan(dv_cross[0])
+    assert np.isnan(dv_cross[1])  # 2012.00 NO puede cruzar a 2012.60 cuando 2012.44 ya emparejó con 2012.30
+    assert dv_cross[2] == pytest.approx(-10.0)
+
+    shares_cross2 = pd.DataFrame(
+        [
+            {"country_iso3": "GRC", "election_id": 1, "t_years": 2009.75, "parlgov_party_id": 10, "eff_vote_share": 44.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": 2012.46, "parlgov_party_id": 10, "eff_vote_share": 34.0},
+            {"country_iso3": "GRC", "election_id": 3, "t_years": 2012.80, "parlgov_party_id": 10, "eff_vote_share": 24.0},
+        ]
+    )
+    mp_cross2 = {
+        "t_elec": np.array([2009.76, 2012.35, 2012.46], dtype=np.float64),
+        "u_rel": np.array([-0.6, 0.5, 0.7], dtype=np.float64),
+        "s_rel": np.array([-1.0, 1.0, 1.0], dtype=np.float64),
+    }
+    res_cross2 = _build_parlgov_incumbent_vote_loss_v3("GRC", shares_cross2, cabs_e, mp_cross2)
+    assert np.isnan(res_cross2["delta_v_inc"][1])  # mayo 2012.35 no puede cruzar junio -> octubre 2012.80
+    assert res_cross2["delta_v_inc"][2] == pytest.approx(-10.0)
+
+    # Caso H: t_steps con NaN en project_step_forcing_to_grid_v3 coincide exactamente con la serie filtrada sin NaN
+    tg = np.array([2002.0, 2006.0, 2010.0], dtype=np.float64)
+    clean_p = project_step_forcing_to_grid_v3(
+        tg,
+        np.array([2000.0, 2004.0, 2008.0]),
+        np.array([0.5, -0.5, 0.8]),
+        np.array([1.0, -1.0, 1.0]),
+    )
+    for ts_dirty, us_dirty, ss_dirty in (
+        (
+            np.array([2000.0, float("nan"), 2004.0, 2008.0]),
+            np.array([0.5, 0.2, -0.5, 0.8]),
+            np.array([1.0, 1.0, -1.0, 1.0]),
+        ),
+        (
+            np.array([float("nan"), 2000.0, 2004.0, 2008.0]),
+            np.array([0.9, 0.5, -0.5, 0.8]),
+            np.array([1.0, 1.0, -1.0, 1.0]),
+        ),
+    ):
+        dirty_p = project_step_forcing_to_grid_v3(tg, ts_dirty, us_dirty, ss_dirty)
+        for key in ("u", "s", "e_tau", "t_bloc"):
+            np.testing.assert_allclose(dirty_p[key], clean_p[key], rtol=1e-12, atol=1e-12)
