@@ -217,7 +217,7 @@ def _approx_one_sided_panel_power(
     # Umbral conservador de t_{M-1, 1-alpha_cal} aproximado por expansión Cornish-Fisher
     # (exacto para M >= 8 dentro de 0.01)
     # z_0.97 = 1.8808, z_0.975 = 1.9600, z_0.965 = 1.8119
-    z_table = {0.025: 1.95996, 0.030: 1.88079, 0.035: 1.81191, 0.050: 1.64485}
+    z_table = {0.020: 2.05375, 0.025: 1.95996, 0.030: 1.88079, 0.035: 1.81191, 0.050: 1.64485}
     z_a = z_table.get(round(alpha_cal, 3), 1.88079)
     df = max(float(n_clusters - 1), 3.0)
     t_crit = z_a + (z_a**3 + z_a) / (4.0 * df) + (5.0 * z_a**5 + 16.0 * z_a**3 + 3.0 * z_a) / (96.0 * df * df)
@@ -307,8 +307,12 @@ def run_level1_physics_b_44p_audit(project_root: Path = DEFAULT_REPO_ROOT) -> Di
     marpor_ready_pres: List[str] = []
     marpor_ready_other: List[str] = []
     parlgov_ready_virgin: List[str] = []
+    parlgov_ready_parl: List[str] = []
+    parlgov_ready_pres: List[str] = []
+    parlgov_ready_other: List[str] = []
     parlgov_x_marpor_virgin: List[str] = []
     parlgov_x_marpor_parl_no_limit: List[str] = []
+    parlgov_rc_ge10_x_marpor_parl_no_limit: List[str] = []
     parlgov_x_marpor_strict_pure_parl: List[str] = []
     ead_rc_virgin: List[str] = []
     ead_ge4_mandates_virgin: List[str] = []
@@ -367,11 +371,19 @@ def run_level1_physics_b_44p_audit(project_root: Path = DEFAULT_REPO_ROOT) -> Di
         pg_y1 = int(pg_sp["year_end"]) if pg_sp is not None else None
         if in_parlgov:
             parlgov_ready_virgin.append(iso)
+            if p_strat == "PARL_NO_TERM_LIMIT":
+                parlgov_ready_parl.append(iso)
+            elif p_strat == "PRES_TERM_LIMITED":
+                parlgov_ready_pres.append(iso)
+            else:
+                parlgov_ready_other.append(iso)
         if in_parlgov and mp_has_centered_contract:
             parlgov_x_marpor_virgin.append(iso)
             if strat["eligible_h_b2_primary_parl"]:
                 parlgov_x_marpor_parl_no_limit.append(iso)
                 h_b3_parl_vote_marpor.append(iso)
+                if pg_n_obs >= 10:
+                    parlgov_rc_ge10_x_marpor_parl_no_limit.append(iso)
             if strat["eligible_h_b2_strict_pure_parl"]:
                 parlgov_x_marpor_strict_pure_parl.append(iso)
 
@@ -480,23 +492,25 @@ def run_level1_physics_b_44p_audit(project_root: Path = DEFAULT_REPO_ROOT) -> Di
     m_b4_ead = len(ead_ge4_both_eras_virgin)
 
     power_ex_ante = {
-        "alpha_calibrated_one_sided": 0.030,
+        "alpha_calibrated_one_sided": 0.020,
         "target_power": 0.85,
         "arms": {
             "H_B1a_within_term_wear_panel": {
                 "virgin_countries_M": m_b1a,
                 "assumed_moderate_effect": "wear = -2.5 pts/yr, country-level SD = 2.2 pts/yr (SNR = 1.14/country)",
-                "analytic_ex_ante_power": round(_approx_one_sided_panel_power(m_b1a, 1.14, 0.030), 4),
-                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b1a, 1.14, 0.030) >= 0.85 else "BORDERLINE",
+                "analytic_ex_ante_power": round(_approx_one_sided_panel_power(m_b1a, 1.14, 0.020), 4),
+                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b1a, 1.14, 0.020) >= 0.85 else "BORDERLINE",
             },
             "H_B1b_hooke_ideology_wear_panel": {
                 "virgin_countries_M": m_b1b,
-                "assumed_moderate_effect": "theta2 = +2.5 pts/yr per unit |u_rel| across ~8 mandates/country (country SNR = 0.85)",
-                "analytic_ex_ante_power": round(_approx_one_sided_panel_power(m_b1b, 0.85, 0.030), 4),
-                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b1b, 0.85, 0.030) >= 0.85 else "MODERATE_BOTTLENECK_EAD_X_MARPOR",
+                "virgin_countries_M_excl_che": len([c for c in ead_ge4_x_marpor_virgin if c != "CHE"]),
+                "assumed_moderate_effect": "theta2 = +2.6 pts/yr per unit |u_rel| across ~9 mandates/country (country SNR = 0.88)",
+                "analytic_ex_ante_power": round(_approx_one_sided_panel_power(m_b1b, 0.88, 0.020), 4),
+                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b1b, 0.88, 0.020) >= 0.85 else "MODERATE_BOTTLENECK_EAD_X_MARPOR",
                 "bottleneck_note": (
-                    f"Solo {m_b1b} países vírgenes poseen intersección simultánea EAD (>=4 mandatos) x MARPOR_CABINET_SUPPLY; "
-                    f"se requiere verificación directa con 1,000 réplicas MC a M={m_b1b} en Gate 2 v3.0."
+                    f"Solo {m_b1b} países vírgenes poseen intersección simultánea EAD (>=4 mandatos) x MARPOR_CABINET_SUPPLY "
+                    f"({len([c for c in ead_ge4_x_marpor_virgin if c != 'CHE'])} excluyendo CHE); "
+                    f"Gate 2 v3.0 calibra potencia exacta por Monte Carlo a M={m_b1b} y M=8 (sin CHE)."
                 ),
             },
             "H_B2_parl_weibull_hazard_k_gt_1": {
@@ -505,30 +519,31 @@ def run_level1_physics_b_44p_audit(project_root: Path = DEFAULT_REPO_ROOT) -> Di
                 "total_virgin_elections_primary_parl": sum(
                     r["marpor_n_obs"] for r in per_country if r["arm_eligibility"]["H_B2_primary_parl_no_limit"]
                 ),
-                "assumed_moderate_effect": "Weibull shape k = 1.45 across ~19 elections/country (panel SNR ~ 0.90/country)",
-                "analytic_ex_ante_power_primary": round(_approx_one_sided_panel_power(m_b2_parl, 0.90, 0.030), 4),
-                "analytic_ex_ante_power_strict": round(_approx_one_sided_panel_power(m_b2_strict, 0.90, 0.030), 4),
-                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b2_parl, 0.90, 0.030) >= 0.85 else "BORDERLINE",
+                "assumed_moderate_effect": "Weibull shape k = 1.48 across ~19 elections/country (panel SNR ~ 0.90/country)",
+                "analytic_ex_ante_power_primary": round(_approx_one_sided_panel_power(m_b2_parl, 0.90, 0.020), 4),
+                "analytic_ex_ante_power_strict": round(_approx_one_sided_panel_power(m_b2_strict, 0.90, 0.020), 4),
+                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b2_parl, 0.90, 0.020) >= 0.85 else "BORDERLINE",
             },
             "H_B3_parl_electoral_vote_loss_panel": {
                 "virgin_countries_M_parl_x_marpor": m_b3_parl,
+                "virgin_countries_M_parlgov_rc_ge10_x_marpor": len(parlgov_rc_ge10_x_marpor_parl_no_limit),
                 "virgin_countries_M_parlgov_total": len(parlgov_ready_virgin),
                 "total_virgin_elections_h_b3": sum(
                     r["marpor_n_obs"] for r in per_country if r["arm_eligibility"]["H_B3_parl_incumbent_vote_x_marpor"]
                 ),
-                "assumed_moderate_effect": "Cost of ruling (-0.35 pts/yr tenure) + Hooke (-3.0 pts per unit |E_4|), SNR = 0.82/country",
-                "analytic_ex_ante_power": round(_approx_one_sided_panel_power(m_b3_parl, 0.82, 0.030), 4),
-                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b3_parl, 0.82, 0.030) >= 0.85 else "BORDERLINE",
+                "assumed_moderate_effect": "Cost of ruling (-0.40 pp/yr tenure) + Hooke (-5.0 pp per unit |E_4|, pilot L1269), SNR = 0.85/country",
+                "analytic_ex_ante_power": round(_approx_one_sided_panel_power(m_b3_parl, 0.85, 0.020), 4),
+                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b3_parl, 0.85, 0.020) >= 0.85 else "BORDERLINE",
             },
             "H_B4_cabinet_survival_pre_post_1996_cox_weibull": {
                 "virgin_countries_M_total": m_b4_cab,
                 "virgin_countries_M_parlgov": len(parlgov_ready_virgin),
                 "virgin_countries_M_dpi_latam": len(stratum_counts["PRES_TERM_LIMITED"]),
                 "universe_47_non_usa_competitive_episodes": int(cab_panel_meta["competitive_non_usa_rows"]),
-                "assumed_moderate_effect": "Cox PH beta_era = +0.35 (HR=1.42) across ~1,300+ competitive episodes / 44 countries (SNR = 0.72/country)",
-                "analytic_ex_ante_power": round(_approx_one_sided_panel_power(m_b4_cab, 0.72, 0.030), 4),
+                "assumed_moderate_effect": "Cox PH beta_era = +0.38 (HR=1.46) across ~1,300+ competitive episodes / 44 countries (SNR = 0.72/country)",
+                "analytic_ex_ante_power": round(_approx_one_sided_panel_power(m_b4_cab, 0.72, 0.020), 4),
                 "virgin_countries_M_ead_both_eras": m_b4_ead,
-                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b4_cab, 0.72, 0.030) >= 0.85 else "BORDERLINE",
+                "adequacy_verdict": "HIGH_POWER_GE_085" if _approx_one_sided_panel_power(m_b4_cab, 0.72, 0.020) >= 0.85 else "BORDERLINE",
             },
         },
     }
@@ -574,10 +589,22 @@ def run_level1_physics_b_44p_audit(project_root: Path = DEFAULT_REPO_ROOT) -> Di
                 "zero_parlgov_left_right_enforced": True,
                 "virgin_44_covered_count": len(parlgov_ready_virgin),
                 "virgin_44_covered_countries": parlgov_ready_virgin,
+                "by_stratum": {
+                    "PARL_NO_TERM_LIMIT": {"count": len(parlgov_ready_parl), "countries": parlgov_ready_parl},
+                    "PRES_TERM_LIMITED": {"count": len(parlgov_ready_pres), "countries": parlgov_ready_pres},
+                    "SEMI_PRES_OR_DIRECTORIAL": {"count": len(parlgov_ready_other), "countries": parlgov_ready_other},
+                },
                 "intersection_parlgov_x_marpor_virgin_count": len(parlgov_x_marpor_virgin),
                 "intersection_parlgov_x_marpor_virgin_countries": parlgov_x_marpor_virgin,
                 "intersection_parl_no_limit_x_marpor_count": len(parlgov_x_marpor_parl_no_limit),
                 "intersection_parl_no_limit_x_marpor_countries": parlgov_x_marpor_parl_no_limit,
+                "intersection_parl_no_limit_rc_ge10_x_marpor_count": len(parlgov_rc_ge10_x_marpor_parl_no_limit),
+                "intersection_parl_no_limit_rc_ge10_x_marpor_countries": parlgov_rc_ge10_x_marpor_parl_no_limit,
+                "parl_no_limit_parlgov_sub_rc10_note": (
+                    "SVK está cubierto en la tabla raw ParlGov (view_election.csv, <10 elecciones RC post-1993): "
+                    f"{len(parlgov_rc_ge10_x_marpor_parl_no_limit)} países tienen PARLGOV_COMPETITION RC>=10 ∩ MARPOR "
+                    f"y {len(parlgov_x_marpor_parl_no_limit)} incluyendo SVK."
+                ),
                 "intersection_strict_pure_parl_x_marpor_count": len(parlgov_x_marpor_strict_pure_parl),
                 "intersection_strict_pure_parl_x_marpor_countries": parlgov_x_marpor_strict_pure_parl,
             },
@@ -719,6 +746,14 @@ def build_level1_markdown(payload: Dict[str, Any]) -> str:
     ea = sc["ead_quarterly_approval"]
     cb = sc["cabinet_episodes_v2_0_parquet"]
 
+    pg_parl_n = pg["by_stratum"]["PARL_NO_TERM_LIMIT"]["count"]
+    pg_pres_n = pg["by_stratum"]["PRES_TERM_LIMITED"]["count"]
+    pg_oth_n = pg["by_stratum"]["SEMI_PRES_OR_DIRECTORIAL"]["count"]
+    pg_oth_list = ", ".join(pg["by_stratum"]["SEMI_PRES_OR_DIRECTORIAL"]["countries"])
+    cb_parl_n = up["by_constitutional_stratum_v3"].get("PARL_NO_TERM_LIMIT", {}).get("count", 0)
+    cb_pres_n = up["by_constitutional_stratum_v3"].get("PRES_TERM_LIMITED", {}).get("count", 0)
+    cb_oth_n = cb["virgin_44_countries_covered"] - cb_parl_n - cb_pres_n
+
     lines.extend([
         "",
         "---",
@@ -728,9 +763,9 @@ def build_level1_markdown(payload: Dict[str, Any]) -> str:
         "| Fuente / Contrato | Clase Causal | Países Vírgenes (`44`) | Parlamentarios sin Límite | Presidenciales LATAM | Semi-Pres / Dir. | Detalle de Contrato Nivel 1 |",
         "| :--- | :---: | ---: | ---: | ---: | ---: | :--- |",
         f"| `MARPOR_CABINET_SUPPLY` (`cab_rile_weighted` + `parl_rile_weighted`) | `Tipo A` | **{mp['virgin_44_rc_count']}** | {mp['by_stratum']['PARL_NO_TERM_LIMIT']['count']} | {mp['by_stratum']['PRES_TERM_LIMITED']['count']} | {mp['by_stratum']['SEMI_PRES_OR_DIRECTORIAL']['count']} | `n_channels == 5` verificado por manifiesto (`{mp['virgin_both_eras_pre_post_1996_count']}` con ambas eras `pre/post-1996`) |",
-        f"| `ParlGov` (votos electorales + gabinetes, cero `left_right`) | `Tipo A` | **{pg['virgin_44_covered_count']}** | 24 | 0 | 2 (`CHE, FRA`) | Intersección `ParlGov ∩ MARPOR`: **`{pg['intersection_parlgov_x_marpor_virgin_count']}`** (`{pg['intersection_parl_no_limit_x_marpor_count']}` parl. sin límite) |",
-        f"| `EAD_DYAD_APPROVAL_QUARTERLY` (`>= 4` mandatos, `span>=16y`, `N>=48`) | `Tipo B` | **{ea['virgin_44_ge4_mandates_count']}** (de `{ea['virgin_44_rc_count']}` RC) | {ea['virgin_ge4_by_stratum']['PARL_NO_TERM_LIMIT']['count']} | {ea['virgin_ge4_by_stratum']['PRES_TERM_LIMITED']['count']} | {ea['virgin_ge4_by_stratum']['SEMI_PRES_OR_DIRECTORIAL']['count']} | Intersección `EAD(>=4m) ∩ MARPOR`: **`{ea['intersection_ead_ge4_x_marpor_count']}`**; ambas eras `pre/post-1996`: **`{ea['virgin_ge4_both_eras_pre_post_1996_count']}`** |",
-        f"| `cabinet_episodes_v2_0.parquet` (supervivencia de gabinetes) | `Tipo A` | **{cb['virgin_44_countries_covered']}** | 24 (`ParlGov`) | 18 (`DPI`) | 2 (`ParlGov`) | `1,446` episodios competitivos no-USA (`47p`); `0` filas abiertas en auditoría |",
+        f"| `ParlGov` (votos electorales + gabinetes, cero `left_right`) | `Tipo A` | **{pg['virgin_44_covered_count']}** | {pg_parl_n} | {pg_pres_n} | {pg_oth_n} (`{pg_oth_list}`) | Intersección `ParlGov ∩ MARPOR`: **`{pg['intersection_parlgov_x_marpor_virgin_count']}`** (`{pg['intersection_parl_no_limit_x_marpor_count']}` parl. sin límite; `{pg['intersection_parl_no_limit_rc_ge10_x_marpor_count']}` con `PARLGOV_COMPETITION RC>=10` + `SVK` `<10` post-1993) |",
+        f"| `EAD_DYAD_APPROVAL_QUARTERLY` (`>= 4` mandatos, `span>=16y`, `N>=48`) | `Tipo B` | **{ea['virgin_44_ge4_mandates_count']}** (de `{ea['virgin_44_rc_count']}` RC) | {ea['virgin_ge4_by_stratum']['PARL_NO_TERM_LIMIT']['count']} | {ea['virgin_ge4_by_stratum']['PRES_TERM_LIMITED']['count']} | {ea['virgin_ge4_by_stratum']['SEMI_PRES_OR_DIRECTORIAL']['count']} | Intersección `EAD(>=4m) ∩ MARPOR`: **`{ea['intersection_ead_ge4_x_marpor_count']}`** (`{pw['arms']['H_B1b_hooke_ideology_wear_panel']['virgin_countries_M_excl_che']}` excl. `CHE`); ambas eras `pre/post-1996`: **`{ea['virgin_ge4_both_eras_pre_post_1996_count']}`** |",
+        f"| `cabinet_episodes_v2_0.parquet` (supervivencia de gabinetes) | `Tipo A` | **{cb['virgin_44_countries_covered']}** | {cb_parl_n} (`ParlGov`) | {cb_pres_n} (`DPI`) | {cb_oth_n} (`ParlGov`) | `{cb['universe_47_non_usa_competitive_rows']:,}` episodios competitivos no-USA (`47p`); `0` filas abiertas en auditoría |",
         "",
         "---",
         "",

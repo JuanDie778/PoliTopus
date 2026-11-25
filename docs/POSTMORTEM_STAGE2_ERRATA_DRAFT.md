@@ -41,8 +41,8 @@ En Cámara `3B+` (`HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS`, [`3b_deep_dive_po
 - **Evidencia en `Stage 2` sellado:** `INFORME_STAGE2_GLOBAL.md` (L120–121) reportó `pooled beta_era_net = -3.22493` con `IC95% = [-2.92549, -1.99598]` (nótese que el punto estimado queda incluso fuera de su propio intervalo bootstrap por sesgo de separación; `PARLGOV = -3.9985`, `DPI = -3.1785`).
 - **Reproducción forense cuantitativa (datos sintéticos `N5_CENSORING_SEPARATION_TRAP`, $\beta_{\text{era,true}} = 0.0$ exacto):**
   - Estimador congelado `fit_cloglog_panel_fe_enp` (`n = 30` réplicas): mediana **`beta_era = -3.009`** (mín. `-3.163`) — reproduce casi al decimal el `-3.22` de `Stage 2` cuando el efecto real es **cero**.
-  - Nuevo estimador `v3.0` Cox PH estratificado (`scripts/physics_b_v3_panel.py`, `1,000` réplicas): mediana **`-0.0020`**, `FPR = 0.0210`.
-  - Nuevo estimador `v3.0` Weibull FE con censura real (`1,000` réplicas): mediana **`-0.0034`**, `FPR = 0.0230`.
+  - Nuevo estimador `v3.0` Cox PH estratificado (`scripts/physics_b_v3_panel.py`, `1,000` réplicas, `B = 199`, Score Wild Bootstrap centrado): mediana **`-0.0020`**, `FPR = 0.0180`.
+  - Nuevo estimador `v3.0` Weibull FE con censura real (`1,000` réplicas): mediana **`-0.0034`**, `FPR = 0.0130`.
 - **Acción correctiva:** No se modifica `politopus/panel_fe_v2.py` (congelado). El estimador `Arm 4B.1` de `Stage 2` debe marcarse en el manuscrito como **inválido por artefacto de censura administrativa**, y su hipótesis científica (`Pre-1996 vs Post-1996`) se re-especifica limpiamente en `v3.0` `H_B4` con Cox PH + Weibull FE real.
 
 ---
@@ -63,7 +63,7 @@ En Cámara `3B+` (`HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS`, [`3b_deep_dive_po
   - saltos abruptos de signo opuesto en cada alternancia, y
   - pendientes descendentes cuando $s = +1$ y ascendentes cuando $s = -1$, imitando un termostato ideológico perfecto (`Skill_OOS = +0.111`, `beta = +0.667`, `C_reg = 1.0` en desgaste constante puro).
 - **Reproducción forense (`N2_CONST_FRICTION_NO_HOOKE`, $\theta_2 = 0$):** `s(t) * raw_net` produce `beta_thermo` espurio mediano `+0.2119` (`40.0% > +0.25`).
-- **Solución `v3.0`:** Prohibición dura por código (`SignMultiplicationBannedError`) en `scripts/physics_b_v3_panel.py`. `H_B1` opera exclusivamente sobre pendientes intralegislatura sin signo (`H_B1a`) y su regresión con efectos fijos frente a $|u_{\text{rel}}|$ (`H_B1b`, `FPR = 0.018` bajo `N2_CONST_FRICTION_NO_HOOKE`).
+- **Solución `v3.0`:** Prohibición dura por código (`SignMultiplicationBannedError`) en `scripts/physics_b_v3_panel.py`. `H_B1` opera exclusivamente sobre pendientes intralegislatura sin signo (`H_B1a`) y su regresión con efectos fijos frente a $|u_{\text{rel}}|$ (`H_B1b`, `FPR = 0.0140` bajo `N2_CONST_FRICTION_NO_HOOKE`).
 
 ---
 
@@ -74,15 +74,15 @@ En Cámara `3B+` (`HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS`, [`3b_deep_dive_po
 
 ---
 
-### Errata `E5` (MODERADA DE PILOTO — `dv_pres` No Usado y `Psi_3a` al Límite `0.050`)
+### Errata `E5` (MODERADA DE PILOTO — `dv_pres` No Usado / Alineación de Partido en `USA` y `Psi_3a` al Límite `0.050`)
 - **Ubicación:** [`scripts/pilot_physics_b.py`](../scripts/pilot_physics_b.py) líneas `1674–1680` y tabla de oráculos (`N_HYBRID_EXOG_STEP` `Psi_3a = 0.050` en `200` réplicas).
-- **Mecanismo:** En L1674–1675 se calculó `dv_pres = np.diff(v_pres)` (cambio interelectoral del margen presidencial), pero en L1679 se pasó inadvertidamente `v_pres` (el nivel crudo). Por otro lado, la permutación por bloques de tamaño 2 en una serie corta individual (`N ~ 20`) con ruido `MA(1)` rozó `FPR = 0.050`.
-- **Solución `v3.0`:** `ConstructValidityErrorV3` exige `is_vote_change_diff == True` (corregido también en `app/physics_b_inspector.py` para `USA`: `22` diferencias reales post-1933), y `H_B3` en panel FE utiliza covarianza robusta por clúster país + Wild Cluster Bootstrap-t restringido (`Webb-6`), reduciendo el `FPR` a **`0.010 – 0.022`** en `1,000` réplicas adversas.
+- **Mecanismo:** En L1674–1675 se calculó `dv_pres = np.diff(v_pres)` (que además de no usarse en L1679 — donde se pasó el nivel crudo `v_pres` — restaba el margen del partido derrotado anterior tras cada alternancia de Casa Blanca porque `v_pres` mide el margen 2-partidos del partido *incumbente*, cuyo signo cambia al cambiar de partido: p. ej., Obama 2012 pasó de `+7.36` a `+3.92`, pérdida real `-1.72 pp`, mientras `np.diff` daba `+11.28`). Por otro lado, la permutación por bloques de tamaño 2 en una serie corta individual (`N ~ 20`) con ruido `MA(1)` rozó `FPR = 0.050`.
+- **Solución `v3.0`:** `ConstructValidityErrorV3` exige `is_vote_change_diff == True` (corregido también en `app/physics_b_inspector.py` para `USA` con alineación exacta de mismo partido en puntos porcentuales 2-partidos `0.5 * (margen_k - margen_propio_{k-1})`, dando `mean ΔV_inc = -2.43 pp` sobre `22` diferencias post-1933), y `H_B3` en panel FE utiliza covarianza robusta por clúster país + Wild Cluster Bootstrap-t restringido (`Webb-6`, `B = 199`, $\alpha_{\text{cal}} = 0.020$), reduciendo el `FPR` a **`0.010 – 0.026`** en `1,000` réplicas adversas.
 
 ---
 
 ### Errata `E6` (LIMITACIONES ESTRUCTURALES DOCUMENTADAS DE `Stage 2`)
-1. **Subpotencia de relojes electorales cortos (`SAFEGUARD-3`):** `22/33` relojes `F1` en `Stage 2` quedaron clasificados como `INCONCLUSO_BAJO_FRONTERA` (`G4/G5`, `N = 10–25`), lo que motivó el paso en `v3.0` de tests país-a-país a **inferencia de panel con efectos fijos** (potencia calibrada `87.3% – 100.0%` en tamaños muestrales reales vírgenes).
+1. **Subpotencia de relojes electorales cortos (`SAFEGUARD-3`):** `22/33` relojes `F1` en `Stage 2` quedaron clasificados como `INCONCLUSO_BAJO_FRONTERA` (`G4/G5`, `N = 10–25`), lo que motivó el paso en `v3.0` de tests país-a-país a **inferencia de panel con efectos fijos** (potencia calibrada `87.7% – 100.0%` en tamaños muestrales reales vírgenes).
 2. **Colapso de intersección exacta en `Q2 WEST_22_BALANCED`:** La regla de cero interpolación sobre `19` series heterogéneas redujo los años comunes a `7` (`INSUFFICIENT_COMMON_YEARS`).
 3. **Auto-degradación `3B.6` (`N10_v2 FPR = 0.052 > 0.050`):** Confirmó la fragilidad de tratar pares `EAD` suavizados (*dyad-ratios*, `Tipo B`) como osciladores 2D confirmatorios, reforzando la separación `Tipo A` vs `Tipo B` y la prohibición de `s(t) * raw_net`.
 4. **Desigualdad de Jensen en `3B.3 MEX`:** La bandera `cultural_exceeds_economic_post_2008 = True` en `MEX` reflejó `mean(galtan) > mean(rile)` sobre `4` elecciones pese a `mean(galtan_share) = 0.481 < 0.50` y pendiente secular `-0.00058/año` (ya documentado en `3b_deep_dive_post_seal.md`).

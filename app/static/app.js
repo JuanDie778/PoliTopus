@@ -91,6 +91,7 @@
       eraMode: "km",
       seed: 20261130,
       isLoading: false,
+      reqSeq: 0,
     },
   };
 
@@ -2230,11 +2231,12 @@
     $("physics-b-workspace")?.classList.toggle("hidden", !isPB);
     $("physics-b-workspace")?.classList.toggle("active", isPB);
     $("pb-global-lock-pill")?.classList.toggle("hidden", !isPB);
+    document.querySelector(".workspace-shell")?.classList.toggle("mode-physics-b", isPB);
 
     if (isPB) {
       ensurePhysicsBLoaded();
     }
-    window.setTimeout(() => window.PoliTopusCharts?.resizeAllVisible(), 60);
+    window.setTimeout(() => window.PoliTopusCharts?.resizeAllVisible(), 80);
   }
 
   async function ensurePhysicsBLoaded() {
@@ -2286,7 +2288,7 @@
   }
 
   async function loadPhysicsBTarget(targetId) {
-    if (state.physicsB.isLoading) return;
+    const seq = ++state.physicsB.reqSeq;
     state.physicsB.isLoading = true;
     state.physicsB.activeTarget = targetId;
 
@@ -2297,12 +2299,16 @@
     try {
       const qs = new URLSearchParams({ target: targetId, seed: String(state.physicsB.seed) });
       const data = await apiFetchJson(`/api/physics-b/inspect?${qs.toString()}`);
+      if (seq !== state.physicsB.reqSeq) return;
       state.physicsB.data = data;
       renderPhysicsBView(data);
     } catch (err) {
+      if (seq !== state.physicsB.reqSeq) return;
       showToast(`Física B bloqueó o falló en ${targetId}: ${err.message}`, "error");
     } finally {
-      state.physicsB.isLoading = false;
+      if (seq === state.physicsB.reqSeq) {
+        state.physicsB.isLoading = false;
+      }
     }
   }
 
@@ -2352,7 +2358,7 @@
         {
           k: "Weibull Alternancia k (H_B2)",
           v: isNum(hz.k_weibull_hat) ? `k = ${hz.k_weibull_hat.toFixed(2)}` : "—",
-          s: `p_Markov = ${fmtPVal(hz.p_markov_sim)} · ${hz.n_alternations ?? 0}/${hz.n_transitions ?? 0} flips`,
+          s: `${isNum(hz.k_weibull_bc) ? `k_bc=${hz.k_weibull_bc.toFixed(2)} · ` : ""}p_Markov = ${fmtPVal(hz.p_markov_sim)} · ${hz.n_alternations ?? 0}/${hz.n_transitions ?? 0} flips`,
           tone: d.term_limit_confounded ? "amber" : isNum(hz.k_weibull_hat) && hz.k_weibull_hat > 1.2 ? "emerald" : "slate",
         },
         {

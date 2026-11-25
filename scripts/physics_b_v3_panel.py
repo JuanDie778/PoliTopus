@@ -50,7 +50,7 @@ if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 ALLOWED_SANDBOX_ISO3 = frozenset({"ESP", "GBR", "NOR", "USA"})
-DEFAULT_ALPHA_CALIBRATED = 0.025  # margen de seguridad estricto para FPR <= 0.035 (< 0.05) en 1,000 réplicas
+DEFAULT_ALPHA_CALIBRATED = 0.020  # umbral calibrado exacto (4/200 en B=199) para garantizar FPR <= 0.035 (< 0.05) en 58 celdas nulas a 1,000 MC
 DEFAULT_ALPHA_NOMINAL = 0.05
 MASTER_SEED_V3 = 20261130
 
@@ -337,6 +337,16 @@ def summarize_country_mandate_wear(
     if n <= h + 1:
         return []
 
+    if n >= 2 and bool(np.any(np.diff(t) < 0.0)):
+        ord_t = np.argsort(t, kind="mergesort")
+        t = t[ord_t]
+        a = a[ord_t]
+        mids = mids[ord_t]
+        u_abs = u_abs[ord_t]
+
+    dt_min = max(0.20, 0.125 * float(h))
+    dt_max = max(1.50, 0.50 * float(h))
+
     by_m: Dict[int, List[Tuple[float, float, float, float]]] = {}
     for i in range(n - h):
         m_i = int(mids[i])
@@ -345,7 +355,7 @@ def summarize_country_mandate_wear(
         if not (math.isfinite(a[i]) and math.isfinite(a[i + h]) and math.isfinite(u_abs[i])):
             continue
         dt_i = float(t[i + h] - t[i])
-        if dt_i < 0.20:
+        if dt_i < dt_min or dt_i > dt_max:
             continue
         rate_i = float((a[i + h] - a[i]) / dt_i)
         by_m.setdefault(m_i, []).append((rate_i, float(a[i]), float(u_abs[i]), float(t[i])))
@@ -768,16 +778,19 @@ def evaluate_h_b2_weibull_hazard_panel(
     alpha_cal: float = DEFAULT_ALPHA_CALIBRATED,
     n_markov_sim: int = 199,
     n_boot_ci: int = 0,
+    n_boot_era: int = 199,
+    compute_k_bc: bool = True,
     rng: Optional[np.random.Generator] = None,
 ) -> Dict[str, Any]:
     """
     Evalúa el Brazo `H_B2`: envejecimiento no-markoviano Weibull (`k > 1`) en democracias
-    parlamentarias SIN límite constitucional de mandato.
+    parlamentarias SIN límite constitucional de mandato, más contraste `pre-1996 vs post-1996`
+    sobre el hazard de alternancia (para `H_B4`).
 
     Guardas obligatorias:
-      1. Si `enforce_stratification_guard=True` y `required_stratum=="PARL_NO_TERM_LIMIT"`,
-         bloquea con `StratificationGuardError` cualquier país con `has_exec_term_limit=True`
-         o `stratum != "PARL_NO_TERM_LIMIT"`.
+      1. Si `enforce_stratification_guard=True`, bloquea con `StratificationGuardError`
+         cualquier país cuyo `stratum != required_stratum`, y en `PARL_NO_TERM_LIMIT`
+         bloquea además todo país con `has_exec_term_limit=True`.
       2. Bloquea filas intermedias sin disputa ejecutiva (`is_executive_contest == False`),
          erradicando el bug bienal `USA_HOUSE_POST1933` del piloto (L990, L1698).
     """
@@ -788,15 +801,23 @@ def evaluate_h_b2_weibull_hazard_panel(
     all_d: List[np.ndarray] = []
     all_f: List[np.ndarray] = []
 
+    # Acumuladores de contraste pre-1996 vs post-1996 sobre hazard de alternancia (solo países con ambas eras)
+    era_y_fl: List[float] = []
+    era_x_post: List[float] = []
+    era_x_logd: List[float] = []
+    era_x_logdt: List[float] = []
+    era_cids: List[int] = []
+    c_era_haz = 0
+
     for rec in country_elections:
         iso = str(rec["country_iso3"]).upper()
         stratum = str(rec.get("stratum", "PARL_NO_TERM_LIMIT"))
         has_limit = bool(rec.get("has_exec_term_limit", False))
         if enforce_stratification_guard:
-            if required_stratum == "PARL_NO_TERM_LIMIT" and (stratum != "PARL_NO_TERM_LIMIT" or has_limit):
+            if stratum != required_stratum or (required_stratum == "PARL_NO_TERM_LIMIT" and has_limit):
                 raise StratificationGuardError(
                     f"Bloqueo H_B2: país '{iso}' (stratum='{stratum}', has_exec_term_limit={has_limit}) "
-                    "no puede mezclarse en el estrato primario parlamentario sin límites de mandato."
+                    f"no pertenece al estrato requerido '{required_stratum}'."
                 )
             if "is_executive_contest" in rec:
                 contest_mask = np.asarray(rec["is_executive_contest"], dtype=bool)
@@ -806,13 +827,27 @@ def evaluate_h_b2_weibull_hazard_panel(
                         "(corrige el bug bienal USA_HOUSE_POST1933 del piloto)."
                     )
 
-        dt_arr, d_pre, flips = _extract_bloc_transitions(rec["t_elec"], rec["bloc_signs"])
+        te_raw = np.ascontiguousarray(rec["t_elec"], dtype=np.float64)
+        sb_raw = np.ascontiguousarray(rec["bloc_signs"], dtype=np.float64)
+        dt_arr, d_pre, flips = _extract_bloc_transitions(te_raw, sb_raw)
         if flips.size < 5 or int(np.sum(flips)) < 1 or int(np.sum(1.0 - flips)) < 1:
             continue
         blocks.append((dt_arr, d_pre, flips))
         isos_used.append(iso)
         all_d.append(d_pre)
         all_f.append(flips)
+
+        nz_t = te_raw[sb_raw != 0.0]
+        t_trans = nz_t[1:]
+        era_tr = (t_trans >= 1996.0).astype(np.float64)
+        if int(np.sum(era_tr < 0.5)) >= 2 and int(np.sum(era_tr > 0.5)) >= 2:
+            for fl_i, er_i, dp_i, dt_i in zip(flips, era_tr, d_pre, dt_arr):
+                era_y_fl.append(float(fl_i))
+                era_x_post.append(float(er_i))
+                era_x_logd.append(math.log(max(float(dp_i), 0.25)))
+                era_x_logdt.append(math.log(max(float(dt_i), 0.25)))
+                era_cids.append(c_era_haz)
+            c_era_haz += 1
 
     M = len(blocks)
     if M < 4:
@@ -821,7 +856,9 @@ def evaluate_h_b2_weibull_hazard_panel(
             "required_stratum": required_stratum,
             "n_countries": M,
             "k_weibull_hat": 1.0,
+            "k_weibull_bc": 1.0,
             "detected": False,
+            "era_post1996_hazard_contrast": {"status": "INSUFFICIENT_COUNTRIES", "n_clusters": c_era_haz, "detected": False},
         }
 
     k_hat, ll_hat, ll_k1 = _fit_weibull_profile_k(blocks)
@@ -829,7 +866,8 @@ def evaluate_h_b2_weibull_hazard_panel(
     p_t = float(stats.t.sf(t_score_obs, df=M - 1))
 
     # Calibración VECTORIZADA EXACTA bajo nulo Markov sin memoria por país (neutraliza sesgo Nickell finito)
-    if t_score_obs > 0.0 and n_markov_sim > 0:
+    k_weibull_bc: Optional[float] = None
+    if n_markov_sim > 0 and (t_score_obs > 0.0 or compute_k_bc):
         E_max = max(int(b[0].size) for b in blocks)
         dt_pad = np.ones((M, E_max), dtype=np.float64)
         valid_mask = np.zeros((M, E_max), dtype=bool)
@@ -849,13 +887,52 @@ def evaluate_h_b2_weibull_hazard_panel(
         for j in range(1, E_max):
             cur_d = np.where(fl_batch[:, :, j - 1] > 0.5, dt_pad[None, :, j], cur_d + dt_pad[None, :, j])
             d_batch[:, :, j] = cur_d
-        sim_t = _weibull_profile_score_batch_k1(dt_pad, d_batch, fl_batch, valid_mask)
-        p_markov = float((1 + int(np.sum(sim_t >= t_score_obs))) / float(B + 1))
+        if t_score_obs > 0.0:
+            sim_t = _weibull_profile_score_batch_k1(dt_pad, d_batch, fl_batch, valid_mask)
+            p_markov = float((1 + int(np.sum(sim_t >= t_score_obs))) / float(B + 1))
+        else:
+            p_markov = 1.0
+
+        # Corrección de sesgo Nickell finito en k_hat usando submuestra del mismo nulo Markov exacto
+        if compute_k_bc and B >= 15:
+            n_bc = min(25, B)
+            k_nulls = np.empty(n_bc, dtype=np.float64)
+            ec_list = [int(b[0].size) for b in blocks]
+            for bi in range(n_bc):
+                sim_blocks = [
+                    (dt_pad[ci, : ec_list[ci]], d_batch[bi, ci, : ec_list[ci]], fl_batch[bi, ci, : ec_list[ci]])
+                    for ci in range(M)
+                ]
+                k_nulls[bi], _, _ = _fit_weibull_profile_k(sim_blocks)
+            nickell_shift = float(np.median(k_nulls)) - 1.0
+            k_weibull_bc = round(max(0.35, k_hat - nickell_shift), 4)
     else:
         p_markov = 1.0
 
     p_comb = max(p_t, p_markov)
     detected = bool(k_hat > 1.0 and t_score_obs > 0.0 and p_comb <= float(alpha_cal))
+
+    # Contraste pre-1996 vs post-1996 en probabilidad de alternancia (controlando por log(d_pre) y log(dt), para H_B4)
+    if c_era_haz >= 4:
+        X_eh = np.column_stack(
+            (
+                np.asarray(era_x_post, dtype=np.float64),
+                np.asarray(era_x_logd, dtype=np.float64),
+                np.asarray(era_x_logdt, dtype=np.float64),
+            )
+        )
+        era_hazard = _panel_fe_cr1_wild_t(
+            np.asarray(era_y_fl, dtype=np.float64),
+            X_eh,
+            np.asarray(era_cids, dtype=np.int32),
+            target_col=0,
+            one_sided_positive=False,
+            n_boot=int(n_boot_era),
+            alpha_cal=alpha_cal,
+            rng=gen,
+        )
+    else:
+        era_hazard = {"status": "INSUFFICIENT_COUNTRIES", "n_clusters": c_era_haz, "detected": False}
 
     # Bootstrap por clúster país para IC 95% de k_hat (opcional cuando se solicita detalle)
     k_ci95: List[Optional[float]] = [None, None]
@@ -893,6 +970,7 @@ def evaluate_h_b2_weibull_hazard_panel(
         "n_alternations_total": int(np.sum(f_cat)),
         "empirical_turnover_rate": round(float(np.mean(f_cat)), 4),
         "k_weibull_hat": round(k_hat, 4),
+        "k_weibull_bc": k_weibull_bc,
         "k_weibull_ci95": k_ci95,
         "lrt_2dll_vs_k1": round(max(0.0, 2.0 * (ll_hat - ll_k1)), 4),
         "t_score_cluster": round(t_score_obs, 4),
@@ -901,6 +979,7 @@ def evaluate_h_b2_weibull_hazard_panel(
         "p_combined": round(p_comb, 5),
         "detected": detected,
         "empirical_hazard_bins": hazard_bins,
+        "era_post1996_hazard_contrast": era_hazard,
     }
 
 
@@ -931,10 +1010,17 @@ def evaluate_h_b3_vote_loss_panel(
     ten_all: List[float] = []
     lten_all: List[float] = []
     ae4_all: List[float] = []
-    era_all: List[float] = []
     cids_all: List[int] = []
     c_means_dv: List[float] = []
     c_idx = 0
+
+    # Solo países con >= 2 elecciones pre-1996 Y >= 2 post-1996 para era_post1996_vote_contrast
+    # (evita que países de una sola era inflen M y distorsionen CR1/Wild Bootstrap)
+    y_era_v: List[float] = []
+    x_era_v: List[float] = []
+    ten_era_v: List[float] = []
+    cid_era_v: List[int] = []
+    c_era_idx = 0
 
     for rec in country_votes:
         if rec.get("is_vote_change_diff") is False:
@@ -953,16 +1039,24 @@ def evaluate_h_b3_vote_loss_panel(
         ten_v = ten[mask]
         ae4_v = ae4[mask]
         t_v = t_el[mask]
+        era_local = (t_v >= 1996.0).astype(np.float64)
 
         c_means_dv.append(float(np.mean(dv_v)))
-        for d_i, tn_i, e_i, ti in zip(dv_v, ten_v, ae4_v, t_v):
+        for d_i, tn_i, e_i in zip(dv_v, ten_v, ae4_v):
             y_all.append(float(d_i))
             ten_all.append(float(tn_i))
             lten_all.append(math.log1p(max(float(tn_i), 0.0)))
             ae4_all.append(float(e_i))
-            era_all.append(1.0 if float(ti) >= 1996.0 else 0.0)
             cids_all.append(c_idx)
         c_idx += 1
+
+        if int(np.sum(era_local < 0.5)) >= 2 and int(np.sum(era_local > 0.5)) >= 2:
+            for d_i, tn_i, er_i in zip(dv_v, ten_v, era_local):
+                y_era_v.append(float(d_i))
+                x_era_v.append(float(er_i))
+                ten_era_v.append(float(tn_i))
+                cid_era_v.append(c_era_idx)
+            c_era_idx += 1
 
     if c_idx < 4:
         return {
@@ -971,13 +1065,13 @@ def evaluate_h_b3_vote_loss_panel(
             "arm_H_B3a_cost_of_ruling_tenure": {"status": "INSUFFICIENT_COUNTRIES", "detected": False},
             "arm_H_B3b_hooke_vote_loss": {"status": "INSUFFICIENT_COUNTRIES", "detected": False},
             "arm_H_B3_marginal_abs_e4": {"status": "INSUFFICIENT_COUNTRIES", "detected": False},
+            "era_post1996_vote_contrast": {"status": "INSUFFICIENT_COUNTRIES", "n_clusters": c_era_idx, "detected": False},
         }
 
     yv = np.asarray(y_all, dtype=np.float64)
     ten_v = np.asarray(ten_all, dtype=np.float64)
     lten_v = np.asarray(lten_all, dtype=np.float64)
     ae4_v = np.asarray(ae4_all, dtype=np.float64)
-    era_v = np.asarray(era_all, dtype=np.float64)
     cids = np.asarray(cids_all, dtype=np.int32)
 
     # H_B3a: Delta V_inc = alpha_c - psi_ten * tenure  => regresor (-tenure), H1: psi_ten > 0
@@ -1028,17 +1122,20 @@ def evaluate_h_b3_vote_loss_panel(
     )
     arm_marg_e4["psi_e4_marginal"] = arm_marg_e4["coef"]
 
-    # Contraste pre-1996 vs post-1996 en Delta V_inc (para H_B4b)
-    era_vote = _panel_fe_cr1_wild_t(
-        yv,
-        np.column_stack((era_v, -ten_v)),
-        cids,
-        target_col=0,
-        one_sided_positive=False,
-        n_boot=n_boot,
-        alpha_cal=alpha_cal,
-        rng=gen,
-    )
+    # Contraste pre-1996 vs post-1996 en Delta V_inc (estrictamente sobre países con ambas eras, para H_B4)
+    if c_era_idx >= 4:
+        era_vote = _panel_fe_cr1_wild_t(
+            np.asarray(y_era_v, dtype=np.float64),
+            np.column_stack((np.asarray(x_era_v, dtype=np.float64), -np.asarray(ten_era_v, dtype=np.float64))),
+            np.asarray(cid_era_v, dtype=np.int32),
+            target_col=0,
+            one_sided_positive=False,
+            n_boot=n_boot,
+            alpha_cal=alpha_cal,
+            rng=gen,
+        )
+    else:
+        era_vote = {"status": "INSUFFICIENT_COUNTRIES", "n_clusters": c_era_idx, "detected": False}
 
     return {
         "status": "OK",
@@ -1067,7 +1164,7 @@ def _filter_competitive_episodes_v3(
     *,
     exclude_usa: bool = True,
 ) -> Tuple[List[Mapping[str, Any]], Dict[str, int]]:
-    """Aplica guarda Anti-Tony-Blair (COL 1958–1974) y filtro competitivo estándar."""
+    """Aplica guarda Anti-Tony-Blair completa (COL 1958–1974, GBR <= 1944, USA <= 1932) y filtro competitivo."""
     n_ct = 0
     n_pact = 0
     n_usa = 0
@@ -1076,7 +1173,12 @@ def _filter_competitive_episodes_v3(
         iso = str(r.get("country_iso3", "")).strip().upper()
         s_yr = int(r.get("start_year", 0))
         b_sign = r.get("cabinet_ideology_bloc_sign")
-        if iso == "COL" and 1958 <= s_yr <= 1974 and b_sign is not None:
+        anti_blair_window = (
+            (iso == "COL" and 1958 <= s_yr <= 1974)
+            or (iso == "GBR" and s_yr <= 1944)
+            or (iso == "USA" and s_yr <= 1932)
+        )
+        if anti_blair_window and b_sign is not None:
             is_finite_sign = False
             try:
                 is_finite_sign = math.isfinite(float(b_sign))
@@ -1084,7 +1186,7 @@ def _filter_competitive_episodes_v3(
                 is_finite_sign = False
             if is_finite_sign:
                 raise ConstructValidityErrorV3(
-                    f"Bloqueo Anti-Tony-Blair v3.0: episodio COL {s_yr} con signo ideológico {b_sign}."
+                    f"Bloqueo Anti-Tony-Blair v3.0: episodio {iso} {s_yr} con signo ideológico {b_sign}."
                 )
 
         is_ct = bool(r.get("caretaker_flag", False))
@@ -1474,15 +1576,17 @@ def evaluate_h_b4_cabinet_survival_panel(
     p_cox_pos = float(stats.t.sf(t_era_cox, df=df_t))
 
     # Score Wild Bootstrap por país sobre los residuos de score Lin-Wei (U_strata)
+    # IMPORTANTE: centrar wp_b = W_b * proj_u respecto a su media por réplica para que la
+    # studentización NO sume num_b^2/(M-1) al denominador (lo que comprimiría colas e inflaría FPR).
     if n_boot > 0:
         webb = np.array([-math.sqrt(1.5), -1.0, -math.sqrt(0.5), math.sqrt(0.5), 1.0, math.sqrt(1.5)])
         U_s = cox_net["U_strata"]  # (M, p)
         c_row = cox_net["info_inv"][0, :]
         proj_u = U_s @ c_row  # (M,)
         W_b = gen.choice(webb, size=(int(n_boot), M))
-        num_b = W_b @ proj_u
-        # Varianza bootstrap con ajuste M/(M-1)
-        cent_u = (W_b * proj_u[None, :])
+        wp_u = W_b * proj_u[None, :]
+        num_b = np.sum(wp_u, axis=1)
+        cent_u = wp_u - np.mean(wp_u, axis=1, keepdims=True)
         den_b = np.sqrt(np.maximum((float(M) / float(M - 1)) * np.sum(cent_u * cent_u, axis=1), 1e-18))
         t_boot = num_b / den_b
         p_wild_two = float((1 + int(np.sum(np.abs(t_boot) >= abs(t_era_cox)))) / float(int(n_boot) + 1))
@@ -1498,7 +1602,7 @@ def evaluate_h_b4_cabinet_survival_panel(
     b_enp_cox = float(cox_net["beta"][1])
     se_enp_cox = math.sqrt(max(float(cox_net["cov_lw"][1, 1]), 1e-18))
 
-    # Weibull corroboration (con Score Wild Bootstrap por país igual que Cox PH)
+    # Weibull corroboration (con Score Wild Bootstrap centrado por país igual que Cox PH)
     weib_summary: Dict[str, Any] = {"status": weib_net.get("status", "UNAVAILABLE")}
     if weib_net.get("status") == "OK":
         Mw = int(weib_net["n_strata"])
@@ -1511,8 +1615,9 @@ def evaluate_h_b4_cabinet_survival_panel(
             webb = np.array([-math.sqrt(1.5), -1.0, -math.sqrt(0.5), math.sqrt(0.5), 1.0, math.sqrt(1.5)])
             proj_w = weib_net["U_strata"] @ weib_net["H_inv"][1, :]
             W_bw = gen.choice(webb, size=(int(n_boot), Mw))
-            num_bw = W_bw @ proj_w
-            cent_w = W_bw * proj_w[None, :]
+            wp_w = W_bw * proj_w[None, :]
+            num_bw = np.sum(wp_w, axis=1)
+            cent_w = wp_w - np.mean(wp_w, axis=1, keepdims=True)
             den_bw = np.sqrt(np.maximum((float(Mw) / float(Mw - 1)) * np.sum(cent_w * cent_w, axis=1), 1e-18))
             t_bw = num_bw / den_bw
             pw_pos_w = float((1 + int(np.sum(t_bw >= tw))) / float(int(n_boot) + 1))
@@ -1575,6 +1680,81 @@ def evaluate_h_b4_cabinet_survival_panel(
     }
 
 
+def compute_bh_fdr_ledger_v3(
+    endpoints: Sequence[Mapping[str, Any]],
+    *,
+    alpha_cal: float = DEFAULT_ALPHA_CALIBRATED,
+    q_fdr: float = 0.05,
+) -> Dict[str, Any]:
+    """
+    Aplica el procedimiento step-up Benjamini-Hochberg (`BH-FDR`) exacto sobre los `m = 6`
+    endpoints primarios `PB-1..PB-6` y evalúa los criterios *kill-switch* preregistrados
+    (`KS-HOOKE`, `KS-MARKOV`, `KS-TOTAL`).
+    Cada entrada de `endpoints` requiere: `id`, `hypothesis`, `p_value`, `direction_ok` (bool).
+    """
+    m = len(endpoints)
+    if m == 0:
+        return {"m_endpoints": 0, "rows": [], "kill_switches": {}}
+
+    p_raw = [min(1.0, max(0.0, float(e.get("p_value", 1.0)))) for e in endpoints]
+    order = sorted(range(m), key=lambda i: p_raw[i])
+    q_vals = [1.0] * m
+    running_min = 1.0
+    for rank_idx in range(m - 1, -1, -1):
+        orig_i = order[rank_idx]
+        rank_1 = rank_idx + 1
+        q_raw = p_raw[orig_i] * float(m) / float(rank_1)
+        running_min = min(running_min, q_raw)
+        q_vals[orig_i] = min(1.0, running_min)
+
+    rows: List[Dict[str, Any]] = []
+    passed_by_id: Dict[str, bool] = {}
+    for i, e in enumerate(endpoints):
+        eid = str(e["id"])
+        dir_ok = bool(e.get("direction_ok", True))
+        passed = bool(dir_ok and p_raw[i] <= float(alpha_cal) and q_vals[i] <= float(q_fdr))
+        passed_by_id[eid] = passed
+        rows.append(
+            {
+                "id": eid,
+                "hypothesis": str(e.get("hypothesis", "")),
+                "p_value": round(p_raw[i], 5),
+                "q_bh": round(q_vals[i], 5),
+                "direction_ok": dir_ok,
+                "passed_primary": passed,
+            }
+        )
+
+    b1a_ok = passed_by_id.get("PB-1", False)
+    b1b_ok = passed_by_id.get("PB-2", False)
+    b2_ok = passed_by_id.get("PB-3", False)
+    b3a_ok = passed_by_id.get("PB-4", False)
+    b3b_ok = passed_by_id.get("PB-5", False)
+    b4_ok = passed_by_id.get("PB-6", False)
+    n_dir_passed = sum(int(x) for x in (b1a_ok, b1b_ok, b2_ok, b3a_ok, b3b_ok))
+
+    verdicts = {
+        "H_B1": "CONFIRMADA" if (b1a_ok and b1b_ok) else ("MATIZADA" if b1a_ok else "REFUTADA"),
+        "H_B2": "CONFIRMADA" if b2_ok else "REFUTADA",
+        "H_B3": "CONFIRMADA" if (b3a_ok and b3b_ok) else ("MATIZADA" if b3a_ok else "REFUTADA"),
+        "H_B4": "CONFIRMADA" if b4_ok else "REFUTADA",
+    }
+    kill_switches = {
+        "KS_HOOKE_triggered": bool((b1a_ok and b3a_ok) and (not b1b_ok) and (not b3b_ok)),
+        "KS_MARKOV_triggered": bool(not b2_ok),
+        "KS_TOTAL_triggered": bool(n_dir_passed <= 1),
+        "n_directional_primary_passed_of_5": n_dir_passed,
+    }
+    return {
+        "m_endpoints": m,
+        "alpha_cal": float(alpha_cal),
+        "q_fdr": float(q_fdr),
+        "rows": rows,
+        "hypothesis_verdicts": verdicts,
+        "kill_switches": kill_switches,
+    }
+
+
 # =============================================================================
 # 6. ORÁCULOS SINTÉTICOS DE PANEL (~20–30 PAÍSES) — 5 NULOS ADVERSARIOS + 1 POSITIVO
 # =============================================================================
@@ -1609,28 +1789,35 @@ def _simulate_panel_dataset(
     n_countries_b1_hooke: int = 18,
     n_countries_b2_b3: int = 24,
     n_countries_b4: int = 30,
+    theta2_override: Optional[float] = None,
+    psi_hooke_override: Optional[float] = None,
+    snap_election_mode: bool = False,
 ) -> Dict[str, Any]:
     """
     Genera un panel sintético completo multi-país sincronizado con los 4 brazos `H_B1..H_B4`:
       - `N1_MARKOV_MEMORYLESS`: nulo puro Markov (`k=1`), aprobación OU sin desgaste (`wear=0, theta2=0`),
         votos estacionarios MA(1) (`psi=0`), gabinetes exponenciales constantes (`beta_era=0`).
       - `N2_CONST_FRICTION_NO_HOOKE`: desgaste constante no-ideológico (`wear=-3.0/yr`, `theta2=0`),
-        coste de gobernar lineal en tenure (`psi_ten=0.45`, `psi_hooke=0`), alternancia Markov (`k=1`),
-        gabinetes constantes (`beta_era=0`). Pone a prueba que los brazos Hooke (`H_B1b`, `H_B3b`)
-        NO den falsos positivos cuando el desgaste es puramente friccional sin ideología.
-      - `N3_HYBRID_EXOG_STEP`: escalón gubernamental exógeno Markov (`p_turn=0.35`) desacoplado de
-        opinión pública OU persistente + votos MA(1) + gabinetes con ENP creciente y `beta_era=0`.
+        coste de gobernar lineal + cóncavo en tenure (`psi_ten=0.40, b2=0.80`, `psi_hooke=0`), alternancia
+        Markov (`k=1`), gabinetes constantes (`beta_era=0`). Pone a prueba que los brazos Hooke
+        (`H_B1b`, `H_B3b`) NO den falsos positivos cuando el desgaste es puramente friccional sin ideología.
+      - `N3_HYBRID_EXOG_STEP`: escalón gubernamental exógeno Markov persistente (`p_turn=0.35`, bloques
+        pegajosos con `|u_rel|` constante mientras el bloque repite) desacoplado de opinión pública OU
+        continua persistente (`kappa=0.20`, SIN reinicio por mandato) + votos MA(1) + gabinetes con ENP
+        creciente (`+0.85` post-1996) y `beta_era=0`.
       - `N4_SLUTSKY_DYAD`: filtro gaussiano bilateral (`sigma=4` trim.) emulando suavizado dyad-ratios
-        sobre ruido OU (`wear=0, theta2=0`) + escalón Markov + gabinetes constantes.
+        sobre ruido OU continuo (`wear=0, theta2=0`) + escalón Markov + gabinetes constantes.
       - `N5_CENSORING_SEPARATION_TRAP`: panel histórico 1950–2025 donde 100% de los gabinetes
         pre-1996 están terminados (`event=1`), SOLO los gabinetes activos cruzando `2025.0` tienen
-        censura administrativa (`event=0`), `ENP` sube `+0.8` post-1996 con `beta_enp=+0.25`, pero
+        censura administrativa (`event=0`), `ENP` sube `+0.85` post-1996 con `beta_enp=+0.25`, pero
         `beta_era_true = 0.0` exacto (reproduce la trampa Stage 2 Q4 4B.1).
-      - `P1_PHYSICS_B_MODERATE`: señal moderada realista en los 4 brazos (`wear=-2.5`, `theta2=+2.6`,
-        Weibull `k=1.45`, coste de gobernar `-0.35/yr` + Hooke `-3.0*|E_4|`, Cox `beta_era=+0.38`).
+      - `P1_PHYSICS_B_MODERATE`: señal moderada realista consistente con el piloto (`wear=-2.5`,
+        `theta2=+2.6`, Weibull `k=1.48`, coste de gobernar `-0.40/yr` + Hooke `-5.0*|E_4|` [L1269],
+        Cox `beta_era=+0.38`).
     """
     is_pos = oracle_id == "P1_PHYSICS_B_MODERATE"
     is_const_fric = oracle_id == "N2_CONST_FRICTION_NO_HOOKE"
+    is_exog_step = oracle_id == "N3_HYBRID_EXOG_STEP"
     is_slutsky = oracle_id == "N4_SLUTSKY_DYAD"
     is_cens_trap = oracle_id == "N5_CENSORING_SEPARATION_TRAP"
 
@@ -1646,19 +1833,35 @@ def _simulate_panel_dataset(
 
     n_b1_total = max(n_countries_b1, n_countries_b1_hooke)
     for ci in range(n_b1_total):
-        # Intensidad ideológica centrada |u_rel| variable por mandato (0.10 .. 0.95)
-        u_m = rng.uniform(0.10, 0.95, size=n_m)
-        s_m = np.where(rng.random(n_m) < 0.5, 1.0, -1.0)
+        if is_exog_step:
+            # Escalón gubernamental exógeno Markov pegajoso (p_turn = 0.35): mismo bloque repite mandatos
+            s_m = np.empty(n_m, dtype=np.float64)
+            u_m = np.empty(n_m, dtype=np.float64)
+            s_cur_m = 1.0 if float(rng.random()) >= 0.5 else -1.0
+            u_cur_m = float(rng.uniform(0.15, 0.95))
+            for m_i in range(n_m):
+                if m_i > 0 and float(rng.random()) < 0.35:
+                    s_cur_m = -s_cur_m
+                    u_cur_m = float(rng.uniform(0.15, 0.95))
+                s_m[m_i] = s_cur_m
+                u_m[m_i] = u_cur_m
+        else:
+            # Intensidad ideológica centrada |u_rel| variable por mandato (0.10 .. 0.95)
+            u_m = rng.uniform(0.10, 0.95, size=n_m)
+            s_m = np.where(rng.random(n_m) < 0.5, 1.0, -1.0)
         u_q = u_m[mids_q]
         s_q = s_m[mids_q]
 
         if is_slutsky:
             ou_raw = _sim_ou_1d(n_q, 0.25, kappa=0.35, sigma=8.5, rng=rng)
             raw_app = _gaussian_bilateral_smooth(ou_raw, sigma_steps=4.0) + rng.normal(0.0, 0.9, size=n_q)
+        elif is_exog_step:
+            # Opinión pública OU continua persistente (SIN reinicio en elecciones) totalmente desacoplada del escalón
+            raw_app = _sim_ou_1d(n_q, 0.25, kappa=0.20, sigma=7.5, rng=rng) + rng.normal(0.0, 0.9, size=n_q)
         else:
             raw_app = np.empty(n_q, dtype=np.float64)
             base_wear = -3.0 if is_const_fric else (-2.5 if is_pos else 0.0)
-            theta2_true = 3.2 if is_pos else 0.0
+            theta2_true = (float(theta2_override) if theta2_override is not None else 2.6) if is_pos else 0.0
             c_wear_re = float(rng.normal(0.0, 0.7)) if (is_const_fric or is_pos) else 0.0
             for m_i in range(n_m):
                 idx = np.where(mids_q == m_i)[0]
@@ -1686,13 +1889,21 @@ def _simulate_panel_dataset(
     gamma_e4 = math.log(2.0) / 4.0
 
     for ci in range(n_countries_b2_b3):
-        # 20 elecciones parlamentarias reales con ligera irregularidad (3.2–4.5 yr, sin midterms)
+        # 20 elecciones parlamentarias reales con irregularidad (o modo snap-elections heterogéneas [1.5, 5.0])
         n_el = 20
-        dts = rng.uniform(3.2, 4.5, size=n_el - 1)
+        if snap_election_mode:
+            dts = rng.uniform(1.5, 5.0, size=n_el - 1)
+        elif is_exog_step:
+            dts = rng.uniform(2.5, 4.8, size=n_el - 1)
+        else:
+            dts = rng.uniform(3.2, 4.5, size=n_el - 1)
         t_el = np.concatenate(([1946.0], 1946.0 + np.cumsum(dts)))
         # Tasa base heterogénea por país (lambda_c de alternancia ~ 0.06–0.13 / yr)
         lam_c = float(rng.uniform(0.06, 0.13))
-        if k_true > 1.0:
+        if is_exog_step:
+            # Tasa fija exógena Markov p_turn ~ 0.35 por ciclo de ~3.65 yr
+            lam_c = -math.log(1.0 - 0.35) / 3.65
+        elif k_true > 1.0:
             # Re-escalar lambda_c para mantener tasa media de alternancia realista (~0.35-0.42 por elección)
             lam_c = lam_c / (4.0 ** (k_true - 1.0))
 
@@ -1702,13 +1913,14 @@ def _simulate_panel_dataset(
         pre_e4 = np.empty(n_el, dtype=np.float64)
         s_cur = 1.0 if float(rng.random()) >= 0.5 else -1.0
         u_cur = s_cur * float(rng.uniform(0.20, 0.95))
-        d_cur = 4.0
-        e_cur = u_cur * (1.0 - math.exp(-gamma_e4 * 4.0))
+        # Corrección forense: d_cur = 0.0 tras elección 0 (consistente con _extract_bloc_transitions d_pre[0] = dt_1)
+        d_cur = 0.0
+        e_cur = 0.0
 
         s_el[0] = s_cur
         u_el[0] = u_cur
-        pre_ten[0] = d_cur
-        pre_e4[0] = e_cur
+        pre_ten[0] = 4.0
+        pre_e4[0] = u_cur * (1.0 - math.exp(-gamma_e4 * 4.0))
 
         for j in range(1, n_el):
             dt_j = float(t_el[j] - t_el[j - 1])
@@ -1727,9 +1939,11 @@ def _simulate_panel_dataset(
             if flipped:
                 s_cur = -s_cur
                 d_cur = 0.0
+                u_cur = s_cur * float(rng.uniform(0.20, 0.95))
             else:
                 d_cur = d_end
-            u_cur = s_cur * float(rng.uniform(0.20, 0.95))
+                if not is_exog_step:
+                    u_cur = s_cur * float(rng.uniform(0.20, 0.95))
             e_cur = e_pre
             s_el[j] = s_cur
             u_el[j] = u_cur
@@ -1739,8 +1953,8 @@ def _simulate_panel_dataset(
         v_eps = rng.normal(0.0, 2.2, size=n_el + 1)
         ma1_noise = np.diff(v_eps)
         if is_pos:
-            # Igual calibración que pilot_physics_b.py L1269 (psi_hooke = 5.0 sobre |E_4|, psi_ten = 0.40)
-            dv_inc = -0.40 * pre_ten - 5.0 * np.abs(pre_e4) + ma1_noise
+            psi_h_val = float(psi_hooke_override) if psi_hooke_override is not None else 5.0
+            dv_inc = -0.40 * pre_ten - psi_h_val * np.abs(pre_e4) + ma1_noise
         elif is_const_fric:
             # Fricción no-ideológica pura en tenure (incluyendo curvatura cóncava), ZERO Hooke!
             dv_inc = -0.40 * pre_ten - 0.80 * np.log1p(pre_ten) + ma1_noise
@@ -1840,8 +2054,22 @@ def _simulate_panel_dataset(
     }
 
 
-def _run_panel_calibration_replica(args: Tuple[str, int, float, int, int, int, int, int]) -> Dict[str, Any]:
-    oracle_id, rep_idx, alpha_cal, n_boot_mc, n_markov_mc, m_b1, m_b2_b3, m_b4 = args
+def _run_panel_calibration_replica(
+    args: Tuple[str, int, float, int, int, int, int, int, Optional[float], Optional[float], bool]
+) -> Dict[str, Any]:
+    (
+        oracle_id,
+        rep_idx,
+        alpha_cal,
+        n_boot_mc,
+        n_markov_mc,
+        m_b1,
+        m_b2_b3,
+        m_b4,
+        theta2_ov,
+        psi_h_ov,
+        snap_mode,
+    ) = args
     rng = np.random.default_rng(deterministic_seed_v3("PHYSICS_B_V3_PANEL_MC", oracle_id, rep_idx))
     sim = _simulate_panel_dataset(
         oracle_id,
@@ -1850,13 +2078,22 @@ def _run_panel_calibration_replica(args: Tuple[str, int, float, int, int, int, i
         n_countries_b1_hooke=m_b1,
         n_countries_b2_b3=m_b2_b3,
         n_countries_b4=m_b4,
+        theta2_override=theta2_ov,
+        psi_hooke_override=psi_h_ov,
+        snap_election_mode=snap_mode,
     )
 
     r_b1 = evaluate_h_b1_within_term_wear_panel(
         sim["b1_series"], h_qtr=4, alpha_cal=alpha_cal, n_boot=n_boot_mc, rng=rng
     )
     r_b2 = evaluate_h_b2_weibull_hazard_panel(
-        sim["b2_elecs"], alpha_cal=alpha_cal, n_markov_sim=n_markov_mc, n_boot_ci=0, rng=rng
+        sim["b2_elecs"],
+        alpha_cal=alpha_cal,
+        n_markov_sim=n_markov_mc,
+        n_boot_ci=0,
+        n_boot_era=n_boot_mc,
+        compute_k_bc=False,
+        rng=rng,
     )
     r_b3 = evaluate_h_b3_vote_loss_panel(
         sim["b3_votes"], alpha_cal=alpha_cal, n_boot=n_boot_mc, rng=rng
@@ -1882,6 +2119,9 @@ def _run_panel_calibration_replica(args: Tuple[str, int, float, int, int, int, i
         "b4_cox_beta": float(r_b4["cox_ph_stratified"]["beta_era_net"]),
         "b4_weib_det": bool(r_b4["weibull_fe_right_censored"].get("detected_accel", False)),
         "b4_weib_beta": float(r_b4["weibull_fe_right_censored"].get("beta_era_ph", 0.0)),
+        "era_wear_det": bool(r_b1["era_post1996_wear_contrast"].get("detected", False)),
+        "era_vote_det": bool(r_b3["era_post1996_vote_contrast"].get("detected", False)),
+        "era_haz_det": bool(r_b2["era_post1996_hazard_contrast"].get("detected", False)),
     }
 
 
@@ -1957,8 +2197,8 @@ def run_v3_calibration_battery(
     n_mc: int = 1000,
     workers: int = 4,
     alpha_cal: float = DEFAULT_ALPHA_CALIBRATED,
-    n_boot_mc: int = 99,
-    n_markov_mc: int = 99,
+    n_boot_mc: int = 199,
+    n_markov_mc: int = 199,
     m_b1: int = 21,
     m_b2_b3: int = 24,
     m_b4: int = 30,
@@ -1966,8 +2206,9 @@ def run_v3_calibration_battery(
 ) -> Dict[str, Any]:
     """
     Ejecuta la batería completa de calibración de panel `v3.0` (5 nulos adversarios + 1 positivo)
-    a `n_mc` réplicas Monte Carlo (default `1,000`), certificando:
-      - `FPR <= 0.05` (meta margen de seguridad `<= 0.035`) en TODOS los brazos nulos relevantes.
+    a `n_mc` réplicas Monte Carlo (default `1,000`, `B = 199` exacto para malla `alpha = 0.025`), certificando:
+      - `FPR <= 0.05` (meta margen de seguridad `<= 0.035`) en TODOS los brazos nulos relevantes
+        (incluyendo los 3 contrastes secundarios `pre/post-1996` sobre desgaste, voto y hazard).
       - `Power >= 0.85` en TODOS los 4 brazos primarios bajo `P1_PHYSICS_B_MODERATE`.
     """
     null_ids = (
@@ -1981,7 +2222,7 @@ def run_v3_calibration_battery(
     all_ids = null_ids + pos_ids
 
     jobs = [
-        (oid, rep, float(alpha_cal), int(n_boot_mc), int(n_markov_mc), int(m_b1), int(m_b2_b3), int(m_b4))
+        (oid, rep, float(alpha_cal), int(n_boot_mc), int(n_markov_mc), int(m_b1), int(m_b2_b3), int(m_b4), None, None, False)
         for oid in all_ids
         for rep in range(int(n_mc))
     ]
@@ -1997,13 +2238,28 @@ def run_v3_calibration_battery(
     # Mapa de qué métricas son NULAS en cada oráculo adversario:
     # Nota: en N2_CONST_FRICTION_NO_HOOKE, H_B1a (wear base) y H_B3a (tenure cost) SON verdaderamente
     # activos (wear=-3.0, psi_ten=0.40), mientras que H_B1b (Hooke theta2=0), H_B2 (k=1),
-    # H_B3b (Hooke vote=0) y H_B4 (beta_era=0) son NULOS!
+    # H_B3b (Hooke vote=0), H_B4 (beta_era=0) y los 3 contrastes de era son NULOS!
     null_arms_by_oracle: Dict[str, Tuple[str, ...]] = {
-        "N1_MARKOV_MEMORYLESS": ("b1a_det", "b1b_det", "b2_det", "b3a_det", "b3b_det", "b3_marg_det", "b4_cox_det", "b4_cox_two_det", "b4_weib_det"),
-        "N2_CONST_FRICTION_NO_HOOKE": ("b1b_det", "b2_det", "b3b_det", "b4_cox_det", "b4_cox_two_det", "b4_weib_det"),
-        "N3_HYBRID_EXOG_STEP": ("b1a_det", "b1b_det", "b2_det", "b3a_det", "b3b_det", "b3_marg_det", "b4_cox_det", "b4_cox_two_det", "b4_weib_det"),
-        "N4_SLUTSKY_DYAD": ("b1a_det", "b1b_det", "b2_det", "b3a_det", "b3b_det", "b3_marg_det", "b4_cox_det", "b4_cox_two_det", "b4_weib_det"),
-        "N5_CENSORING_SEPARATION_TRAP": ("b1a_det", "b1b_det", "b2_det", "b3a_det", "b3b_det", "b3_marg_det", "b4_cox_det", "b4_cox_two_det", "b4_weib_det"),
+        "N1_MARKOV_MEMORYLESS": (
+            "b1a_det", "b1b_det", "b2_det", "b3a_det", "b3b_det", "b3_marg_det",
+            "b4_cox_det", "b4_cox_two_det", "b4_weib_det", "era_wear_det", "era_vote_det", "era_haz_det",
+        ),
+        "N2_CONST_FRICTION_NO_HOOKE": (
+            "b1b_det", "b2_det", "b3b_det", "b4_cox_det", "b4_cox_two_det", "b4_weib_det",
+            "era_wear_det", "era_vote_det", "era_haz_det",
+        ),
+        "N3_HYBRID_EXOG_STEP": (
+            "b1a_det", "b1b_det", "b2_det", "b3a_det", "b3b_det", "b3_marg_det",
+            "b4_cox_det", "b4_cox_two_det", "b4_weib_det", "era_wear_det", "era_vote_det", "era_haz_det",
+        ),
+        "N4_SLUTSKY_DYAD": (
+            "b1a_det", "b1b_det", "b2_det", "b3a_det", "b3b_det", "b3_marg_det",
+            "b4_cox_det", "b4_cox_two_det", "b4_weib_det", "era_wear_det", "era_vote_det", "era_haz_det",
+        ),
+        "N5_CENSORING_SEPARATION_TRAP": (
+            "b1a_det", "b1b_det", "b2_det", "b3a_det", "b3b_det", "b3_marg_det",
+            "b4_cox_det", "b4_cox_two_det", "b4_weib_det", "era_wear_det", "era_vote_det", "era_haz_det",
+        ),
     }
 
     summary: Dict[str, Any] = {}
@@ -2036,6 +2292,9 @@ def run_v3_calibration_battery(
             "H_B4_cox_ph_accel": _rate("b4_cox_det"),
             "H_B4_cox_ph_two_sided": _rate("b4_cox_two_det"),
             "H_B4_weibull_fe_accel": _rate("b4_weib_det"),
+            "H_B4_era_wear_two_sided": _rate("era_wear_det"),
+            "H_B4_era_vote_two_sided": _rate("era_vote_det"),
+            "H_B4_era_hazard_two_sided": _rate("era_haz_det"),
         }
         medians = {
             "wear_rate_per_yr": round(float(np.median([r["b1a_wear"] for r in sub])), 4),
@@ -2075,27 +2334,51 @@ def run_v3_calibration_battery(
             "gate_passed": gate_ok,
         }
 
-    # También calibrar potencia específica en el cuello de botella real Nivel 1 (H_B1b M=9 y H_B2/H_B3 M=18)
+    # Calibración específica en tamaños muestrales reales Nivel 1 + pruebas de estrés de frontera
     bottleneck_check: Dict[str, Any] = {}
     if int(n_mc) >= 100:
         n_bn = min(int(n_mc), 300)
         bn_jobs = [
-            ("P1_PHYSICS_B_MODERATE", 50000 + rep, float(alpha_cal), int(n_boot_mc), int(n_markov_mc), 9, 18, 44)
+            ("P1_PHYSICS_B_MODERATE", 50000 + rep, float(alpha_cal), int(n_boot_mc), int(n_markov_mc), 9, 18, 44, None, None, False)
             for rep in range(n_bn)
         ]
+        # Estrés 1: M=8 (sin CHE) con efecto moderado (theta2=2.6) y efecto más débil (theta2=2.0, psi_hooke=3.0)
+        stress_m8_jobs = [
+            ("P1_PHYSICS_B_MODERATE", 60000 + rep, float(alpha_cal), int(n_boot_mc), int(n_markov_mc), 8, 18, 24, 2.6, 5.0, False)
+            for rep in range(n_bn)
+        ]
+        stress_weak_jobs = [
+            ("P1_PHYSICS_B_MODERATE", 70000 + rep, float(alpha_cal), int(n_boot_mc), int(n_markov_mc), 8, 18, 24, 2.0, 3.0, False)
+            for rep in range(n_bn)
+        ]
+        # Estrés 2: H_B2 nulo bajo elecciones anticipadas heterogéneas (snap elections dt in [1.5, 5.0])
+        stress_snap_jobs = [
+            ("N1_MARKOV_MEMORYLESS", 80000 + rep, float(alpha_cal), int(n_boot_mc), int(n_markov_mc), 9, 18, 24, None, None, True)
+            for rep in range(n_bn)
+        ]
+        all_extra = bn_jobs + stress_m8_jobs + stress_weak_jobs + stress_snap_jobs
         if eff_workers > 1:
             with ProcessPoolExecutor(max_workers=eff_workers) as ex:
-                bn_rows = list(ex.map(_run_panel_calibration_replica, bn_jobs, chunksize=16))
+                extra_rows = list(ex.map(_run_panel_calibration_replica, all_extra, chunksize=16))
         else:
-            bn_rows = [_run_panel_calibration_replica(j) for j in bn_jobs]
+            extra_rows = [_run_panel_calibration_replica(j) for j in all_extra]
+
+        bn_rows = extra_rows[0:n_bn]
+        s_m8_rows = extra_rows[n_bn : 2 * n_bn]
+        s_wk_rows = extra_rows[2 * n_bn : 3 * n_bn]
+        s_sn_rows = extra_rows[3 * n_bn : 4 * n_bn]
         bottleneck_check = {
             "n_mc": n_bn,
-            "panel_sizes": {"M_b1b_ead_x_marpor": 9, "M_b2_b3_parl": 18, "M_b4_cabinet_virgin": 44},
-            "power_H_B1b_at_M9": round(sum(1 for r in bn_rows if r["b1b_det"]) / n_bn, 4),
+            "panel_sizes": {"M_b1b_ead_x_marpor": 9, "M_b1b_excl_che": 8, "M_b2_b3_parl": 18, "M_b4_cabinet_virgin": 44},
+            "power_H_B1b_at_M9_theta2_26": round(sum(1 for r in bn_rows if r["b1b_det"]) / n_bn, 4),
+            "power_H_B1b_at_M8_excl_che_theta2_26": round(sum(1 for r in s_m8_rows if r["b1b_det"]) / n_bn, 4),
+            "power_H_B1b_at_M8_excl_che_weak_theta2_20": round(sum(1 for r in s_wk_rows if r["b1b_det"]) / n_bn, 4),
             "power_H_B2_at_M18": round(sum(1 for r in bn_rows if r["b2_det"]) / n_bn, 4),
             "power_H_B3a_at_M18": round(sum(1 for r in bn_rows if r["b3a_det"]) / n_bn, 4),
-            "power_H_B3b_at_M18": round(sum(1 for r in bn_rows if r["b3b_det"]) / n_bn, 4),
+            "power_H_B3b_at_M18_psi50": round(sum(1 for r in bn_rows if r["b3b_det"]) / n_bn, 4),
+            "power_H_B3b_at_M18_weak_psi30": round(sum(1 for r in s_wk_rows if r["b3b_det"]) / n_bn, 4),
             "power_H_B4_cox_at_M44": round(sum(1 for r in bn_rows if r["b4_cox_det"]) / n_bn, 4),
+            "fpr_H_B2_snap_elections_heterogeneous_null": round(sum(1 for r in s_sn_rows if r["b2_det"]) / n_bn, 4),
         }
 
     forensic = run_forensic_trap_diagnostics(n_diag=30) if run_forensic_diag else None
@@ -2186,15 +2469,35 @@ def build_calibration_markdown(payload: Dict[str, Any]) -> str:
         ps = bn["panel_sizes"]
         lines.extend([
             "",
-            "## 3. Potencia Monte Carlo Exacta en los Tamaños Muestrales Reales de los 44 Vírgenes (Nivel 1)",
+            "## 3. Potencia Monte Carlo Exacta en Tamaños Muestrales Reales (Nivel 1) y Pruebas de Estrés",
             "",
-            f"- Réplicas: `n_mc = {bn['n_mc']}` bajo `P1_PHYSICS_B_MODERATE` con tamaños reales exactos de Nivel 1:",
-            f"  - `H_B1b` (`M = {ps['M_b1b_ead_x_marpor']}` países `EAD ∩ MARPOR`): potencia = **`{bn['power_H_B1b_at_M9']*100:.1f}%`**",
-            f"  - `H_B2` (`M = {ps['M_b2_b3_parl']}` democracias parlamentarias sin límite): potencia = **`{bn['power_H_B2_at_M18']*100:.1f}%`**",
+            f"- Réplicas: `n_mc = {bn['n_mc']}` con `B = {cfg['n_boot_mc']}` (`alpha_cal = {cfg['alpha_calibrated']}` exacto en malla `{int(round(cfg['alpha_calibrated'] * (cfg['n_boot_mc'] + 1)))}/{cfg['n_boot_mc'] + 1}`):",
+            f"  - `H_B1b` (`M = {ps['M_b1b_ead_x_marpor']}` países `EAD ∩ MARPOR`, `θ₂ = +2.6`): potencia = **`{bn['power_H_B1b_at_M9_theta2_26']*100:.1f}%`**",
+            f"  - `H_B1b` (`M = {ps['M_b1b_excl_che']}` excluyendo `CHE`, `θ₂ = +2.6`): potencia = **`{bn['power_H_B1b_at_M8_excl_che_theta2_26']*100:.1f}%`**",
+            f"  - `H_B1b` frontera débil (`M = {ps['M_b1b_excl_che']}` excl. `CHE`, `θ₂ = +2.0`): potencia = **`{bn['power_H_B1b_at_M8_excl_che_weak_theta2_20']*100:.1f}%`**",
+            f"  - `H_B2` (`M = {ps['M_b2_b3_parl']}` democracias parlamentarias sin límite, `k = 1.48`): potencia = **`{bn['power_H_B2_at_M18']*100:.1f}%`**",
+            f"  - `H_B2` nulo adversario con elecciones anticipadas heterogéneas (`dt ∈ [1.5, 5.0]`): `FPR` = **`{bn['fpr_H_B2_snap_elections_heterogeneous_null']:.4f}`**",
             f"  - `H_B3a` (`M = {ps['M_b2_b3_parl']}` parl. `ParlGov ∩ MARPOR`): potencia = **`{bn['power_H_B3a_at_M18']*100:.1f}%`**",
-            f"  - `H_B3b` (`M = {ps['M_b2_b3_parl']}` parl. `ParlGov ∩ MARPOR`): potencia = **`{bn['power_H_B3b_at_M18']*100:.1f}%`**",
+            f"  - `H_B3b` (`M = {ps['M_b2_b3_parl']}`, `ψ_Hooke = 5.0` [piloto L1269]): potencia = **`{bn['power_H_B3b_at_M18_psi50']*100:.1f}%`**",
+            f"  - `H_B3b` frontera débil (`M = {ps['M_b2_b3_parl']}`, `ψ_Hooke = 3.0`, colineal con tenure): potencia = **`{bn['power_H_B3b_at_M18_weak_psi30']*100:.1f}%`**",
             f"  - `H_B4` Cox PH (`M = {ps['M_b4_cabinet_virgin']}` países vírgenes): potencia = **`{bn['power_H_B4_cox_at_M44']*100:.1f}%`**",
         ])
+
+    lines.extend([
+        "",
+        "## 3b. Tasas de Falso Positivo de Contrastes Secundarios `Pre-1996 vs Post-1996` (`H_B4` Desgaste, Voto, Hazard)",
+        "",
+        "| Oráculo Nulo | `H_B4` Era Desgaste (`2-col`) | `H_B4` Era Voto (`2-col`) | `H_B4` Era Hazard (`2-col`) |",
+        "| :--- | ---: | ---: | ---: |",
+    ])
+    for oid, rec in payload["oracles"].items():
+        if not rec["is_null"]:
+            continue
+        rt = rec["rates"]
+        lines.append(
+            f"| `{oid}` | `{rt['H_B4_era_wear_two_sided']['rate']:.4f}` | "
+            f"`{rt['H_B4_era_vote_two_sided']['rate']:.4f}` | `{rt['H_B4_era_hazard_two_sided']['rate']:.4f}` |"
+        )
 
     fd = payload.get("forensic_trap_reproduction")
     if fd:

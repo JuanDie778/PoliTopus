@@ -124,15 +124,27 @@ def test_physics_b_inspect_4_sandbox_countries(studio_base_url: str, iso: str) -
     if iso == "USA":
         assert data["stratum"] == "PRES_TERM_LIMITED"
         assert data["term_limit_confounded"] is True
-        # Post-1933 tiene 23 elecciones presidenciales -> 22 diferencias dv_pres reales!
+        # Post-1933 tiene 23 elecciones presidenciales -> 22 diferencias ΔV_inc MISMO PARTIDO en pp!
         assert data["vote_loss"]["n_elections"] == 22
+        assert -3.5 < data["vote_loss"]["mean_delta_v_inc"] < -1.5
+        pts = data["vote_loss"]["points"]
+        by_yr = {int(t): dv for t, dv in zip(pts["t_elec"], pts["delta_v_inc"])}
+        # Obama 2012 (-1.72 pp) y Dem 2024 (-3.02 pp) perdieron voto vs 2008/2020 (antes np.diff daba signo opuesto!)
+        assert by_yr[2012] < 0.0
+        assert by_yr[2024] < 0.0
     else:
         assert data["stratum"] == "PARL_NO_TERM_LIMIT"
         assert data["term_limit_confounded"] is False
 
-    # 4. Contraste Pre-1996 vs Post-1996 con Kaplan-Meier real
+    # 4. Contraste Pre-1996 vs Post-1996 con Kaplan-Meier real y filtro post-1945 (Anti-Blair GBR<=1944)
     pp = data["pre_post_1996_contrast"]
     assert pp["n_pre1996"] >= 3 and pp["n_post1996"] >= 3
+    if iso == "GBR":
+        assert pp["survival_source"] == "PARLGOV_SANDBOX_POST1945_GBR"
+        assert pp["n_pre1996"] == 19  # 10 gabinetes GBR<=1944 excluidos por Regla Anti-Tony-Blair
+    elif iso == "NOR":
+        assert pp["survival_source"] == "PARLGOV_SANDBOX_POST1945_NOR"
+        assert pp["n_pre1996"] == 23  # 31 gabinetes NOR<=1944 excluidos por homogeneidad posguerra
     assert len(pp["kaplan_meier_pre1996"]["t_yr"]) >= 2
     assert len(pp["kaplan_meier_post1996"]["t_yr"]) >= 2
 
@@ -155,7 +167,22 @@ def test_physics_b_inspect_synthetic_oracles(studio_base_url: str, oracle_id: st
     assert data["firewall_audit"]["countries_touched"] == []
     assert data["within_term_wear"]["available"] is True
     assert data["alternation_hazard"]["status"] == "OK"
+    assert data["alternation_hazard"]["k_weibull_bc"] is not None
     assert data["pre_post_1996_contrast"]["cox_ph_era"]["status"] == "OK"
+    bars = data["pre_post_1996_contrast"]["era_comparison_bars"]
+    assert len(bars["pre1996"]) == 4 and len(bars["post1996"]) == 4
+    # Las barras pre/post-1996 para ΔV_inc y alternancia se calculan por era real (no copias hardcoded)
+    assert bars["pre1996"][2] is not None and bars["post1996"][2] is not None
+    assert bars["pre1996"][3] is not None and bars["post1996"][3] is not None
+
+
+def test_physics_b_firewall_edge_case_bypass_attempts(studio_base_url: str) -> None:
+    for q in ("deu", "%20DEU%20", "fra", "che"):
+        st, err = _get_json(f"{studio_base_url}/api/physics-b/inspect?target={q}")
+        assert st == 403 and err["error_code"] == "SANDBOX_FIREWALL_BLOCKED"
+    for q in ("../DEU", "DEU/..", "ESP/../../DEU"):
+        st, err = _get_json(f"{studio_base_url}/api/physics-b/inspect?target={q}")
+        assert st == 404 and err["error_code"] == "UNKNOWN_PHYSICS_B_TARGET"
 
 
 @pytest.mark.parametrize(

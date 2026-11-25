@@ -349,6 +349,48 @@
         "SVN",
         "SWE"
       ],
+      "by_stratum": {
+        "PARL_NO_TERM_LIMIT": {
+          "count": 24,
+          "countries": [
+            "AUS",
+            "AUT",
+            "BEL",
+            "CAN",
+            "CZE",
+            "DEU",
+            "DNK",
+            "EST",
+            "FIN",
+            "GRC",
+            "HUN",
+            "IRL",
+            "ISL",
+            "ITA",
+            "LTU",
+            "LUX",
+            "LVA",
+            "NLD",
+            "NZL",
+            "POL",
+            "PRT",
+            "SVK",
+            "SVN",
+            "SWE"
+          ]
+        },
+        "PRES_TERM_LIMITED": {
+          "count": 0,
+          "countries": []
+        },
+        "SEMI_PRES_OR_DIRECTORIAL": {
+          "count": 2,
+          "countries": [
+            "CHE",
+            "FRA"
+          ]
+        }
+      },
       "intersection_parlgov_x_marpor_virgin_count": 20,
       "intersection_parlgov_x_marpor_virgin_countries": [
         "AUS",
@@ -393,6 +435,27 @@
         "SVK",
         "SWE"
       ],
+      "intersection_parl_no_limit_rc_ge10_x_marpor_count": 17,
+      "intersection_parl_no_limit_rc_ge10_x_marpor_countries": [
+        "AUS",
+        "AUT",
+        "BEL",
+        "CAN",
+        "CZE",
+        "DEU",
+        "DNK",
+        "FIN",
+        "GRC",
+        "IRL",
+        "ISL",
+        "ITA",
+        "LUX",
+        "NLD",
+        "NZL",
+        "PRT",
+        "SWE"
+      ],
+      "parl_no_limit_parlgov_sub_rc10_note": "SVK está cubierto en la tabla raw ParlGov (view_election.csv, <10 elecciones RC post-1993): 17 países tienen PARLGOV_COMPETITION RC>=10 ∩ MARPOR y 18 incluyendo SVK.",
       "intersection_strict_pure_parl_x_marpor_count": 15,
       "intersection_strict_pure_parl_x_marpor_countries": [
         "AUS",
@@ -783,37 +846,39 @@
     }
   },
   "ex_ante_panel_power_assessment": {
-    "alpha_calibrated_one_sided": 0.03,
+    "alpha_calibrated_one_sided": 0.02,
     "target_power": 0.85,
     "arms": {
       "H_B1a_within_term_wear_panel": {
         "virgin_countries_M": 21,
         "assumed_moderate_effect": "wear = -2.5 pts/yr, country-level SD = 2.2 pts/yr (SNR = 1.14/country)",
-        "analytic_ex_ante_power": 0.999,
+        "analytic_ex_ante_power": 0.9979,
         "adequacy_verdict": "HIGH_POWER_GE_085"
       },
       "H_B1b_hooke_ideology_wear_panel": {
         "virgin_countries_M": 9,
-        "assumed_moderate_effect": "theta2 = +2.5 pts/yr per unit |u_rel| across ~8 mandates/country (country SNR = 0.85)",
-        "analytic_ex_ante_power": 0.6257,
+        "virgin_countries_M_excl_che": 8,
+        "assumed_moderate_effect": "theta2 = +2.6 pts/yr per unit |u_rel| across ~9 mandates/country (country SNR = 0.88)",
+        "analytic_ex_ante_power": 0.5671,
         "adequacy_verdict": "MODERATE_BOTTLENECK_EAD_X_MARPOR",
-        "bottleneck_note": "Solo 9 países vírgenes poseen intersección simultánea EAD (>=4 mandatos) x MARPOR_CABINET_SUPPLY; se requiere verificación directa con 1,000 réplicas MC a M=9 en Gate 2 v3.0."
+        "bottleneck_note": "Solo 9 países vírgenes poseen intersección simultánea EAD (>=4 mandatos) x MARPOR_CABINET_SUPPLY (8 excluyendo CHE); Gate 2 v3.0 calibra potencia exacta por Monte Carlo a M=9 y M=8 (sin CHE)."
       },
       "H_B2_parl_weibull_hazard_k_gt_1": {
         "virgin_countries_M_primary_parl": 18,
         "virgin_countries_M_strict_pure_parl": 15,
         "total_virgin_elections_primary_parl": 377,
-        "assumed_moderate_effect": "Weibull shape k = 1.45 across ~19 elections/country (panel SNR ~ 0.90/country)",
-        "analytic_ex_ante_power_primary": 0.9559,
-        "analytic_ex_ante_power_strict": 0.9104,
+        "assumed_moderate_effect": "Weibull shape k = 1.48 across ~19 elections/country (panel SNR ~ 0.90/country)",
+        "analytic_ex_ante_power_primary": 0.932,
+        "analytic_ex_ante_power_strict": 0.8696,
         "adequacy_verdict": "HIGH_POWER_GE_085"
       },
       "H_B3_parl_electoral_vote_loss_panel": {
         "virgin_countries_M_parl_x_marpor": 18,
+        "virgin_countries_M_parlgov_rc_ge10_x_marpor": 17,
         "virgin_countries_M_parlgov_total": 26,
         "total_virgin_elections_h_b3": 377,
-        "assumed_moderate_effect": "Cost of ruling (-0.35 pts/yr tenure) + Hooke (-3.0 pts per unit |E_4|), SNR = 0.82/country",
-        "analytic_ex_ante_power": 0.9168,
+        "assumed_moderate_effect": "Cost of ruling (-0.40 pp/yr tenure) + Hooke (-5.0 pp per unit |E_4|, pilot L1269), SNR = 0.85/country",
+        "analytic_ex_ante_power": 0.9019,
         "adequacy_verdict": "HIGH_POWER_GE_085"
       },
       "H_B4_cabinet_survival_pre_post_1996_cox_weibull": {
@@ -821,8 +886,8 @@
         "virgin_countries_M_parlgov": 26,
         "virgin_countries_M_dpi_latam": 18,
         "universe_47_non_usa_competitive_episodes": 1446,
-        "assumed_moderate_effect": "Cox PH beta_era = +0.35 (HR=1.42) across ~1,300+ competitive episodes / 44 countries (SNR = 0.72/country)",
-        "analytic_ex_ante_power": 0.9973,
+        "assumed_moderate_effect": "Cox PH beta_era = +0.38 (HR=1.46) across ~1,300+ competitive episodes / 44 countries (SNR = 0.72/country)",
+        "analytic_ex_ante_power": 0.9952,
         "virgin_countries_M_ead_both_eras": 20,
         "adequacy_verdict": "HIGH_POWER_GE_085"
       }

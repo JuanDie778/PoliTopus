@@ -103,7 +103,7 @@ SYNTHETIC_ORACLE_SPECS: Tuple[Dict[str, Any], ...] = (
         "name": "Oráculo Positivo · Física B Moderado",
         "stratum": "PARL_NO_TERM_LIMIT",
         "badge": "Positivo · Verdad Conocida",
-        "description": "Panel sintético con desgaste real (-2.5/a), Hooke θ₂=+3.2, Weibull k=1.48, pérdida voto Hooke y Cox β_era=+0.38.",
+        "description": "Panel sintético con desgaste real (-2.5/a), Hooke θ₂=+2.6, Weibull k=1.48, pérdida voto Hooke y Cox β_era=+0.38.",
         "has_quarterly_approval": True,
         "approval_causal_class": "SYNTHETIC",
     },
@@ -237,10 +237,19 @@ def _build_hazard_curve_payload(
     ]
     p0_vec = 1.0 - np.exp(-np.clip(lam_k1 * dt_arr, 1e-10, 40.0))
 
-    # Simular B realizaciones Markov sin memoria para banda 95% en cada bin y p_markov sobre k_hat
+    # Simular B realizaciones Markov sin memoria para banda 95% en cada bin, p_markov y k_weibull_bc
     bin_sim_rates: List[List[float]] = [[] for _ in bins_def]
+    has_obs_both = bool(np.any(flips > 0.5) and np.any(flips < 0.5))
+    diff_obs = (
+        float(np.mean(d_pre[flips > 0.5]) - np.mean(d_pre[flips < 0.5]))
+        if has_obs_both
+        else 0.0
+    )
     k_sim_ge = 0
-    for _ in range(int(n_markov_sim)):
+    n_valid_sim = 0
+    k_null_samples: List[float] = []
+    n_bc_target = min(25, int(n_markov_sim))
+    for sim_i in range(int(n_markov_sim)):
         fl_b = (rng.random(dt_arr.size) < p0_vec).astype(np.float64)
         d_b = np.empty_like(dt_arr)
         cur = float(dt_arr[0])
@@ -248,22 +257,26 @@ def _build_hazard_curve_payload(
             d_b[j] = cur
             if j + 1 < fl_b.size:
                 cur = float(dt_arr[j + 1]) if fl_b[j] > 0.5 else (cur + float(dt_arr[j + 1]))
-        # Comparar diferencia media d(flip) - d(stay) (estadístico monótono y veloz para 1 país)
+        # Comparar diferencia media d(flip) - d(stay) solo sobre simulaciones válidas (sin inflar denominador)
         if np.any(fl_b > 0.5) and np.any(fl_b < 0.5):
+            n_valid_sim += 1
             diff_b = float(np.mean(d_b[fl_b > 0.5]) - np.mean(d_b[fl_b < 0.5]))
-            diff_obs = (
-                float(np.mean(d_pre[flips > 0.5]) - np.mean(d_pre[flips < 0.5]))
-                if (np.any(flips > 0.5) and np.any(flips < 0.5))
-                else 0.0
-            )
             if diff_b >= diff_obs:
                 k_sim_ge += 1
+            if len(k_null_samples) < n_bc_target:
+                kb_i, _, _ = _fit_weibull_profile_k([(dt_arr, d_b, fl_b)])
+                k_null_samples.append(kb_i)
         for bi, (lo, hi, _, _) in enumerate(bins_def):
             mb = (d_b > lo) & (d_b <= hi)
             if np.any(mb):
                 bin_sim_rates[bi].append(float(np.mean(fl_b[mb])))
 
-    p_markov = float((1 + k_sim_ge) / float(int(n_markov_sim) + 1))
+    p_markov = float((1 + k_sim_ge) / float(n_valid_sim + 1)) if has_obs_both and n_valid_sim > 0 else 1.0
+    k_weibull_bc = (
+        round(max(0.35, k_hat - (float(np.median(k_null_samples)) - 1.0)), 4)
+        if len(k_null_samples) >= 9
+        else None
+    )
 
     dt_med = float(np.median(dt_arr))
     bins_out: List[Dict[str, Any]] = []
@@ -309,6 +322,7 @@ def _build_hazard_curve_payload(
         "n_alternations": int(np.sum(flips)),
         "empirical_turnover_rate": round(p0_emp, 4),
         "k_weibull_hat": round(k_hat, 4),
+        "k_weibull_bc": k_weibull_bc,
         "lrt_2dll_vs_k1": round(max(0.0, 2.0 * (ll_hat - ll_k1)), 4),
         "p_markov_sim": round(p_markov, 4),
         "mean_d_flip_yr": round(mean_d_flip, 2) if mean_d_flip is not None else None,
@@ -563,34 +577,41 @@ def _inspect_sandbox_country(iso: str, project_root: Path) -> Dict[str, Any]:
         s_el = el_data["bloc_signs"]
         vote_fix_note = "ΔV_inc ParlGov Tipo A (cambio de cuota de voto del gabinete saliente no-caretaker)."
 
-        # Episodios de gabinete ParlGov sandbox para pre/post-1996
-        cb_iso = cabs_df[(cabs_df["country_iso3"] == iso) & (~cabs_df["caretaker_flag"].astype(bool))].copy()
+        # Episodios de gabinete ParlGov sandbox post-1945 (respeta Regla Anti-Tony-Blair GBR <= 1944
+        # y homogeneidad democrática de posguerra) usando el evento canónico de terminación/censura
+        cb_iso = cabs_df[
+            (cabs_df["country_iso3"] == iso)
+            & (~cabs_df["caretaker_flag"].astype(bool))
+            & (cabs_df["start_year"].astype(int) >= 1945)
+        ].copy()
         cb_iso = cb_iso.sort_values("start_t_years").reset_index(drop=True)
         cab_durs = np.maximum(cb_iso["episode_duration_yr"].astype(float).to_numpy(), 0.08)
         cab_era = (cb_iso["start_year"].astype(int).to_numpy() >= 1996).astype(np.float64)
-        # Marcar el último gabinete activo más reciente como censurado si termina >= 2022
-        cab_ev = np.ones(cab_durs.size, dtype=np.float64)
-        if cab_durs.size > 0 and float(cb_iso["end_t_years"].iloc[-1]) >= 2022.0:
-            cab_ev[-1] = 0.0
-        surv_src = f"PARLGOV_SANDBOX_{iso}"
+        cab_ev = cb_iso["turnover_or_termination_event"].astype(bool).astype(np.float64).to_numpy()
+        surv_src = f"PARLGOV_SANDBOX_POST1945_{iso}"
     else:
-        # USA: elecciones presidenciales ejecutivas post-1933 (Anti-Blair), con dv_pres CORREGIDO!
+        # USA: elecciones presidenciales ejecutivas post-1933 (Anti-Blair), con ΔV_inc MISMO PARTIDO corregido!
         # PROHIBIDO usar USA_HOUSE bienal para hazard ejecutivo (corrige bug L990/L1698).
         usa_pres = fw.load_canonical_npz("USA", "USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1")
         mask33 = usa_pres["t_years"] >= 1933.0
         t_el = usa_pres["t_years"][mask33]
-        v_pres = usa_pres["state_raw"][mask33, 0]
+        v_pres = usa_pres["state_raw"][mask33, 0]  # incumbent_party_pop_vote_margin_2p (2 * V_inc - 100)
         pre_ten = usa_pres["state_raw"][mask33, 2]
         f_pre = build_usa_exec_forcing_on_grid(t_el - 0.10, tau_half_yr=DEFAULT_TAU_PRIMARY_YR)
         f_post = build_usa_exec_forcing_on_grid(t_el + 0.30, tau_half_yr=DEFAULT_TAU_PRIMARY_YR)
         pre_e4 = f_pre["e_tau"]
+        s_pre = f_pre["s"]
         s_el = f_post["s"]
+        # Cambio interelectoral real del MISMO partido incumbente en puntos porcentuales (cuota 2-partidos = 0.5 * margen):
+        # Si la Casa Blanca cambió de partido en k-1 (s_pre[k] != s_pre[k-1]), el margen previo del nuevo incumbente fue -v_pres[k-1]!
         dv_inc = np.full(v_pres.size, math.nan, dtype=np.float64)
-        dv_inc[1:] = np.diff(v_pres)  # CORRECCIÓN FORENSE L1674: diferencia ΔV_inc real, no nivel!
+        for k in range(1, v_pres.size):
+            prev_own_margin = float(v_pres[k - 1]) if (s_pre[k] == s_pre[k - 1]) else (-float(v_pres[k - 1]))
+            dv_inc[k] = 0.5 * (float(v_pres[k]) - prev_own_margin)
         vote_fix_note = (
-            "Corrección forense L1674 aplicada: se usa ΔV_pres = diff(margen_2p) en elecciones "
-            "presidenciales ejecutivas (cada 4 años, post-1933); USA queda estratificado como "
-            "PRES_TERM_LIMITED (Enmienda 22) y excluido del estrato parlamentario H_B2."
+            "Corrección forense L1674 + alineación de partido aplicada: ΔV_inc = 0.5 * (margen_k − margen_propio_{k−1}) "
+            "en puntos porcentuales 2-partidos (invierte signo de margen_{k-1} tras alternancias en Casa Blanca); "
+            "solo elecciones presidenciales ejecutivas post-1933; USA estratificado como PRES_TERM_LIMITED (Enm. 22)."
         )
         usa_eps = _build_usa_presidential_episodes_sandbox()
         cab_durs = np.array([e["episode_duration_yr"] for e in usa_eps], dtype=np.float64)
@@ -714,6 +735,21 @@ def _inspect_synthetic_oracle(oracle_id: str, seed: int) -> Dict[str, Any]:
     r_cab = r_parl + delta_r
     fc = compute_centered_marpor_forcing(t_el, r_cab, r_parl)
 
+    synth_sign_corrections: List[Dict[str, Any]] = []
+    for k in range(fc["t_elec"].size):
+        if fc["s_raw"][k] != 0.0 and fc["s_rel"][k] != 0.0 and fc["s_raw"][k] != fc["s_rel"][k]:
+            synth_sign_corrections.append(
+                {
+                    "year": round(float(fc["t_elec"][k]), 2),
+                    "calendar_year": int(math.floor(float(fc["t_elec"][k]))),
+                    "r_cab_raw": round(float(fc["r_cab"][k]), 2),
+                    "r_parl": round(float(fc["r_parl"][k]), 2),
+                    "delta_r_centered": round(float(fc["delta_r"][k]), 2),
+                    "raw_sign": int(fc["s_raw"][k]),
+                    "centered_sign": int(fc["s_rel"][k]),
+                }
+            )
+
     marpor_payload = {
         "n_elections": int(t_el.size),
         "year_range": [round(float(t_el[0]), 2), round(float(t_el[-1]), 2)],
@@ -728,7 +764,7 @@ def _inspect_synthetic_oracle(oracle_id: str, seed: int) -> Dict[str, Any]:
         "centered_pct_negative": round(float(np.mean(fc["delta_r"] < 0.0) * 100.0), 1),
         "raw_sign_flips": int(np.sum(np.diff(fc["s_raw"]) != 0)),
         "centered_sign_flips": int(np.sum(np.diff(fc["s_rel"][fc["s_rel"] != 0.0]) != 0)),
-        "sign_corrections": [],
+        "sign_corrections": synth_sign_corrections,
     }
 
     # Desgaste intralegislatura visual desde país #0 + métricas de panel H_B1
@@ -780,6 +816,7 @@ def _inspect_synthetic_oracle(oracle_id: str, seed: int) -> Dict[str, Any]:
         "n_alternations": r_b2["n_alternations_total"],
         "empirical_turnover_rate": round(p0_emp, 4),
         "k_weibull_hat": round(k_hat, 4),
+        "k_weibull_bc": r_b2.get("k_weibull_bc"),
         "lrt_2dll_vs_k1": r_b2["lrt_2dll_vs_k1"],
         "p_markov_sim": r_b2["p_combined"],
         "mean_d_flip_yr": None,
@@ -793,8 +830,29 @@ def _inspect_synthetic_oracle(oracle_id: str, seed: int) -> Dict[str, Any]:
         "smooth_markov_prob": [round(p0_emp, 4) for _ in d_grid],
     }
 
-    # Voto incumbente del panel sintético H_B3
+    # Voto incumbente y alternancia reales pre-1996 vs post-1996 del panel sintético (cero copias idénticas)
     valid_v = np.isfinite(p0_v["delta_v_inc"])
+    synth_dv_pre: List[float] = []
+    synth_dv_post: List[float] = []
+    for vr in sim["b3_votes"]:
+        dv_c = np.asarray(vr["delta_v_inc"], dtype=np.float64)
+        te_c = np.asarray(vr["t_elec"], dtype=np.float64)
+        fin_c = np.isfinite(dv_c) & np.isfinite(te_c)
+        synth_dv_pre.extend(dv_c[fin_c & (te_c < 1996.0)].tolist())
+        synth_dv_post.extend(dv_c[fin_c & (te_c >= 1996.0)].tolist())
+
+    synth_fl_pre: List[float] = []
+    synth_fl_post: List[float] = []
+    for er in sim["b2_elecs"]:
+        te_c = np.asarray(er["t_elec"], dtype=np.float64)
+        sb_c = np.asarray(er["bloc_signs"], dtype=np.float64)
+        _, _, fl_c = _extract_bloc_transitions(te_c, sb_c)
+        nz_t = te_c[sb_c != 0.0]
+        if nz_t.size >= 2 and fl_c.size == nz_t.size - 1:
+            t_tr = nz_t[1:]
+            synth_fl_pre.extend(fl_c[t_tr < 1996.0].tolist())
+            synth_fl_post.extend(fl_c[t_tr >= 1996.0].tolist())
+
     ca = r_b4["censoring_audit"]
     cox_s = r_b4["cox_ph_stratified"]
     weib_s = r_b4["weibull_fe_right_censored"]
@@ -823,14 +881,14 @@ def _inspect_synthetic_oracle(oracle_id: str, seed: int) -> Dict[str, Any]:
             "pre1996": [
                 ca["median_dur_pre1996_yr"],
                 wear_vis.get("wear_pre1996_mean"),
-                r_b3["unconditional_cost_of_ruling"]["mean_delta_v_inc_pp"],
-                round(p0_emp * 100.0, 1),
+                round(float(np.mean(synth_dv_pre)), 2) if synth_dv_pre else None,
+                round(float(np.mean(synth_fl_pre) * 100.0), 1) if synth_fl_pre else None,
             ],
             "post1996": [
                 ca["median_dur_post1996_yr"],
                 wear_vis.get("wear_post1996_mean"),
-                r_b3["unconditional_cost_of_ruling"]["mean_delta_v_inc_pp"],
-                round(p0_emp * 100.0, 1),
+                round(float(np.mean(synth_dv_post)), 2) if synth_dv_post else None,
+                round(float(np.mean(synth_fl_post) * 100.0), 1) if synth_fl_post else None,
             ],
         },
     }

@@ -20,6 +20,7 @@ from scripts.physics_b_v3_panel import (
     SignMultiplicationBannedError,
     StratificationGuardError,
     _simulate_panel_dataset,
+    compute_bh_fdr_ledger_v3,
     deterministic_seed_v3,
     dumps_strict_json_v3,
     evaluate_h_b1_within_term_wear_panel,
@@ -144,21 +145,114 @@ def test_guardrail_h_b3_blocks_raw_level_and_h_b4_blocks_col_frente_nacional() -
             ]
         )
 
-    # Anti-Tony-Blair COL 1958-1974
-    with pytest.raises(ConstructValidityErrorV3):
-        evaluate_h_b4_cabinet_survival_panel(
+    # Anti-Tony-Blair completo: COL 1958-1974, GBR <= 1944 y USA <= 1932
+    for bad_iso, bad_yr in (("COL", 1966), ("GBR", 1935), ("USA", 1928)):
+        with pytest.raises(ConstructValidityErrorV3):
+            evaluate_h_b4_cabinet_survival_panel(
+                [
+                    {
+                        "country_iso3": bad_iso,
+                        "start_year": bad_yr,
+                        "episode_duration_yr": 4.0,
+                        "era_post1996_flag": False,
+                        "turnover_or_termination_event": True,
+                        "enp_parliament_seats": 2.0,
+                        "cabinet_ideology_bloc_sign": -1.0,
+                    }
+                ]
+            )
+
+
+def test_h_b2_guard_all_strata_era_hazard_contrast_and_k_bc() -> None:
+    t_el = np.arange(1948.0, 2024.0, 4.0)
+    s_el = np.where((np.arange(t_el.size) // 2) % 2 == 0, 1.0, -1.0)
+    # Mezclar PARL_NO_TERM_LIMIT dentro de required_stratum="PRES_TERM_LIMITED" también debe bloquearse
+    with pytest.raises(StratificationGuardError):
+        evaluate_h_b2_weibull_hazard_panel(
             [
                 {
-                    "country_iso3": "COL",
-                    "start_year": 1966,
-                    "episode_duration_yr": 4.0,
-                    "era_post1996_flag": False,
-                    "turnover_or_termination_event": True,
-                    "enp_parliament_seats": 2.0,
-                    "cabinet_ideology_bloc_sign": -1.0,
+                    "country_iso3": "GBR",
+                    "stratum": "PARL_NO_TERM_LIMIT",
+                    "has_exec_term_limit": False,
+                    "is_executive_contest": np.ones(t_el.size, dtype=bool),
+                    "t_elec": t_el,
+                    "bloc_signs": s_el,
                 }
-            ]
+            ],
+            required_stratum="PRES_TERM_LIMITED",
         )
+
+    # Panel Markov nulo: verifica era_post1996_hazard_contrast y k_weibull_bc (corrige ilusión Nickell)
+    rng = np.random.default_rng(deterministic_seed_v3("TEST_HB2_KBC", 1))
+    sim = _simulate_panel_dataset("N1_MARKOV_MEMORYLESS", rng, n_countries_b2_b3=16)
+    res = evaluate_h_b2_weibull_hazard_panel(
+        sim["b2_elecs"], n_markov_sim=49, n_boot_era=49, compute_k_bc=True, rng=rng
+    )
+    assert res["status"] == "OK"
+    assert res["k_weibull_bc"] is not None
+    assert abs(res["k_weibull_bc"] - 1.0) < abs(res["k_weibull_hat"] - 1.0) + 0.15
+    assert res["era_post1996_hazard_contrast"]["status"] == "OK"
+    assert res["era_post1996_hazard_contrast"]["n_clusters"] == 16
+
+
+def test_h_b3_era_vote_contrast_filters_single_era_countries() -> None:
+    rng = np.random.default_rng(deterministic_seed_v3("TEST_HB3_ERA_CLUSTERS", 1))
+    votes = []
+    # Solo 4 países tienen ambas eras; 12 son post-1996 (tipo CEE)
+    for ci in range(16):
+        t_el = np.arange(1960.0, 2024.0, 4.0) if ci < 4 else np.arange(1996.0, 2024.0, 4.0)
+        n = t_el.size
+        votes.append(
+            {
+                "country_iso3": f"C{ci:02d}",
+                "is_vote_change_diff": True,
+                "t_elec": t_el,
+                "delta_v_inc": rng.normal(0.0, 2.5, size=n),
+                "pre_tenure_yr": rng.uniform(4.0, 12.0, size=n),
+                "pre_abs_e4": rng.uniform(0.1, 0.9, size=n),
+            }
+        )
+    r3 = evaluate_h_b3_vote_loss_panel(votes, n_boot=49, rng=rng)
+    assert r3["n_countries"] == 16
+    assert r3["era_post1996_vote_contrast"]["status"] == "OK"
+    assert r3["era_post1996_vote_contrast"]["n_clusters"] == 4
+
+
+def test_n3_exog_step_distinct_and_summarize_caps_missing_quarter_gaps() -> None:
+    rng1 = np.random.default_rng(101)
+    rng3 = np.random.default_rng(101)
+    s1 = _simulate_panel_dataset("N1_MARKOV_MEMORYLESS", rng1, n_countries_b1=6, n_countries_b2_b3=6, n_countries_b4=6)
+    s3 = _simulate_panel_dataset("N3_HYBRID_EXOG_STEP", rng3, n_countries_b1=6, n_countries_b2_b3=6, n_countries_b4=6)
+    # N3 genera pasos pegajosos (signos repetidos) y OU continuo distinto de N1
+    assert not np.allclose(s1["b1_series"][0]["raw_approval"], s3["b1_series"][0]["raw_approval"])
+
+    # Hueco de 5 años dentro de un mandato no debe pasar como par h=4 trimestres (dt_max=2.0 yr)
+    t_gap = np.array([2000.0, 2000.25, 2000.5, 2000.75, 2006.0, 2006.25, 2006.5, 2006.75])
+    a_gap = np.array([10.0, 9.0, 8.0, 7.0, -20.0, -21.0, -22.0, -23.0])
+    m_gap = np.zeros(8, dtype=np.int32)
+    u_gap = np.full(8, 0.5)
+    assert summarize_country_mandate_wear(t_gap, a_gap, m_gap, u_gap, h_qtr=4) == []
+
+
+def test_compute_bh_fdr_ledger_v3_verdicts_and_kill_switches() -> None:
+    # Caso KS-HOOKE: desgaste base y tenure confirmados, pero Hooke theta2 y Hooke vote fallan
+    eps = [
+        {"id": "PB-1", "hypothesis": "H_B1a", "p_value": 0.001, "direction_ok": True},
+        {"id": "PB-2", "hypothesis": "H_B1b", "p_value": 0.420, "direction_ok": True},
+        {"id": "PB-3", "hypothesis": "H_B2", "p_value": 0.310, "direction_ok": True},
+        {"id": "PB-4", "hypothesis": "H_B3a", "p_value": 0.002, "direction_ok": True},
+        {"id": "PB-5", "hypothesis": "H_B3b", "p_value": 0.550, "direction_ok": False},
+        {"id": "PB-6", "hypothesis": "H_B4", "p_value": 0.010, "direction_ok": True},
+    ]
+    led = compute_bh_fdr_ledger_v3(eps, alpha_cal=0.020, q_fdr=0.05)
+    assert led["m_endpoints"] == 6
+    assert led["hypothesis_verdicts"]["H_B1"] == "MATIZADA"
+    assert led["hypothesis_verdicts"]["H_B2"] == "REFUTADA"
+    assert led["hypothesis_verdicts"]["H_B3"] == "MATIZADA"
+    assert led["hypothesis_verdicts"]["H_B4"] == "CONFIRMADA"
+    assert led["kill_switches"]["KS_HOOKE_triggered"] is True
+    assert led["kill_switches"]["KS_MARKOV_triggered"] is True
+    assert led["kill_switches"]["KS_TOTAL_triggered"] is False
 
 
 def test_h_b4_cures_stage2_separation_trap_while_frozen_v2_fails() -> None:
@@ -234,6 +328,8 @@ def test_verified_1000mc_calibration_artifact_meets_all_gates() -> None:
     assert data["blindness_attestation"]["non_sandbox_files_opened_count"] == 0
     assert data["blindness_attestation"]["s2_oos_files_opened_count"] == 0
     assert data["config"]["n_mc_per_oracle"] == 1000
+    assert data["config"]["n_boot_mc"] == 199
+    assert data["config"]["n_markov_mc"] == 199
     cert = data["certification"]
     assert cert["all_nulls_fpr_le_005"] is True
     assert cert["all_nulls_fpr_le_0035_safety_margin"] is True
@@ -241,3 +337,12 @@ def test_verified_1000mc_calibration_artifact_meets_all_gates() -> None:
     assert cert["all_positives_power_ge_085"] is True
     assert cert["min_positive_power_observed"] >= 0.85
     assert cert["overall_gate_passed"] is True
+    # Verificar que los 3 contrastes secundarios pre/post-1996 (wear, vote, hazard) están calibrados en los 5 nulos
+    for oid, rec in data["oracles"].items():
+        if rec["is_null"]:
+            for k in ("H_B4_era_wear_two_sided", "H_B4_era_vote_two_sided", "H_B4_era_hazard_two_sided"):
+                assert rec["rates"][k]["rate"] <= 0.035
+    bn = data["virgin_level1_exact_sample_size_power"]
+    assert bn["fpr_H_B2_snap_elections_heterogeneous_null"] <= 0.05
+    assert bn["power_H_B1b_at_M9_theta2_26"] >= 0.85
+    assert bn["power_H_B1b_at_M8_excl_che_theta2_26"] >= 0.85

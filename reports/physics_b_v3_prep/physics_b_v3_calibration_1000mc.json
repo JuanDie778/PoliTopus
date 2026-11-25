@@ -8,22 +8,22 @@
   "config": {
     "n_mc_per_oracle": 1000,
     "workers": 4,
-    "alpha_calibrated": 0.025,
-    "n_boot_mc": 99,
-    "n_markov_mc": 99,
+    "alpha_calibrated": 0.02,
+    "n_boot_mc": 199,
+    "n_markov_mc": 199,
     "panel_sizes_standard": {
       "M_b1": 21,
       "M_b2_b3": 24,
       "M_b4": 30
     }
   },
-  "elapsed_sec": 227.59,
+  "elapsed_sec": 276.32,
   "certification": {
     "all_nulls_fpr_le_005": true,
     "all_nulls_fpr_le_0035_safety_margin": true,
-    "max_null_fpr_observed": 0.03,
+    "max_null_fpr_observed": 0.027,
     "all_positives_power_ge_085": true,
-    "min_positive_power_observed": 0.962,
+    "min_positive_power_observed": 0.976,
     "overall_gate_passed": true
   },
   "oracles": {
@@ -32,35 +32,35 @@
       "n_mc": 1000,
       "rates": {
         "H_B1a_base_wear": {
-          "rate": 0.015,
-          "hits": 15,
+          "rate": 0.013,
+          "hits": 13,
           "ci95": [
-            0.00911,
-            0.0246
+            0.00761,
+            0.02211
           ]
         },
         "H_B1b_hooke_theta2": {
-          "rate": 0.011,
-          "hits": 11,
+          "rate": 0.009,
+          "hits": 9,
           "ci95": [
-            0.00615,
-            0.01959
+            0.00474,
+            0.01702
           ]
         },
         "H_B2_weibull_hazard": {
-          "rate": 0.021,
-          "hits": 21,
+          "rate": 0.019,
+          "hits": 19,
           "ci95": [
-            0.01378,
-            0.03189
+            0.0122,
+            0.02948
           ]
         },
         "H_B3a_cost_of_ruling": {
-          "rate": 0.022,
-          "hits": 22,
+          "rate": 0.026,
+          "hits": 26,
           "ci95": [
-            0.01457,
-            0.03309
+            0.0178,
+            0.03782
           ]
         },
         "H_B3b_hooke_vote_loss": {
@@ -72,35 +72,59 @@
           ]
         },
         "H_B3_marginal_e4": {
-          "rate": 0.017,
-          "hits": 17,
+          "rate": 0.021,
+          "hits": 21,
           "ci95": [
-            0.01064,
-            0.02706
+            0.01378,
+            0.03189
           ]
         },
         "H_B4_cox_ph_accel": {
-          "rate": 0.016,
-          "hits": 16,
+          "rate": 0.012,
+          "hits": 12,
           "ci95": [
-            0.00987,
-            0.02583
+            0.00688,
+            0.02086
           ]
         },
         "H_B4_cox_ph_two_sided": {
-          "rate": 0.017,
-          "hits": 17,
+          "rate": 0.014,
+          "hits": 14,
           "ci95": [
-            0.01064,
-            0.02706
+            0.00836,
+            0.02336
           ]
         },
         "H_B4_weibull_fe_accel": {
-          "rate": 0.017,
-          "hits": 17,
+          "rate": 0.012,
+          "hits": 12,
           "ci95": [
-            0.01064,
-            0.02706
+            0.00688,
+            0.02086
+          ]
+        },
+        "H_B4_era_wear_two_sided": {
+          "rate": 0.009,
+          "hits": 9,
+          "ci95": [
+            0.00474,
+            0.01702
+          ]
+        },
+        "H_B4_era_vote_two_sided": {
+          "rate": 0.008,
+          "hits": 8,
+          "ci95": [
+            0.00406,
+            0.01571
+          ]
+        },
+        "H_B4_era_hazard_two_sided": {
+          "rate": 0.021,
+          "hits": 21,
+          "ci95": [
+            0.01378,
+            0.03189
           ]
         }
       },
@@ -108,7 +132,7 @@
         "wear_rate_per_yr": 0.0006,
         "theta2_hooke": -0.0005,
         "k_weibull_hat": 1.1637,
-        "psi_hooke_e4": 0.0285,
+        "psi_hooke_e4": 0.0125,
         "cox_beta_era": -0.003,
         "weibull_beta_era": -0.0018
       },
@@ -127,19 +151,19 @@
           ]
         },
         "H_B1b_hooke_theta2": {
-          "rate": 0.018,
-          "hits": 18,
+          "rate": 0.014,
+          "hits": 14,
           "ci95": [
-            0.01142,
-            0.02827
+            0.00836,
+            0.02336
           ]
         },
         "H_B2_weibull_hazard": {
-          "rate": 0.015,
-          "hits": 15,
+          "rate": 0.014,
+          "hits": 14,
           "ci95": [
-            0.00911,
-            0.0246
+            0.00836,
+            0.02336
           ]
         },
         "H_B3a_cost_of_ruling": {
@@ -151,11 +175,11 @@
           ]
         },
         "H_B3b_hooke_vote_loss": {
-          "rate": 0.021,
-          "hits": 21,
+          "rate": 0.016,
+          "hits": 16,
           "ci95": [
-            0.01378,
-            0.03189
+            0.00987,
+            0.02583
           ]
         },
         "H_B3_marginal_e4": {
@@ -175,19 +199,43 @@
           ]
         },
         "H_B4_cox_ph_two_sided": {
-          "rate": 0.027,
-          "hits": 27,
+          "rate": 0.021,
+          "hits": 21,
           "ci95": [
-            0.01862,
-            0.039
+            0.01378,
+            0.03189
           ]
         },
         "H_B4_weibull_fe_accel": {
-          "rate": 0.023,
-          "hits": 23,
+          "rate": 0.013,
+          "hits": 13,
           "ci95": [
-            0.01537,
-            0.03428
+            0.00761,
+            0.02211
+          ]
+        },
+        "H_B4_era_wear_two_sided": {
+          "rate": 0.013,
+          "hits": 13,
+          "ci95": [
+            0.00761,
+            0.02211
+          ]
+        },
+        "H_B4_era_vote_two_sided": {
+          "rate": 0.015,
+          "hits": 15,
+          "ci95": [
+            0.00911,
+            0.0246
+          ]
+        },
+        "H_B4_era_hazard_two_sided": {
+          "rate": 0.018,
+          "hits": 18,
+          "ci95": [
+            0.01142,
+            0.02827
           ]
         }
       },
@@ -195,7 +243,7 @@
         "wear_rate_per_yr": -2.9849,
         "theta2_hooke": -0.0014,
         "k_weibull_hat": 1.1591,
-        "psi_hooke_e4": 0.0334,
+        "psi_hooke_e4": 0.0018,
         "cox_beta_era": 0.0003,
         "weibull_beta_era": 0.0009
       },
@@ -206,11 +254,11 @@
       "n_mc": 1000,
       "rates": {
         "H_B1a_base_wear": {
-          "rate": 0.009,
-          "hits": 9,
+          "rate": 0.013,
+          "hits": 13,
           "ci95": [
-            0.00474,
-            0.01702
+            0.00761,
+            0.02211
           ]
         },
         "H_B1b_hooke_theta2": {
@@ -222,46 +270,6 @@
           ]
         },
         "H_B2_weibull_hazard": {
-          "rate": 0.013,
-          "hits": 13,
-          "ci95": [
-            0.00761,
-            0.02211
-          ]
-        },
-        "H_B3a_cost_of_ruling": {
-          "rate": 0.012,
-          "hits": 12,
-          "ci95": [
-            0.00688,
-            0.02086
-          ]
-        },
-        "H_B3b_hooke_vote_loss": {
-          "rate": 0.018,
-          "hits": 18,
-          "ci95": [
-            0.01142,
-            0.02827
-          ]
-        },
-        "H_B3_marginal_e4": {
-          "rate": 0.019,
-          "hits": 19,
-          "ci95": [
-            0.0122,
-            0.02948
-          ]
-        },
-        "H_B4_cox_ph_accel": {
-          "rate": 0.018,
-          "hits": 18,
-          "ci95": [
-            0.01142,
-            0.02827
-          ]
-        },
-        "H_B4_cox_ph_two_sided": {
           "rate": 0.021,
           "hits": 21,
           "ci95": [
@@ -269,22 +277,86 @@
             0.03189
           ]
         },
-        "H_B4_weibull_fe_accel": {
-          "rate": 0.025,
-          "hits": 25,
+        "H_B3a_cost_of_ruling": {
+          "rate": 0.016,
+          "hits": 16,
           "ci95": [
-            0.01699,
-            0.03665
+            0.00987,
+            0.02583
+          ]
+        },
+        "H_B3b_hooke_vote_loss": {
+          "rate": 0.014,
+          "hits": 14,
+          "ci95": [
+            0.00836,
+            0.02336
+          ]
+        },
+        "H_B3_marginal_e4": {
+          "rate": 0.02,
+          "hits": 20,
+          "ci95": [
+            0.01298,
+            0.03069
+          ]
+        },
+        "H_B4_cox_ph_accel": {
+          "rate": 0.007,
+          "hits": 7,
+          "ci95": [
+            0.00339,
+            0.01438
+          ]
+        },
+        "H_B4_cox_ph_two_sided": {
+          "rate": 0.018,
+          "hits": 18,
+          "ci95": [
+            0.01142,
+            0.02827
+          ]
+        },
+        "H_B4_weibull_fe_accel": {
+          "rate": 0.008,
+          "hits": 8,
+          "ci95": [
+            0.00406,
+            0.01571
+          ]
+        },
+        "H_B4_era_wear_two_sided": {
+          "rate": 0.011,
+          "hits": 11,
+          "ci95": [
+            0.00615,
+            0.01959
+          ]
+        },
+        "H_B4_era_vote_two_sided": {
+          "rate": 0.013,
+          "hits": 13,
+          "ci95": [
+            0.00761,
+            0.02211
+          ]
+        },
+        "H_B4_era_hazard_two_sided": {
+          "rate": 0.011,
+          "hits": 11,
+          "ci95": [
+            0.00615,
+            0.01959
           ]
         }
       },
       "medians": {
-        "wear_rate_per_yr": 0.0017,
-        "theta2_hooke": 0.0153,
-        "k_weibull_hat": 1.1628,
-        "psi_hooke_e4": 0.0637,
-        "cox_beta_era": -0.0024,
-        "weibull_beta_era": 0.0003
+        "wear_rate_per_yr": -0.003,
+        "theta2_hooke": -0.038,
+        "k_weibull_hat": 1.1446,
+        "psi_hooke_e4": -0.0298,
+        "cox_beta_era": -0.0036,
+        "weibull_beta_era": -0.0037
       },
       "gate_passed": true
     },
@@ -293,35 +365,35 @@
       "n_mc": 1000,
       "rates": {
         "H_B1a_base_wear": {
-          "rate": 0.018,
-          "hits": 18,
+          "rate": 0.019,
+          "hits": 19,
           "ci95": [
-            0.01142,
-            0.02827
+            0.0122,
+            0.02948
           ]
         },
         "H_B1b_hooke_theta2": {
-          "rate": 0.013,
-          "hits": 13,
+          "rate": 0.014,
+          "hits": 14,
           "ci95": [
-            0.00761,
-            0.02211
+            0.00836,
+            0.02336
           ]
         },
         "H_B2_weibull_hazard": {
-          "rate": 0.03,
-          "hits": 30,
+          "rate": 0.027,
+          "hits": 27,
           "ci95": [
-            0.02109,
-            0.0425
+            0.01862,
+            0.039
           ]
         },
         "H_B3a_cost_of_ruling": {
-          "rate": 0.013,
-          "hits": 13,
+          "rate": 0.016,
+          "hits": 16,
           "ci95": [
-            0.00761,
-            0.02211
+            0.00987,
+            0.02583
           ]
         },
         "H_B3b_hooke_vote_loss": {
@@ -341,22 +413,46 @@
           ]
         },
         "H_B4_cox_ph_accel": {
-          "rate": 0.022,
-          "hits": 22,
+          "rate": 0.018,
+          "hits": 18,
           "ci95": [
-            0.01457,
-            0.03309
+            0.01142,
+            0.02827
           ]
         },
         "H_B4_cox_ph_two_sided": {
-          "rate": 0.02,
-          "hits": 20,
+          "rate": 0.014,
+          "hits": 14,
           "ci95": [
-            0.01298,
-            0.03069
+            0.00836,
+            0.02336
           ]
         },
         "H_B4_weibull_fe_accel": {
+          "rate": 0.016,
+          "hits": 16,
+          "ci95": [
+            0.00987,
+            0.02583
+          ]
+        },
+        "H_B4_era_wear_two_sided": {
+          "rate": 0.016,
+          "hits": 16,
+          "ci95": [
+            0.00987,
+            0.02583
+          ]
+        },
+        "H_B4_era_vote_two_sided": {
+          "rate": 0.007,
+          "hits": 7,
+          "ci95": [
+            0.00339,
+            0.01438
+          ]
+        },
+        "H_B4_era_hazard_two_sided": {
           "rate": 0.021,
           "hits": 21,
           "ci95": [
@@ -369,7 +465,7 @@
         "wear_rate_per_yr": -0.0011,
         "theta2_hooke": 0.0007,
         "k_weibull_hat": 1.158,
-        "psi_hooke_e4": 0.004,
+        "psi_hooke_e4": -0.0203,
         "cox_beta_era": -0.0014,
         "weibull_beta_era": 0.0008
       },
@@ -380,54 +476,6 @@
       "n_mc": 1000,
       "rates": {
         "H_B1a_base_wear": {
-          "rate": 0.017,
-          "hits": 17,
-          "ci95": [
-            0.01064,
-            0.02706
-          ]
-        },
-        "H_B1b_hooke_theta2": {
-          "rate": 0.018,
-          "hits": 18,
-          "ci95": [
-            0.01142,
-            0.02827
-          ]
-        },
-        "H_B2_weibull_hazard": {
-          "rate": 0.026,
-          "hits": 26,
-          "ci95": [
-            0.0178,
-            0.03782
-          ]
-        },
-        "H_B3a_cost_of_ruling": {
-          "rate": 0.019,
-          "hits": 19,
-          "ci95": [
-            0.0122,
-            0.02948
-          ]
-        },
-        "H_B3b_hooke_vote_loss": {
-          "rate": 0.015,
-          "hits": 15,
-          "ci95": [
-            0.00911,
-            0.0246
-          ]
-        },
-        "H_B3_marginal_e4": {
-          "rate": 0.017,
-          "hits": 17,
-          "ci95": [
-            0.01064,
-            0.02706
-          ]
-        },
-        "H_B4_cox_ph_accel": {
           "rate": 0.021,
           "hits": 21,
           "ci95": [
@@ -435,20 +483,92 @@
             0.03189
           ]
         },
-        "H_B4_cox_ph_two_sided": {
-          "rate": 0.025,
-          "hits": 25,
+        "H_B1b_hooke_theta2": {
+          "rate": 0.017,
+          "hits": 17,
           "ci95": [
-            0.01699,
-            0.03665
+            0.01064,
+            0.02706
+          ]
+        },
+        "H_B2_weibull_hazard": {
+          "rate": 0.027,
+          "hits": 27,
+          "ci95": [
+            0.01862,
+            0.039
+          ]
+        },
+        "H_B3a_cost_of_ruling": {
+          "rate": 0.016,
+          "hits": 16,
+          "ci95": [
+            0.00987,
+            0.02583
+          ]
+        },
+        "H_B3b_hooke_vote_loss": {
+          "rate": 0.012,
+          "hits": 12,
+          "ci95": [
+            0.00688,
+            0.02086
+          ]
+        },
+        "H_B3_marginal_e4": {
+          "rate": 0.013,
+          "hits": 13,
+          "ci95": [
+            0.00761,
+            0.02211
+          ]
+        },
+        "H_B4_cox_ph_accel": {
+          "rate": 0.018,
+          "hits": 18,
+          "ci95": [
+            0.01142,
+            0.02827
+          ]
+        },
+        "H_B4_cox_ph_two_sided": {
+          "rate": 0.013,
+          "hits": 13,
+          "ci95": [
+            0.00761,
+            0.02211
           ]
         },
         "H_B4_weibull_fe_accel": {
-          "rate": 0.023,
-          "hits": 23,
+          "rate": 0.013,
+          "hits": 13,
           "ci95": [
-            0.01537,
-            0.03428
+            0.00761,
+            0.02211
+          ]
+        },
+        "H_B4_era_wear_two_sided": {
+          "rate": 0.014,
+          "hits": 14,
+          "ci95": [
+            0.00836,
+            0.02336
+          ]
+        },
+        "H_B4_era_vote_two_sided": {
+          "rate": 0.009,
+          "hits": 9,
+          "ci95": [
+            0.00474,
+            0.01702
+          ]
+        },
+        "H_B4_era_hazard_two_sided": {
+          "rate": 0.014,
+          "hits": 14,
+          "ci95": [
+            0.00836,
+            0.02336
           ]
         }
       },
@@ -456,7 +576,7 @@
         "wear_rate_per_yr": -0.006,
         "theta2_hooke": -0.0043,
         "k_weibull_hat": 1.1584,
-        "psi_hooke_e4": -0.022,
+        "psi_hooke_e4": -0.0158,
         "cox_beta_era": -0.002,
         "weibull_beta_era": -0.0034
       },
@@ -483,11 +603,11 @@
           ]
         },
         "H_B2_weibull_hazard": {
-          "rate": 0.962,
-          "hits": 962,
+          "rate": 0.987,
+          "hits": 987,
           "ci95": [
-            0.94827,
-            0.97219
+            0.97789,
+            0.99239
           ]
         },
         "H_B3a_cost_of_ruling": {
@@ -499,11 +619,11 @@
           ]
         },
         "H_B3b_hooke_vote_loss": {
-          "rate": 0.963,
-          "hits": 963,
+          "rate": 0.976,
+          "hits": 976,
           "ci95": [
-            0.94942,
-            0.97304
+            0.96454,
+            0.98382
           ]
         },
         "H_B3_marginal_e4": {
@@ -537,13 +657,37 @@
             0.99617,
             1.0
           ]
+        },
+        "H_B4_era_wear_two_sided": {
+          "rate": 0.005,
+          "hits": 5,
+          "ci95": [
+            0.00214,
+            0.01165
+          ]
+        },
+        "H_B4_era_vote_two_sided": {
+          "rate": 0.022,
+          "hits": 22,
+          "ci95": [
+            0.01457,
+            0.03309
+          ]
+        },
+        "H_B4_era_hazard_two_sided": {
+          "rate": 0.011,
+          "hits": 11,
+          "ci95": [
+            0.00615,
+            0.01959
+          ]
         }
       },
       "medians": {
-        "wear_rate_per_yr": -4.168,
-        "theta2_hooke": 3.1912,
-        "k_weibull_hat": 1.5983,
-        "psi_hooke_e4": 5.0003,
+        "wear_rate_per_yr": -3.8536,
+        "theta2_hooke": 2.5912,
+        "k_weibull_hat": 1.6475,
+        "psi_hooke_e4": 5.0421,
         "cox_beta_era": 0.3819,
         "weibull_beta_era": 0.4059
       },
@@ -554,14 +698,19 @@
     "n_mc": 300,
     "panel_sizes": {
       "M_b1b_ead_x_marpor": 9,
+      "M_b1b_excl_che": 8,
       "M_b2_b3_parl": 18,
       "M_b4_cabinet_virgin": 44
     },
-    "power_H_B1b_at_M9": 0.9633,
-    "power_H_B2_at_M18": 0.8867,
+    "power_H_B1b_at_M9_theta2_26": 0.8767,
+    "power_H_B1b_at_M8_excl_che_theta2_26": 0.86,
+    "power_H_B1b_at_M8_excl_che_weak_theta2_20": 0.6667,
+    "power_H_B2_at_M18": 0.9533,
     "power_H_B3a_at_M18": 1.0,
-    "power_H_B3b_at_M18": 0.8733,
-    "power_H_B4_cox_at_M44": 1.0
+    "power_H_B3b_at_M18_psi50": 0.91,
+    "power_H_B3b_at_M18_weak_psi30": 0.4533,
+    "power_H_B4_cox_at_M44": 1.0,
+    "fpr_H_B2_snap_elections_heterogeneous_null": 0.0167
   },
   "forensic_trap_reproduction": {
     "n_diagnostic_replicates": 30,

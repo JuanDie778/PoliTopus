@@ -23,23 +23,23 @@
 | Fuente / Contrato | Clase Causal | Países Vírgenes (`44`) | Parlamentarios sin Límite | Presidenciales LATAM | Semi-Pres / Dir. | Detalle de Contrato Nivel 1 |
 | :--- | :---: | ---: | ---: | ---: | ---: | :--- |
 | `MARPOR_CABINET_SUPPLY` (`cab_rile_weighted` + `parl_rile_weighted`) | `Tipo A` | **22** | 18 | 2 | 2 | `n_channels == 5` verificado por manifiesto (`22` con ambas eras `pre/post-1996`) |
-| `ParlGov` (votos electorales + gabinetes, cero `left_right`) | `Tipo A` | **26** | 24 | 0 | 2 (`CHE, FRA`) | Intersección `ParlGov ∩ MARPOR`: **`20`** (`18` parl. sin límite) |
-| `EAD_DYAD_APPROVAL_QUARTERLY` (`>= 4` mandatos, `span>=16y`, `N>=48`) | `Tipo B` | **21** (de `21` RC) | 6 | 13 | 2 | Intersección `EAD(>=4m) ∩ MARPOR`: **`9`**; ambas eras `pre/post-1996`: **`20`** |
+| `ParlGov` (votos electorales + gabinetes, cero `left_right`) | `Tipo A` | **26** | 24 | 0 | 2 (`CHE, FRA`) | Intersección `ParlGov ∩ MARPOR`: **`20`** (`18` parl. sin límite; `17` con `PARLGOV_COMPETITION RC>=10` + `SVK` `<10` post-1993) |
+| `EAD_DYAD_APPROVAL_QUARTERLY` (`>= 4` mandatos, `span>=16y`, `N>=48`) | `Tipo B` | **21** (de `21` RC) | 6 | 13 | 2 | Intersección `EAD(>=4m) ∩ MARPOR`: **`9`** (`8` excl. `CHE`); ambas eras `pre/post-1996`: **`20`** |
 | `cabinet_episodes_v2_0.parquet` (supervivencia de gabinetes) | `Tipo A` | **44** | 24 (`ParlGov`) | 18 (`DPI`) | 2 (`ParlGov`) | `1,446` episodios competitivos no-USA (`47p`); `0` filas abiertas en auditoría |
 
 ---
 
 ## 3. Elegibilidad y Potencia Ex-Ante por Brazo Primario `v3.0` (`H_B1` – `H_B4`)
 
-- **Nivel calibrado unilateral objetivo:** `alpha_cal = 0.03` (margen de seguridad `FPR <= 0.035 < 0.05`) | **Meta de potencia:** `>= 85%`.
+- **Nivel calibrado unilateral objetivo:** `alpha_cal = 0.02` (margen de seguridad `FPR <= 0.035 < 0.05`) | **Meta de potencia:** `>= 85%`.
 
 | Brazo `v3.0` | `M` Países Vírgenes | Efecto Moderado Preespecificado | Potencia Analítica Ex-Ante | Dictamen Ex-Ante |
 | :--- | ---: | :--- | ---: | :--- |
-| `H_B1a_within_term_wear_panel` | **21** | wear = -2.5 pts/yr, country-level SD = 2.2 pts/yr (SNR = 1.14/country) | **`99.9%`** | `HIGH_POWER_GE_085` |
-| `H_B1b_hooke_ideology_wear_panel` | **9** | theta2 = +2.5 pts/yr per unit |u_rel| across ~8 mandates/country (country SNR = 0.85) | **`62.6%`** | `MODERATE_BOTTLENECK_EAD_X_MARPOR` |
-| `H_B2_parl_weibull_hazard_k_gt_1` | **18** | Weibull shape k = 1.45 across ~19 elections/country (panel SNR ~ 0.90/country) | **`95.6%`** | `HIGH_POWER_GE_085` |
-| `H_B3_parl_electoral_vote_loss_panel` | **18** | Cost of ruling (-0.35 pts/yr tenure) + Hooke (-3.0 pts per unit |E_4|), SNR = 0.82/country | **`91.7%`** | `HIGH_POWER_GE_085` |
-| `H_B4_cabinet_survival_pre_post_1996_cox_weibull` | **44** | Cox PH beta_era = +0.35 (HR=1.42) across ~1,300+ competitive episodes / 44 countries (SNR = 0.72/country) | **`99.7%`** | `HIGH_POWER_GE_085` |
+| `H_B1a_within_term_wear_panel` | **21** | wear = -2.5 pts/yr, country-level SD = 2.2 pts/yr (SNR = 1.14/country) | **`99.8%`** | `HIGH_POWER_GE_085` |
+| `H_B1b_hooke_ideology_wear_panel` | **9** | theta2 = +2.6 pts/yr per unit |u_rel| across ~9 mandates/country (country SNR = 0.88) | **`56.7%`** | `MODERATE_BOTTLENECK_EAD_X_MARPOR` |
+| `H_B2_parl_weibull_hazard_k_gt_1` | **18** | Weibull shape k = 1.48 across ~19 elections/country (panel SNR ~ 0.90/country) | **`93.2%`** | `HIGH_POWER_GE_085` |
+| `H_B3_parl_electoral_vote_loss_panel` | **18** | Cost of ruling (-0.40 pp/yr tenure) + Hooke (-5.0 pp per unit |E_4|, pilot L1269), SNR = 0.85/country | **`90.2%`** | `HIGH_POWER_GE_085` |
+| `H_B4_cabinet_survival_pre_post_1996_cox_weibull` | **44** | Cox PH beta_era = +0.38 (HR=1.46) across ~1,300+ competitive episodes / 44 countries (SNR = 0.72/country) | **`99.5%`** | `HIGH_POWER_GE_085` |
 
 ### Cuello de Botella Crítico Identificado Ex-Ante (Cero Data-Snooping)
 - **`H_B1b` (`EAD >= 4 mandatos ∩ MARPOR_CABINET_SUPPLY`):** Solo **`9`** países vírgenes (`ARG, AUS, CAN, CHE, DEU, DNK, FRA, MEX, PRT`) tienen simultáneamente aprobación trimestral `EAD` con `>= 4` mandatos y `MARPOR_CABINET_SUPPLY` centrado (aunque la sensibilidad exploratoria `Tipo B` que añade `VPARTY_CABINET_SUPPLY` amplía la cobertura a **`14`** países). Por ello, `H_B1a` (desgaste base en **`21`** países `EAD`) y `H_B1b` (aceleración Hooke `θ₂ > 0` en **`9`** países primarios) se reportan por separado y Gate 2 `v3.0` calibra potencia real por Monte Carlo (`1,000` réplicas).
