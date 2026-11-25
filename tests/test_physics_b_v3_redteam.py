@@ -60,6 +60,7 @@ from scripts.physics_b_v3.seal_prereg_v3 import (
 )
 from scripts.physics_b_v3.vault_loader_v3 import (
     LoadedPhysicsBV3VaultBundle,
+    _build_parlgov_incumbent_vote_loss_v3,
     load_physics_b_v3_vault_bundle,
     project_step_forcing_to_grid_v3,
     validate_and_filter_cabinet_episode_v3,
@@ -810,3 +811,92 @@ def test_rt12_ast_scanner_catches_aliased_numpy_load_and_dynamic_imports(tmp_pat
     assert "npy.load" in joined
     assert "import_module" in joined
     assert "__import__" in joined
+
+
+def test_parlgov_snap_election_1to1_matching_prevents_duplicate_vote_loss() -> None:
+    """Regresión: elecciones anticipadas repetidas (<0.65 años, ej. GRC mayo/junio 2012) jamás duplican ParlGov."""
+    cabs_df = pd.DataFrame(
+        [
+            {
+                "country_iso3": "GRC",
+                "caretaker_flag": False,
+                "start_t_years": 2009.80,
+                "cabinet_party_specs": [(10, 34210, 160.0)],
+            },
+            {
+                "country_iso3": "GRC",
+                "caretaker_flag": True,
+                "start_t_years": 2012.37,
+                "cabinet_party_specs": [(20, 34310, 108.0)],
+            },
+        ]
+    )
+
+    # Caso A: 2 elecciones MARPOR (<0.65 yr) pero solo 1 elección ParlGov (2012.46) -> asigna solo al más cercano (k=2)
+    shares_one_snap = pd.DataFrame(
+        [
+            {"country_iso3": "GRC", "election_id": 1, "t_years": 2009.75, "parlgov_party_id": 10, "eff_vote_share": 44.0},
+            {"country_iso3": "GRC", "election_id": 1, "t_years": 2009.75, "parlgov_party_id": 20, "eff_vote_share": 33.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": 2012.46, "parlgov_party_id": 10, "eff_vote_share": 29.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": 2012.46, "parlgov_party_id": 20, "eff_vote_share": 40.0},
+        ]
+    )
+    mp_a = {
+        "t_elec": np.array([2009.76, 2012.35, 2012.45], dtype=np.float64),
+        "u_rel": np.array([-0.6, 0.5, 0.7], dtype=np.float64),
+        "s_rel": np.array([-1.0, 1.0, 1.0], dtype=np.float64),
+    }
+    res_a = _build_parlgov_incumbent_vote_loss_v3("GRC", shares_one_snap, cabs_df, mp_a)
+    dv_a = res_a["delta_v_inc"]
+    assert res_a["is_vote_change_diff"] is True
+    assert int(np.sum(np.isfinite(dv_a))) == 1
+    assert np.isnan(dv_a[0])
+    assert np.isnan(dv_a[1])  # 2012.35 (diff=0.11) no puede duplicar eid=2
+    assert dv_a[2] == pytest.approx(-15.0)  # 2012.45 (diff=0.01) recibe estrictamente eid=2
+
+    # Caso B: orden inverso (el primero del par snap es el más cercano: 2012.45 vs 2012.56)
+    mp_b = {
+        "t_elec": np.array([2009.76, 2012.45, 2012.56], dtype=np.float64),
+        "u_rel": np.array([-0.6, 0.5, 0.7], dtype=np.float64),
+        "s_rel": np.array([-1.0, 1.0, 1.0], dtype=np.float64),
+    }
+    res_b = _build_parlgov_incumbent_vote_loss_v3("GRC", shares_one_snap, cabs_df, mp_b)
+    dv_b = res_b["delta_v_inc"]
+    assert int(np.sum(np.isfinite(dv_b))) == 1
+    assert np.isnan(dv_b[0])
+    assert dv_b[1] == pytest.approx(-15.0)
+    assert np.isnan(dv_b[2])
+
+    # Caso C: 2 elecciones MARPOR + 2 elecciones ParlGov snap (<0.65 yr) -> emparejamiento 1-a-1 exacto
+    shares_two_snap = pd.DataFrame(
+        [
+            {"country_iso3": "GRC", "election_id": 1, "t_years": 2009.75, "parlgov_party_id": 10, "eff_vote_share": 44.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": 2012.345, "parlgov_party_id": 10, "eff_vote_share": 34.0},
+            {"country_iso3": "GRC", "election_id": 3, "t_years": 2012.462, "parlgov_party_id": 10, "eff_vote_share": 29.0},
+        ]
+    )
+    mp_c = {
+        "t_elec": np.array([2009.76, 2012.35, 2012.46], dtype=np.float64),
+        "u_rel": np.array([-0.6, 0.5, 0.7], dtype=np.float64),
+        "s_rel": np.array([-1.0, 1.0, 1.0], dtype=np.float64),
+    }
+    res_c = _build_parlgov_incumbent_vote_loss_v3("GRC", shares_two_snap, cabs_df, mp_c)
+    dv_c = res_c["delta_v_inc"]
+    assert np.isnan(dv_c[0])
+    assert dv_c[1] == pytest.approx(-10.0)
+    assert dv_c[2] == pytest.approx(-5.0)
+
+    # Caso D: idx_e == 0 consumido 1-a-1 impide que el primer timestamp MARPOR salte a idx_e == 1 (<0.65 yr)
+    shares_idx0 = pd.DataFrame(
+        [
+            {"country_iso3": "GRC", "election_id": 1, "t_years": 2012.00, "parlgov_party_id": 10, "eff_vote_share": 44.0},
+            {"country_iso3": "GRC", "election_id": 2, "t_years": 2012.45, "parlgov_party_id": 10, "eff_vote_share": 30.0},
+        ]
+    )
+    mp_d = {
+        "t_elec": np.array([2012.02], dtype=np.float64),
+        "u_rel": np.array([0.4], dtype=np.float64),
+        "s_rel": np.array([1.0], dtype=np.float64),
+    }
+    res_d = _build_parlgov_incumbent_vote_loss_v3("GRC", shares_idx0, cabs_df, mp_d)
+    assert np.isnan(res_d["delta_v_inc"][0])

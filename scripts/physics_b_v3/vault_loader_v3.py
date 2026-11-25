@@ -413,16 +413,32 @@ def _build_parlgov_incumbent_vote_loss_v3(
             "bloc_signs": s_mp,
         }
 
-    dv_out = np.full(t_mp.size, math.nan, dtype=np.float64)
+    candidate_pairs: List[Tuple[float, int, int]] = []
     for k, te in enumerate(t_mp):
-        best_idx = None
-        best_diff = 0.65
+        te_f = float(te)
+        if not math.isfinite(te_f):
+            continue
         for idx_e, (_, (t_pg, _)) in enumerate(sorted_elecs):
-            diff = abs(t_pg - float(te))
-            if diff < best_diff:
-                best_diff = diff
-                best_idx = idx_e
-        if best_idx is None or best_idx == 0:
+            if not math.isfinite(t_pg):
+                continue
+            diff = abs(t_pg - te_f)
+            if diff < 0.65:
+                candidate_pairs.append((diff, k, idx_e))
+    candidate_pairs.sort()
+
+    used_mp: set[int] = set()
+    used_pg: set[int] = set()
+    matched_pairs: List[Tuple[int, int]] = []
+    for _, k, idx_e in candidate_pairs:
+        if k in used_mp or idx_e in used_pg:
+            continue
+        used_mp.add(k)
+        used_pg.add(idx_e)
+        matched_pairs.append((k, idx_e))
+
+    dv_out = np.full(t_mp.size, math.nan, dtype=np.float64)
+    for k, best_idx in sorted(matched_pairs):
+        if best_idx == 0:
             continue
         _, (t_cur, map_cur) = sorted_elecs[best_idx]
         _, (_, map_prev) = sorted_elecs[best_idx - 1]
