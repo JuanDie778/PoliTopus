@@ -273,7 +273,7 @@ def verify_physics_b_v3_ast_isolation(project_root: Optional[Path] = None) -> Di
     panel_file = root / "scripts" / "physics_b_v3_panel.py"
     vault_rel = "scripts/physics_b_v3/vault_loader_v3.py"
 
-    py_files = sorted(p for p in pkg_dir.glob("*.py") if "__pycache__" not in p.parts)
+    py_files = sorted(p for p in pkg_dir.rglob("*.py") if "__pycache__" not in p.parts)
     for extra in (runner_file, panel_file):
         if extra.is_file():
             py_files.append(extra)
@@ -281,12 +281,37 @@ def verify_physics_b_v3_ast_isolation(project_root: Optional[Path] = None) -> Di
     io_only_modules = {"pandas", "pyarrow", "etl"}
     banned_parlgov_token = "_".join(("left", "right"))
     violations: List[str] = []
+    scanned_rels: Set[str] = set()
 
     for pf in py_files:
         rel = pf.relative_to(root).as_posix()
+        scanned_rels.add(rel)
         tree = ast.parse(pf.read_text(encoding="utf-8"), filename=rel)
         doc_ids = _docstring_node_ids(tree)
         is_vault = rel == vault_rel
+
+        numpy_aliases: Set[str] = {"np", "numpy"}
+        io_aliases: Set[str] = {"pd", "pandas", "pq", "pyarrow"}
+        importlib_aliases: Set[str] = {"importlib"}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    top = alias.name.split(".")[0]
+                    as_name = alias.asname or top
+                    if top == "numpy":
+                        numpy_aliases.add(as_name)
+                    elif top in {"pandas", "pyarrow"}:
+                        io_aliases.add(as_name)
+                    elif top == "importlib":
+                        importlib_aliases.add(as_name)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                top = node.module.split(".")[0]
+                if top == "importlib":
+                    for alias in node.names:
+                        if alias.name == "import_module" and not is_vault:
+                            violations.append(
+                                f"{rel}:{node.lineno} from importlib import import_module fuera de {vault_rel}"
+                            )
 
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
@@ -307,23 +332,47 @@ def verify_physics_b_v3_ast_isolation(project_root: Optional[Path] = None) -> Di
                 if isinstance(fn, ast.Name):
                     if fn.id == "hash":
                         violations.append(f"{rel}:{node.lineno} uso prohibido de hash() nativo (inestable en PYTHONHASHSEED)")
+                    if fn.id == "__import__" and not is_vault:
+                        violations.append(f"{rel}:{node.lineno} uso prohibido de __import__() fuera de {vault_rel}")
                     if fn.id in {"read_parquet", "read_csv"} and not is_vault:
                         violations.append(f"{rel}:{node.lineno} llamada '{fn.id}()' fuera de {vault_rel}")
                     if fn.id == "load_for_gate":
                         if not is_vault:
                             violations.append(f"{rel}:{node.lineno} load_for_gate fuera de {vault_rel}")
-                        elif (
-                            not node.args
-                            or not isinstance(node.args[0], ast.Constant)
-                            or node.args[0].value != "G3"
-                        ):
-                            violations.append(f"{rel}:{node.lineno} load_for_gate debe recibir literal 'G3'")
+                        else:
+                            gate_arg = node.args[0] if node.args else next(
+                                (kw.value for kw in node.keywords if kw.arg == "gate"), None
+                            )
+                            if not isinstance(gate_arg, ast.Constant) or gate_arg.value != "G3":
+                                violations.append(f"{rel}:{node.lineno} load_for_gate debe recibir literal 'G3'")
                 elif isinstance(fn, ast.Attribute):
-                    if fn.attr in {"load", "read_parquet", "read_csv"} and isinstance(fn.value, ast.Name):
-                        if fn.value.id in {"np", "numpy", "pd", "pandas", "pq", "pyarrow"} and not is_vault:
+                    if fn.attr == "import_module" and isinstance(fn.value, ast.Name) and fn.value.id in importlib_aliases and not is_vault:
+                        violations.append(f"{rel}:{node.lineno} '{fn.value.id}.import_module()' fuera de {vault_rel}")
+                    if fn.attr == "load_for_gate":
+                        if not is_vault:
+                            violations.append(f"{rel}:{node.lineno} atributo load_for_gate fuera de {vault_rel}")
+                        else:
+                            gate_arg = node.args[0] if node.args else next(
+                                (kw.value for kw in node.keywords if kw.arg == "gate"), None
+                            )
+                            if not isinstance(gate_arg, ast.Constant) or gate_arg.value != "G3":
+                                violations.append(f"{rel}:{node.lineno} load_for_gate debe recibir literal 'G3'")
+                    if fn.attr in {"load", "read_parquet", "read_csv"} and not is_vault:
+                        if isinstance(fn.value, ast.Name) and fn.value.id in (numpy_aliases | io_aliases):
                             violations.append(
                                 f"{rel}:{node.lineno} '{fn.value.id}.{fn.attr}()' fuera de {vault_rel}"
                             )
+                        elif fn.attr in {"read_parquet", "read_csv"}:
+                            violations.append(f"{rel}:{node.lineno} llamada '.{fn.attr}()' fuera de {vault_rel}")
+                        elif fn.attr == "load" and isinstance(fn.value, ast.Attribute):
+                            # Cubre numpy.lib.npyio.load(...)
+                            cur = fn.value
+                            while isinstance(cur, ast.Attribute):
+                                cur = cur.value
+                            if isinstance(cur, ast.Name) and cur.id in (numpy_aliases | io_aliases):
+                                violations.append(
+                                    f"{rel}:{node.lineno} '{cur.id}...load()' fuera de {vault_rel}"
+                                )
             elif isinstance(node, ast.Attribute):
                 if node.attr == banned_parlgov_token:
                     violations.append(f"{rel}:{node.lineno} acceso prohibido a atributo ParlGov '{banned_parlgov_token}'")
@@ -332,6 +381,10 @@ def verify_physics_b_v3_ast_isolation(project_root: Optional[Path] = None) -> Di
                     violations.append(
                         f"{rel}:{getattr(node, 'lineno', 0)} literal prohibido ParlGov '{banned_parlgov_token}'"
                     )
+
+    missing_frozen = sorted(set(FROZEN_V3_CODE_MODULES) - scanned_rels)
+    for mf in missing_frozen:
+        violations.append(f"Módulo congelado ausente del escaneo AST: '{mf}'")
 
     return {
         "files_scanned": len(py_files),
@@ -413,14 +466,36 @@ def run_physics_b_v3_redteam(project_root: Optional[Path] = None) -> Dict[str, A
 
             # (b) 1-byte tamper in frozen code module
             mod_copy = tmp_code / "scripts" / "physics_b_v3_panel.py"
-            mod_copy.write_bytes(mod_copy.read_bytes() + b"\n")
+            mod_orig = mod_copy.read_bytes()
+            mod_copy.write_bytes(mod_orig + b"\n")
             try:
                 verify_preregistro_v30_seal(root, prereg_path=prereg_p, code_root=tmp_code)
             except ZeroRetuningV3ViolationError:
                 pass
             else:
                 raise AssertionError("RT-V3-02b fallo: alteración de 1 byte en código congelado no fue bloqueada.")
-        return "Tamper de 1 byte en sello JSON (PreregV3SealError) y código congelado (ZeroRetuningV3ViolationError) bloqueados."
+            mod_copy.write_bytes(mod_orig)
+
+            # (c) Zero-retuning parameter downgrade (n_boot < 999) on real-vault call blocked BEFORE disk I/O
+            try:
+                run_chamber_3a_v3(
+                    root,
+                    prereg_path=prereg_p,
+                    output_root=td_p / "out_bad_b",
+                    code_root=tmp_code,
+                    n_boot=19,
+                    n_markov_sim=999,
+                    n_boot_ci=199,
+                    vault_bundle_override=None,
+                )
+            except ZeroRetuningV3ViolationError:
+                pass
+            else:
+                raise AssertionError("RT-V3-02c fallo: degradación de n_boot < 999 en ejecución real no fue bloqueada.")
+        return (
+            "Tamper de 1 byte en sello JSON (PreregV3SealError), código congelado y degradación de "
+            "B confirmatorio (ZeroRetuningV3ViolationError) bloqueados."
+        )
 
     # RT-V3-03: Re-run blocked (MasterRunV3AlreadySealedError)
     def _rt03() -> str:
@@ -521,6 +596,7 @@ def run_physics_b_v3_redteam(project_root: Optional[Path] = None) -> Dict[str, A
             {"country_iso3": "DEU", "stratum": "PARL_NO_TERM_LIMIT", "has_exec_term_limit": False, "is_executive_contest": None, "t_elec": t_el, "bloc_signs": s_el},
             {"country_iso3": "DEU", "stratum": "PARL_NO_TERM_LIMIT", "has_exec_term_limit": False, "is_executive_contest": np.ones(t_el.size - 1, dtype=bool), "t_elec": t_el, "bloc_signs": s_el},
             {"country_iso3": "DEU", "stratum": "PARL_NO_TERM_LIMIT", "has_exec_term_limit": False, "is_executive_contest": np.array([i % 2 == 0 for i in range(t_el.size)], dtype=bool), "t_elec": t_el, "bloc_signs": s_el},
+            {"country_iso3": "ARG", "has_exec_term_limit": False, "is_executive_contest": np.ones(t_el.size, dtype=bool), "t_elec": t_el, "bloc_signs": s_el},
         ]
         for idx, rec in enumerate(bad_cases):
             try:
@@ -529,7 +605,7 @@ def run_physics_b_v3_redteam(project_root: Optional[Path] = None) -> Dict[str, A
                 pass
             else:
                 raise AssertionError(f"RT-V3-06 fallo: caso {idx} no lanzó StratificationGuardError.")
-        return "4/4 casos fail-closed de is_executive_contest (ausente, None, longitud, False) bloqueados."
+        return "5/5 casos fail-closed de is_executive_contest (ausente, None, longitud, False) y stratum ausente bloqueados."
 
     # RT-V3-07: PRES_TERM_LIMITED / FRA / CHE mixed into H_B2 primary blocked
     def _rt07() -> str:

@@ -41,11 +41,13 @@ from scripts.physics_b_v3 import (
     SCHEMA_VERSION_V3,
 )
 from scripts.physics_b_v3.chamber_3a_v3 import run_chamber_3a_v3
+from scripts.physics_b_v3.exceptions_v3 import ZeroRetuningV3ViolationError
 from scripts.physics_b_v3.redteam_v3 import run_physics_b_v3_redteam
 from scripts.physics_b_v3.report_builder_v3 import compile_stage3_physics_b_report_v3
 from scripts.physics_b_v3.seal_prereg_v3 import (
     run_preflight_v3_dry_checks,
     seal_preregistro_v30,
+    verify_preregistro_v30_seal,
 )
 from scripts.physics_b_v3_panel import dumps_strict_json_v3
 
@@ -73,20 +75,26 @@ def build_arg_parser_v3() -> argparse.ArgumentParser:
         default=None,
         help="Directorio de salida (por defecto reports/physics_b_v3_global).",
     )
-    p.add_argument(
+    mode_grp = p.add_mutually_exclusive_group()
+    mode_grp.add_argument(
         "--dry-run",
         action="store_true",
         help="Preflight Nivel 1 + 14/14 vectores Red Team en seco (0 archivos vírgenes abiertos).",
     )
-    p.add_argument(
+    mode_grp.add_argument(
         "--redteam-only",
         action="store_true",
         help="Ejecuta únicamente los 14 vectores adversariales RT-V3-01..RT-V3-14.",
     )
-    p.add_argument(
+    mode_grp.add_argument(
         "--seal-prereg-v3",
         action="store_true",
         help="Sella docs/PREREGISTRO_v3.0_PHYSICS_B.json + .sha256 (exige --confirm-human-seal).",
+    )
+    mode_grp.add_argument(
+        "--execute-v3-global",
+        action="store_true",
+        help="Disparo único confirmatorio sobre los 44 países vírgenes (bloqueado sin sello SHA-256).",
     )
     p.add_argument(
         "--confirm-human-seal",
@@ -94,27 +102,22 @@ def build_arg_parser_v3() -> argparse.ArgumentParser:
         help="Confirmación humana explícita obligatoria para --seal-prereg-v3.",
     )
     p.add_argument(
-        "--execute-v3-global",
-        action="store_true",
-        help="Disparo único confirmatorio sobre los 44 países vírgenes (bloqueado sin sello SHA-256).",
-    )
-    p.add_argument(
         "--n-boot",
         type=int,
         default=999,
-        help="Réplicas Wild Cluster Bootstrap en Cámara 3A (default: 999).",
+        help="Réplicas Wild Cluster Bootstrap en Cámara 3A (fijado en 999 en ejecución confirmatoria).",
     )
     p.add_argument(
         "--n-markov-sim",
         type=int,
         default=999,
-        help="Simulaciones Markov exactas para H_B2 en Cámara 3A (default: 999).",
+        help="Simulaciones Markov exactas para H_B2 en Cámara 3A (fijado en 999 en ejecución confirmatoria).",
     )
     p.add_argument(
         "--n-boot-ci",
         type=int,
         default=199,
-        help="Réplicas bootstrap por clúster país para IC 95% de k_Weibull (default: 199).",
+        help="Réplicas bootstrap por clúster país para IC 95% de k_Weibull (fijado en 199 en ejecución confirmatoria).",
     )
     return p
 
@@ -135,6 +138,16 @@ def execute_cli_v3(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
         return run_physics_b_v3_redteam(root)
 
     if args.execute_v3_global:
+        # Fail-fast: verificar sello + cero retuning ANTES de ejecutar Red Team o abrir la bóveda
+        seal_check = verify_preregistro_v30_seal(root, prereg_path=args.prereg)
+        fp_cfg = seal_check["prereg"]["frozen_parameters"]
+        req_b = int(fp_cfg["b_confirmatory_default"])
+        req_ci = int(fp_cfg["b_ci_confirmatory_default"])
+        if int(args.n_boot) != req_b or int(args.n_markov_sim) != req_b or int(args.n_boot_ci) != req_ci:
+            raise ZeroRetuningV3ViolationError(
+                "Bloqueo RT-V3-02 (CLI zero-retuning): --execute-v3-global exige exactamente "
+                f"--n-boot {req_b} --n-markov-sim {req_b} --n-boot-ci {req_ci}."
+            )
         rt = run_physics_b_v3_redteam(root)
         if not bool(rt.get("all_passed", False)):
             raise RuntimeError("Aborto confirmatorio: la batería Red Team RT-V3-01..RT-V3-14 no pasó 14/14.")

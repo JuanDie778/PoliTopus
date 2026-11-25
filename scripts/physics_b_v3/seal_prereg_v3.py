@@ -132,6 +132,7 @@ REQUIRED_POSITIVE_ORACLE_ARMS_V3: Tuple[str, ...] = (
 
 EXPECTED_FROZEN_PARAMETERS_V3: Dict[str, Any] = {
     "alpha_calibrated": float(DEFAULT_ALPHA_CALIBRATED),
+    "b_ci_confirmatory_default": 199,
     "b_confirmatory_default": 999,
     "deadzone_rile": 2.0,
     "h_qtr_wear": 4,
@@ -141,6 +142,60 @@ EXPECTED_FROZEN_PARAMETERS_V3: Dict[str, Any] = {
     "tanh_scale_rel": 12.0,
     "tau_half_yr": 4.0,
 }
+
+EXPECTED_FAIL_CLOSED_GUARDS_V3: Dict[str, bool] = {
+    "h_b2_require_is_executive_contest_100pct_true": True,
+    "h_b3_require_is_vote_change_diff_true": True,
+    "fdr_require_canonical_6_endpoints": True,
+    "secondary_exploratory_excluded_from_bh_fdr": True,
+}
+
+EXPECTED_BLINDNESS_ZERO_KEYS_V3: Tuple[str, ...] = (
+    "non_sandbox_files_opened_count",
+    "s2_oos_files_opened_count",
+    "npz_files_opened_count",
+    "parquet_files_opened_count",
+    "raw_data_files_opened_count",
+)
+
+
+def parse_sha256_sidecar_v3(sha_path: Path, *, err_cls: type[Exception] = PreregV3SealError) -> str:
+    """Parsea un archivo `.sha256` en modo *fail-closed* (rechaza vacío o no-SHA256 hex)."""
+    try:
+        tokens = sha_path.read_text(encoding="utf-8").strip().split()
+    except OSError as exc:
+        raise err_cls(f"No se pudo leer el sello SHA-256 '{sha_path.name}': {exc}") from exc
+    if not tokens:
+        raise err_cls(f"Sello SHA-256 vacío o corrupto en '{sha_path.name}'.")
+    digest = tokens[0].lower()
+    if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        raise err_cls(f"Sello SHA-256 malformado en '{sha_path.name}': '{digest[:16]}'.")
+    return digest
+
+
+def _strict_nonbool_int(val: Any, *, field_name: str, err_cls: type[Exception]) -> int:
+    if isinstance(val, bool) or val is None:
+        raise err_cls(f"Campo entero obligatorio '{field_name}' inválido (recibido {val!r}).")
+    if isinstance(val, float):
+        if not math.isfinite(val) or not val.is_integer():
+            raise err_cls(f"Campo entero obligatorio '{field_name}' inválido (recibido {val!r}).")
+        return int(val)
+    try:
+        return int(val)
+    except (TypeError, ValueError) as exc:
+        raise err_cls(f"Campo entero obligatorio '{field_name}' no parseable: {val!r}.") from exc
+
+
+def _strict_nonbool_float(val: Any, *, field_name: str, err_cls: type[Exception]) -> float:
+    if isinstance(val, bool) or val is None:
+        raise err_cls(f"Campo numérico obligatorio '{field_name}' inválido (recibido {val!r}).")
+    try:
+        fv = float(val)
+    except (TypeError, ValueError) as exc:
+        raise err_cls(f"Campo numérico obligatorio '{field_name}' no parseable: {val!r}.") from exc
+    if not math.isfinite(fv):
+        raise err_cls(f"Campo numérico obligatorio '{field_name}' no finito: {val!r}.")
+    return fv
 
 
 def _rel_or_basename(path: Path, root: Path) -> str:
@@ -198,7 +253,7 @@ def verify_level1_manifests_v3(
                     "Falta el sello criptográfico 'data/canonical/splits_manifest_v2_0.sha256'."
                 )
         if sha_sidecar.is_file():
-            expected_sha = sha_sidecar.read_text(encoding="utf-8").strip().split()[0].lower()
+            expected_sha = parse_sha256_sidecar_v3(sha_sidecar, err_cls=PreregV3SealError)
             if expected_sha != actual_sha:
                 raise PreregV3SealError(
                     f"Sello SHA-256 inválido en manifiesto Nivel 1 '{rel}' "
@@ -234,13 +289,23 @@ def validate_calibration_1000mc_v3(cal_data: Mapping[str, Any]) -> Dict[str, Any
     ba = cal_data.get("blindness_attestation")
     if not isinstance(ba, Mapping):
         raise OracleV3FPRViolationError("Falta 'blindness_attestation' en el artefacto de calibración 1,000-MC.")
-    if int(ba.get("non_sandbox_files_opened_count", 1)) != 0:
+    ns_cnt = _strict_nonbool_int(
+        ba.get("non_sandbox_files_opened_count"),
+        field_name="blindness_attestation.non_sandbox_files_opened_count",
+        err_cls=OracleV3FPRViolationError,
+    )
+    if ns_cnt != 0:
         raise OracleV3FPRViolationError(
-            f"Violación de ceguera en calibración: non_sandbox_files_opened_count={ba.get('non_sandbox_files_opened_count')}."
+            f"Violación de ceguera en calibración: non_sandbox_files_opened_count={ns_cnt}."
         )
-    if int(ba.get("s2_oos_files_opened_count", 1)) != 0:
+    s2_cnt = _strict_nonbool_int(
+        ba.get("s2_oos_files_opened_count"),
+        field_name="blindness_attestation.s2_oos_files_opened_count",
+        err_cls=OracleV3FPRViolationError,
+    )
+    if s2_cnt != 0:
         raise OracleV3FPRViolationError(
-            f"Violación de ceguera en calibración: s2_oos_files_opened_count={ba.get('s2_oos_files_opened_count')}."
+            f"Violación de ceguera en calibración: s2_oos_files_opened_count={s2_cnt}."
         )
     if ba.get("synthetic_oracles_only") is not True:
         raise OracleV3FPRViolationError("La calibración 1,000-MC debe declarar synthetic_oracles_only=True.")
@@ -248,11 +313,19 @@ def validate_calibration_1000mc_v3(cal_data: Mapping[str, Any]) -> Dict[str, Any
     cfg = cal_data.get("config")
     if not isinstance(cfg, Mapping):
         raise OracleV3FPRViolationError("Falta 'config' en el artefacto de calibración 1,000-MC.")
-    n_mc = int(cfg.get("n_mc_per_oracle", 0))
+    n_mc = _strict_nonbool_int(
+        cfg.get("n_mc_per_oracle"),
+        field_name="config.n_mc_per_oracle",
+        err_cls=OracleV3FPRViolationError,
+    )
     if n_mc < 1000:
         raise OracleV3FPRViolationError(f"Calibración insuficiente: n_mc_per_oracle={n_mc} < 1000.")
-    alpha_cal = float(cfg.get("alpha_calibrated", -1.0))
-    if not math.isfinite(alpha_cal) or abs(alpha_cal - float(DEFAULT_ALPHA_CALIBRATED)) > 1e-9:
+    alpha_cal = _strict_nonbool_float(
+        cfg.get("alpha_calibrated"),
+        field_name="config.alpha_calibrated",
+        err_cls=OracleV3FPRViolationError,
+    )
+    if abs(alpha_cal - float(DEFAULT_ALPHA_CALIBRATED)) > 1e-9:
         raise OracleV3FPRViolationError(
             f"Nivel calibrado inválido: alpha_calibrated={alpha_cal} != {DEFAULT_ALPHA_CALIBRATED}."
         )
@@ -267,15 +340,23 @@ def validate_calibration_1000mc_v3(cal_data: Mapping[str, Any]) -> Dict[str, Any
     if cert.get("all_positives_power_ge_085") is not True:
         raise OracleV3FPRViolationError("La calibración incumple el mínimo de potencia >= 0.85.")
 
-    recorded_max_fpr = float(cert.get("max_null_fpr_observed", 1.0))
-    recorded_min_pow = float(cert.get("min_positive_power_observed", 0.0))
-    if not math.isfinite(recorded_max_fpr) or recorded_max_fpr > 0.035 + 1e-12:
+    recorded_max_fpr = _strict_nonbool_float(
+        cert.get("max_null_fpr_observed"),
+        field_name="certification.max_null_fpr_observed",
+        err_cls=OracleV3FPRViolationError,
+    )
+    recorded_min_pow = _strict_nonbool_float(
+        cert.get("min_positive_power_observed"),
+        field_name="certification.min_positive_power_observed",
+        err_cls=OracleV3FPRViolationError,
+    )
+    if recorded_max_fpr < 0.0 or recorded_max_fpr > 0.035 + 1e-12:
         raise OracleV3FPRViolationError(
-            f"Bloqueo RT-V3-11: max_null_fpr_observed={recorded_max_fpr:.4f} > 0.035."
+            f"Bloqueo RT-V3-11: max_null_fpr_observed={recorded_max_fpr:.4f} fuera de [0, 0.035]."
         )
-    if not math.isfinite(recorded_min_pow) or recorded_min_pow < 0.85 - 1e-12:
+    if recorded_min_pow < 0.85 - 1e-12 or recorded_min_pow > 1.0 + 1e-12:
         raise OracleV3FPRViolationError(
-            f"Bloqueo RT-V3-11: min_positive_power_observed={recorded_min_pow:.4f} < 0.85."
+            f"Bloqueo RT-V3-11: min_positive_power_observed={recorded_min_pow:.4f} fuera de [0.85, 1.0]."
         )
 
     # Re-verificación independiente celda por celda sobre cal_data["oracles"] (inmune a resumen manipulado)
@@ -288,39 +369,51 @@ def validate_calibration_1000mc_v3(cal_data: Mapping[str, Any]) -> Dict[str, Any
         orec = oracles.get(oid)
         if not isinstance(orec, Mapping):
             raise OracleV3FPRViolationError(f"Oráculo nulo obligatorio ausente en calibración: '{oid}'.")
-        if int(orec.get("n_mc", 0)) < 1000:
-            raise OracleV3FPRViolationError(f"Oráculo '{oid}' tiene n_mc={orec.get('n_mc')} < 1000.")
+        o_nmc = _strict_nonbool_int(
+            orec.get("n_mc"), field_name=f"oracles.{oid}.n_mc", err_cls=OracleV3FPRViolationError
+        )
+        if o_nmc < 1000:
+            raise OracleV3FPRViolationError(f"Oráculo '{oid}' tiene n_mc={o_nmc} < 1000.")
         rates = orec.get("rates")
         if not isinstance(rates, Mapping):
             raise OracleV3FPRViolationError(f"Oráculo '{oid}' sin bloque 'rates'.")
         for arm in arms:
             cell = rates.get(arm)
-            if not isinstance(cell, Mapping) or cell.get("rate") is None:
+            if not isinstance(cell, Mapping):
                 raise OracleV3FPRViolationError(f"Celda nula ausente en calibración: '{oid}.{arm}'.")
-            rate_val = float(cell["rate"])
-            if not math.isfinite(rate_val) or rate_val > 0.035 + 1e-12:
+            rate_val = _strict_nonbool_float(
+                cell.get("rate"), field_name=f"oracles.{oid}.rates.{arm}.rate", err_cls=OracleV3FPRViolationError
+            )
+            if rate_val < 0.0 or rate_val > 0.035 + 1e-12:
                 raise OracleV3FPRViolationError(
-                    f"Bloqueo RT-V3-11: celda nula '{oid}.{arm}' tiene FPR={rate_val:.4f} > 0.035."
+                    f"Bloqueo RT-V3-11: celda nula '{oid}.{arm}' tiene FPR={rate_val:.4f} fuera de [0, 0.035]."
                 )
             recomputed_max_fpr = max(recomputed_max_fpr, rate_val)
 
     pos = oracles.get("P1_PHYSICS_B_MODERATE")
     if not isinstance(pos, Mapping):
         raise OracleV3FPRViolationError("Oráculo positivo obligatorio 'P1_PHYSICS_B_MODERATE' ausente.")
-    if int(pos.get("n_mc", 0)) < 1000:
-        raise OracleV3FPRViolationError(f"Oráculo positivo tiene n_mc={pos.get('n_mc')} < 1000.")
+    p_nmc = _strict_nonbool_int(
+        pos.get("n_mc"), field_name="oracles.P1_PHYSICS_B_MODERATE.n_mc", err_cls=OracleV3FPRViolationError
+    )
+    if p_nmc < 1000:
+        raise OracleV3FPRViolationError(f"Oráculo positivo tiene n_mc={p_nmc} < 1000.")
     pos_rates = pos.get("rates")
     if not isinstance(pos_rates, Mapping):
         raise OracleV3FPRViolationError("Oráculo positivo sin bloque 'rates'.")
     recomputed_min_pow = 1.0
     for arm in REQUIRED_POSITIVE_ORACLE_ARMS_V3:
         cell = pos_rates.get(arm)
-        if not isinstance(cell, Mapping) or cell.get("rate") is None:
+        if not isinstance(cell, Mapping):
             raise OracleV3FPRViolationError(f"Celda positiva ausente en calibración: 'P1.{arm}'.")
-        pval = float(cell["rate"])
-        if not math.isfinite(pval) or pval < 0.85 - 1e-12:
+        pval = _strict_nonbool_float(
+            cell.get("rate"),
+            field_name=f"oracles.P1_PHYSICS_B_MODERATE.rates.{arm}.rate",
+            err_cls=OracleV3FPRViolationError,
+        )
+        if pval < 0.85 - 1e-12 or pval > 1.0 + 1e-12:
             raise OracleV3FPRViolationError(
-                f"Bloqueo RT-V3-11: brazo positivo 'P1.{arm}' tiene Power={pval:.4f} < 0.85."
+                f"Bloqueo RT-V3-11: brazo positivo 'P1.{arm}' tiene Power={pval:.4f} fuera de [0.85, 1.0]."
             )
         recomputed_min_pow = min(recomputed_min_pow, pval)
 
@@ -339,12 +432,36 @@ def _validate_level1_audit_json(audit_path: Path) -> str:
     _assert_json_only_path(audit_path)
     if not audit_path.is_file():
         raise PreregV3SealError(f"Falta auditoría Nivel 1 44p en '{audit_path.name}'.")
-    data = json.loads(audit_path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(audit_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise PreregV3SealError(f"Auditoría Nivel 1 44p corrupta '{audit_path.name}': {exc}") from exc
+    if not isinstance(data, Mapping):
+        raise PreregV3SealError(f"Auditoría Nivel 1 44p '{audit_path.name}' no es objeto JSON.")
     ba = data.get("blindness_attestation", {})
-    if int(ba.get("non_sandbox_files_opened_count", 1)) != 0 or int(ba.get("s2_oos_files_opened_count", 1)) != 0:
+    if not isinstance(ba, Mapping):
+        raise PreregV3SealError("Falta 'blindness_attestation' en la auditoría Nivel 1 44p.")
+    ns_c = _strict_nonbool_int(
+        ba.get("non_sandbox_files_opened_count"),
+        field_name="level1.blindness_attestation.non_sandbox_files_opened_count",
+        err_cls=PreregV3SealError,
+    )
+    s2_c = _strict_nonbool_int(
+        ba.get("s2_oos_files_opened_count"),
+        field_name="level1.blindness_attestation.s2_oos_files_opened_count",
+        err_cls=PreregV3SealError,
+    )
+    if ns_c != 0 or s2_c != 0:
         raise PreregV3SealError("La auditoría Nivel 1 44p no certifica ceguera absoluta (count != 0).")
     up = data.get("universe_partition", {})
-    if int(up.get("virgin_44_count", 0)) != 44 or set(up.get("virgin_44_iso3", [])) != VIRGIN_44_SET:
+    if not isinstance(up, Mapping):
+        raise PreregV3SealError("Falta 'universe_partition' en la auditoría Nivel 1 44p.")
+    v44_cnt = _strict_nonbool_int(
+        up.get("virgin_44_count"),
+        field_name="level1.universe_partition.virgin_44_count",
+        err_cls=PreregV3SealError,
+    )
+    if v44_cnt != 44 or set(up.get("virgin_44_iso3", [])) != VIRGIN_44_SET:
         raise PreregV3SealError("Descalce de partición VIRGIN_44_ISO3 en la auditoría Nivel 1 44p.")
     return sha256_file_v3(audit_path).lower()
 
@@ -481,9 +598,10 @@ def verify_preregistro_v30_seal(
     prereg_path: Optional[Path] = None,
     code_root: Optional[Path] = None,
     calibration_path: Optional[Path] = None,
+    level1_audit_path: Optional[Path] = None,
     manifest_overrides: Optional[Mapping[str, Path]] = None,
 ) -> Dict[str, Any]:
-    """Verifica sello `SHA-256`, cero deriva de código (`RT-V3-02`), calibración y manifiestos Nivel 1."""
+    """Verifica sello `SHA-256`, cero deriva de código (`RT-V3-02`), calibración, auditoría 44p y manifiestos Nivel 1."""
     root = (project_root or DEFAULT_PROJECT_ROOT_V3).resolve()
     c_root = (code_root or root).resolve()
     p_json = (prereg_path or (root / DEFAULT_PREREG_V3_RELPATH)).resolve()
@@ -498,7 +616,7 @@ def verify_preregistro_v30_seal(
             f"Bloqueo RT-V3-01: falta '{p_json.name}' o su sello '.sha256' requerido para Physics B v3.0."
         )
 
-    expected_sha = p_sha.read_text(encoding="utf-8").strip().split()[0].lower()
+    expected_sha = parse_sha256_sidecar_v3(p_sha, err_cls=PreregV3SealError)
     actual_sha = sha256_file_v3(p_json).lower()
     if expected_sha != actual_sha:
         raise PreregV3SealError(
@@ -506,39 +624,83 @@ def verify_preregistro_v30_seal(
         )
 
     try:
-        prereg: Dict[str, Any] = json.loads(p_json.read_text(encoding="utf-8"))
+        prereg_raw = json.loads(p_json.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise PreregV3SealError(f"JSON inválido en '{p_json.name}': {exc}") from exc
+    if not isinstance(prereg_raw, dict):
+        raise PreregV3SealError(f"El sello '{p_json.name}' debe ser un objeto JSON.")
+    prereg: Dict[str, Any] = prereg_raw
 
     if prereg.get("prereg_version") != PREREG_VERSION_V3:
         raise PreregV3SealError(f"prereg_version inválido: {prereg.get('prereg_version')!r}.")
     if prereg.get("schema_version") != SCHEMA_VERSION_V3:
         raise PreregV3SealError(f"schema_version inválido: {prereg.get('schema_version')!r}.")
 
-    sc = prereg.get("stage_contract", {})
+    # Verificar atestación estricta de ceguera pre-sello (todos los contadores exactamente int 0)
+    ba = prereg.get("blindness_attestation")
+    if not isinstance(ba, Mapping):
+        raise PreregV3SealError("Falta bloque 'blindness_attestation' en el prerregistro sellado.")
+    for b_key in EXPECTED_BLINDNESS_ZERO_KEYS_V3:
+        b_cnt = _strict_nonbool_int(
+            ba.get(b_key),
+            field_name=f"blindness_attestation.{b_key}",
+            err_cls=PreregV3SealError,
+        )
+        if b_cnt != 0:
+            raise PreregV3SealError(
+                f"Violación de ceguera en prerregistro sellado: {b_key}={b_cnt} != 0."
+            )
+
+    sc = prereg.get("stage_contract")
+    if not isinstance(sc, Mapping):
+        raise PreregV3SealError("Falta bloque 'stage_contract' en el prerregistro sellado.")
     if sc.get("stage_id") != STAGE_ID_V3:
         raise PreregV3SealError(f"stage_id inválido: {sc.get('stage_id')!r}.")
+    if sc.get("active_wave") != "v2.0b_marpor":
+        raise ZeroRetuningV3ViolationError(f"active_wave inválido en sello: {sc.get('active_wave')!r}.")
+    if _strict_nonbool_int(sc.get("virgin_44_count"), field_name="stage_contract.virgin_44_count", err_cls=ZeroRetuningV3ViolationError) != 44:
+        raise ZeroRetuningV3ViolationError("Mutación en virgin_44_count dentro del sello.")
     if set(sc.get("virgin_44_iso3", [])) != VIRGIN_44_SET or len(sc.get("virgin_44_iso3", [])) != 44:
         raise ZeroRetuningV3ViolationError("Mutación detectada en VIRGIN_44_ISO3 respecto al contrato v3.0.")
     if set(sc.get("sandbox_4_excluded", [])) != SANDBOX_4_EXCLUDED_SET:
         raise ZeroRetuningV3ViolationError("Mutación detectada en SANDBOX_4_EXCLUDED respecto al contrato v3.0.")
+    expected_strata = {k: list(CONSTITUTIONAL_STRATA_V3[k]) for k in sorted(CONSTITUTIONAL_STRATA_V3.keys())}
+    if sc.get("constitutional_strata") != expected_strata:
+        raise ZeroRetuningV3ViolationError("Mutación detectada en constitutional_strata dentro del sello.")
+    if list(sc.get("semi_pres_dual_exec_parl_cab", [])) != list(SEMI_PRES_DUAL_EXEC_PARL_CAB_V3):
+        raise ZeroRetuningV3ViolationError("Mutación detectada en semi_pres_dual_exec_parl_cab dentro del sello.")
     if sc.get("h_b4_verdict_mode") != "DICHOTOMOUS_GLOBAL_BILATERAL_PB6":
         raise ZeroRetuningV3ViolationError("Mutación detectada en h_b4_verdict_mode (se exige dicotómica PB-6).")
+    if sc.get("s_times_raw_net_banned") is not True or sc.get("parlgov_static_ideology_banned") is not True:
+        raise ZeroRetuningV3ViolationError("Prohibiciones constitucionales v3.0 alteradas dentro del sello.")
+    if list(sc.get("unconditional_anti_blair_windows", [])) != list(UNCONDITIONAL_ANTI_BLAIR_WINDOWS_V3):
+        raise ZeroRetuningV3ViolationError("Mutación en unconditional_anti_blair_windows dentro del sello.")
+    if dict(sc.get("fail_closed_guards", {})) != EXPECTED_FAIL_CLOSED_GUARDS_V3:
+        raise ZeroRetuningV3ViolationError("Mutación en fail_closed_guards dentro del sello.")
 
-    fp = prereg.get("frozen_parameters", {})
-    if dict(fp) != EXPECTED_FROZEN_PARAMETERS_V3:
+    fp = prereg.get("frozen_parameters")
+    if not isinstance(fp, Mapping) or dict(fp) != EXPECTED_FROZEN_PARAMETERS_V3:
         raise ZeroRetuningV3ViolationError(
             f"Bloqueo RT-V3-02: deriva en frozen_parameters ({fp} != {EXPECTED_FROZEN_PARAMETERS_V3})."
         )
 
-    ep_ids = [str(e.get("id", "")) for e in prereg.get("primary_endpoints_pb1_to_pb6", [])]
+    ep_list = prereg.get("primary_endpoints_pb1_to_pb6")
+    if not isinstance(ep_list, list):
+        raise ZeroRetuningV3ViolationError("Falta lista 'primary_endpoints_pb1_to_pb6' dentro del sello.")
+    ep_ids = [str(e.get("id", "")) for e in ep_list if isinstance(e, Mapping)]
     if len(ep_ids) != 6 or set(ep_ids) != {"PB-1", "PB-2", "PB-3", "PB-4", "PB-5", "PB-6"}:
         raise ZeroRetuningV3ViolationError("Mutación en el conjunto canónico PB-1..PB-6 dentro del sello.")
 
+    ks_map = prereg.get("kill_switches")
+    if not isinstance(ks_map, Mapping) or set(ks_map.keys()) != set(KILL_SWITCHES_SPEC_V3.keys()):
+        raise ZeroRetuningV3ViolationError("Mutación en el conjunto de kill_switches (KS-HOOKE/KS-MARKOV/KS-TOTAL).")
+
     # Verificación estricta de cero deriva de código (>= 1 byte en cualquiera de los 9 módulos v3.0)
-    anchors = prereg.get("anchors", {})
+    anchors = prereg.get("anchors")
+    if not isinstance(anchors, Mapping):
+        raise PreregV3SealError("Falta bloque 'anchors' en el prerregistro sellado.")
     pinned_code = anchors.get("frozen_v3_code_sha256", {})
-    if set(pinned_code.keys()) != set(FROZEN_V3_CODE_MODULES):
+    if not isinstance(pinned_code, Mapping) or set(pinned_code.keys()) != set(FROZEN_V3_CODE_MODULES):
         raise ZeroRetuningV3ViolationError(
             "Bloqueo RT-V3-02: el conjunto de módulos congelados no coincide con FROZEN_V3_CODE_MODULES."
         )
@@ -552,7 +714,7 @@ def verify_preregistro_v30_seal(
     # Verificar los 6 manifiestos Nivel 1 contra sus hashes sellados
     l1_now = verify_level1_manifests_v3(root, manifest_overrides=manifest_overrides)
     pinned_l1 = anchors.get("level1_manifests_sha256", {})
-    if set(pinned_l1.keys()) != set(AUTHORIZED_LEVEL1_MANIFESTS_V3):
+    if not isinstance(pinned_l1, Mapping) or set(pinned_l1.keys()) != set(AUTHORIZED_LEVEL1_MANIFESTS_V3):
         raise PreregV3SealError("Faltan hashes de manifiestos Nivel 1 en el prerregistro sellado.")
     for rel_l1 in AUTHORIZED_LEVEL1_MANIFESTS_V3:
         if str(pinned_l1[rel_l1]).lower() != str(l1_now["level1_manifests_sha256"][rel_l1]).lower():
@@ -560,9 +722,32 @@ def verify_preregistro_v30_seal(
                 f"Deriva detectada en el manifiesto Nivel 1 '{rel_l1}' respecto al prerregistro sellado."
             )
 
+    # Verificar la auditoría Nivel 1 44p contra su hash sellado y re-validar ceguera/partición
+    l1_audit_rel = str(anchors.get("level1_readiness_44_virgin_relpath", DEFAULT_LEVEL1_AUDIT_RELPATH))
+    if level1_audit_path is not None:
+        l1_audit_p = level1_audit_path.resolve()
+    else:
+        l1_audit_p = (root / l1_audit_rel).resolve()
+        if not l1_audit_p.is_relative_to(root):
+            raise PreregV3SealError(
+                f"Ruta de auditoría Nivel 1 fuera de la raíz del proyecto: '{l1_audit_rel}'."
+            )
+    l1_audit_now_sha = _validate_level1_audit_json(l1_audit_p)
+    if l1_audit_now_sha != str(anchors.get("level1_readiness_44_virgin_sha256", "")).lower():
+        raise PreregV3SealError(
+            "Deriva detectada en level1_readiness_44_virgin.json respecto al prerregistro sellado."
+        )
+
     # Verificar el artefacto 1,000-MC contra su hash sellado y re-certificar sus umbrales
     cal_rel = str(anchors.get("calibration_1000mc_relpath", DEFAULT_CALIBRATION_1000MC_RELPATH))
-    cal_p = (calibration_path or (root / cal_rel)).resolve()
+    if calibration_path is not None:
+        cal_p = calibration_path.resolve()
+    else:
+        cal_p = (root / cal_rel).resolve()
+        if not cal_p.is_relative_to(root):
+            raise PreregV3SealError(
+                f"Ruta de calibración 1,000-MC fuera de la raíz del proyecto: '{cal_rel}'."
+            )
     _assert_json_only_path(cal_p)
     if not cal_p.is_file():
         raise PreregV3SealError(f"Artefacto de calibración 1,000-MC ausente: '{cal_p.name}'.")

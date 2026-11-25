@@ -353,13 +353,14 @@ def summarize_country_mandate_wear(
         m_i = int(mids[i])
         if m_i != int(mids[i + h]):
             continue
-        if not (math.isfinite(a[i]) and math.isfinite(a[i + h]) and math.isfinite(u_abs[i])):
+        if not (math.isfinite(a[i]) and math.isfinite(a[i + h])):
             continue
         dt_i = float(t[i + h] - t[i])
         if dt_i < dt_min or dt_i > dt_max:
             continue
         rate_i = float((a[i + h] - a[i]) / dt_i)
-        by_m.setdefault(m_i, []).append((rate_i, float(a[i]), float(u_abs[i]), float(t[i])))
+        u_i = float(u_abs[i]) if math.isfinite(u_abs[i]) else math.nan
+        by_m.setdefault(m_i, []).append((rate_i, float(a[i]), u_i, float(t[i])))
 
     out: List[Dict[str, Any]] = []
     for m_id, recs in sorted(by_m.items()):
@@ -367,7 +368,7 @@ def summarize_country_mandate_wear(
             continue
         rates = np.array([r[0] for r in recs], dtype=np.float64)
         a0s = np.array([r[1] for r in recs], dtype=np.float64)
-        us = np.array([r[2] for r in recs], dtype=np.float64)
+        u_fin = [r[2] for r in recs if math.isfinite(r[2])]
         ts = np.array([r[3] for r in recs], dtype=np.float64)
         out.append(
             {
@@ -375,7 +376,7 @@ def summarize_country_mandate_wear(
                 "n_pairs": len(recs),
                 "wear_rate_per_yr": float(np.mean(rates)),
                 "init_approval_mean": float(a0s[0]),
-                "abs_u_rel": float(np.mean(us)),
+                "abs_u_rel": float(np.mean(u_fin)) if u_fin else math.nan,
                 "t_mid": float(np.mean(ts)),
                 "era_post1996": bool(float(np.mean(ts)) >= 1996.0),
             }
@@ -441,8 +442,9 @@ def evaluate_h_b1_within_term_wear_panel(
         country_wear_means.append(float(np.mean(w_vals)))
         country_isos_b1a.append(iso)
 
-        if len(mandates) >= 4 and float(np.std(u_vals)) > 1e-4:
-            for wi, ui, ai in zip(w_vals, u_vals, a0_vals, strict=True):
+        fin_u_mask = np.isfinite(u_vals)
+        if int(np.sum(fin_u_mask)) >= 4 and float(np.std(u_vals[fin_u_mask])) > 1e-4:
+            for wi, ui, ai in zip(w_vals[fin_u_mask], u_vals[fin_u_mask], a0_vals[fin_u_mask], strict=True):
                 y_hooke.append(-float(wi))  # positivo = más desgaste
                 x_u_hooke.append(float(ui))
                 x_a0_hooke.append(float(ai))
@@ -542,10 +544,10 @@ def _extract_bloc_transitions(
     t_elec: np.ndarray,
     bloc_signs: np.ndarray,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Devuelve `(dt_arr, d_pre_arr, flips)` sobre signos no-nulos consecutivos."""
+    """Devuelve `(dt_arr, d_pre_arr, flips)` sobre signos finitos no-nulos consecutivos."""
     te = np.ascontiguousarray(t_elec, dtype=np.float64)
     sb = np.ascontiguousarray(bloc_signs, dtype=np.float64)
-    nz = np.where(sb != 0.0)[0]
+    nz = np.where(np.isfinite(te) & np.isfinite(sb) & (sb != 0.0))[0]
     if nz.size < 4:
         return np.empty(0), np.empty(0), np.empty(0)
     t_nz = te[nz]
@@ -812,10 +814,15 @@ def evaluate_h_b2_weibull_hazard_panel(
 
     for rec in country_elections:
         iso = str(rec["country_iso3"]).upper()
-        stratum = str(rec.get("stratum", "PARL_NO_TERM_LIMIT"))
+        stratum = str(rec.get("stratum") or "")
         has_limit = bool(rec.get("has_exec_term_limit", False))
         te_raw = np.ascontiguousarray(rec["t_elec"], dtype=np.float64)
         sb_raw = np.ascontiguousarray(rec["bloc_signs"], dtype=np.float64)
+        if te_raw.ndim != 1 or sb_raw.ndim != 1 or te_raw.size != sb_raw.size:
+            raise StratificationGuardError(
+                f"Bloqueo H_B2 (fail-closed): país '{iso}' requiere vectores 1D t_elec y bloc_signs "
+                f"de igual longitud (recibido {te_raw.shape} vs {sb_raw.shape})."
+            )
         if enforce_stratification_guard:
             if stratum != required_stratum or (required_stratum == "PARL_NO_TERM_LIMIT" and has_limit):
                 raise StratificationGuardError(
@@ -863,7 +870,7 @@ def evaluate_h_b2_weibull_hazard_panel(
         all_d.append(d_pre)
         all_f.append(flips)
 
-        nz_t = te_raw[sb_raw != 0.0]
+        nz_t = te_raw[np.isfinite(te_raw) & np.isfinite(sb_raw) & (sb_raw != 0.0)]
         t_trans = nz_t[1:]
         era_tr = (t_trans >= 1996.0).astype(np.float64)
         if int(np.sum(era_tr < 0.5)) >= 2 and int(np.sum(era_tr > 0.5)) >= 2:
@@ -1199,8 +1206,15 @@ def _filter_competitive_episodes_v3(
     kept: List[Mapping[str, Any]] = []
     for r in episodes:
         iso = str(r.get("country_iso3", "")).strip().upper()
-        s_yr_raw = r.get("start_year", 0)
-        s_yr = int(s_yr_raw) if s_yr_raw is not None else 0
+        s_yr_raw = r.get("start_year")
+        s_yr = 0
+        if s_yr_raw is not None and not isinstance(s_yr_raw, bool):
+            try:
+                s_yr_f = float(s_yr_raw)
+                if math.isfinite(s_yr_f):
+                    s_yr = int(s_yr_f)
+            except (TypeError, ValueError):
+                s_yr = 0
         b_sign = r.get("cabinet_ideology_bloc_sign")
         anti_blair_window = (
             (iso == "COL" and 1958 <= s_yr <= 1974)
@@ -1228,7 +1242,13 @@ def _filter_competitive_episodes_v3(
             n_usa += int(is_usa)
             n_anti_blair += int(anti_blair_window)
             continue
-        dur = float(r.get("episode_duration_yr", 0.0))
+        dur_raw = r.get("episode_duration_yr")
+        if dur_raw is None or isinstance(dur_raw, bool):
+            continue
+        try:
+            dur = float(dur_raw)
+        except (TypeError, ValueError):
+            continue
         if not math.isfinite(dur) or dur <= 0.0:
             continue
         kept.append(r)

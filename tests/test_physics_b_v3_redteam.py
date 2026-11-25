@@ -36,10 +36,13 @@ from scripts.physics_b_v3 import (
 from scripts.physics_b_v3.chamber_3a_v3 import run_chamber_3a_v3
 from scripts.physics_b_v3.exceptions_v3 import (
     ConstructValidityErrorV3,
+    MasterRunV3AlreadySealedError,
+    OracleV3FPRViolationError,
     PreregV3SealError,
     ReportV3IntegrityError,
     SandboxContaminationErrorV3,
     SignMultiplicationBannedError,
+    ZeroRetuningV3ViolationError,
 )
 from scripts.physics_b_v3.redteam_v3 import (
     build_synthetic_virgin_bundle_v3,
@@ -52,14 +55,16 @@ from scripts.physics_b_v3.report_builder_v3 import (
 )
 from scripts.physics_b_v3.seal_prereg_v3 import (
     seal_preregistro_v30,
+    validate_calibration_1000mc_v3,
     verify_preregistro_v30_seal,
 )
 from scripts.physics_b_v3.vault_loader_v3 import (
     LoadedPhysicsBV3VaultBundle,
     load_physics_b_v3_vault_bundle,
+    project_step_forcing_to_grid_v3,
     validate_and_filter_cabinet_episode_v3,
 )
-from scripts.run_physics_b_v3 import execute_cli_v3
+from scripts.run_physics_b_v3 import build_arg_parser_v3, execute_cli_v3
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -409,6 +414,49 @@ def test_vault_loader_real_disk_pipeline_on_synthetic_tmp_repo(tmp_path: Path) -
         vp_x,
         "B",
     )
+    e_bol_vp_unused = _write_synth_npz(
+        "data/canonical/by_country/BOL/BOL_VPARTY_CABINET_SUPPLY_RC_S1.npz",
+        "BOL",
+        "VPARTY_CABINET_SUPPLY",
+        (
+            "vparty_composite_supply_lr",
+            "vparty_cab_lr_weighted",
+            "vparty_parl_lr_weighted",
+            "vparty_cab_exp_stock_d3yr",
+            "vparty_cab_exp_stock_d8yr",
+        ),
+        t_mp,
+        vp_x,
+        "B",
+    )
+    # ARG: EAD inicia en 1984 pero MARPOR inicia en 1989 -> cero look-ahead para 1984-1988!
+    t_arg_mp = np.arange(1989.0, 2020.0, 4.0, dtype=np.float64) + 0.40
+    arg_cab = np.where((np.arange(t_arg_mp.size) % 2) == 0, 15.0, -15.0)
+    arg_mp_x = np.column_stack((0.5 * arg_cab, arg_cab, np.zeros_like(arg_cab), np.zeros_like(arg_cab), np.zeros_like(arg_cab)))
+    e_arg_mp = _write_synth_npz(
+        "data/canonical/by_country/ARG/ARG_MARPOR_CABINET_SUPPLY_RC_S1.npz",
+        "ARG",
+        "MARPOR_CABINET_SUPPLY",
+        ("composite_supply_rile", "cab_rile_weighted", "parl_rile_weighted", "cab_exp_stock_d3yr", "cab_exp_stock_d8yr"),
+        t_arg_mp,
+        arg_mp_x,
+        "A",
+    )
+    e_arg_ead = _write_synth_npz(
+        "data/canonical/by_country/ARG/ARG_EAD_DYAD_APPROVAL_QUARTERLY_RC_S1.npz",
+        "ARG",
+        "EAD_DYAD_APPROVAL_QUARTERLY",
+        (
+            "signed_ead_unsmoothed_qtr",
+            "raw_net_ead_unsmoothed_qtr",
+            "exec_exp_stock_qtr_d8yr",
+            "exec_unsigned_tenure_qtr_sawtooth",
+            "signed_ead_smoothed_qtr",
+        ),
+        t_ead,
+        ead_x,
+        "B",
+    )
     e_esp_sb = _write_synth_npz(
         "data/canonical/by_country/ESP/ESP_MARPOR_CABINET_SUPPLY_RC_S1.npz",
         "ESP",
@@ -510,7 +558,9 @@ def test_vault_loader_real_disk_pipeline_on_synthetic_tmp_repo(tmp_path: Path) -
     ).to_csv(pg_dir / "view_party.csv", index=False)
     elec_rows = []
     cab_pg_rows = []
-    for idx_e, yr_f in enumerate(t_mp[:6], start=1):
+    # Incluir elección previa 1956 (antes de t_mp[0]=1960.7) como en AUS/CAN/FIN/SWE para probar 0 look-ahead en k=0
+    pg_years = [1956.70] + list(t_mp[:6])
+    for idx_e, yr_f in enumerate(pg_years, start=1):
         yr_i = int(yr_f)
         vs1 = 44.0 - 2.0 * (idx_e % 3)
         vs2 = 38.0 + 1.5 * (idx_e % 3)
@@ -560,7 +610,17 @@ def test_vault_loader_real_disk_pipeline_on_synthetic_tmp_repo(tmp_path: Path) -
             "manifest_version": "gate1_splits_v2.0",
             "wave": "v2.0b_marpor",
             "gate2_authorized_relpaths": [],
-            "tensors": [e_deu_mp, e_deu_ead, e_col_ead, e_col_vp, e_esp_sb, e_cab],
+            "tensors": [
+                e_deu_mp,
+                e_deu_ead,
+                e_col_ead,
+                e_col_vp,
+                e_bol_vp_unused,
+                e_arg_mp,
+                e_arg_ead,
+                e_esp_sb,
+                e_cab,
+            ],
         },
     )
 
@@ -577,11 +637,176 @@ def test_vault_loader_real_disk_pipeline_on_synthetic_tmp_repo(tmp_path: Path) -
     assert bundle.is_synthetic_override is False
     assert bundle.audit.sandbox_files_opened_count == 0
     assert "ESP" not in bundle.audit.virgin_countries_loaded
+    assert "BOL" not in bundle.audit.virgin_countries_loaded  # mínima exposición: V-Party sin EAD no se abre!
     assert bundle.audit.anti_blair_excluded_count == 1  # COL 1966 sign=None, pact=False excluido!
-    assert {r["country_iso3"] for r in bundle.h_b1_ead_wear_series} == {"COL", "DEU"}
+    # Conteo auditado exacto: 5 primarios .npz + 1 secundario .npz (COL V-Party) + 1 .parquet + 3 CSV ParlGov = 10
+    expected_opened = (
+        len(bundle.audit.opened_virgin_npz_relpaths)
+        + len(bundle.audit.opened_secondary_npz_relpaths)
+        + len(bundle.audit.opened_parquet_relpaths)
+        + len(bundle.audit.opened_parlgov_sources)
+    )
+    assert bundle.audit.non_sandbox_files_opened_count == expected_opened
+    assert {r["country_iso3"] for r in bundle.h_b1_ead_wear_series} == {"ARG", "COL", "DEU"}
+    arg_b1 = next(r for r in bundle.h_b1_ead_wear_series if r["country_iso3"] == "ARG")
+    # Cero look-ahead en ARG: todo trimestre < t_arg_mp[0] debe tener abs_u_rel == NaN
+    pre_arg_mask = arg_b1["t_years"] < float(t_arg_mp[0])
+    assert int(np.sum(pre_arg_mask)) > 0
+    assert bool(np.all(np.isnan(arg_b1["abs_u_rel"][pre_arg_mask])))
+    assert bool(np.all(np.isfinite(arg_b1["abs_u_rel"][~pre_arg_mask])))
+    # COL no tiene MARPOR -> abs_u_rel todo NaN (entra en H_B1a, excluido de H_B1b)
+    col_b1 = next(r for r in bundle.h_b1_ead_wear_series if r["country_iso3"] == "COL")
+    assert bool(np.all(np.isnan(col_b1["abs_u_rel"])))
+
     assert [r["country_iso3"] for r in bundle.h_b2_parl_elections] == ["DEU"]
     assert [r["country_iso3"] for r in bundle.h_b3_parl_votes] == ["DEU"]
-    assert bundle.h_b3_parl_votes[0]["is_vote_change_diff"] is True
-    assert int(np.sum(np.isfinite(bundle.h_b3_parl_votes[0]["delta_v_inc"]))) >= 4
+    deu_b3 = bundle.h_b3_parl_votes[0]
+    assert deu_b3["is_vote_change_diff"] is True
+    # Cero look-ahead en H_B3 k=0 aun cuando ParlGov tiene elección previa 1956!
+    assert np.isfinite(deu_b3["delta_v_inc"][0])  # ParlGov tuvo 1956 -> dv[0] finito
+    assert np.isnan(deu_b3["pre_tenure_yr"][0]) and np.isnan(deu_b3["pre_abs_e4"][0])
+    assert int(np.sum(np.isfinite(deu_b3["delta_v_inc"]) & np.isfinite(deu_b3["pre_abs_e4"]))) == 5
     assert {r["episode_id"] for r in bundle.h_b4_cabinet_episodes} == {"DEU_1990", "COL_1998"}
-    assert {r["country_iso3"] for r in bundle.secondary_exploratory["vparty_h_b1b_series"]} == {"COL", "DEU"}
+    assert {r["country_iso3"] for r in bundle.secondary_exploratory["vparty_h_b1b_series"]} == {"ARG", "COL", "DEU"}
+
+
+def test_causal_projection_no_lookahead_and_interior_nan_recovery() -> None:
+    # 1. Pre-t0 debe emitir NaN (cero look-ahead), interior NaN no debe envenenar pasos posteriores
+    t_steps = np.array([1995.5, 1989.5, 1999.5])  # desordenado deliberadamente
+    u_steps = np.array([np.nan, 0.8, 0.2])
+    s_steps = np.array([np.nan, 1.0, 1.0])
+    proj = project_step_forcing_to_grid_v3(
+        np.array([1984.0, 1989.49, 1990.0, 1996.0, 2000.0]),
+        t_steps,
+        u_steps,
+        s_steps,
+    )
+    assert np.isnan(proj["u"][0]) and np.isnan(proj["e_tau"][0]) and np.isnan(proj["t_bloc"][0])
+    assert np.isnan(proj["u"][1]) and np.isnan(proj["e_tau"][1]) and np.isnan(proj["t_bloc"][1])
+    assert np.isfinite(proj["u"][2]) and np.isfinite(proj["e_tau"][2]) and np.isfinite(proj["t_bloc"][2])
+    assert np.isnan(proj["u"][3]) and np.isnan(proj["e_tau"][3]) and np.isnan(proj["t_bloc"][3])
+    # El paso posterior (2000.0) DEBE recuperarse con valores finitos sin propagar NaN!
+    assert np.isfinite(proj["u"][4]) and np.isfinite(proj["e_tau"][4]) and np.isfinite(proj["t_bloc"][4])
+
+
+def test_seal_verifier_hardening_l1_tamper_forged_contract_empty_sha_and_bool_bypass(tmp_path: Path) -> None:
+    # 1. Tamper en level1_readiness_44_virgin.json detectado por verify_preregistro_v30_seal
+    l1_copy = tmp_path / "l1_audit.json"
+    l1_copy.write_text(
+        (ROOT / DEFAULT_LEVEL1_AUDIT_RELPATH).read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    prereg_p = tmp_path / "PREREGISTRO_v3.0_PHYSICS_B.json"
+    seal_preregistro_v30(ROOT, prereg_out_path=prereg_p, level1_audit_path=l1_copy, confirm_human_seal=True)
+    assert verify_preregistro_v30_seal(ROOT, prereg_path=prereg_p, level1_audit_path=l1_copy)["verified"] is True
+    l1_copy.write_text(json.dumps({"tampered": True}), encoding="utf-8")
+    with pytest.raises(PreregV3SealError):
+        verify_preregistro_v30_seal(ROOT, prereg_path=prereg_p, level1_audit_path=l1_copy)
+
+    # 2. Sello forjado con blindness != 0, s_times_raw_net_banned=False, strata mutado o path traversal -> rechazado
+    prereg_forged = tmp_path / "PREREGISTRO_v3.0_FORGED.json"
+    seal_preregistro_v30(ROOT, prereg_out_path=prereg_forged, confirm_human_seal=True)
+    base_obj = json.loads(prereg_forged.read_text(encoding="utf-8"))
+
+    for mut_fn, exc_cls in (
+        (lambda d: d["blindness_attestation"].__setitem__("non_sandbox_files_opened_count", 1), PreregV3SealError),
+        (lambda d: d["stage_contract"].__setitem__("s_times_raw_net_banned", False), ZeroRetuningV3ViolationError),
+        (lambda d: d["stage_contract"].__setitem__("constitutional_strata", {}), ZeroRetuningV3ViolationError),
+        (lambda d: d["anchors"].__setitem__("calibration_1000mc_relpath", "../../outside.json"), PreregV3SealError),
+    ):
+        obj = json.loads(json.dumps(base_obj))
+        mut_fn(obj)
+        write_sealed_json_v3(prereg_forged, obj)
+        with pytest.raises(exc_cls):
+            verify_preregistro_v30_seal(ROOT, prereg_path=prereg_forged)
+
+    # 3. Sidecar .sha256 vacío -> PreregV3SealError (nunca IndexError)
+    prereg_forged.with_suffix(".sha256").write_text("", encoding="utf-8")
+    with pytest.raises(PreregV3SealError):
+        verify_preregistro_v30_seal(ROOT, prereg_path=prereg_forged)
+
+    # 4. Bool False en calibración (rate=False o non_sandbox_files_opened_count=False) -> OracleV3FPRViolationError
+    orig_cal = json.loads((ROOT / DEFAULT_CALIBRATION_1000MC_RELPATH).read_text(encoding="utf-8"))
+    cal_b1 = json.loads(json.dumps(orig_cal))
+    cal_b1["blindness_attestation"]["non_sandbox_files_opened_count"] = False
+    with pytest.raises(OracleV3FPRViolationError):
+        validate_calibration_1000mc_v3(cal_b1)
+
+    cal_b2 = json.loads(json.dumps(orig_cal))
+    cal_b2["oracles"]["N1_MARKOV_MEMORYLESS"]["rates"]["H_B1a_base_wear"]["rate"] = False
+    with pytest.raises(OracleV3FPRViolationError):
+        validate_calibration_1000mc_v3(cal_b2)
+
+
+def test_zero_retuning_b_pin_cli_mutual_exclusion_and_report_cross_checks(tmp_path: Path) -> None:
+    # 1. CLI rechaza banderas de modo en conflicto (--dry-run + --seal-prereg-v3)
+    with pytest.raises(SystemExit) as exc_info:
+        build_arg_parser_v3().parse_args(["--dry-run", "--seal-prereg-v3", "--confirm-human-seal"])
+    assert exc_info.value.code == 2
+
+    # 2. run_chamber_3a_v3 bloquea n_boot/n_markov_sim/n_boot_ci degradados en ejecución real + informe ya existente
+    prereg_p = tmp_path / "PREREGISTRO_v3.0_PHYSICS_B.json"
+    seal_preregistro_v30(ROOT, prereg_out_path=prereg_p, confirm_human_seal=True)
+    for nb, nm, nci in ((19, 999, 199), (999, 19, 199), (999, 999, 0)):
+        with pytest.raises(ZeroRetuningV3ViolationError):
+            run_chamber_3a_v3(
+                ROOT,
+                prereg_path=prereg_p,
+                output_root=tmp_path / f"out_{nb}_{nm}_{nci}",
+                n_boot=nb,
+                n_markov_sim=nm,
+                n_boot_ci=nci,
+                vault_bundle_override=None,
+            )
+    with pytest.raises(ValueError):
+        run_chamber_3a_v3(ROOT, prereg_path=prereg_p, output_root=tmp_path / "neg", n_boot=-1)
+
+    out_pre = tmp_path / "out_pre_report"
+    out_pre.mkdir(parents=True)
+    (out_pre / "INFORME_STAGE3_PHYSICS_B.md").write_text("# sealed\n", encoding="utf-8")
+    with pytest.raises(MasterRunV3AlreadySealedError):
+        run_chamber_3a_v3(ROOT, prereg_path=prereg_p, output_root=out_pre, vault_bundle_override=None)
+
+    # 3. report_builder_v3 rechaza sidecar .sha256 vacío y descalce de prereg_sha256 entre artefactos 3A
+    out_3a = tmp_path / "stage3_report_check"
+    seal_info = verify_preregistro_v30_seal(ROOT, prereg_path=prereg_p)
+    bundle = build_synthetic_virgin_bundle_v3(
+        "N1_MARKOV_MEMORYLESS", seed=41, prereg_sha256=seal_info["prereg_sha256"], n_b1=5, n_b2_b3=5, n_b4=6
+    )
+    run_chamber_3a_v3(
+        ROOT, prereg_path=prereg_p, output_root=out_3a, n_boot=9, n_markov_sim=9, n_boot_ci=0, vault_bundle_override=bundle
+    )
+    fdr_p = out_3a / "chamber_3a" / "3a_v3_fdr_ledger.json"
+    orig_fdr_sha = fdr_p.with_suffix(".sha256").read_text(encoding="utf-8")
+    fdr_p.with_suffix(".sha256").write_text("", encoding="utf-8")
+    with pytest.raises(ReportV3IntegrityError):
+        verify_chamber_3a_v3_seals(out_3a)
+    fdr_p.with_suffix(".sha256").write_text(orig_fdr_sha, encoding="utf-8")
+    assert len(verify_chamber_3a_v3_seals(out_3a)["hashes"]) == 4
+
+
+def test_rt12_ast_scanner_catches_aliased_numpy_load_and_dynamic_imports(tmp_path: Path) -> None:
+    fake_root = tmp_path / "ast_probe"
+    for rel in FROZEN_V3_CODE_MODULES:
+        dst = fake_root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / rel, dst)
+
+    assert verify_physics_b_v3_ast_isolation(fake_root)["zero_violations"] is True
+
+    sneaky = fake_root / "scripts" / "physics_b_v3" / "subpkg" / "sneaky_io.py"
+    sneaky.parent.mkdir(parents=True, exist_ok=True)
+    sneaky.write_text(
+        "import importlib\n"
+        "import numpy as npy\n"
+        "def f(p):\n"
+        "    importlib.import_module('pandas')\n"
+        "    __import__('pyarrow')\n"
+        "    return npy.load(p)\n",
+        encoding="utf-8",
+    )
+    res = verify_physics_b_v3_ast_isolation(fake_root)
+    assert res["zero_violations"] is False
+    joined = "\n".join(res["violations"])
+    assert "npy.load" in joined
+    assert "import_module" in joined
+    assert "__import__" in joined

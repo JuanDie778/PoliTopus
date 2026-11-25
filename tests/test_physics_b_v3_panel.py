@@ -580,3 +580,64 @@ def test_hardening3_calibration_report_displays_pb6_two_sided_column() -> None:
     assert "`H_B4` Cox `2-col` (`PB-6`)" in actual_md
     assert "`0.9990`" in actual_md
     assert "`0.0140`" in actual_md
+
+
+def test_panel_robustness_nan_u_in_h_b1_nan_bloc_signs_and_nan_start_year() -> None:
+    # 1. H_B1: mandatos pre-MARPOR con abs_u_rel=NaN (tipo ARG 1984-1988) entran en H_B1a pero NO en H_B1b
+    t = 1984.0 + 0.25 * np.arange(96, dtype=np.float64)  # 6 mandatos de 16 trimestres
+    mids = np.repeat(np.arange(6, dtype=np.int32), 16)
+    sw = np.tile(0.25 * np.arange(16, dtype=np.float64), 6)
+    a = 10.0 - 2.5 * sw
+    u = np.concatenate([np.full(32, np.nan), np.repeat([0.2, 0.8, 0.3, 0.9], 16)])
+    m_list = summarize_country_mandate_wear(t, a, mids, u, h_qtr=4)
+    assert len(m_list) == 6
+    assert np.isnan(m_list[0]["abs_u_rel"]) and np.isnan(m_list[1]["abs_u_rel"])
+    assert all(np.isfinite(m["abs_u_rel"]) for m in m_list[2:])
+
+    series = [
+        {"country_iso3": f"C{i:02d}", "t_years": t, "raw_approval": a, "mandate_ids": mids, "abs_u_rel": u}
+        for i in range(5)
+    ]
+    res_b1 = evaluate_h_b1_within_term_wear_panel(series, h_qtr=4, n_boot=19)
+    assert res_b1["arm_H_B1a_base_wear"]["status"] == "OK"
+    assert res_b1["arm_H_B1a_base_wear"]["n_countries"] == 5
+    assert res_b1["arm_H_B1b_hooke_theta2"]["status"] == "OK"
+    # Solo los 4 mandatos con MARPOR finito por país (5*4=20) deben entrar en H_B1b
+    assert res_b1["arm_H_B1b_hooke_theta2"]["n_obs"] == 20
+
+    # 2. H_B2: NaN en bloc_signs NO debe contarse como alternancia espuria; stratum ausente/mismatch falla cerrado
+    from scripts.physics_b_v3_panel import _extract_bloc_transitions
+
+    t_el = np.arange(1950.0, 1990.0, 4.0)
+    s_with_nan = np.array([1.0, 1.0, np.nan, 1.0, -1.0, -1.0, np.nan, -1.0, 1.0, 1.0])
+    dt_arr, _d_pre, flips = _extract_bloc_transitions(t_el, s_with_nan)
+    assert dt_arr.size == 7  # 8 signos finitos no-nulos -> 7 transiciones (los 2 NaN ignorados)
+    assert int(np.sum(flips)) == 2  # exactamente 2 cambios reales (+1->-1 y -1->+1)
+
+    with pytest.raises(StratificationGuardError):
+        evaluate_h_b2_weibull_hazard_panel(
+            [{"country_iso3": "ARG", "is_executive_contest": np.ones(t_el.size, dtype=bool), "t_elec": t_el, "bloc_signs": s_with_nan}]
+        )
+    with pytest.raises(StratificationGuardError):
+        evaluate_h_b2_weibull_hazard_panel(
+            [
+                {
+                    "country_iso3": "DEU",
+                    "stratum": "PARL_NO_TERM_LIMIT",
+                    "has_exec_term_limit": False,
+                    "is_executive_contest": np.ones(t_el.size, dtype=bool),
+                    "t_elec": t_el,
+                    "bloc_signs": s_with_nan[:-1],
+                }
+            ]
+        )
+
+    # 3. H_B4 _filter_competitive_episodes_v3: NaN start_year y None episode_duration_yr no deben lanzar TypeError/ValueError
+    kept, _exc = _filter_competitive_episodes_v3(
+        [
+            {"country_iso3": "DEU", "start_year": float("nan"), "episode_duration_yr": 4.0},
+            {"country_iso3": "DEU", "start_year": 1990, "episode_duration_yr": None},
+            {"country_iso3": "DEU", "start_year": 1994, "episode_duration_yr": 4.0},
+        ]
+    )
+    assert len(kept) == 2

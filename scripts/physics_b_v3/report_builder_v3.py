@@ -20,6 +20,7 @@ from scripts.physics_b_v3 import (
     write_text_lf_v3,
 )
 from scripts.physics_b_v3.exceptions_v3 import ReportV3IntegrityError
+from scripts.physics_b_v3.seal_prereg_v3 import parse_sha256_sidecar_v3
 
 REQUIRED_3A_FILES_V3 = (
     "3a_v3_execution_receipt.json",
@@ -61,16 +62,19 @@ def verify_chamber_3a_v3_seals(stage_root: Path) -> Dict[str, Any]:
             raise ReportV3IntegrityError(
                 f"Falta artefacto sellado requerido de Cámara 3A v3.0: '{fname}' o su '.sha256'."
             )
-        expected = spath.read_text(encoding="utf-8").strip().split()[0].lower()
+        expected = parse_sha256_sidecar_v3(spath, err_cls=ReportV3IntegrityError)
         actual = sha256_file_v3(jpath).lower()
         if expected != actual:
             raise ReportV3IntegrityError(
                 f"Adulteración detectada en '{fname}' ({expected[:12]} != {actual[:12]})."
             )
         try:
-            payloads[fname] = json.loads(jpath.read_text(encoding="utf-8"))
+            parsed_obj = json.loads(jpath.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             raise ReportV3IntegrityError(f"JSON corrupto en '{fname}': {exc}") from exc
+        if not isinstance(parsed_obj, dict):
+            raise ReportV3IntegrityError(f"Artefacto '{fname}' debe ser un objeto JSON.")
+        payloads[fname] = parsed_obj
         hashes[fname] = actual
 
     receipt = payloads["3a_v3_execution_receipt.json"]
@@ -86,6 +90,16 @@ def verify_chamber_3a_v3_seals(stage_root: Path) -> Dict[str, Any]:
             )
 
     fdr = payloads["3a_v3_fdr_ledger.json"]
+    panels = payloads["3a_v3_primary_panels.json"]
+    rec_prereg = str(receipt.get("prereg_sha256", "")).lower()
+    if (
+        not rec_prereg
+        or str(fdr.get("prereg_sha256", "")).lower() != rec_prereg
+        or str(panels.get("prereg_sha256", "")).lower() != rec_prereg
+    ):
+        raise ReportV3IntegrityError(
+            "Descalce de prereg_sha256 entre 3a_v3_execution_receipt.json, 3a_v3_fdr_ledger.json y 3a_v3_primary_panels.json."
+        )
     row_ids = {str(r.get("id", "")) for r in fdr.get("rows", [])}
     if int(fdr.get("m_endpoints", -1)) != 6 or row_ids != set(CANONICAL_PRIMARY_ENDPOINT_IDS_V3):
         raise ReportV3IntegrityError(
@@ -241,6 +255,9 @@ def render_stage3_physics_b_markdown_v3(
             f"`episodes={b4.get('n_competitive_episodes', 0)}`, `beta_era_net={_fmt_signed(cox4.get('beta_era_net'), 5)}`, "
             f"`HR={_fmt_num(cox4.get('hr_era_post1996'), 4)}`, `t_LW={_fmt_num(cox4.get('t_lin_wei'), 4)}`, "
             f"`p_two_sided_combined={_fmt_num(cox4.get('p_two_sided_combined'), 5)}`.",
+            f"- **Auditoría Anti-Tony-Blair y exclusiones `H_B4`:** "
+            f"`vault_anti_blair_excluded={va.get('anti_blair_excluded_count', 0)}`, "
+            f"`panel_excluded_counts={b4.get('excluded_counts', {})}`.",
             "- **Diagnósticos de Homogeneidad `H_B4` (fuera de `BH-FDR`, no alteran veredicto dicotómico):**",
             f"  - `ParlGov`: `status={pg_d.get('status')}`, `M={pg_d.get('n_countries', 0)}`, "
             f"`beta_era={_fmt_signed(pg_d.get('cox_ph_stratified', {}).get('beta_era_net'), 5)}`, "

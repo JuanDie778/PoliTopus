@@ -161,8 +161,15 @@ def validate_and_filter_cabinet_episode_v3(
     Lanza `SandboxContaminationErrorV3` o `ConstructValidityErrorV3` ante violaciones duras.
     """
     iso = str(row.get("country_iso3", "")).strip().upper()
-    s_yr_raw = row.get("start_year", 0)
-    s_yr = int(s_yr_raw) if s_yr_raw is not None else 0
+    s_yr_raw = row.get("start_year")
+    s_yr = 0
+    if s_yr_raw is not None and not isinstance(s_yr_raw, bool):
+        try:
+            s_yr_f = float(s_yr_raw)
+            if math.isfinite(s_yr_f):
+                s_yr = int(s_yr_f)
+        except (TypeError, ValueError):
+            s_yr = 0
     b_sign = row.get("cabinet_ideology_bloc_sign")
 
     # 1. Guarda Anti-Tony-Blair estricta: signo finito en ventana prohibida SIEMPRE aborta
@@ -257,7 +264,11 @@ def compute_centered_forcing_v3(
     rp = np.ascontiguousarray(r_parl, dtype=np.float64)
     delta_r = rc - rp
     u_rel = np.tanh(delta_r / float(tanh_scale))
-    s_rel = np.where(delta_r >= float(deadzone), 1.0, np.where(delta_r <= -float(deadzone), -1.0, 0.0))
+    s_rel = np.where(
+        np.isfinite(delta_r),
+        np.where(delta_r >= float(deadzone), 1.0, np.where(delta_r <= -float(deadzone), -1.0, 0.0)),
+        math.nan,
+    )
     return {"t_elec": te, "delta_r": delta_r, "u_rel": u_rel, "s_rel": s_rel}
 
 
@@ -269,7 +280,14 @@ def project_step_forcing_to_grid_v3(
     *,
     tau_half_yr: float = DEFAULT_TAU_HALF_V3,
 ) -> Dict[str, np.ndarray]:
-    """Proyecta forzamiento ZOH causal (`t_step <= t`) e integra analíticamente `E_tau` y `T_bloc`."""
+    """
+    Proyecta forzamiento ZOH estrictamente causal (`t_step <= t`) e integra analíticamente `E_tau` y `T_bloc`.
+    Reglas estrictas anti-look-ahead y anti-propagación de `NaN`:
+      1. Para todo `t < t_steps[0]` (`idx < 0`), emite `NaN` en `(u, s, e_tau, t_bloc)` (jamás proyecta
+         la primera elección hacia atrás en el pasado).
+      2. Si un paso interior tiene `u_steps[k]` no finito (`NaN`), el stock `E_tau` decae hacia `0.0`
+         sin envenenar pasos posteriores `j > k`, mientras el paso faltante emite `NaN` en la malla.
+    """
     tg = np.ascontiguousarray(t_grid, dtype=np.float64)
     ts = np.ascontiguousarray(t_steps, dtype=np.float64)
     us = np.ascontiguousarray(u_steps, dtype=np.float64)
@@ -278,46 +296,60 @@ def project_step_forcing_to_grid_v3(
     m = ts.size
     if m == 0:
         raise ValueError("Secuencia de forzamiento vacía.")
+    if m >= 2 and bool(np.any(np.diff(ts) < 0.0)):
+        ord_s = np.argsort(ts, kind="mergesort")
+        ts = ts[ord_s]
+        us = us[ord_s]
+        ss = ss[ord_s]
 
     gamma = math.log(2.0) / max(float(tau_half_yr), 0.25)
     e_at_step = np.empty(m, dtype=np.float64)
-    e_cur = float(us[0]) * (1.0 - math.exp(-gamma * 4.0))
+    u0_eff = float(us[0]) if math.isfinite(float(us[0])) else 0.0
+    e_cur = u0_eff * (1.0 - math.exp(-gamma * 4.0))
     e_at_step[0] = e_cur
     for k in range(m - 1):
         dt_k = max(0.0, float(ts[k + 1] - ts[k]))
-        u_k = float(us[k])
-        e_cur = u_k + (e_cur - u_k) * math.exp(-gamma * dt_k)
+        u_k_raw = float(us[k])
+        u_k_eff = u_k_raw if math.isfinite(u_k_raw) else 0.0
+        e_cur = u_k_eff + (e_cur - u_k_eff) * math.exp(-gamma * dt_k)
         e_at_step[k + 1] = e_cur
 
     streak_start = np.empty(m, dtype=np.float64)
-    streak_start[0] = float(ts[0])
+    streak_start[0] = float(ts[0]) if math.isfinite(float(ss[0])) else math.nan
     for k in range(1, m):
-        if ss[k] != 0.0 and ss[k] == ss[k - 1]:
+        sk = float(ss[k])
+        sk_prev = float(ss[k - 1])
+        if not math.isfinite(sk):
+            streak_start[k] = math.nan
+        elif math.isfinite(sk_prev) and sk != 0.0 and sk == sk_prev and math.isfinite(float(streak_start[k - 1])):
             streak_start[k] = streak_start[k - 1]
         else:
             streak_start[k] = float(ts[k])
 
-    u_out = np.empty(n, dtype=np.float64)
-    s_out = np.empty(n, dtype=np.float64)
-    e_out = np.empty(n, dtype=np.float64)
-    t_bloc_out = np.empty(n, dtype=np.float64)
+    u_out = np.full(n, math.nan, dtype=np.float64)
+    s_out = np.full(n, math.nan, dtype=np.float64)
+    e_out = np.full(n, math.nan, dtype=np.float64)
+    t_bloc_out = np.full(n, math.nan, dtype=np.float64)
 
     for i in range(n):
         ti = float(tg[i])
+        if not math.isfinite(ti):
+            continue
         idx = int(np.searchsorted(ts, ti, side="right")) - 1
         if idx < 0:
-            idx = 0
-            e_val = float(e_at_step[0])
-            tb = 0.0
-        else:
-            dt_rem = max(0.0, ti - float(ts[idx]))
-            u_k = float(us[idx])
-            e_val = u_k + (float(e_at_step[idx]) - u_k) * math.exp(-gamma * dt_rem)
-            tb = max(0.0, ti - float(streak_start[idx]))
-        u_out[i] = float(us[idx])
-        s_out[i] = float(ss[idx])
+            # Estrictamente causal: sin observación previa -> NaN (cero look-ahead)
+            continue
+        u_k = float(us[idx])
+        s_k = float(ss[idx])
+        if not math.isfinite(u_k):
+            continue
+        dt_rem = max(0.0, ti - float(ts[idx]))
+        e_val = u_k + (float(e_at_step[idx]) - u_k) * math.exp(-gamma * dt_rem)
+        u_out[i] = u_k
+        s_out[i] = s_k
         e_out[i] = float(e_val)
-        t_bloc_out[i] = float(tb)
+        if math.isfinite(s_k) and math.isfinite(float(streak_start[idx])):
+            t_bloc_out[i] = max(0.0, ti - float(streak_start[idx]))
 
     return {"u": u_out, "s": s_out, "e_tau": e_out, "t_bloc": t_bloc_out}
 
@@ -358,13 +390,28 @@ def _build_parlgov_incumbent_vote_loss_v3(
     elec_map: Dict[int, Tuple[float, Dict[int, float]]] = {}
     for eid, grp in sh.groupby("election_id"):
         t_yr = float(grp["t_years"].iloc[0])
-        p_map = {int(r.parlgov_party_id): float(r.eff_vote_share) for r in grp.itertuples(index=False)}
+        p_map: Dict[int, float] = {}
+        for r in grp.itertuples(index=False):
+            pid = int(r.parlgov_party_id)
+            p_map[pid] = p_map.get(pid, 0.0) + float(r.eff_vote_share)
         elec_map[int(eid)] = (t_yr, p_map)
 
     sorted_elecs = sorted(elec_map.items(), key=lambda kv: (kv[1][0], kv[0]))
     t_mp = np.ascontiguousarray(marpor_forcing["t_elec"], dtype=np.float64)
     u_mp = np.ascontiguousarray(marpor_forcing["u_rel"], dtype=np.float64)
     s_mp = np.ascontiguousarray(marpor_forcing["s_rel"], dtype=np.float64)
+    strat = classify_stratum_v3(iso)
+    if t_mp.size == 0:
+        return {
+            "country_iso3": iso,
+            "stratum": strat["primary_stratum"],
+            "is_vote_change_diff": True,
+            "t_elec": t_mp,
+            "delta_v_inc": np.empty(0, dtype=np.float64),
+            "pre_tenure_yr": np.empty(0, dtype=np.float64),
+            "pre_abs_e4": np.empty(0, dtype=np.float64),
+            "bloc_signs": s_mp,
+        }
 
     dv_out = np.full(t_mp.size, math.nan, dtype=np.float64)
     for k, te in enumerate(t_mp):
@@ -383,7 +430,7 @@ def _build_parlgov_incumbent_vote_loss_v3(
         if prev_cabs.empty:
             continue
         inc_row = prev_cabs.iloc[-1]
-        inc_party_ids = [int(spec[0]) for spec in inc_row["cabinet_party_specs"]]
+        inc_party_ids = list(dict.fromkeys(int(spec[0]) for spec in inc_row["cabinet_party_specs"]))
         if not inc_party_ids:
             continue
         v_prev = sum(map_prev.get(pid, 0.0) for pid in inc_party_ids)
@@ -394,7 +441,6 @@ def _build_parlgov_incumbent_vote_loss_v3(
     proj_pre = project_step_forcing_to_grid_v3(
         t_mp - 0.01, t_mp, u_mp, s_mp, tau_half_yr=DEFAULT_TAU_HALF_V3
     )
-    strat = classify_stratum_v3(iso)
     return {
         "country_iso3": iso,
         "stratum": strat["primary_stratum"],
@@ -473,6 +519,8 @@ def load_physics_b_v3_vault_bundle(
     project_root: Optional[Path] = None,
     prereg_path: Optional[Path] = None,
     code_root: Optional[Path] = None,
+    calibration_path: Optional[Path] = None,
+    level1_audit_path: Optional[Path] = None,
     mode: str = "stage3_v3_global",
     transform_mode: str = "raw_unsigned_only",
 ) -> LoadedPhysicsBV3VaultBundle:
@@ -491,7 +539,13 @@ def load_physics_b_v3_vault_bundle(
         )
 
     root = (project_root or DEFAULT_PROJECT_ROOT_V3).resolve()
-    seal_info = verify_preregistro_v30_seal(root, prereg_path=prereg_path, code_root=code_root)
+    seal_info = verify_preregistro_v30_seal(
+        root,
+        prereg_path=prereg_path,
+        code_root=code_root,
+        calibration_path=calibration_path,
+        level1_audit_path=level1_audit_path,
+    )
     prereg_sha = str(seal_info["prereg_sha256"])
 
     m_path = (root / DEFAULT_SPLITS_MANIFEST_V2_RELPATH).resolve()
@@ -538,9 +592,22 @@ def load_physics_b_v3_vault_bundle(
             tanh_scale=DEFAULT_TANH_SCALE_REL_V3,
         )
 
-    # 3. Cargar VPARTY_CABINET_SUPPLY (strictly secondary exploratory, Tipo B)
-    vparty_forcing_by_iso: Dict[str, Dict[str, np.ndarray]] = {}
+    # 3. Identificar países elegibles EAD (>=4 mandatos) y cargar VPARTY_CABINET_SUPPLY solo cuando se usa
+    #    (principio de mínima exposición de bóveda: únicamente EAD sin MARPOR para brazo secundario V-Party)
+    ead_eligible_entries: Dict[str, Mapping[str, Any]] = {}
     for iso in VIRGIN_44_ISO3:
+        ead_entry = _select_longest_spell(rc_by_iso_fam[iso].get("EAD_DYAD_APPROVAL_QUARTERLY", ()))
+        if ead_entry is None:
+            continue
+        span_yr = float(ead_entry.get("t_end", 0.0)) - float(ead_entry.get("t_start", 0.0))
+        if span_yr < 16.0 or int(ead_entry.get("n_obs", 0)) < 48:
+            continue
+        ead_eligible_entries[iso] = ead_entry
+
+    vparty_forcing_by_iso: Dict[str, Dict[str, np.ndarray]] = {}
+    for iso in sorted(ead_eligible_entries.keys()):
+        if iso in marpor_forcing_by_iso:
+            continue
         vp_entry = _select_longest_spell(rc_by_iso_fam[iso].get("VPARTY_CABINET_SUPPLY", ()))
         if vp_entry is None:
             continue
@@ -558,13 +625,8 @@ def load_physics_b_v3_vault_bundle(
     # 4. Construir H_B1 (EAD sin signo, cero s(t)*raw_net) + brazo exploratorio V-Party
     h_b1_series: List[Dict[str, Any]] = []
     sec_vparty_b1b: List[Dict[str, Any]] = []
-    for iso in VIRGIN_44_ISO3:
-        ead_entry = _select_longest_spell(rc_by_iso_fam[iso].get("EAD_DYAD_APPROVAL_QUARTERLY", ()))
-        if ead_entry is None:
-            continue
-        span_yr = float(ead_entry.get("t_end", 0.0)) - float(ead_entry.get("t_start", 0.0))
-        if span_yr < 16.0 or int(ead_entry.get("n_obs", 0)) < 48:
-            continue
+    for iso in sorted(ead_eligible_entries.keys()):
+        ead_entry = ead_eligible_entries[iso]
         ead = _load_verified_virgin_npz_v3(root, m_path, ead_entry, audit=audit, is_secondary=False)
         ch_e = {name: ead["state_raw"][:, i] for i, name in enumerate(ead["channel_names"])}
         if "raw_net_ead_unsmoothed_qtr" not in ch_e or "exec_unsigned_tenure_qtr_sawtooth" not in ch_e:
@@ -581,7 +643,7 @@ def load_physics_b_v3_vault_bundle(
             )
             abs_u_mp = np.abs(proj_c["u"])
         else:
-            abs_u_mp = np.zeros(te_q.size, dtype=np.float64)
+            abs_u_mp = np.full(te_q.size, math.nan, dtype=np.float64)
 
         h_b1_series.append(
             {
@@ -674,6 +736,7 @@ def load_physics_b_v3_vault_bundle(
             "data/raw/parlgov/view_party.csv (party IDs only)",
         ]
     )
+    audit.non_sandbox_files_opened_count += 3
 
     h_b3_primary: List[Dict[str, Any]] = []
     sec_h_b3_incl_che_fra: List[Dict[str, Any]] = []

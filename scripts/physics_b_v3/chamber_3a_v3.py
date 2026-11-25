@@ -32,6 +32,7 @@ from scripts.physics_b_v3 import (
 from scripts.physics_b_v3.exceptions_v3 import (
     MasterRunV3AlreadySealedError,
     SignMultiplicationBannedError,
+    ZeroRetuningV3ViolationError,
 )
 from scripts.physics_b_v3.seal_prereg_v3 import verify_preregistro_v30_seal
 from scripts.physics_b_v3.vault_loader_v3 import (
@@ -66,6 +67,8 @@ def _walkforward_native_p_odd_skill_oos(
     """Walk-forward causal estricto (`H1_THERMO` vs `H0_OU`) para series nativas `P-odd` `Mood` (secundario)."""
     m_raw = np.ascontiguousarray(m_series, dtype=np.float64)
     u_raw = np.ascontiguousarray(u_forcing, dtype=np.float64)
+    if m_raw.ndim != 1 or u_raw.ndim != 1 or m_raw.size != u_raw.size:
+        return {"status": "LENGTH_MISMATCH", "n_obs": 0, "n_eval": 0, "skill_oos": None, "mean_gamma_oos": None}
     valid = np.isfinite(m_raw) & np.isfinite(u_raw)
     m_v = m_raw[valid]
     u_v = u_raw[valid]
@@ -141,7 +144,7 @@ def _summarize_special_cases_transitions(special_elecs: Sequence[Mapping[str, An
     for rec in sorted(special_elecs, key=lambda d: str(d.get("country_iso3", ""))):
         iso = str(rec["country_iso3"]).upper()
         sb = np.asarray(rec["bloc_signs"], dtype=np.float64)
-        nz = sb[sb != 0.0]
+        nz = sb[np.isfinite(sb) & (sb != 0.0)]
         flips = int(np.sum(nz[1:] != nz[:-1])) if nz.size >= 2 else 0
         out.append(
             {
@@ -268,6 +271,16 @@ def _evaluate_secondary_exploratory_arms(
     }
 
 
+def _finite_float_or_none(val: Any) -> Optional[float]:
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        fv = float(val)
+    except (TypeError, ValueError):
+        return None
+    return fv if math.isfinite(fv) else None
+
+
 def _extract_primary_6_endpoints(
     res_b1: Mapping[str, Any],
     res_b2: Mapping[str, Any],
@@ -280,16 +293,26 @@ def _extract_primary_6_endpoints(
     a3b = res_b3.get("arm_H_B3b_hooke_vote_loss", {})
     cox4 = res_b4.get("cox_ph_stratified", {})
 
-    b1a_ok = bool(a1a.get("status") == "OK" and float(a1a.get("mean_wear_rate_per_yr", 0.0)) < 0.0)
-    b1b_ok = bool(a1b.get("status") == "OK" and float(a1b.get("theta2_hooke", 0.0)) > 0.0)
+    w1a = _finite_float_or_none(a1a.get("mean_wear_rate_per_yr"))
+    th2 = _finite_float_or_none(a1b.get("theta2_hooke"))
+    k2 = _finite_float_or_none(res_b2.get("k_weibull_hat"))
+    ts2 = _finite_float_or_none(res_b2.get("t_score_cluster"))
+    p3a = _finite_float_or_none(a3a.get("psi_tenure"))
+    p3b = _finite_float_or_none(a3b.get("psi_hooke_e4"))
+    b4_net = _finite_float_or_none(cox4.get("beta_era_net"))
+
+    b1a_ok = bool(a1a.get("status") == "OK" and w1a is not None and w1a < 0.0)
+    b1b_ok = bool(a1b.get("status") == "OK" and th2 is not None and th2 > 0.0)
     b2_ok = bool(
         res_b2.get("status") == "OK"
-        and float(res_b2.get("k_weibull_hat", 1.0)) > 1.0
-        and float(res_b2.get("t_score_cluster", 0.0)) > 0.0
+        and k2 is not None
+        and k2 > 1.0
+        and ts2 is not None
+        and ts2 > 0.0
     )
-    b3a_ok = bool(a3a.get("status") == "OK" and float(a3a.get("psi_tenure", 0.0)) > 0.0)
-    b3b_ok = bool(a3b.get("status") == "OK" and float(a3b.get("psi_hooke_e4", 0.0)) > 0.0)
-    b4_ok = bool(res_b4.get("status") == "OK")
+    b3a_ok = bool(a3a.get("status") == "OK" and p3a is not None and p3a > 0.0)
+    b3b_ok = bool(a3b.get("status") == "OK" and p3b is not None and p3b > 0.0)
+    b4_ok = bool(res_b4.get("status") == "OK" and b4_net is not None)
 
     return [
         {
@@ -338,6 +361,7 @@ def run_chamber_3a_v3(
     output_root: Optional[Path] = None,
     code_root: Optional[Path] = None,
     calibration_path: Optional[Path] = None,
+    level1_audit_path: Optional[Path] = None,
     n_boot: int = 999,
     n_markov_sim: int = 999,
     n_boot_ci: int = 199,
@@ -346,9 +370,16 @@ def run_chamber_3a_v3(
 ) -> Dict[str, Any]:
     """
     Ejecutor confirmatorio determinista de disparo único para Cámara `3A v3.0`.
-    Bloquea si falta sello válido (`PreregV3SealError`), hay deriva de código (`ZeroRetuningV3ViolationError`),
-    o el directorio de salida ya fue sellado (`MasterRunV3AlreadySealedError`).
+    Bloquea si falta sello válido (`PreregV3SealError`), hay deriva de código o de parámetros
+    confirmatorios (`ZeroRetuningV3ViolationError`), o el directorio de salida ya fue sellado
+    (`MasterRunV3AlreadySealedError`).
     """
+    if int(n_boot) < 0 or int(n_markov_sim) < 0 or int(n_boot_ci) < 0:
+        raise ValueError(
+            f"Parámetros bootstrap/Markov negativos prohibidos: n_boot={n_boot}, "
+            f"n_markov_sim={n_markov_sim}, n_boot_ci={n_boot_ci}."
+        )
+
     root = (project_root or DEFAULT_PROJECT_ROOT_V3).resolve()
     out_root = (output_root or (root / DEFAULT_OUTPUT_V3_RELPATH)).resolve()
     c3a_dir = out_root / "chamber_3a"
@@ -359,11 +390,12 @@ def run_chamber_3a_v3(
         prereg_path=prereg_path,
         code_root=code_root,
         calibration_path=calibration_path,
+        level1_audit_path=level1_audit_path,
     )
     prereg = seal_info["prereg"]
     prereg_sha = str(seal_info["prereg_sha256"])
 
-    # 2. Candado de disparo único: prohibido re-ejecutar sobre cámara ya sellada (RT-V3-03)
+    # 2. Candado de disparo único: prohibido re-ejecutar sobre cámara o informe ya sellados (RT-V3-03)
     for fname in PRIMARY_ARTIFACT_NAMES_V3:
         fp = c3a_dir / fname
         if fp.exists() or fp.with_suffix(".sha256").exists():
@@ -371,12 +403,28 @@ def run_chamber_3a_v3(
                 f"Bloqueo RT-V3-03: Cámara 3A v3.0 ya está sellada en '{c3a_dir.name}' "
                 f"(archivo existente '{fname}'); prohibida la re-ejecución."
             )
+    for rep_name in ("INFORME_STAGE3_PHYSICS_B.md", "INFORME_STAGE3_PHYSICS_B.sha256"):
+        if (out_root / rep_name).exists():
+            raise MasterRunV3AlreadySealedError(
+                f"Bloqueo RT-V3-03: el directorio '{out_root.name}' ya contiene '{rep_name}'; prohibida la re-ejecución."
+            )
 
     fp_cfg = prereg["frozen_parameters"]
     alpha_cal = float(fp_cfg["alpha_calibrated"])
     q_fdr = float(fp_cfg["q_fdr"])
     master_seed = int(fp_cfg["master_seed_v3"])
     h_qtr = int(fp_cfg["h_qtr_wear"])
+    req_b_conf = int(fp_cfg["b_confirmatory_default"])
+    req_b_ci = int(fp_cfg["b_ci_confirmatory_default"])
+
+    # 2b. Candado zero-retuning sobre B confirmatorio en ejecución real sobre bóveda virgen
+    if vault_bundle_override is None:
+        if int(n_boot) != req_b_conf or int(n_markov_sim) != req_b_conf or int(n_boot_ci) != req_b_ci:
+            raise ZeroRetuningV3ViolationError(
+                "Bloqueo RT-V3-02 (zero-retuning): la ejecución confirmatoria real exige exactamente "
+                f"n_boot={req_b_conf}, n_markov_sim={req_b_conf}, n_boot_ci={req_b_ci} "
+                f"(recibido n_boot={n_boot}, n_markov_sim={n_markov_sim}, n_boot_ci={n_boot_ci})."
+            )
 
     # 3. Cargar bóveda virgen (o validar override sintético con idéntica cuarentena sandbox)
     if vault_bundle_override is None:
@@ -384,6 +432,8 @@ def run_chamber_3a_v3(
             project_root=root,
             prereg_path=prereg_path,
             code_root=code_root,
+            calibration_path=calibration_path,
+            level1_audit_path=level1_audit_path,
             mode="stage3_v3_global",
             transform_mode="raw_unsigned_only",
         )
@@ -493,6 +543,7 @@ def run_chamber_3a_v3(
         "n_boot_ci": int(n_boot_ci),
         "countries_by_primary_arm": {
             "H_B1_ead": [str(r["country_iso3"]).upper() for r in b1_sorted],
+            "H_B1b_ead_x_marpor": [str(r["country_iso3"]).upper() for r in b1_sorted if bool(r.get("has_marpor_forcing", False))],
             "H_B2_parl_no_limit": [str(r["country_iso3"]).upper() for r in b2_sorted],
             "H_B3_parl_votes": [str(r["country_iso3"]).upper() for r in b3_sorted],
             "H_B4_cabinets": sorted({str(r["country_iso3"]).upper() for r in b4_sorted}),
