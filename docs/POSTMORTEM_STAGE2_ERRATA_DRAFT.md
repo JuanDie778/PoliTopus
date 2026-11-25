@@ -16,11 +16,11 @@ En `Stage 2 Global` (`47` países vírgenes no-USA, `USA` segregado como `BENCHM
 
 | Pregunta | Veredicto Sellado (`3A`) | Resultado Empírico Principal | Estado Post-Auditoría |
 | :--- | :---: | :--- | :--- |
-| `Q1_GLOBAL` | **`MATIZADA`** | `1/33` relojes (`NOR`, `p_GLS=0.003`, `q_BH=0.027`, `T=16.53a`, Hooke `L1_DAMPED_2ND`); `21/33` `L0_OU1D`; `22/33` bajo `SAFEGUARD-3`. | **Válido**, pero condicionado por sesgo `RILE` crudo (Errata E2) y cadencia electoral (E6). |
-| `Q2_GLOBAL` | **`REFUTADA`** | `0/3` cestas sobreviven `BH-FDR` (`LATAM_18` nominal `p=0.0214`, `q=0.0642`; `WEST_22` colapsó a `7` años comunes). | **Válido**, con limitación de ventana `WEST_22` por intersección sin interpolación (E6). |
+| `Q1_GLOBAL` | **`MATIZADA`** | `1/33` relojes (`NOR`, `p_GLS=0.003`, `q_BH=0.027`, `T=16.53a`, Hooke `L1_DAMPED_2ND`); `21/33` `L0_OU1D`; `22/33` bajo `SAFEGUARD-3`; `31/33` alertas F7. | **Válido en `F1`**, condicionado por sesgo `RILE` crudo (Errata `E2`), cadencia electoral (`E6`), sesgo conservador/criterios de `WSINDy` 1D–2D y alertas `Q1 F7` infladas (`31/33` por `PELT` 1900–2025 sin signo vs `7/33` `q99`, Errata `E9`). |
+| `Q2_GLOBAL` | **`REFUTADA`** | `0/3` cestas sobreviven `BH-FDR` (`LATAM_18` nominal `p=0.0214`, `q=0.0642`, `max_loco_p=0.0658`; `CEE_8` colapsa bajo WDI `p=0.001→0.291`; `WEST_22` en `7` años comunes). | **Degradado / parcialmente invalidado por Errata `E7`:** *key mismatch* fuerza `triple_shield_gates_ok=False` y `collapsed_macro_illusion_baskets=[]`, código muerto en salto digital y rival anti-incumbente (`None`), y mezcla de fases incompatibles (`EAD` × `VDEM_IDEOL`) en la misma cesta (más ventana `WEST_22` `E6`). |
 | `Q3_GLOBAL` | **`MATIZADA`** | `Q3A ESP-COL` independiente (`n=55` trim. EAD); `Q3B` Kruskal-Wallis `H=2.559, p=0.276` sobre medianas de ruido rojo. | **Válido**, con baja potencia `n=4` mayoritarios. |
-| `Q4_GLOBAL` | **`REFUTADA`** | `0/4` brazos (`Arm 4B.1` dio `beta_era_net = -3.22493, IC95%=[-2.925, -1.996]`; `Arm 4B.2` `delta_wear=+0.060`, `delta_iqr=+2.297`). | **`Arm 4B.1` INVALIDADO por Errata E1 (separación completa)**; `Arm 4B.2` permanece válido. |
-| `Q5_GLOBAL` | **`REFUTADA`** | `0/87` en `F3 BH-FDR`; paneles Driscoll-Kraay erosión (`p=0.311`) y polarización (`p=0.326`) sin herradura universal. | **Válido.** |
+| `Q4_GLOBAL` | **`REFUTADA`** | `0/4` brazos (`Arm 4B.1` dio `beta_era_net = -3.22493, IC95%=[-2.925, -1.996]`; `Arm 4B.2` `delta_wear=+0.060`, `delta_iqr=+2.297`). | **`Arm 4B.1` INVALIDADO por Errata `E1` (separación completa)**; `Arm 4B.2` permanece válido. |
+| `Q5_GLOBAL` | **`REFUTADA`** | `0/85` individuales + `0/2` paneles agrupados en `F3 BH-FDR` (`0/87`); paneles Driscoll-Kraay erosión (`p=0.311`) y polarización (`p=0.326`) sin herradura universal. | **`85` tests individuales por país VÁLIDOS y limpiamente nulos (`0/85`)**; **`2` paneles agrupados Driscoll-Kraay INVALIDADOS por Errata `E8`** (estandarización global `std(i_dm)` atenúa `VDEM_IDEOL` `400–600×`). |
 | `Q6_GLOBAL` | **`REFUTADA`** | `0/9` alertas CSD Tipo A bajo nulo compuesto `N11/OU2D` (`COL` `tau=+1.0`, `p_comp=0.117`, `q_BH=0.809`). | **Válido.** |
 
 En Cámara `3B+` (`HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS`, [`3b_deep_dive_post_seal.md`](../reports/gate3_stage2_global/chamber_3b/3b_deep_dive_post_seal.md)):
@@ -30,7 +30,7 @@ En Cámara `3B+` (`HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS`, [`3b_deep_dive_po
 
 ---
 
-## 2. Catálogo de Erratas Forenses Verificadas (`E1` – `E6`)
+## 2. Catálogo de Erratas Forenses Verificadas (`E1` – `E9`)
 
 ### Errata `E1` (CRÍTICA — Bug de Separación Completa en `Stage 2 Q4 Arm 4B.1`)
 - **Ubicación exacta:** [`politopus/panel_fe_v2.py`](../politopus/panel_fe_v2.py) líneas `97–116` (`_build_cloglog_design` / `fit_cloglog_panel_fe_enp`).
@@ -89,9 +89,50 @@ En Cámara `3B+` (`HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS`, [`3b_deep_dive_po
 
 ---
 
+### Errata `E7` (CRÍTICA — *Key Mismatch*, Código Muerto y Mezcla de Constructos de Fase en `Stage 2 Q2_GLOBAL`)
+- **Ubicación exacta:** [`politopus/gate3_v2/manifesto_q2_v2.py`](../politopus/gate3_v2/manifesto_q2_v2.py) líneas `41–46`, `63–112`, `209–246`, `268–269` y `293`; [`politopus/sync_v2.py`](../politopus/sync_v2.py) líneas `57–94`, `291–309`, `333–387`; [`politopus/planes_v2.py`](../politopus/planes_v2.py) líneas `176–186`; y [`politopus/planes.py`](../politopus/planes.py) líneas `73–81`.
+- **Mecanismo 1 — *Key mismatch* en puerta estructural y diagnóstico de colapso macro:**
+  - `evaluate_kuramoto_wdi_triple_shield_v2` (`politopus/sync_v2.py` L365–387) devuelve `"r_raw_mean"` (L371) y `"max_loco_p"` (L380), y **jamás emite** las claves `"max_p_loco_wdi_masked"`, `"r_raw"` ni `"collapsed_under_wdi_shield"`.
+  - Sin embargo, `manifesto_q2_v2.py` L209–213 evalúa `float(inner.get("max_p_loco_wdi_masked", 1.0)) <= 0.10`, forzando **`triple_shield_gates_ok = False`** (L244) y `structural_gates_passed_gsjs = False` (L227–228) en `3/3` cestas (incluida `LATAM_18_BALANCED`, cuyo `max_loco_p = 0.0658 <= 0.10` y `p_bc = 0.0214 <= 0.05` sí habría superado la puerta local aunque no `q_BH = 0.0642 > 0.05`).
+  - Asimismo, L232–235 serializa `"r_raw": null`, `"max_p_loco_wdi_masked": null` y `"collapsed_under_wdi_shield": null` en `3a_fdr_ledger.json`, y L268–269 / L293 comprueba `res.get("collapsed_under_wdi_shield", False)`, dejando **`collapsed_macro_illusion_baskets = []`** incluso cuando `CEE_8_POST1990` colapsó drásticamente bajo el escudo WDI (`r_raw_mean = 0.6779, p_raw = 0.001` $\to$ `r_wdi_masked = 0.3701, p_wdi_masked = 0.291`).
+- **Mecanismo 2 — Código muerto en salto digital y rival anti-incumbente:**
+  - `delta_r_wdi_digital = None` (`sync_v2.py` L333–342, L383–384): exige `>= 6` años no enmascarados a ambos lados de `1996`, condición incumplida en las `3/3` cestas (`WEST_22` `7` años comunes; `LATAM_18` `22` años comunes tardíos; `CEE_8` inicia en `1990`).
+  - `anti_incumbent_mean_pairwise_corr = None` (`sync_v2.py` L345–360, L386): busca `e.get("incumbent_net_eval")`, campo que `_collapse_to_exact_annual_entry` (`manifesto_q2_v2.py` L63–112) jamás adjunta, dejando la Capa 3c como **100 % código muerto** (`None` en `3/3` cestas).
+- **Mecanismo 3 — Mezcla de constructos de fase inconmensurables dentro de una misma cesta Kuramoto:**
+  - `Q2_ANNUAL_SYNC_PREFERRED_ORDER` (`manifesto_q2_v2.py` L41–46) combina en una misma cesta países de `EAD_DYAD_APPROVAL_QUARTERLY` (`pair_mode = "conjugate_2d"`, plano `signed_ead_unsmoothed_qtr × exec_exp_stock_qtr_d8yr` en `planes_v2.py` L176–186) con países de respaldo `VDEM_IDEOL` (`pair_mode = "ideology_polarization"`, plano `vdem_econ_lr × v2cacamps` en `planes.py` L73–81; p. ej. `LATAM_18_BALANCED` mezcla `13` países `EAD` + `4` `VDEM_IDEOL`).
+  - En `_extract_geom_phase_and_surrogates_fast` (`sync_v2.py` L57–94), los países `EAD` (`conjugate_2d`, L57–79) definen $\theta = \operatorname{atan2}(\text{stock},\, \text{approval})$ (**aprobación × stock ejecutivo**), mientras los países `VDEM_IDEOL` (L80–93) definen $\theta = \operatorname{atan2}(-dI/dt,\, I)$ (**ideología × su derivada**). Promediar $e^{i\theta_c(t)}$ en un único parámetro de orden de Kuramoto $R(t)$ (L291, L309) mezcla constructos físicos y definiciones angulares incompatibles.
+- **Acción correctiva:** No se modifica `manifesto_q2_v2.py` ni `sync_v2.py` (congelados). En el manuscrito, los diagnósticos de puerta triple, colapso macro, salto digital, rival anti-incumbente y coherencia de cesta heterogénea de `Q2_GLOBAL` deben marcarse como **afectados por `E7`**, señalando que el veredicto global `REFUTADA` no se invierte por sí solo (`LATAM_18` `q_BH = 0.0642 > 0.05`; `WEST_22` `7` años comunes), pero la prueba requiere re-especificación homogénea por constructo en futuras olas.
+
+---
+
+### Errata `E8` (CRÍTICA DE PANEL — Mezcla de Escalas `std(i_dm)` Global en `Stage 2 Q5_GLOBAL` Driscoll-Kraay)
+- **Ubicación exacta:** [`politopus/panel_fe_v2.py`](../politopus/panel_fe_v2.py) líneas `540–552` y `579–587` (`evaluate_q5_driscoll_kraay_two_step`), alimentado por [`politopus/gate3_v2/manifesto_q5_v2.py`](../politopus/gate3_v2/manifesto_q5_v2.py) líneas `42–57`, `165–201` y `236–276`.
+- **Mecanismo del error:** `build_q5_v2_hypothesis_entries_and_outputs` apila sin estandarización previa por familia/país los canales `i_val` procedentes de `MARPOR` (`composite_supply_rile` / `marpor_rile_center` en `[-100, +100]`) junto a `VDEM_IDEOL` (`vdem_econ_lr` en `[-2, +2]`, una escala `~20–25×` menor):
+  - `inst_erosion_neg_horacc_panel` (`40` países, `n = 1,145`): apila `24` `MARPOR_CABINET_SUPPLY` + `1` `PARTY_POLES_MARPOR` con `15` `VDEM_IDEOL`.
+  - `polarization_affect_panel` (`45` países, `n = 1,463`): apila `16` `PARTY_POLES_MARPOR` + `6` `GARZIA_AFFECT_ELECTION` + `1` `ESP_CIS_SYMPATHY_QUARTERLY` con `22` `VDEM_IDEOL`.
+  - Dentro de `evaluate_q5_driscoll_kraay_two_step` (L544–552), tras centrar intra-país (`i_dm`), el código divide toda la columna por una **única desviación estándar global** `si = np.std(i_dm, ddof=1)` (L549, L551). Esto comprime `i_std` en los países `VDEM_IDEOL` por un factor `~20–25×`, **atenuando su término cuadrático `0.5 * i_std**2` (L579) por `400–600×`** y anulando prácticamente a cero las bisagras en `±0.75 SD` (`h_right`, `h_left`, L582–584). Un efecto análogo en `sy = np.std(y_dm, ddof=1)` (L550, L552) afecta a la variable dependiente del panel de polarización/afecto.
+- **Integridad de los `85` tests individuales por país:** Los **`85` contrastes individuales** (`_run_country_h1c_bc_v2`, `manifesto_q5_v2.py` L60–139 $\to$ `evaluate_extremes_curvature` en [`politopus/extremes.py`](../politopus/extremes.py) L106–113) estandarizan `I` y `P` **independientemente serie por serie**, por lo que **no resultan afectados en absoluto** y permanecen **limpiamente nulos (`0/85` en `F3 BH-FDR`)**.
+- **Acción correctiva:** No se modifica `politopus/panel_fe_v2.py` (congelado). Los `2` paneles agrupados Driscoll-Kraay (`erosión p = 0.311`, `polarización p = 0.326`) deben marcarse como **invalidados por mezcla de escalas**, sustentando el veredicto nulo de `Q5_GLOBAL` exclusivamente sobre los `85` contrastes individuales por país hasta una futura re-estimación con estandarización intra-país.
+
+---
+
+### Errata `E9` (MODERADA/SIGNIFICATIVA — Selección `WSINDy 1D/2D` y Alerta Histórica Sin Signo en `Stage 2 Q1 F7`)
+- **Ubicación exacta:** [`politopus/wsindy.py`](../politopus/wsindy.py) líneas `147–175` (`compute_causal_velocity_1d`), `270–289` (`_reclassify_2d_library` L277 y `_reclassify_1d_2nd_library` L282–288), `588–633` (`Z2_causal_init` / `_eval_2nd_order`) y `681–695`; [`politopus/gate3_v2/manifesto_q1_v2.py`](../politopus/gate3_v2/manifesto_q1_v2.py) líneas `92–133` (`evaluate_orthogonal_erosion_guard_for_country`) y `254–255` (`resolve_manifesto_q1_v2_verdict`).
+- **Mecanismo 1 — Defectos en clasificación y BIC 1-paso de `WSINDy` (`politopus/wsindy.py`):**
+  1. **Ausencia de chequeo `c_1 < 0` en selección 1D Hooke (L681–685 y L282–288):** Aunque el comentario en L682 declara explícitamente `# si pierde fuerza restauradora (c_1 >= 0 o k_l1 == 0), no representa oscilador amortiguado`, L683 solo verifica `eff_l1_1d = "L1_DAMPED_2ND" if k_l1 > 0 else "L0_OU1D"` (y `_reclassify_1d_2nd_library` en L282–288 tampoco exige `c6[1] < 0`), permitiendo clasificar ajustes sin fuerza restauradora (`c_1 >= 0`) como `L1_DAMPED_2ND`.
+  2. **Rechazo conservador por BIC a 1 paso + velocidad causal ruidosa `v_causal` (L147–175, L588–633, L660–695):** En modo 1D, la evaluación BIC propaga un único paso desde `(i_obs[k], v_causal[k])` usando una derivada causal exponencial hacia atrás (`tau = 1.6 * med_dt`, L161) cuya varianza/retardo de fase penaliza severamente el `RSS` frente al nulo `L0_OU1D` (`k = 0`). **Verificación directa en `Stage 1` (`USA_USA_MOOD_QUARTERLY_RC_S1`, `N = 265`, modo 1D `ideology_kinematic`, `gls_n_surrogates = 999`):** pese a confirmar el ciclo en **`4/4` componentes de decisión** (`gls_significant=True` `p=0.026, T_GLS=15.53a, r_cycles=4.25`; `rotation_conjugate_ok=True`; `complex_eigenvalues_ok=True` `bag_prob_complex=1.0`; `period_concordant=True` `T_WS=17.30a`) y recuperar la ecuación armónica `d²I/dt² = -0.1235 I` (`c_l1 = [0, -0.123515, 0]` en `thr = 0.14 / 0.28`), el BIC a 1 paso la **rechaza con `+61.34` BIC** (`BIC = 61.3435`, `RSS = 325.13` vs `L0_OU1D` `k = 0`: `BIC = 0.0002`, `RSS = 263.00`).
+  3. **Condición `or` unidireccional en `WSINDy` 2D (L277):** `_reclassify_2d_library` asigna `L1_LINEAR` si `abs(Xi[2, 0]) > 1e-10 or abs(Xi[1, 1]) > 1e-10`, aceptando acoplamiento triangular unidireccional sin retroalimentación bidireccional ni autovalores complejos posibles.
+- **Mecanismo 2 — Inflación de alertas `"31/33"` en la guarda ortogonal `Q1 F7` (`manifesto_q1_v2.py` L120–123, L254–255):**
+  - `evaluate_orthogonal_erosion_guard_for_country` aplica `detect_single_structural_break_bic` (`PELT-BIC`) sobre la **ventana completa `1900–2025`** de `-v2x_horacc` y `-v2x_libdem` **sin restringir signo ni época** (captando tanto democratizaciones de posguerra como retrocesos), y `resolve_manifesto_q1_v2_verdict` (L254–255) dispara la alerta con `exceeds_q99_erosion or pelt_erosion_break`.
+  - **Evidencia verificada en `Stage 2` sellado (`3a_manifesto_verdicts.json`):** **`31/33`** países activan `orthogonal_erosion_alert_countries` impulsados por `31/33` rupturas `PELT` históricas sin signo —**`12/31` anteriores a `1970`** y `24/31` sin excedencia moderna— frente a solo **`7/33`** excedencias reales del umbral terminal `q99` (`year_ref >= 2020` vs `<= 1995`).
+- **Acción correctiva:** No se modifican `politopus/wsindy.py` ni `politopus/gate3_v2/manifesto_q1_v2.py` (congelados). En el manuscrito debe reportarse explícitamente `7/33` excedencias terminales `q99` separadas del conteo `31/33` de rupturas históricas `PELT`, y matizar el sesgo conservador del BIC 1-paso de `WSINDy 1D` sobre series ruidosas.
+
+---
+
 ## 3. Trazabilidad de Verificación
 
-Todas las afirmaciones cuantitativas de este borrador han sido verificadas en ejecución real sobre código y artefactos de la rama aislada `feat/physics-b-v30-prep`:
+Todas las afirmaciones cuantitativas de este borrador han sido verificadas en ejecución real sobre código y artefactos de la rama aislada `feat/physics-b-v30-prep` (y verificación en modo solo lectura sobre módulos congelados de `politopus/` y recibos sellados de `Stage 1 / Stage 2`):
 - Auditoría Nivel 1 (`44` vírgenes, `0` datos abiertos): `scripts/audit_level1_physics_b_44p.py` $\to$ `reports/physics_b_v3_prep/LEVEL1_READINESS_44_VIRGIN.md`
 - Calibración adversa (`1,000` MC) y reproducción forense de `E1` y `E3`: `scripts/physics_b_v3_panel.py` $\to$ `reports/physics_b_v3_prep/PHYSICS_B_V3_CALIBRATION_REPORT.md`
+- Inspección forense en solo lectura de `E7` (`manifesto_q2_v2.py`, `sync_v2.py`), `E8` (`panel_fe_v2.py`, `manifesto_q5_v2.py`, `extremes.py`) y `E9` (`wsindy.py`, `manifesto_q1_v2.py`, verificación directa sobre `USA_USA_MOOD_QUARTERLY_RC_S1` autorizado de `Stage 1`) sin abrir ningún dato sustantivo de los `44` países vírgenes.
 - Pruebas automatizadas de regresiones forenses y cortafuegos Sandbox: `tests/test_physics_b_v3_panel.py` y `tests/test_physics_b_studio.py`

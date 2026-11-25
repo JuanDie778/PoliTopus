@@ -255,6 +255,40 @@ def test_compute_bh_fdr_ledger_v3_verdicts_and_kill_switches() -> None:
     assert led["kill_switches"]["KS_TOTAL_triggered"] is False
 
 
+def test_compute_bh_fdr_ledger_v3_symmetric_matizada_when_only_hooke_passes() -> None:
+    # Caso simétrico: fallan los sub-endpoints base (PB-1, PB-4) pero pasan los Hooke (PB-2, PB-5)
+    eps = [
+        {"id": "PB-1", "hypothesis": "H_B1a", "p_value": 0.410, "direction_ok": True},
+        {"id": "PB-2", "hypothesis": "H_B1b", "p_value": 0.001, "direction_ok": True},
+        {"id": "PB-3", "hypothesis": "H_B2", "p_value": 0.310, "direction_ok": True},
+        {"id": "PB-4", "hypothesis": "H_B3a", "p_value": 0.450, "direction_ok": True},
+        {"id": "PB-5", "hypothesis": "H_B3b", "p_value": 0.002, "direction_ok": True},
+        {"id": "PB-6", "hypothesis": "H_B4", "p_value": 0.001, "direction_ok": False},
+    ]
+    led = compute_bh_fdr_ledger_v3(eps, alpha_cal=0.020, q_fdr=0.05)
+    assert led["hypothesis_verdicts"]["H_B1"] == "MATIZADA"
+    assert led["hypothesis_verdicts"]["H_B2"] == "REFUTADA"
+    assert led["hypothesis_verdicts"]["H_B3"] == "MATIZADA"
+    assert led["hypothesis_verdicts"]["H_B4"] == "REFUTADA"
+    assert led["kill_switches"]["KS_HOOKE_triggered"] is False
+    assert led["kill_switches"]["KS_TOTAL_triggered"] is False
+
+    # Caso ambos sub-endpoints pasan -> CONFIRMADA; ninguno pasa -> REFUTADA
+    eps_all = [
+        {"id": "PB-1", "hypothesis": "H_B1a", "p_value": 0.001, "direction_ok": True},
+        {"id": "PB-2", "hypothesis": "H_B1b", "p_value": 0.002, "direction_ok": True},
+        {"id": "PB-3", "hypothesis": "H_B2", "p_value": 0.003, "direction_ok": True},
+        {"id": "PB-4", "hypothesis": "H_B3a", "p_value": 0.400, "direction_ok": True},
+        {"id": "PB-5", "hypothesis": "H_B3b", "p_value": 0.500, "direction_ok": True},
+        {"id": "PB-6", "hypothesis": "H_B4", "p_value": 0.600, "direction_ok": True},
+    ]
+    led_all = compute_bh_fdr_ledger_v3(eps_all, alpha_cal=0.020, q_fdr=0.05)
+    assert led_all["hypothesis_verdicts"]["H_B1"] == "CONFIRMADA"
+    assert led_all["hypothesis_verdicts"]["H_B2"] == "CONFIRMADA"
+    assert led_all["hypothesis_verdicts"]["H_B3"] == "REFUTADA"
+    assert led_all["hypothesis_verdicts"]["H_B4"] == "REFUTADA"
+
+
 def test_h_b4_cures_stage2_separation_trap_while_frozen_v2_fails() -> None:
     """Verifica que H_B4 (Cox PH + Weibull FE) es insesgado en la trampa de censura 100%-terminado pre-1996."""
     rng = np.random.default_rng(deterministic_seed_v3("TEST_CENS_TRAP", 7))
@@ -338,7 +372,7 @@ def test_verified_1000mc_calibration_artifact_meets_all_gates() -> None:
     assert cert["min_positive_power_observed"] >= 0.85
     assert cert["overall_gate_passed"] is True
     # Verificar que los 3 contrastes secundarios pre/post-1996 (wear, vote, hazard) están calibrados en los 5 nulos
-    for oid, rec in data["oracles"].items():
+    for _oid, rec in data["oracles"].items():
         if rec["is_null"]:
             for k in ("H_B4_era_wear_two_sided", "H_B4_era_vote_two_sided", "H_B4_era_hazard_two_sided"):
                 assert rec["rates"][k]["rate"] <= 0.035

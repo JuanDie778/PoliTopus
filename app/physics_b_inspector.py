@@ -16,10 +16,10 @@ from __future__ import annotations
 import datetime as dt_mod
 import math
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-from scipy import optimize, stats
+from scipy import stats
 
 from etl.connectors.exec_calendar import wh_status_at_date
 from etl.core.splits import UNIVERSE_48
@@ -249,7 +249,7 @@ def _build_hazard_curve_payload(
     n_valid_sim = 0
     k_null_samples: List[float] = []
     n_bc_target = min(25, int(n_markov_sim))
-    for sim_i in range(int(n_markov_sim)):
+    for _sim_i in range(int(n_markov_sim)):
         fl_b = (rng.random(dt_arr.size) < p0_vec).astype(np.float64)
         d_b = np.empty_like(dt_arr)
         cur = float(dt_arr[0])

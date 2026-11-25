@@ -441,7 +441,7 @@ def evaluate_h_b1_within_term_wear_panel(
         country_isos_b1a.append(iso)
 
         if len(mandates) >= 4 and float(np.std(u_vals)) > 1e-4:
-            for wi, ui, ai in zip(w_vals, u_vals, a0_vals):
+            for wi, ui, ai in zip(w_vals, u_vals, a0_vals, strict=True):
                 y_hooke.append(-float(wi))  # positivo = más desgaste
                 x_u_hooke.append(float(ui))
                 x_a0_hooke.append(float(ai))
@@ -450,7 +450,7 @@ def evaluate_h_b1_within_term_wear_panel(
             country_isos_b1b.append(iso)
 
         if float(np.sum(era_vals > 0.5)) >= 2 and float(np.sum(era_vals < 0.5)) >= 2:
-            for wi, ei in zip(w_vals, era_vals):
+            for wi, ei in zip(w_vals, era_vals, strict=True):
                 y_era.append(-float(wi))
                 x_era.append(float(ei))
                 cid_era.append(c_counter_era)
@@ -841,7 +841,7 @@ def evaluate_h_b2_weibull_hazard_panel(
         t_trans = nz_t[1:]
         era_tr = (t_trans >= 1996.0).astype(np.float64)
         if int(np.sum(era_tr < 0.5)) >= 2 and int(np.sum(era_tr > 0.5)) >= 2:
-            for fl_i, er_i, dp_i, dt_i in zip(flips, era_tr, d_pre, dt_arr):
+            for fl_i, er_i, dp_i, dt_i in zip(flips, era_tr, d_pre, dt_arr, strict=True):
                 era_y_fl.append(float(fl_i))
                 era_x_post.append(float(er_i))
                 era_x_logd.append(math.log(max(float(dp_i), 0.25)))
@@ -872,7 +872,7 @@ def evaluate_h_b2_weibull_hazard_panel(
         dt_pad = np.ones((M, E_max), dtype=np.float64)
         valid_mask = np.zeros((M, E_max), dtype=bool)
         p0_pad = np.zeros((M, E_max), dtype=np.float64)
-        for ci, ((dt_c, _, _), a_c) in enumerate(zip(blocks, alphas_k1)):
+        for ci, ((dt_c, _, _), a_c) in enumerate(zip(blocks, alphas_k1, strict=True)):
             ec = int(dt_c.size)
             dt_pad[ci, :ec] = dt_c
             valid_mask[ci, :ec] = True
@@ -1042,7 +1042,7 @@ def evaluate_h_b3_vote_loss_panel(
         era_local = (t_v >= 1996.0).astype(np.float64)
 
         c_means_dv.append(float(np.mean(dv_v)))
-        for d_i, tn_i, e_i in zip(dv_v, ten_v, ae4_v):
+        for d_i, tn_i, e_i in zip(dv_v, ten_v, ae4_v, strict=True):
             y_all.append(float(d_i))
             ten_all.append(float(tn_i))
             lten_all.append(math.log1p(max(float(tn_i), 0.0)))
@@ -1051,7 +1051,7 @@ def evaluate_h_b3_vote_loss_panel(
         c_idx += 1
 
         if int(np.sum(era_local < 0.5)) >= 2 and int(np.sum(era_local > 0.5)) >= 2:
-            for d_i, tn_i, er_i in zip(dv_v, ten_v, era_local):
+            for d_i, tn_i, er_i in zip(dv_v, ten_v, era_local, strict=True):
                 y_era_v.append(float(d_i))
                 x_era_v.append(float(er_i))
                 ten_era_v.append(float(tn_i))
@@ -1734,9 +1734,9 @@ def compute_bh_fdr_ledger_v3(
     n_dir_passed = sum(int(x) for x in (b1a_ok, b1b_ok, b2_ok, b3a_ok, b3b_ok))
 
     verdicts = {
-        "H_B1": "CONFIRMADA" if (b1a_ok and b1b_ok) else ("MATIZADA" if b1a_ok else "REFUTADA"),
+        "H_B1": "CONFIRMADA" if (b1a_ok and b1b_ok) else ("MATIZADA" if (b1a_ok or b1b_ok) else "REFUTADA"),
         "H_B2": "CONFIRMADA" if b2_ok else "REFUTADA",
-        "H_B3": "CONFIRMADA" if (b3a_ok and b3b_ok) else ("MATIZADA" if b3a_ok else "REFUTADA"),
+        "H_B3": "CONFIRMADA" if (b3a_ok and b3b_ok) else ("MATIZADA" if (b3a_ok or b3b_ok) else "REFUTADA"),
         "H_B4": "CONFIRMADA" if b4_ok else "REFUTADA",
     }
     kill_switches = {
@@ -2274,12 +2274,16 @@ def run_v3_calibration_battery(
         n_sub = len(sub)
         is_null = oid in null_ids
 
-        def _rate(key: str) -> Dict[str, Any]:
-            hits = sum(1 for r in sub if r[key])
+        def _rate(
+            key: str,
+            _sub: Sequence[Mapping[str, Any]] = sub,
+            _n_sub: int = n_sub,
+        ) -> Dict[str, Any]:
+            hits = sum(1 for r in _sub if r[key])
             return {
-                "rate": round(hits / n_sub, 4),
+                "rate": round(hits / _n_sub, 4),
                 "hits": hits,
-                "ci95": _wilson_ci95(hits, n_sub),
+                "ci95": _wilson_ci95(hits, _n_sub),
             }
 
         rates = {
@@ -2507,11 +2511,11 @@ def build_calibration_markdown(payload: Dict[str, Any]) -> str:
             "",
             "## 4. Reproducción Forense de Trampas Corregidas (`n = " + str(fd["n_diagnostic_replicates"]) + "` réplicas sintéticas)",
             "",
-            f"- **Trampa de separación Stage 2 `Q4 4B.1` (`N5_CENSORING_SEPARATION_TRAP`, `beta_era_true = 0.0`):**",
+            "- **Trampa de separación Stage 2 `Q4 4B.1` (`N5_CENSORING_SEPARATION_TRAP`, `beta_era_true = 0.0`):**",
             f"  - Estimador congelado `politopus/panel_fe_v2.py` (`fit_cloglog_panel_fe_enp`): mediana `beta_era = {st2['stage2_frozen_cloglog_median_beta_era']}` (mín. `{st2['stage2_frozen_cloglog_min_beta_era']}`) — **sesgo masivo por separación completa**.",
             f"  - Nuevo `H_B4` Cox PH estratificado (`v3.0`): mediana `beta_era = {st2['v3_cox_ph_median_beta_era']:+.4f}` — **insesgado**.",
             f"  - Nuevo `H_B4` Weibull FE con censura real (`v3.0`): mediana `beta_era = {st2['v3_weibull_fe_median_beta_era']:+.4f}` — **insesgado**.",
-            f"- **Artefacto prohibido `s(t) * raw_net` bajo `N2_CONST_FRICTION_NO_HOOKE` (`theta2_true = 0.0`):**",
+            "- **Artefacto prohibido `s(t) * raw_net` bajo `N2_CONST_FRICTION_NO_HOOKE` (`theta2_true = 0.0`):**",
             f"  - Multiplicar aprobación sin signo por `s(t)` genera `beta_thermo` espurio mediano = **`{sm['median_spurious_beta_thermo']:+.4f}`** (`{sm['frac_spurious_beta_gt_025']*100:.1f}%` de réplicas `> +0.25`) aun con cero ideología.",
         ])
 

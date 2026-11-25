@@ -128,7 +128,7 @@ def test_physics_b_inspect_4_sandbox_countries(studio_base_url: str, iso: str) -
         assert data["vote_loss"]["n_elections"] == 22
         assert -3.5 < data["vote_loss"]["mean_delta_v_inc"] < -1.5
         pts = data["vote_loss"]["points"]
-        by_yr = {int(t): dv for t, dv in zip(pts["t_elec"], pts["delta_v_inc"])}
+        by_yr = {int(t): dv for t, dv in zip(pts["t_elec"], pts["delta_v_inc"], strict=True)}
         # Obama 2012 (-1.72 pp) y Dem 2024 (-3.02 pp) perdieron voto vs 2008/2020 (antes np.diff daba signo opuesto!)
         assert by_yr[2012] < 0.0
         assert by_yr[2024] < 0.0
