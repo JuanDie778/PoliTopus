@@ -1,0 +1,1510 @@
+{
+  "country_iso3": "USA",
+  "epistemic_role": "BENCHMARK_CALIBRADO_POST_STAGE1",
+  "included_in_stage2_fdr": false,
+  "n_sensitivity_r2_excluded": 18,
+  "n_tensors_evaluated": 24,
+  "primary_f1_mirror": {
+    "continuation_1996": {
+      "exceeds_q99_envelope": true,
+      "mc_escalated": false,
+      "n_post1995": 8,
+      "n_pre1995": 15,
+      "orbital_radius_terminal": 4.55987,
+      "p_value_bc": 0.469,
+      "pre1995_fit_sha256": "bd138a7f5d72bb87b6896eb3ed94fb0675016840889a9641166770c9cd8ff707",
+      "pre1995_frozen_fit": {
+        "f_gls_pre_cpy": 0.065403,
+        "n_pre1995": 15,
+        "omega_frozen_rad_yr": 0.326458,
+        "q95_radius_le1995": 2.238117,
+        "q99_radius_le1995": 2.252536,
+        "t_anchor": 1992.840164,
+        "theta_anchor_rad": -0.880296,
+        "wsindy_selected_library_le1995": "L0_OU1D"
+      },
+      "prospective_evaluated": true,
+      "prospective_phase_alignment_cos": -0.0239,
+      "status": "OK",
+      "terminal_du_dt_std": -0.09742,
+      "terminal_u_std": -2.59056,
+      "within_q95_envelope": false
+    },
+    "country_iso3": "USA",
+    "cycle_detected_gsjs": false,
+    "cycle_detected_mean_se2": false,
+    "design_id": "G15_PARL_DYNAMIC_24",
+    "estimated_period_yr": 50.2888,
+    "family": "MARPOR_CABINET_SUPPLY",
+    "included_in_stage2_fdr": false,
+    "mc_b_used_gls": 999,
+    "mc_escalated_gls": false,
+    "n_obs": 23,
+    "p_chirality_bc": null,
+    "p_gls_bc": 0.656,
+    "phase_geometry": {
+      "chirality_2d_p_value": 1.0,
+      "jacobian_im_lambda_abs": 0.24625,
+      "lz_trap_observed_xy": 0.0899,
+      "pair_mode": "ideology_kinematic",
+      "winding_turns": 3.5563
+    },
+    "plane_id": "v2_marpor_cabinet_supply_2d",
+    "span_yr": 88.0055,
+    "structural_gates_f1_gsjs": false,
+    "tensor_id": "USA_MARPOR_CABINET_SUPPLY_RC_S1",
+    "wsindy_physics": {
+      "active_esindy_terms": [
+        "I",
+        "dI/dt"
+      ],
+      "bag_im_lambda_median": 0.17849,
+      "bag_im_lambda_q10": 0.15226,
+      "bag_prob_complex": 1.0,
+      "identifiable_nonlinear": false,
+      "inclusion_probabilities": {
+        "1": 0.483,
+        "I": 1.0,
+        "dI/dt": 0.633
+      },
+      "linear_im_lambda": 0.18519,
+      "linear_period_yr": 33.9277,
+      "neff_residual_shared": 21.0,
+      "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+      "selected_bic": 0.0072,
+      "selected_library": "L0_OU1D",
+      "status": "WSINDY_SUBUMBRAL_N"
+    }
+  },
+  "q4_arm_4b2_mirror": {
+    "arm_4b2a_wear_slope": {
+      "accelerates_directionally": false,
+      "delta_wear_slope": 0.376928,
+      "evaluated": true,
+      "mc_b_used": 999,
+      "mc_escalated": false,
+      "n_countries_with_both_eras": 1,
+      "oriented_t_hac": -0.1823,
+      "p_bc": 1.0,
+      "p_stage1": 1.0
+    },
+    "arm_4b2b_iqr_compression": {
+      "compresses_directionally": true,
+      "delta_iqr": -15.12995,
+      "evaluated": true,
+      "iqr_compression_confirmed": false,
+      "mc_b_used": 999,
+      "mc_escalated": false,
+      "n_countries": 1,
+      "n_terms": 11,
+      "p_bc": 0.107,
+      "p_stage1": 0.107,
+      "p_value": 0.107,
+      "status": "OK"
+    },
+    "countries_by_family": {
+      "EAD_DYAD_APPROVAL_QUARTERLY": [],
+      "EXEC_APPROVAL_QUARTERLY": [],
+      "USA_EXEC_APPROVAL_QUARTERLY": [
+        "USA"
+      ]
+    },
+    "included_in_stage2_fdr": false,
+    "n_countries": 1,
+    "status": "OK",
+    "usa_cabinet_episodes_competitive_count": 9,
+    "usa_cabinet_episodes_total_count": 9
+  },
+  "q5_curvature_and_erosion_mirror": {
+    "erosion_tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+    "included_in_stage2_fdr": false,
+    "institutional_erosion_records": [
+      {
+        "channels": [
+          "composite_supply_rile",
+          "neg_v2x_horacc"
+        ],
+        "ci95_high": 0.80574,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.73628,
+        "erosion_channel": "neg_v2x_horacc",
+        "erosion_tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+        "family": "MARPOR_CABINET_SUPPLY",
+        "gamma_d2p_di2": -0.23203,
+        "lind_mehlum_two_poles": false,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 23,
+        "outcome_domain": "INSTITUTIONAL_EROSION",
+        "p_bc": 1.0,
+        "p_stage1": 1.0,
+        "plane_id": "USA_BENCH_Q5_MARPOR_CABINET_SUPPLY_composite_supply_rile_X_NEG_v2x_horacc",
+        "signed_asymmetry": 0.52689,
+        "t_hac": -0.5263,
+        "tensor_id": "USA_MARPOR_CABINET_SUPPLY_RC_S1__X__USA_USA_INST_EROSION_ANNUAL_RC_S1__USA_BENCH_Q5_MARPOR_CABINET_SUPPLY_composite_supply_rile_X_NEG_v2x_horacc",
+        "vertex_ic": -0.6858
+      },
+      {
+        "channels": [
+          "marpor_rile_center",
+          "neg_v2x_horacc"
+        ],
+        "ci95_high": 0.8438,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.96199,
+        "erosion_channel": "neg_v2x_horacc",
+        "erosion_tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+        "family": "PARTY_POLES_MARPOR",
+        "gamma_d2p_di2": 0.0598,
+        "lind_mehlum_two_poles": false,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 27,
+        "outcome_domain": "INSTITUTIONAL_EROSION",
+        "p_bc": 1.0,
+        "p_stage1": 1.0,
+        "plane_id": "USA_BENCH_Q5_PARTY_POLES_MARPOR_marpor_rile_center_X_NEG_v2x_horacc",
+        "signed_asymmetry": -0.25,
+        "t_hac": 0.2382,
+        "tensor_id": "USA_PARTY_POLES_MARPOR_RC_S1__X__USA_USA_INST_EROSION_ANNUAL_RC_S1__USA_BENCH_Q5_PARTY_POLES_MARPOR_marpor_rile_center_X_NEG_v2x_horacc",
+        "vertex_ic": 4.9325
+      },
+      {
+        "channels": [
+          "marpor_rile_center",
+          "neg_v2x_horacc"
+        ],
+        "ci95_high": 0.73751,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.94224,
+        "erosion_channel": "neg_v2x_horacc",
+        "erosion_tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+        "family": "GARZIA_AFFECT_ELECTION",
+        "gamma_d2p_di2": 0.48612,
+        "lind_mehlum_two_poles": true,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 11,
+        "outcome_domain": "INSTITUTIONAL_EROSION",
+        "p_bc": 0.316,
+        "p_stage1": 0.316,
+        "plane_id": "USA_BENCH_Q5_GARZIA_AFFECT_ELECTION_marpor_rile_center_X_NEG_v2x_horacc",
+        "signed_asymmetry": -0.28261,
+        "t_hac": 0.4976,
+        "tensor_id": "USA_GARZIA_AFFECT_ELECTION_RC_S1__X__USA_USA_INST_EROSION_ANNUAL_RC_S1__USA_BENCH_Q5_GARZIA_AFFECT_ELECTION_marpor_rile_center_X_NEG_v2x_horacc",
+        "vertex_ic": 0.12
+      },
+      {
+        "channels": [
+          "rep_p90_dim1",
+          "neg_v2x_horacc"
+        ],
+        "ci95_high": 0.83231,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.95508,
+        "erosion_channel": "neg_v2x_horacc",
+        "erosion_tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+        "family": "USA_PARTY_POLES_HOUSE",
+        "gamma_d2p_di2": 0.61079,
+        "lind_mehlum_two_poles": true,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 63,
+        "outcome_domain": "INSTITUTIONAL_EROSION",
+        "p_bc": 0.152,
+        "p_stage1": 0.152,
+        "plane_id": "USA_BENCH_Q5_USA_PARTY_POLES_HOUSE_rep_p90_dim1_X_NEG_v2x_horacc",
+        "signed_asymmetry": 0.1725,
+        "t_hac": 1.56,
+        "tensor_id": "USA_USA_PARTY_POLES_HOUSE_RC_S1__X__USA_USA_INST_EROSION_ANNUAL_RC_S1__USA_BENCH_Q5_USA_PARTY_POLES_HOUSE_rep_p90_dim1_X_NEG_v2x_horacc",
+        "vertex_ic": -0.3382
+      },
+      {
+        "channels": [
+          "rep_p90_dim1",
+          "neg_v2x_horacc"
+        ],
+        "ci95_high": 0.80473,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.87385,
+        "erosion_channel": "neg_v2x_horacc",
+        "erosion_tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+        "family": "USA_PARTY_POLES_SENATE",
+        "gamma_d2p_di2": 0.76107,
+        "lind_mehlum_two_poles": true,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 63,
+        "outcome_domain": "INSTITUTIONAL_EROSION",
+        "p_bc": 0.051,
+        "p_stage1": 0.051,
+        "plane_id": "USA_BENCH_Q5_USA_PARTY_POLES_SENATE_rep_p90_dim1_X_NEG_v2x_horacc",
+        "signed_asymmetry": 0.09572,
+        "t_hac": 2.7364,
+        "tensor_id": "USA_USA_PARTY_POLES_SENATE_RC_S1__X__USA_USA_INST_EROSION_ANNUAL_RC_S1__USA_BENCH_Q5_USA_PARTY_POLES_SENATE_rep_p90_dim1_X_NEG_v2x_horacc",
+        "vertex_ic": 0.0012
+      },
+      {
+        "channels": [
+          "vdem_econ_lr",
+          "neg_v2x_horacc"
+        ],
+        "ci95_high": 0.86023,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.94854,
+        "erosion_channel": "neg_v2x_horacc",
+        "erosion_tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+        "family": "VDEM_IDEOL",
+        "gamma_d2p_di2": 0.13628,
+        "lind_mehlum_two_poles": true,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 126,
+        "outcome_domain": "INSTITUTIONAL_EROSION",
+        "p_bc": 0.361,
+        "p_stage1": 0.361,
+        "plane_id": "USA_BENCH_Q5_VDEM_IDEOL_vdem_econ_lr_X_NEG_v2x_horacc",
+        "signed_asymmetry": 0.16386,
+        "t_hac": 0.3689,
+        "tensor_id": "USA_VDEM_IDEOL_RC_S1__X__USA_USA_INST_EROSION_ANNUAL_RC_S1__USA_BENCH_Q5_VDEM_IDEOL_vdem_econ_lr_X_NEG_v2x_horacc",
+        "vertex_ic": -0.2022
+      }
+    ],
+    "n_records_evaluated": 10,
+    "polarization_or_affect_records": [
+      {
+        "channels": [
+          "marpor_rile_center",
+          "pap_electorate"
+        ],
+        "ci95_high": 0.8579,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.95287,
+        "family": "GARZIA_AFFECT_ELECTION",
+        "gamma_d2p_di2": 0.01695,
+        "lind_mehlum_two_poles": false,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 11,
+        "outcome_domain": "POLARIZATION_OR_AFFECT",
+        "p_bc": 1.0,
+        "p_stage1": 1.0,
+        "plane_id": "v2_garzia_rile_vs_pap_2d",
+        "signed_asymmetry": -0.02863,
+        "t_hac": 0.0268,
+        "tensor_id": "USA_GARZIA_AFFECT_ELECTION_RC_S1",
+        "vertex_ic": 37.8586
+      },
+      {
+        "channels": [
+          "marpor_rile_center",
+          "marpor_rile_dispersion"
+        ],
+        "ci95_high": 0.9074,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.92436,
+        "family": "PARTY_POLES_MARPOR",
+        "gamma_d2p_di2": -0.3318,
+        "lind_mehlum_two_poles": false,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 27,
+        "outcome_domain": "POLARIZATION_OR_AFFECT",
+        "p_bc": 1.0,
+        "p_stage1": 1.0,
+        "plane_id": "v2_party_poles_marpor_2d",
+        "signed_asymmetry": 0.08441,
+        "t_hac": -0.7854,
+        "tensor_id": "USA_PARTY_POLES_MARPOR_RC_S1",
+        "vertex_ic": -0.1232
+      },
+      {
+        "channels": [
+          "pole_midpoint_dim1",
+          "pole_spread_p90_minus_p10"
+        ],
+        "ci95_high": 0.77603,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.94495,
+        "family": "USA_PARTY_POLES_HOUSE",
+        "gamma_d2p_di2": -0.23159,
+        "lind_mehlum_two_poles": false,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 85,
+        "outcome_domain": "POLARIZATION_OR_AFFECT",
+        "p_bc": 1.0,
+        "p_stage1": 1.0,
+        "plane_id": "f3a_house_poles_midpoint_spread",
+        "signed_asymmetry": -0.78144,
+        "t_hac": -0.6616,
+        "tensor_id": "USA_USA_PARTY_POLES_HOUSE_RC_S1",
+        "vertex_ic": 1.5378
+      },
+      {
+        "channels": [
+          "pole_midpoint_dim1",
+          "pole_spread_p90_minus_p10"
+        ],
+        "ci95_high": 0.87812,
+        "ci95_includes_zero": true,
+        "ci95_low": -0.89541,
+        "family": "USA_PARTY_POLES_SENATE",
+        "gamma_d2p_di2": -0.01135,
+        "lind_mehlum_two_poles": false,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_obs": 85,
+        "outcome_domain": "POLARIZATION_OR_AFFECT",
+        "p_bc": 1.0,
+        "p_stage1": 1.0,
+        "plane_id": "f3b_senate_poles_midpoint_spread",
+        "signed_asymmetry": -0.08967,
+        "t_hac": -0.031,
+        "tensor_id": "USA_USA_PARTY_POLES_SENATE_RC_S1",
+        "vertex_ic": 15.8565
+      }
+    ],
+    "status": "OK"
+  },
+  "q6_v204_seismograph_mirror": {
+    "erosion_guard": {
+      "available": true,
+      "delta_bic_horacc": -106.5606,
+      "delta_bic_libdem": -68.3076,
+      "exceeds_q99_erosion": true,
+      "pelt_break_year": 1973.5,
+      "pelt_erosion_break": true,
+      "tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1"
+    },
+    "erosion_tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+    "included_in_stage2_fdr": false,
+    "n_sensors_evaluated": 4,
+    "sensor_records": [
+      {
+        "channels": [
+          "marpor_rile_center",
+          "pap_electorate"
+        ],
+        "country_iso3": "USA",
+        "csd_alert_2d": false,
+        "csd_alert_confirmed_local": false,
+        "evaluated": false,
+        "family": "GARZIA_AFFECT_ELECTION",
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_prefixes_evaluated": 0,
+        "p_bc": 1.0,
+        "p_bc_composite": 1.0,
+        "p_stage1": 1.0,
+        "p_value_composite": 1.0,
+        "p_value_n11_drift": 1.0,
+        "p_value_ou2d": 1.0,
+        "status": "INSUFFICIENT_PREFIX_N",
+        "target_pre_crisis_year": 1973.5,
+        "tau_re_lambda_2d": 0.0,
+        "tau_scheffer_1d": 0.0,
+        "tensor_id": "USA_GARZIA_AFFECT_ELECTION_RC_S1"
+      },
+      {
+        "channels": [
+          "composite_supply_rile",
+          "parl_rile_weighted"
+        ],
+        "country_iso3": "USA",
+        "csd_alert_2d": false,
+        "csd_alert_confirmed_local": false,
+        "evaluated": false,
+        "family": "MARPOR_CABINET_SUPPLY",
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_prefixes_evaluated": 0,
+        "p_bc": 1.0,
+        "p_bc_composite": 1.0,
+        "p_stage1": 1.0,
+        "p_value_composite": 1.0,
+        "p_value_n11_drift": 1.0,
+        "p_value_ou2d": 1.0,
+        "status": "INSUFFICIENT_PREFIX_N",
+        "target_pre_crisis_year": 1973.5,
+        "tau_re_lambda_2d": 0.0,
+        "tau_scheffer_1d": 0.0,
+        "tensor_id": "USA_MARPOR_CABINET_SUPPLY_RC_S1"
+      },
+      {
+        "channels": [
+          "marpor_rile_center",
+          "marpor_rile_dispersion"
+        ],
+        "country_iso3": "USA",
+        "csd_alert_2d": false,
+        "csd_alert_confirmed_local": false,
+        "evaluated": true,
+        "family": "PARTY_POLES_MARPOR",
+        "intra_window_causal_ols_detrend": true,
+        "lead_safety_margin_yr": 0.25,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_prefixes_evaluated": 7,
+        "p_bc": 0.236,
+        "p_bc_composite": 0.236,
+        "p_stage1": 0.236,
+        "p_value_composite": 0.236,
+        "p_value_n11_drift": 0.191,
+        "p_value_ou2d": 0.236,
+        "status": "OK",
+        "target_pre_crisis_year": 1973.5,
+        "tau_re_lambda_2d": 0.4286,
+        "tau_scheffer_1d": 0.0,
+        "tensor_id": "USA_PARTY_POLES_MARPOR_RC_S1",
+        "terminal_re_lambda_max": -0.32692,
+        "window_obs_used": 8
+      },
+      {
+        "channels": [
+          "gallup_net_approval",
+          "exec_exp_stock_qtr_d8yr"
+        ],
+        "country_iso3": "USA",
+        "csd_alert_2d": false,
+        "csd_alert_confirmed_local": false,
+        "evaluated": true,
+        "family": "USA_EXEC_APPROVAL_QUARTERLY",
+        "intra_window_causal_ols_detrend": true,
+        "lead_safety_margin_yr": 0.25,
+        "mc_b_used": 999,
+        "mc_escalated": false,
+        "n_prefixes_evaluated": 59,
+        "p_bc": 0.304,
+        "p_bc_composite": 0.304,
+        "p_stage1": 0.304,
+        "p_value_composite": 0.304,
+        "p_value_n11_drift": 0.304,
+        "p_value_ou2d": 0.278,
+        "status": "OK",
+        "target_pre_crisis_year": 1973.5,
+        "tau_re_lambda_2d": 0.1783,
+        "tau_scheffer_1d": 0.0947,
+        "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2",
+        "terminal_re_lambda_max": 0.1042,
+        "window_obs_used": 48
+      }
+    ],
+    "skipped_non_tipo_a_or_ineligible_count": 20,
+    "status": "OK",
+    "target_break_year_used": 1973.5
+  },
+  "records": [
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 16.0348,
+      "family": "EAD_DYAD_APPROVAL_QUARTERLY",
+      "gls_p_benchmark": 0.125,
+      "n_obs": 299,
+      "phase_geometry": {
+        "chirality_2d_p_value": 0.49,
+        "jacobian_im_lambda_abs": 0.02982,
+        "lz_trap_observed_xy": 0.09102,
+        "pair_mode": "conjugate_2d",
+        "winding_turns": 4.4294
+      },
+      "plane_id": "v2_ead_dyad_unsmoothed_vs_stock_d8yr",
+      "tensor_id": "USA_EAD_DYAD_APPROVAL_QUARTERLY_RC_S2",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1_eq0",
+          "1_eq1",
+          "X*r^2_eq0",
+          "X*r^2_eq1",
+          "X_eq0",
+          "X_eq1",
+          "Y*r^2_eq0",
+          "Y*r^2_eq1",
+          "Y_eq0",
+          "Y_eq1"
+        ],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.3833,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1_eq0": 0.717,
+          "1_eq1": 0.767,
+          "X*r^2_eq0": 0.933,
+          "X*r^2_eq1": 0.967,
+          "X_eq0": 0.917,
+          "X_eq1": 0.883,
+          "Y*r^2_eq0": 0.917,
+          "Y*r^2_eq1": 1.0,
+          "Y_eq0": 0.883,
+          "Y_eq1": 0.95
+        },
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 149.183,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0732,
+        "selected_library": "L0_OU_DIAG",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 18.6924,
+      "family": "GARZIA_AFFECT_ELECTION",
+      "gls_p_benchmark": 0.515,
+      "n_obs": 11,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.10689,
+        "lz_trap_observed_xy": -0.07156,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 0.945
+      },
+      "plane_id": "v2_garzia_rile_vs_pap_2d",
+      "tensor_id": "USA_GARZIA_AFFECT_ELECTION_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {},
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 10.0,
+        "physical_law_regime": "SUBTHRESHOLD_N",
+        "selected_bic": null,
+        "selected_library": "NONE",
+        "status": "INSUFFICIENT_N"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 50.2888,
+      "family": "MARPOR_CABINET_SUPPLY",
+      "gls_p_benchmark": 0.65,
+      "n_obs": 23,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.24625,
+        "lz_trap_observed_xy": 0.0899,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 3.5563
+      },
+      "plane_id": "v2_marpor_cabinet_supply_2d",
+      "tensor_id": "USA_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.18143,
+        "bag_im_lambda_q10": 0.15546,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.65,
+          "I": 1.0,
+          "dI/dt": 0.683
+        },
+        "linear_im_lambda": 0.18519,
+        "linear_period_yr": 33.9277,
+        "neff_residual_shared": 21.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0072,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 59.4333,
+      "family": "PARTY_POLES_MARPOR",
+      "gls_p_benchmark": 0.325,
+      "n_obs": 27,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.15392,
+        "lz_trap_observed_xy": -0.10769,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 4.046
+      },
+      "plane_id": "v2_party_poles_marpor_2d",
+      "tensor_id": "USA_PARTY_POLES_MARPOR_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I"
+        ],
+        "bag_im_lambda_median": 0.12697,
+        "bag_im_lambda_q10": 0.08306,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.5,
+          "I": 0.967,
+          "dI/dt": 0.383
+        },
+        "linear_im_lambda": 0.12733,
+        "linear_period_yr": 49.3466,
+        "neff_residual_shared": 25.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.069,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 7.4199,
+      "family": "USA_ANES_AFFECT_BIENNIAL",
+      "gls_p_benchmark": 0.625,
+      "n_obs": 18,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.07343,
+        "lz_trap_observed_xy": -0.01535,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 0.7845
+      },
+      "plane_id": "f10_lr_self_vs_therm_affect",
+      "tensor_id": "USA_USA_ANES_AFFECT_BIENNIAL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.49483,
+        "bag_im_lambda_q10": 0.39478,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.883,
+          "I": 1.0,
+          "dI/dt": 0.933
+        },
+        "linear_im_lambda": 0.49852,
+        "linear_period_yr": 12.6038,
+        "neff_residual_shared": 16.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0219,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 8.4327,
+      "family": "USA_ANES_PARTY_AFFECT_LIKES",
+      "gls_p_benchmark": 0.21,
+      "n_obs": 20,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.08317,
+        "lz_trap_observed_xy": -0.04604,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 0.8242
+      },
+      "plane_id": "f10b_net_likes_vs_affective_pol",
+      "tensor_id": "USA_USA_ANES_PARTY_AFFECT_LIKES_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.48662,
+        "bag_im_lambda_q10": 0.39562,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.933,
+          "I": 1.0,
+          "dI/dt": 0.933
+        },
+        "linear_im_lambda": 0.49319,
+        "linear_period_yr": 12.7398,
+        "neff_residual_shared": 18.0,
+        "physical_law_regime": "HOOKE_DAMPED_OR_COUPLED_2D",
+        "selected_bic": -4.2773,
+        "selected_library": "L1_DAMPED_2ND",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 16.25,
+      "family": "USA_EXEC_APPROVAL_QUARTERLY",
+      "gls_p_benchmark": 0.5,
+      "n_obs": 313,
+      "phase_geometry": {
+        "chirality_2d_p_value": 0.925,
+        "jacobian_im_lambda_abs": 0.0,
+        "lz_trap_observed_xy": -0.01487,
+        "pair_mode": "conjugate_2d",
+        "winding_turns": 2.8771
+      },
+      "plane_id": "f8_gallup_approval_vs_exec_stock",
+      "tensor_id": "USA_USA_EXEC_APPROVAL_QUARTERLY_RC_S2",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1_eq0",
+          "1_eq1",
+          "X*r^2_eq0",
+          "X*r^2_eq1",
+          "X_eq0",
+          "X_eq1",
+          "Y*r^2_eq0",
+          "Y*r^2_eq1",
+          "Y_eq0",
+          "Y_eq1"
+        ],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.2333,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1_eq0": 0.75,
+          "1_eq1": 0.717,
+          "X*r^2_eq0": 0.983,
+          "X*r^2_eq1": 0.933,
+          "X_eq0": 0.933,
+          "X_eq1": 0.8,
+          "Y*r^2_eq0": 0.95,
+          "Y*r^2_eq1": 0.933,
+          "Y_eq0": 0.9,
+          "Y_eq1": 0.967
+        },
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 123.7684,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0667,
+        "selected_library": "L0_OU_DIAG",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 89.5256,
+      "family": "USA_EXEC_COMPETITION_BIENNIAL",
+      "gls_p_benchmark": 0.47,
+      "n_obs": 85,
+      "phase_geometry": {
+        "chirality_2d_p_value": 0.815,
+        "jacobian_im_lambda_abs": 0.0,
+        "lz_trap_observed_xy": 0.0096,
+        "pair_mode": "conjugate_2d",
+        "winding_turns": 2.7123
+      },
+      "plane_id": "f1_exec_stock_vs_house_margin",
+      "tensor_id": "USA_USA_EXEC_COMPETITION_BIENNIAL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "X*r^2_eq0",
+          "X*r^2_eq1",
+          "X_eq0",
+          "X_eq1",
+          "Y*r^2_eq0",
+          "Y*r^2_eq1",
+          "Y_eq0",
+          "Y_eq1"
+        ],
+        "bag_im_lambda_median": 0.02055,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.6333,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1_eq0": 0.45,
+          "1_eq1": 0.317,
+          "X*r^2_eq0": 0.95,
+          "X*r^2_eq1": 0.733,
+          "X_eq0": 0.967,
+          "X_eq1": 0.817,
+          "Y*r^2_eq0": 0.783,
+          "Y*r^2_eq1": 0.733,
+          "Y_eq0": 0.883,
+          "Y_eq1": 0.8
+        },
+        "linear_im_lambda": 0.03225,
+        "linear_period_yr": 194.8469,
+        "neff_residual_shared": 58.0234,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0271,
+        "selected_library": "L0_OU_DIAG",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 33.8324,
+      "family": "USA_HOUSE_POPVOTE_BIENNIAL",
+      "gls_p_benchmark": 0.575,
+      "n_obs": 60,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.2492,
+        "lz_trap_observed_xy": 0.16056,
+        "pair_mode": "competition_2d",
+        "winding_turns": 5.6856
+      },
+      "plane_id": "f6_incumbent_vote_margin_vs_enp",
+      "tensor_id": "USA_USA_HOUSE_POPVOTE_BIENNIAL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I"
+        ],
+        "bag_im_lambda_median": 0.2525,
+        "bag_im_lambda_q10": 0.21095,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.8,
+          "I^2*dI/dt": 0.5,
+          "I^3": 0.367,
+          "dI/dt": 0.217
+        },
+        "linear_im_lambda": 0.255,
+        "linear_period_yr": 24.6398,
+        "neff_residual_shared": 58.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0049,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 71.4286,
+      "family": "USA_INST_EROSION_ANNUAL",
+      "gls_p_benchmark": 0.76,
+      "n_obs": 126,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.07257,
+        "lz_trap_observed_xy": 0.0517,
+        "pair_mode": "institutional_polarization",
+        "winding_turns": 2.9225
+      },
+      "plane_id": "f7_libdem_vs_horacc",
+      "tensor_id": "USA_USA_INST_EROSION_ANNUAL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.08965,
+        "bag_im_lambda_q10": 0.05325,
+        "bag_prob_complex": 0.9667,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.233,
+          "I^2*dI/dt": 0.133,
+          "I^3": 0.117,
+          "dI/dt": 0.15
+        },
+        "linear_im_lambda": 0.09558,
+        "linear_period_yr": 65.7376,
+        "neff_residual_shared": 74.683,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 1.2162,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 15.6077,
+      "family": "USA_MACRO_POLITY_ANNUAL",
+      "gls_p_benchmark": 0.065,
+      "n_obs": 73,
+      "phase_geometry": {
+        "chirality_2d_p_value": 0.205,
+        "jacobian_im_lambda_abs": 0.0698,
+        "lz_trap_observed_xy": -0.16804,
+        "pair_mode": "conjugate_2d",
+        "winding_turns": 3.341
+      },
+      "plane_id": "f4_mood_annual_vs_exec_stock",
+      "tensor_id": "USA_USA_MACRO_POLITY_ANNUAL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1_eq0",
+          "1_eq1",
+          "X*r^2_eq0",
+          "X*r^2_eq1",
+          "X_eq0",
+          "X_eq1",
+          "Y*r^2_eq0",
+          "Y*r^2_eq1",
+          "Y_eq0",
+          "Y_eq1"
+        ],
+        "bag_im_lambda_median": 0.08132,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.8333,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1_eq0": 0.883,
+          "1_eq1": 0.867,
+          "X*r^2_eq0": 1.0,
+          "X*r^2_eq1": 0.9,
+          "X_eq0": 0.983,
+          "X_eq1": 0.967,
+          "Y*r^2_eq0": 1.0,
+          "Y*r^2_eq1": 0.983,
+          "Y_eq0": 0.9,
+          "Y_eq1": 0.967
+        },
+        "linear_im_lambda": 0.08242,
+        "linear_period_yr": 76.2299,
+        "neff_residual_shared": 33.7513,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.136,
+        "selected_library": "L0_OU_DIAG",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 16.0033,
+      "family": "USA_MOOD_QUARTERLY",
+      "gls_p_benchmark": 0.055,
+      "n_obs": 265,
+      "phase_geometry": {
+        "chirality_2d_p_value": 0.195,
+        "jacobian_im_lambda_abs": 0.10921,
+        "lz_trap_observed_xy": -0.22129,
+        "pair_mode": "conjugate_2d",
+        "winding_turns": 3.1867
+      },
+      "plane_id": "f5_mood_qtr_vs_exec_stock",
+      "tensor_id": "USA_USA_MOOD_QUARTERLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1_eq0",
+          "1_eq1",
+          "X*r^2_eq0",
+          "X*r^2_eq1",
+          "X_eq0",
+          "X_eq1",
+          "Y*r^2_eq0",
+          "Y*r^2_eq1",
+          "Y_eq0",
+          "Y_eq1"
+        ],
+        "bag_im_lambda_median": 0.14708,
+        "bag_im_lambda_q10": 0.01814,
+        "bag_prob_complex": 0.9,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1_eq0": 0.733,
+          "1_eq1": 0.917,
+          "X*r^2_eq0": 0.9,
+          "X*r^2_eq1": 0.983,
+          "X_eq0": 0.917,
+          "X_eq1": 1.0,
+          "Y*r^2_eq0": 0.933,
+          "Y*r^2_eq1": 1.0,
+          "Y_eq0": 0.917,
+          "Y_eq1": 1.0
+        },
+        "linear_im_lambda": 0.15111,
+        "linear_period_yr": 41.5814,
+        "neff_residual_shared": 123.2596,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.1097,
+        "selected_library": "L0_OU_DIAG",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 95.9061,
+      "family": "USA_PARTY_POLES_HOUSE",
+      "gls_p_benchmark": 0.26,
+      "n_obs": 85,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.06707,
+        "lz_trap_observed_xy": -0.05162,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 2.6263
+      },
+      "plane_id": "f3a_house_poles_midpoint_spread",
+      "tensor_id": "USA_USA_PARTY_POLES_HOUSE_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.07181,
+        "bag_im_lambda_q10": 0.05602,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.0,
+          "I^2*dI/dt": 0.0,
+          "I^3": 0.033,
+          "dI/dt": 0.0
+        },
+        "linear_im_lambda": 0.07243,
+        "linear_period_yr": 86.7455,
+        "neff_residual_shared": 83.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.749,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 95.9061,
+      "family": "USA_PARTY_POLES_SENATE",
+      "gls_p_benchmark": 0.205,
+      "n_obs": 85,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.06359,
+        "lz_trap_observed_xy": -0.06129,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 2.483
+      },
+      "plane_id": "f3b_senate_poles_midpoint_spread",
+      "tensor_id": "USA_USA_PARTY_POLES_SENATE_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.07161,
+        "bag_im_lambda_q10": 0.06073,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.0,
+          "I^2*dI/dt": 0.017,
+          "I^3": 0.017,
+          "dI/dt": 0.0
+        },
+        "linear_im_lambda": 0.07144,
+        "linear_period_yr": 87.9488,
+        "neff_residual_shared": 83.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.3196,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 17.8737,
+      "family": "USA_PRES_ELECTION_INCUMBENCY",
+      "gls_p_benchmark": 0.945,
+      "n_obs": 50,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.02265,
+        "lz_trap_observed_xy": -0.00828,
+        "pair_mode": "competition_2d",
+        "winding_turns": 0.8169
+      },
+      "plane_id": "f9_pres_pop_margin_vs_ev_share",
+      "tensor_id": "USA_USA_PRES_ELECTION_INCUMBENCY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.16264,
+        "bag_im_lambda_q10": 0.13513,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.017,
+          "I^2*dI/dt": 0.0,
+          "I^3": 0.0,
+          "dI/dt": 0.0
+        },
+        "linear_im_lambda": 0.17266,
+        "linear_period_yr": 36.3911,
+        "neff_residual_shared": 48.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0241,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 14.8837,
+      "family": "USA_THERMOSTAT_BIENNIAL",
+      "gls_p_benchmark": 0.3,
+      "n_obs": 36,
+      "phase_geometry": {
+        "chirality_2d_p_value": 0.075,
+        "jacobian_im_lambda_abs": 0.12041,
+        "lz_trap_observed_xy": 0.24266,
+        "pair_mode": "conjugate_2d",
+        "winding_turns": 3.063
+      },
+      "plane_id": "usa_thermostat_biennial_2d",
+      "tensor_id": "USA_USA_THERMOSTAT_BIENNIAL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1_eq0",
+          "1_eq1",
+          "X*r^2_eq0",
+          "X*r^2_eq1",
+          "X_eq0",
+          "X_eq1",
+          "Y*r^2_eq0",
+          "Y*r^2_eq1",
+          "Y_eq0",
+          "Y_eq1"
+        ],
+        "bag_im_lambda_median": 0.14561,
+        "bag_im_lambda_q10": 0.1085,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1_eq0": 0.867,
+          "1_eq1": 0.883,
+          "X*r^2_eq0": 0.983,
+          "X*r^2_eq1": 0.95,
+          "X_eq0": 0.917,
+          "X_eq1": 0.833,
+          "Y*r^2_eq0": 0.933,
+          "Y*r^2_eq1": 0.967,
+          "Y_eq0": 0.933,
+          "Y_eq1": 0.917
+        },
+        "linear_im_lambda": 0.14958,
+        "linear_period_yr": 42.0054,
+        "neff_residual_shared": 35.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.1958,
+        "selected_library": "L0_OU_DIAG",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 28.0168,
+      "family": "USA_VOTEVIEW_BICAMERAL_BIENNIAL",
+      "gls_p_benchmark": 0.525,
+      "n_obs": 85,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.13734,
+        "lz_trap_observed_xy": 0.0441,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 3.6983
+      },
+      "plane_id": "f2a_house_vs_senate_dim1",
+      "tensor_id": "USA_USA_VOTEVIEW_BICAMERAL_BIENNIAL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I^3"
+        ],
+        "bag_im_lambda_median": 0.1282,
+        "bag_im_lambda_q10": 0.09607,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.333,
+          "I^2*dI/dt": 0.583,
+          "I^3": 0.75,
+          "dI/dt": 0.433
+        },
+        "linear_im_lambda": 0.12629,
+        "linear_period_yr": 49.7523,
+        "neff_residual_shared": 83.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0488,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 15.7549,
+      "family": "USA_VOTEVIEW_TRIFECTA_BIENNIAL",
+      "gls_p_benchmark": 0.05,
+      "n_obs": 47,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.34509,
+        "lz_trap_observed_xy": 0.01758,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 5.1521
+      },
+      "plane_id": "f2b_supply_vs_pres_dim1",
+      "tensor_id": "USA_USA_VOTEVIEW_TRIFECTA_BIENNIAL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I",
+          "I^2*dI/dt",
+          "I^3",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.34068,
+        "bag_im_lambda_q10": 0.31207,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.267,
+          "I": 0.95,
+          "I^2*dI/dt": 0.817,
+          "I^3": 0.683,
+          "dI/dt": 0.817
+        },
+        "linear_im_lambda": 0.34116,
+        "linear_period_yr": 18.4173,
+        "neff_residual_shared": 45.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.011,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 47.619,
+      "family": "VDEM_IDEOL",
+      "gls_p_benchmark": 1.0,
+      "n_obs": 126,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.07972,
+        "lz_trap_observed_xy": 0.0649,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 1.7384
+      },
+      "plane_id": "vdem_ideol_2d",
+      "tensor_id": "USA_VDEM_IDEOL_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.07735,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.8833,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.067,
+          "I^2*dI/dt": 0.133,
+          "I^3": 0.217,
+          "dI/dt": 0.117
+        },
+        "linear_im_lambda": 0.08273,
+        "linear_period_yr": 75.9498,
+        "neff_residual_shared": 104.3077,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.001,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 58.8235,
+      "family": "VDEM_INST",
+      "gls_p_benchmark": 0.795,
+      "n_obs": 126,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.08592,
+        "lz_trap_observed_xy": 0.04142,
+        "pair_mode": "institutional_polarization",
+        "winding_turns": 3.1628
+      },
+      "plane_id": "vdem_inst_2d",
+      "tensor_id": "USA_VDEM_INST_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.10592,
+        "bag_im_lambda_q10": 0.07198,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.4,
+          "I^2*dI/dt": 0.1,
+          "I^3": 0.217,
+          "dI/dt": 0.25
+        },
+        "linear_im_lambda": 0.10568,
+        "linear_period_yr": 59.4538,
+        "neff_residual_shared": 95.3463,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 1.1026,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 89.5256,
+      "family": "VOTEVIEW_HOUSE",
+      "gls_p_benchmark": 0.67,
+      "n_obs": 85,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.11491,
+        "lz_trap_observed_xy": -0.03055,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 3.7484
+      },
+      "plane_id": "voteview_house_legacy_2d",
+      "tensor_id": "USA_VOTEVIEW_HOUSE_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.11968,
+        "bag_im_lambda_q10": 0.096,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.0,
+          "I": 0.133,
+          "I^2*dI/dt": 0.567,
+          "I^3": 0.533,
+          "dI/dt": 0.45
+        },
+        "linear_im_lambda": 0.11735,
+        "linear_period_yr": 53.5414,
+        "neff_residual_shared": 83.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0567,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "cycle_detected_benchmark": true,
+      "estimated_period_yr": 16.7044,
+      "family": "VPARTY_CABINET_SUPPLY",
+      "gls_p_benchmark": 0.015,
+      "n_obs": 25,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.35793,
+        "lz_trap_observed_xy": -0.15757,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 2.7252
+      },
+      "plane_id": "v2_vparty_cabinet_supply_2d",
+      "tensor_id": "USA_VPARTY_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.37954,
+        "bag_im_lambda_q10": 0.3462,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.85,
+          "I": 1.0,
+          "dI/dt": 0.817
+        },
+        "linear_im_lambda": 0.38644,
+        "linear_period_yr": 16.259,
+        "neff_residual_shared": 23.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0275,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 25.6059,
+      "family": "VPARTY_ELECTION",
+      "gls_p_benchmark": 0.995,
+      "n_obs": 25,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.13942,
+        "lz_trap_observed_xy": -0.06154,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 1.3928
+      },
+      "plane_id": "vparty_ideol_2d",
+      "tensor_id": "USA_VPARTY_ELECTION_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.23067,
+        "bag_im_lambda_q10": 0.15187,
+        "bag_prob_complex": 0.9833,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.8,
+          "I": 0.983,
+          "dI/dt": 0.85
+        },
+        "linear_im_lambda": 0.23297,
+        "linear_period_yr": 26.97,
+        "neff_residual_shared": 23.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "cycle_detected_benchmark": false,
+      "estimated_period_yr": 27.4333,
+      "family": "VPARTY_POLES",
+      "gls_p_benchmark": 0.995,
+      "n_obs": 25,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.13942,
+        "lz_trap_observed_xy": -0.06228,
+        "pair_mode": "ideology_polarization",
+        "winding_turns": 1.3928
+      },
+      "plane_id": "v2_vparty_poles_2d",
+      "tensor_id": "USA_VPARTY_POLES_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.22819,
+        "bag_im_lambda_q10": 0.14845,
+        "bag_prob_complex": 0.9667,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.883,
+          "I": 1.0,
+          "dI/dt": 0.867
+        },
+        "linear_im_lambda": 0.23297,
+        "linear_period_yr": 26.97,
+        "neff_residual_shared": 23.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    }
+  ],
+  "stage1_v12_reference": {
+    "available": true,
+    "stage1_f1_spells_count": 18,
+    "stage1_prereg_sha256": "ebc38cda8c043daa20706242bd796602ccd0bca0b65ad3ed0b367de07bfe22f7",
+    "stage1_stage_id": "STAGE1_USA_PILOT",
+    "stage1_verdicts": {
+      "Q1": "REFUTADA",
+      "Q2": "DEFERRED_STAGE2_GLOBAL",
+      "Q3": "DEFERRED_STAGE2_GLOBAL",
+      "Q4": "REFUTADA",
+      "Q5": "REFUTADA",
+      "Q6": null
+    }
+  }
+}

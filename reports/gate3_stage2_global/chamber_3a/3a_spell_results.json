@@ -1,0 +1,1941 @@
+{
+  "n_primary_f1_countries": 33,
+  "n_sensitivity_r2_tensors_loaded": 134,
+  "n_virgin_47_rc_tensors_loaded": 345,
+  "spells": [
+    {
+      "continuation_1996": {
+        "n_post1995": 8,
+        "n_pre1995": 2,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "ARG",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 15.6641,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::ARG::ARG_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 10,
+      "p_gls_bc": 0.877,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.08873,
+        "lz_trap_observed_xy": -0.01567,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.6549
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 30.4548,
+      "tensor_id": "ARG_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {},
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 9.0,
+        "physical_law_regime": "SUBTHRESHOLD_N",
+        "selected_bic": null,
+        "selected_library": "NONE",
+        "status": "INSUFFICIENT_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 10,
+        "n_pre1995": 20,
+        "orbital_radius_terminal": 0.67204,
+        "p_value_bc": 0.902,
+        "pre1995_fit_sha256": "b1499f7e654ae4ea840a1cc2c6ba1c4610e51b9b5edb232992303cda2f7ca994",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.037671,
+          "n_pre1995": 20,
+          "omega_frozen_rad_yr": 0.250871,
+          "q95_radius_le1995": 2.667299,
+          "q99_radius_le1995": 2.810644,
+          "t_anchor": 1993.19589,
+          "theta_anchor_rad": -0.043295,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.27912,
+        "status": "OK",
+        "terminal_du_dt_std": -0.0861,
+        "terminal_u_std": -0.55375,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "AUS",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 26.3397,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.840857,
+      "f1_uid": "F1::PRIMARY_BLIND::AUS::AUS_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 30,
+      "p_gls_bc": 0.59,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.2274,
+        "lz_trap_observed_xy": -0.06662,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 3.6582
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 75.6438,
+      "tensor_id": "AUS_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I",
+          "I^2*dI/dt",
+          "I^3",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.24839,
+        "bag_im_lambda_q10": 0.18291,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.267,
+          "I": 0.917,
+          "I^2*dI/dt": 0.683,
+          "I^3": 0.617,
+          "dI/dt": 0.633
+        },
+        "linear_im_lambda": 0.24034,
+        "linear_period_yr": 26.1432,
+        "neff_residual_shared": 28.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0801,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": true,
+        "n_post1995": 7,
+        "n_pre1995": 15,
+        "orbital_radius_terminal": 1.54771,
+        "p_value_bc": 0.0404,
+        "pre1995_fit_sha256": "7d44c1ef016091419f72c70d90e6ba619bf7642cbb3cc8d9a4da1ac8904200c9",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.043036,
+          "n_pre1995": 15,
+          "omega_frozen_rad_yr": 0.242308,
+          "q95_radius_le1995": 2.672623,
+          "q99_radius_le1995": 3.469531,
+          "t_anchor": 1995.960274,
+          "theta_anchor_rad": -0.639671,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": 0.46485,
+        "status": "OK",
+        "terminal_du_dt_std": -0.01891,
+        "terminal_u_std": -0.69168,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "AUT",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 32.9369,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.840857,
+      "f1_uid": "F1::PRIMARY_BLIND::AUT::AUT_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 22,
+      "p_gls_bc": 0.431,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.17718,
+        "lz_trap_observed_xy": -0.02832,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.7786
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 69.9726,
+      "tensor_id": "AUT_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.21919,
+        "bag_im_lambda_q10": 0.17638,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.767,
+          "I": 1.0,
+          "dI/dt": 0.683
+        },
+        "linear_im_lambda": 0.21143,
+        "linear_period_yr": 29.7176,
+        "neff_residual_shared": 20.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0075,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 6,
+        "n_pre1995": 17,
+        "orbital_radius_terminal": 1.62338,
+        "p_value_bc": 0.896,
+        "pre1995_fit_sha256": "384a4724c2807e4fcead4e14df9b1f00ea06b0aae9f8d6cbd3deec96d86304be",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.052796,
+          "n_pre1995": 17,
+          "omega_frozen_rad_yr": 0.287904,
+          "q95_radius_le1995": 2.55566,
+          "q99_radius_le1995": 2.712256,
+          "t_anchor": 1995.384932,
+          "theta_anchor_rad": 2.334029,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.34388,
+        "status": "OK",
+        "terminal_du_dt_std": -0.01129,
+        "terminal_u_std": -0.62221,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "BEL",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 15.1929,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.840857,
+      "f1_uid": "F1::PRIMARY_BLIND::BEL::BEL_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 23,
+      "p_gls_bc": 0.479,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.25062,
+        "lz_trap_observed_xy": -0.03588,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 3.046
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 73.2685,
+      "tensor_id": "BEL_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.21242,
+        "bag_im_lambda_q10": 0.10219,
+        "bag_prob_complex": 0.9833,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.65,
+          "I": 0.917,
+          "dI/dt": 0.717
+        },
+        "linear_im_lambda": 0.21791,
+        "linear_period_yr": 28.8341,
+        "neff_residual_shared": 21.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0682,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": true,
+        "mc_escalated": false,
+        "n_post1995": 9,
+        "n_pre1995": 16,
+        "orbital_radius_terminal": 3.52894,
+        "p_value_bc": 0.066,
+        "pre1995_fit_sha256": "dee33a5df50a9d29866544bf2f4b8bf28cb23b810696888507114e35b2493572",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.065237,
+          "n_pre1995": 16,
+          "omega_frozen_rad_yr": 0.299057,
+          "q95_radius_le1995": 2.199743,
+          "q99_radius_le1995": 2.259541,
+          "t_anchor": 1993.815068,
+          "theta_anchor_rad": -0.373595,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": 0.28619,
+        "status": "OK",
+        "terminal_du_dt_std": -0.15395,
+        "terminal_u_std": -3.29037,
+        "within_q95_envelope": false
+      },
+      "country_iso3": "CAN",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 17.0467,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::CAN::CAN_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 25,
+      "p_gls_bc": 0.194,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.27535,
+        "lz_trap_observed_xy": 0.04761,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 3.0903
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 76.2767,
+      "tensor_id": "CAN_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.21472,
+        "bag_im_lambda_q10": 0.16797,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.567,
+          "I": 1.0,
+          "dI/dt": 0.717
+        },
+        "linear_im_lambda": 0.21425,
+        "linear_period_yr": 29.3267,
+        "neff_residual_shared": 23.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.1548,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 6,
+        "n_pre1995": 13,
+        "orbital_radius_terminal": 2.26984,
+        "p_value_bc": 0.468,
+        "pre1995_fit_sha256": "92af174b4b6e201bf17c15807d14aa0a77c8c2d63bdeeac65813e17cfd16fa95",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.036467,
+          "n_pre1995": 13,
+          "omega_frozen_rad_yr": 0.225646,
+          "q95_radius_le1995": 2.520759,
+          "q99_radius_le1995": 2.807288,
+          "t_anchor": 1995.806849,
+          "theta_anchor_rad": -0.652439,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.00856,
+        "status": "OK",
+        "terminal_du_dt_std": -0.01722,
+        "terminal_u_std": 1.05355,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "CHE",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 18.7597,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.840857,
+      "f1_uid": "F1::PRIMARY_BLIND::CHE::CHE_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 19,
+      "p_gls_bc": 0.654,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.16938,
+        "lz_trap_observed_xy": -0.00934,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 2.1831
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 71.9836,
+      "tensor_id": "CHE_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I"
+        ],
+        "bag_im_lambda_median": 0.19769,
+        "bag_im_lambda_q10": 0.17802,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.783,
+          "I": 1.0,
+          "dI/dt": 0.5
+        },
+        "linear_im_lambda": 0.19666,
+        "linear_period_yr": 31.9493,
+        "neff_residual_shared": 17.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0004,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 6,
+        "n_pre1995": 6,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "COL",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 19.492,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::COL::COL_VPARTY_CABINET_SUPPLY_RC_S1",
+      "family": "VPARTY_CABINET_SUPPLY",
+      "n_obs": 12,
+      "p_gls_bc": 0.087,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.27648,
+        "lz_trap_observed_xy": -0.00127,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.8706
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 40.0356,
+      "tensor_id": "COL_VPARTY_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.29161,
+        "bag_im_lambda_q10": 0.27524,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.483,
+          "I": 1.0,
+          "dI/dt": 0.7
+        },
+        "linear_im_lambda": 0.29168,
+        "linear_period_yr": 21.5415,
+        "neff_residual_shared": 10.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0593,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 6,
+        "n_pre1995": 7,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "CRI",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 15.1847,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::CONTINUATION_S1_FULL::CRI::CRI_VPARTY_CABINET_SUPPLY_RC_S1",
+      "family": "VPARTY_CABINET_SUPPLY",
+      "n_obs": 13,
+      "p_gls_bc": 0.904,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.08404,
+        "lz_trap_observed_xy": -0.07841,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.806
+      },
+      "pool": "CONTINUATION_S1_FULL",
+      "span_yr": 48.0082,
+      "tensor_id": "CRI_VPARTY_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.18727,
+        "bag_im_lambda_q10": 0.14511,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.933,
+          "I": 1.0,
+          "dI/dt": 0.7
+        },
+        "linear_im_lambda": 0.19088,
+        "linear_period_yr": 32.9171,
+        "neff_residual_shared": 11.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0037,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 8,
+        "n_pre1995": 2,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "CZE",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 14.9305,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::CZE::CZE_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 10,
+      "p_gls_bc": 0.0392,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.38972,
+        "lz_trap_observed_xy": -0.14768,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 2.0991
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 31.3342,
+      "tensor_id": "CZE_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {},
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 9.0,
+        "physical_law_regime": "SUBTHRESHOLD_N",
+        "selected_bic": null,
+        "selected_library": "NONE",
+        "status": "INSUFFICIENT_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 7,
+        "n_pre1995": 13,
+        "orbital_radius_terminal": 1.28774,
+        "p_value_bc": 0.942,
+        "pre1995_fit_sha256": "a3f44cb88b456a2947a1d411f65c9ab7e6d88bbe8debb474de7119f28b2f6641",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.069657,
+          "n_pre1995": 13,
+          "omega_frozen_rad_yr": 0.360436,
+          "q95_radius_le1995": 2.497225,
+          "q99_radius_le1995": 3.664557,
+          "t_anchor": 1994.790411,
+          "theta_anchor_rad": -0.330592,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.38902,
+        "status": "OK",
+        "terminal_du_dt_std": -0.06544,
+        "terminal_u_std": -1.19546,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "DEU",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 38.4825,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.584,
+      "f1_uid": "F1::CONTINUATION_S1_FULL::DEU::DEU_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 20,
+      "p_gls_bc": 0.292,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.07021,
+        "lz_trap_observed_xy": -0.03975,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.8199
+      },
+      "pool": "CONTINUATION_S1_FULL",
+      "span_yr": 72.1178,
+      "tensor_id": "DEU_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I"
+        ],
+        "bag_im_lambda_median": 0.25039,
+        "bag_im_lambda_q10": 0.21555,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.633,
+          "I": 1.0,
+          "dI/dt": 0.583
+        },
+        "linear_im_lambda": 0.2571,
+        "linear_period_yr": 24.4389,
+        "neff_residual_shared": 18.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 8,
+        "n_pre1995": 21,
+        "orbital_radius_terminal": 2.86865,
+        "p_value_bc": 0.57,
+        "pre1995_fit_sha256": "f7e92650e1561994bf2228e1b45219dc87db115bcb40509d67ab6735701d0f1b",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.063812,
+          "n_pre1995": 21,
+          "omega_frozen_rad_yr": 0.377472,
+          "q95_radius_le1995": 2.99681,
+          "q99_radius_le1995": 3.132377,
+          "t_anchor": 1994.721918,
+          "theta_anchor_rad": 2.285226,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.05842,
+        "status": "OK",
+        "terminal_du_dt_std": -0.15169,
+        "terminal_u_std": -2.74693,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "DNK",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 14.809,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::DNK::DNK_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 29,
+      "p_gls_bc": 0.439,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.06353,
+        "lz_trap_observed_xy": -0.01657,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.7473
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 77.0055,
+      "tensor_id": "DNK_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I",
+          "I^2*dI/dt",
+          "I^3",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.2645,
+        "bag_im_lambda_q10": 0.2023,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": true,
+        "inclusion_probabilities": {
+          "1": 0.367,
+          "I": 0.717,
+          "I^2*dI/dt": 0.733,
+          "I^3": 0.717,
+          "dI/dt": 0.65
+        },
+        "linear_im_lambda": 0.26346,
+        "linear_period_yr": 23.8489,
+        "neff_residual_shared": 27.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0162,
+        "selected_library": "L0_OU1D",
+        "status": "OK"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 5,
+        "n_pre1995": 7,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "DOM",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 20.5235,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::DOM::DOM_VPARTY_CABINET_SUPPLY_RC_S1",
+      "family": "VPARTY_CABINET_SUPPLY",
+      "n_obs": 12,
+      "p_gls_bc": 0.159,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.23611,
+        "lz_trap_observed_xy": 0.10406,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.8573
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 45.999,
+      "tensor_id": "DOM_VPARTY_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.30465,
+        "bag_im_lambda_q10": 0.29575,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.9,
+          "I": 1.0,
+          "dI/dt": 1.0
+        },
+        "linear_im_lambda": 0.30396,
+        "linear_period_yr": 20.6713,
+        "neff_residual_shared": 10.0,
+        "physical_law_regime": "HOOKE_DAMPED_OR_COUPLED_2D",
+        "selected_bic": -1.1626,
+        "selected_library": "L1_DAMPED_2ND",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 8,
+        "n_pre1995": 7,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "ECU",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 10.4437,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::ECU::ECU_VPARTY_CABINET_SUPPLY_RC_S1",
+      "family": "VPARTY_CABINET_SUPPLY",
+      "n_obs": 15,
+      "p_gls_bc": 0.337,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.14973,
+        "lz_trap_observed_xy": 0.15648,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.9041
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 37.811,
+      "tensor_id": "ECU_VPARTY_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.40826,
+        "bag_im_lambda_q10": 0.34541,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.783,
+          "I": 1.0,
+          "dI/dt": 0.833
+        },
+        "linear_im_lambda": 0.4119,
+        "linear_period_yr": 15.2541,
+        "neff_residual_shared": 12.8347,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0003,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 7,
+        "n_pre1995": 6,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "ESP",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 16.5367,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::ESP::ESP_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 13,
+      "p_gls_bc": 0.392,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.36175,
+        "lz_trap_observed_xy": -0.06107,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 2.3013
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 42.4055,
+      "tensor_id": "ESP_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.30889,
+        "bag_im_lambda_q10": 0.27804,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.917,
+          "I": 1.0,
+          "dI/dt": 0.65
+        },
+        "linear_im_lambda": 0.30741,
+        "linear_period_yr": 20.4392,
+        "neff_residual_shared": 11.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0606,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 7,
+        "n_pre1995": 15,
+        "orbital_radius_terminal": 1.46953,
+        "p_value_bc": 0.345,
+        "pre1995_fit_sha256": "ebd069a299e9d8aa25b4650bdbe01663cf6f481e75bfd41a574648b815bf097a",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.063479,
+          "n_pre1995": 15,
+          "omega_frozen_rad_yr": 0.310663,
+          "q95_radius_le1995": 2.211157,
+          "q99_radius_le1995": 2.32306,
+          "t_anchor": 1995.212329,
+          "theta_anchor_rad": -0.636943,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": 0.05307,
+        "status": "OK",
+        "terminal_du_dt_std": 0.01808,
+        "terminal_u_std": 1.45775,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "FIN",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 16.333,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.840857,
+      "f1_uid": "F1::PRIMARY_BLIND::FIN::FIN_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 22,
+      "p_gls_bc": 0.434,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.2192,
+        "lz_trap_observed_xy": 0.00135,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 3.8173
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 78.0411,
+      "tensor_id": "FIN_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I"
+        ],
+        "bag_im_lambda_median": 0.19099,
+        "bag_im_lambda_q10": 0.17526,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.6,
+          "I": 1.0,
+          "dI/dt": 0.517
+        },
+        "linear_im_lambda": 0.19156,
+        "linear_period_yr": 32.8001,
+        "neff_residual_shared": 20.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0025,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 6,
+        "n_pre1995": 12,
+        "orbital_radius_terminal": 0.48366,
+        "p_value_bc": 0.609,
+        "pre1995_fit_sha256": "bdc5ecea7486fc50a9150c8d4464e1973a1426d8c1ed8d2bdae3697e3b171149",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.046707,
+          "n_pre1995": 12,
+          "omega_frozen_rad_yr": 0.284565,
+          "q95_radius_le1995": 2.756376,
+          "q99_radius_le1995": 2.811888,
+          "t_anchor": 1993.236986,
+          "theta_anchor_rad": -0.284222,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.06829,
+        "status": "OK",
+        "terminal_du_dt_std": 0.02329,
+        "terminal_u_std": -0.46881,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "FRA",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 24.4649,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.964,
+      "f1_uid": "F1::PRIMARY_BLIND::FRA::FRA_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 18,
+      "p_gls_bc": 0.864,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.0388,
+        "lz_trap_observed_xy": -0.0135,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.7871
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 71.0055,
+      "tensor_id": "FRA_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I"
+        ],
+        "bag_im_lambda_median": 0.22898,
+        "bag_im_lambda_q10": 0.21031,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.133,
+          "I": 1.0,
+          "dI/dt": 0.583
+        },
+        "linear_im_lambda": 0.2272,
+        "linear_period_yr": 27.6547,
+        "neff_residual_shared": 16.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.094,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": true,
+        "mc_escalated": false,
+        "n_post1995": 7,
+        "n_pre1995": 14,
+        "orbital_radius_terminal": 3.74235,
+        "p_value_bc": 0.576,
+        "pre1995_fit_sha256": "b3e26ff30d6f0ae6c1fe8028136aec1bd05f7230959e2fa920b4f18a2a1c00ad",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.054169,
+          "n_pre1995": 14,
+          "omega_frozen_rad_yr": 0.325583,
+          "q95_radius_le1995": 2.446641,
+          "q99_radius_le1995": 2.766269,
+          "t_anchor": 1992.271858,
+          "theta_anchor_rad": -1.28614,
+          "wsindy_selected_library_le1995": "L1_DAMPED_2ND"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.06398,
+        "status": "OK",
+        "terminal_du_dt_std": -0.12066,
+        "terminal_u_std": -3.18786,
+        "within_q95_envelope": false
+      },
+      "country_iso3": "GBR",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 20.5637,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::CONTINUATION_S1_FULL::GBR::GBR_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 21,
+      "p_gls_bc": 0.592,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.08448,
+        "lz_trap_observed_xy": 0.01497,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.9863
+      },
+      "pool": "CONTINUATION_S1_FULL",
+      "span_yr": 74.4384,
+      "tensor_id": "GBR_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I"
+        ],
+        "bag_im_lambda_median": 0.15652,
+        "bag_im_lambda_q10": 0.12918,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.8,
+          "I": 1.0,
+          "dI/dt": 0.583
+        },
+        "linear_im_lambda": 0.15998,
+        "linear_period_yr": 39.2745,
+        "neff_residual_shared": 19.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0123,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 10,
+        "n_pre1995": 6,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "GRC",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 16.0038,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::GRC::GRC_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 16,
+      "p_gls_bc": 0.84,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.4347,
+        "lz_trap_observed_xy": 0.08932,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 2.5492
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 45.5945,
+      "tensor_id": "GRC_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.3552,
+        "bag_im_lambda_q10": 0.32599,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.933,
+          "I": 1.0,
+          "dI/dt": 0.783
+        },
+        "linear_im_lambda": 0.35471,
+        "linear_period_yr": 17.7138,
+        "neff_residual_shared": 14.0,
+        "physical_law_regime": "HOOKE_DAMPED_OR_COUPLED_2D",
+        "selected_bic": -0.5486,
+        "selected_library": "L1_DAMPED_2ND",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 6,
+        "n_pre1995": 15,
+        "orbital_radius_terminal": 0.18685,
+        "p_value_bc": 0.547,
+        "pre1995_fit_sha256": "209b0a6b5dc6456c9d347a7d05e7f9540496919d3c0ba7816818e55e1f402e40",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.077354,
+          "n_pre1995": 15,
+          "omega_frozen_rad_yr": 0.398658,
+          "q95_radius_le1995": 2.655241,
+          "q99_radius_le1995": 2.89482,
+          "t_anchor": 1992.900273,
+          "theta_anchor_rad": -0.279962,
+          "wsindy_selected_library_le1995": "L1_DAMPED_2ND"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.07264,
+        "status": "OK",
+        "terminal_du_dt_std": -0.02826,
+        "terminal_u_std": 0.10715,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "IRL",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 14.0177,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::IRL::IRL_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 21,
+      "p_gls_bc": 0.117,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.37213,
+        "lz_trap_observed_xy": -0.08104,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 4.3646
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 72.0109,
+      "tensor_id": "IRL_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.2764,
+        "bag_im_lambda_q10": 0.22774,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.683,
+          "I": 1.0,
+          "dI/dt": 0.817
+        },
+        "linear_im_lambda": 0.2744,
+        "linear_period_yr": 22.8979,
+        "neff_residual_shared": 19.0,
+        "physical_law_regime": "HOOKE_DAMPED_OR_COUPLED_2D",
+        "selected_bic": -0.6963,
+        "selected_library": "L1_DAMPED_2ND",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 8,
+        "n_pre1995": 15,
+        "orbital_radius_terminal": 0.7123,
+        "p_value_bc": 0.589,
+        "pre1995_fit_sha256": "b5efaf04d3786d87347790ee5a54908c3375ec0e97ffb859821e6ca81c815448",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.056492,
+          "n_pre1995": 15,
+          "omega_frozen_rad_yr": 0.341014,
+          "q95_radius_le1995": 2.862643,
+          "q99_radius_le1995": 2.91862,
+          "t_anchor": 1995.267123,
+          "theta_anchor_rad": 2.938798,
+          "wsindy_selected_library_le1995": "L1_DAMPED_2ND"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.05801,
+        "status": "OK",
+        "terminal_du_dt_std": -0.02066,
+        "terminal_u_std": -0.70722,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "ISL",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 18.3673,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.964,
+      "f1_uid": "F1::PRIMARY_BLIND::ISL::ISL_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 23,
+      "p_gls_bc": 0.964,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.04452,
+        "lz_trap_observed_xy": -0.06097,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.7788
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 75.2384,
+      "tensor_id": "ISL_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.26122,
+        "bag_im_lambda_q10": 0.18832,
+        "bag_prob_complex": 0.9667,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.75,
+          "I": 0.95,
+          "dI/dt": 0.7
+        },
+        "linear_im_lambda": 0.27584,
+        "linear_period_yr": 22.7787,
+        "neff_residual_shared": 21.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0207,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 7,
+        "n_pre1995": 13,
+        "orbital_radius_terminal": 1.16023,
+        "p_value_bc": 0.483,
+        "pre1995_fit_sha256": "214b821ec70a0c9491885b4bac7f9bce4f9c647f6e79182e40d1fea7058cdf1d",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.061887,
+          "n_pre1995": 13,
+          "omega_frozen_rad_yr": 0.30796,
+          "q95_radius_le1995": 2.025238,
+          "q99_radius_le1995": 2.231718,
+          "t_anchor": 1994.234247,
+          "theta_anchor_rad": -0.480015,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.01037,
+        "status": "OK",
+        "terminal_du_dt_std": -0.06404,
+        "terminal_u_std": -1.04153,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "ITA",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 43.6086,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::ITA::ITA_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 20,
+      "p_gls_bc": 0.433,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.1196,
+        "lz_trap_observed_xy": 0.05424,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.4223
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 76.3151,
+      "tensor_id": "ITA_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I"
+        ],
+        "bag_im_lambda_median": 0.13604,
+        "bag_im_lambda_q10": 0.10579,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.433,
+          "I": 0.967,
+          "dI/dt": 0.517
+        },
+        "linear_im_lambda": 0.14211,
+        "linear_period_yr": 44.2135,
+        "neff_residual_shared": 18.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0439,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 5,
+        "n_pre1995": 12,
+        "orbital_radius_terminal": 0.90566,
+        "p_value_bc": 0.727,
+        "pre1995_fit_sha256": "521d17fe45098618c72cef9a7d960c2d71aeb3974ef4397e3076813a5afd86fd",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.036813,
+          "n_pre1995": 12,
+          "omega_frozen_rad_yr": 0.209527,
+          "q95_radius_le1995": 2.890636,
+          "q99_radius_le1995": 3.076048,
+          "t_anchor": 1994.445205,
+          "theta_anchor_rad": -0.282564,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.25974,
+        "status": "OK",
+        "terminal_du_dt_std": 0.01318,
+        "terminal_u_std": 0.82538,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "LUX",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 37.4642,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::LUX::LUX_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 17,
+      "p_gls_bc": 0.903,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.09938,
+        "lz_trap_observed_xy": -0.01262,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.1359
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 72.9808,
+      "tensor_id": "LUX_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I"
+        ],
+        "bag_im_lambda_median": 0.12934,
+        "bag_im_lambda_q10": 0.10608,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.467,
+          "I": 1.0,
+          "dI/dt": 0.167
+        },
+        "linear_im_lambda": 0.1322,
+        "linear_period_yr": 47.5281,
+        "neff_residual_shared": 15.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0228,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 8,
+        "n_pre1995": 3,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "LVA",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 13.0645,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::LVA::LVA_PARLGOV_COMPETITION_RC_S1",
+      "family": "PARLGOV_COMPETITION",
+      "n_obs": 11,
+      "p_gls_bc": 0.568,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.21916,
+        "lz_trap_observed_xy": -0.00066,
+        "pair_mode": "competition_2d",
+        "winding_turns": 1.279
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 32.4247,
+      "tensor_id": "LVA_PARLGOV_COMPETITION_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {},
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 10.0,
+        "physical_law_regime": "SUBTHRESHOLD_N",
+        "selected_bic": null,
+        "selected_library": "NONE",
+        "status": "INSUFFICIENT_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 8,
+        "n_pre1995": 7,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "MEX",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 16.9411,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::MEX::MEX_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 15,
+      "p_gls_bc": 0.803,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.19712,
+        "lz_trap_observed_xy": -0.06619,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.2958
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 41.9904,
+      "tensor_id": "MEX_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.21291,
+        "bag_im_lambda_q10": 0.10839,
+        "bag_prob_complex": 0.9333,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.833,
+          "I": 0.967,
+          "dI/dt": 0.917
+        },
+        "linear_im_lambda": 0.21557,
+        "linear_period_yr": 29.147,
+        "neff_residual_shared": 12.8757,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.2503,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 8,
+        "n_pre1995": 15,
+        "orbital_radius_terminal": 1.04994,
+        "p_value_bc": 0.796,
+        "pre1995_fit_sha256": "816723a3d9134d3b880584b415a37fe3f67ddd63f33fecd156909a5cf7d473c8",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.036487,
+          "n_pre1995": 15,
+          "omega_frozen_rad_yr": 0.227046,
+          "q95_radius_le1995": 2.400814,
+          "q99_radius_le1995": 2.434078,
+          "t_anchor": 1994.335616,
+          "theta_anchor_rad": -0.444206,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.23292,
+        "status": "OK",
+        "terminal_du_dt_std": -0.04588,
+        "terminal_u_std": 1.0009,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "NLD",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 42.7616,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::CONTINUATION_S1_FULL::NLD::NLD_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 23,
+      "p_gls_bc": 0.906,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.09152,
+        "lz_trap_observed_xy": 0.0233,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.2404
+      },
+      "pool": "CONTINUATION_S1_FULL",
+      "span_yr": 74.8329,
+      "tensor_id": "NLD_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I"
+        ],
+        "bag_im_lambda_median": 0.15804,
+        "bag_im_lambda_q10": 0.12952,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.683,
+          "I": 0.983,
+          "dI/dt": 0.567
+        },
+        "linear_im_lambda": 0.15819,
+        "linear_period_yr": 39.72,
+        "neff_residual_shared": 21.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.1316,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 7,
+        "n_pre1995": 13,
+        "orbital_radius_terminal": 2.32931,
+        "p_value_bc": 0.332,
+        "pre1995_fit_sha256": "fbf775983df3fcf770a7d9ebeb456447cc92fcba2ffb7bc9793222bf9f307628",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.06027,
+          "n_pre1995": 13,
+          "omega_frozen_rad_yr": 0.350029,
+          "q95_radius_le1995": 2.553842,
+          "q99_radius_le1995": 2.9677,
+          "t_anchor": 1993.7,
+          "theta_anchor_rad": 2.145979,
+          "wsindy_selected_library_le1995": "L1_DAMPED_2ND"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": 0.06456,
+        "status": "OK",
+        "terminal_du_dt_std": -0.07377,
+        "terminal_u_std": -2.17858,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "NOR",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 16.5258,
+      "f1_epistemic_status": "CONFIRMADO_ROBUSTO_DUAL",
+      "f1_q_value_bh": 0.027,
+      "f1_uid": "F1::PRIMARY_BLIND::NOR::NOR_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 20,
+      "p_gls_bc": 0.003,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.33044,
+        "lz_trap_observed_xy": -0.0733,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 3.4611
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 75.9315,
+      "tensor_id": "NOR_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.28096,
+        "bag_im_lambda_q10": 0.24899,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.717,
+          "I": 1.0,
+          "dI/dt": 0.617
+        },
+        "linear_im_lambda": 0.27869,
+        "linear_period_yr": 22.5453,
+        "neff_residual_shared": 18.0,
+        "physical_law_regime": "HOOKE_DAMPED_OR_COUPLED_2D",
+        "selected_bic": -2.2958,
+        "selected_library": "L1_DAMPED_2ND",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 9,
+        "n_pre1995": 17,
+        "orbital_radius_terminal": 0.65923,
+        "p_value_bc": 0.985,
+        "pre1995_fit_sha256": "984d25d0dadecab6925a04b6e8634f8fa4344f47c096d699e55bc0be5860a5f2",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.065525,
+          "n_pre1995": 17,
+          "omega_frozen_rad_yr": 0.415727,
+          "q95_radius_le1995": 2.844041,
+          "q99_radius_le1995": 3.823103,
+          "t_anchor": 1993.847945,
+          "theta_anchor_rad": 2.755084,
+          "wsindy_selected_library_le1995": "L1_DAMPED_2ND"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.43361,
+        "status": "OK",
+        "terminal_du_dt_std": -0.07645,
+        "terminal_u_std": -0.61265,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "NZL",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 14.6438,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.840857,
+      "f1_uid": "F1::PRIMARY_BLIND::NZL::NZL_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 26,
+      "p_gls_bc": 0.253,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.05096,
+        "lz_trap_observed_xy": 0.05714,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.5967
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 73.8882,
+      "tensor_id": "NZL_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.37374,
+        "bag_im_lambda_q10": 0.33162,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.683,
+          "I": 1.0,
+          "dI/dt": 0.8
+        },
+        "linear_im_lambda": 0.37217,
+        "linear_period_yr": 16.8826,
+        "neff_residual_shared": 24.0,
+        "physical_law_regime": "HOOKE_DAMPED_OR_COUPLED_2D",
+        "selected_bic": -2.1602,
+        "selected_library": "L1_DAMPED_2ND",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 7,
+        "n_pre1995": 3,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "POL",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 14.6577,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::POL::POL_PARLGOV_COMPETITION_RC_S1",
+      "family": "PARLGOV_COMPETITION",
+      "n_obs": 10,
+      "p_gls_bc": 0.693,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.17834,
+        "lz_trap_observed_xy": -0.31957,
+        "pair_mode": "competition_2d",
+        "winding_turns": 0.9452
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 30.3205,
+      "tensor_id": "POL_PARLGOV_COMPETITION_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {},
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 9.0,
+        "physical_law_regime": "SUBTHRESHOLD_N",
+        "selected_bic": null,
+        "selected_library": "NONE",
+        "status": "INSUFFICIENT_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 8,
+        "n_pre1995": 8,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "PRT",
+      "design_id": "G5_ELECTORAL_14_HIGH",
+      "estimated_period_yr": 26.1516,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::PRT::PRT_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 16,
+      "p_gls_bc": 0.704,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.15483,
+        "lz_trap_observed_xy": 0.03404,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.1834
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 45.7652,
+      "tensor_id": "PRT_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "1",
+          "I",
+          "dI/dt"
+        ],
+        "bag_im_lambda_median": 0.26673,
+        "bag_im_lambda_q10": 0.24186,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.867,
+          "I": 1.0,
+          "dI/dt": 0.817
+        },
+        "linear_im_lambda": 0.26936,
+        "linear_period_yr": 23.3262,
+        "neff_residual_shared": 14.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0022,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 7,
+        "n_pre1995": 3,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "SVK",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 14.5791,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::SVK::SVK_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 10,
+      "p_gls_bc": 0.706,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.14275,
+        "lz_trap_observed_xy": 0.01433,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 0.711
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 29.7256,
+      "tensor_id": "SVK_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {},
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 9.0,
+        "physical_law_regime": "SUBTHRESHOLD_N",
+        "selected_bic": null,
+        "selected_library": "NONE",
+        "status": "INSUFFICIENT_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 8,
+        "n_pre1995": 2,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "SVN",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 14.288,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::SVN::SVN_PARLGOV_COMPETITION_RC_S1",
+      "family": "PARLGOV_COMPETITION",
+      "n_obs": 10,
+      "p_gls_bc": 0.359,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.25157,
+        "lz_trap_observed_xy": -0.01283,
+        "pair_mode": "competition_2d",
+        "winding_turns": 1.1615
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 32.0274,
+      "tensor_id": "SVN_PARLGOV_COMPETITION_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {},
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 9.0,
+        "physical_law_regime": "SUBTHRESHOLD_N",
+        "selected_bic": null,
+        "selected_library": "NONE",
+        "status": "INSUFFICIENT_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "exceeds_q99_envelope": false,
+        "mc_escalated": false,
+        "n_post1995": 7,
+        "n_pre1995": 17,
+        "orbital_radius_terminal": 1.05907,
+        "p_value_bc": 0.811,
+        "pre1995_fit_sha256": "ed8740dd3e10655a70792f08a2a4e4f4506575ee1d6790f1a4d1bc9a37814dba",
+        "pre1995_frozen_fit": {
+          "f_gls_pre_cpy": 0.049716,
+          "n_pre1995": 17,
+          "omega_frozen_rad_yr": 0.277817,
+          "q95_radius_le1995": 2.324447,
+          "q99_radius_le1995": 2.589402,
+          "t_anchor": 1994.713699,
+          "theta_anchor_rad": -0.709274,
+          "wsindy_selected_library_le1995": "L0_OU1D"
+        },
+        "prospective_evaluated": true,
+        "prospective_phase_alignment_cos": -0.2105,
+        "status": "OK",
+        "terminal_du_dt_std": 0.0079,
+        "terminal_u_std": -1.05437,
+        "within_q95_envelope": true
+      },
+      "country_iso3": "SWE",
+      "design_id": "G15_PARL_DYNAMIC_24",
+      "estimated_period_yr": 15.5444,
+      "f1_epistemic_status": "NO_DETECTADO_SOBRE_FRONTERA",
+      "f1_q_value_bh": 0.691,
+      "f1_uid": "F1::CONTINUATION_S1_FULL::SWE::SWE_MARPOR_CABINET_SUPPLY_RC_S1",
+      "family": "MARPOR_CABINET_SUPPLY",
+      "n_obs": 24,
+      "p_gls_bc": 0.691,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.26745,
+        "lz_trap_observed_xy": -0.0075,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 3.6833
+      },
+      "pool": "CONTINUATION_S1_FULL",
+      "span_yr": 77.9828,
+      "tensor_id": "SWE_MARPOR_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [
+          "I"
+        ],
+        "bag_im_lambda_median": 0.19684,
+        "bag_im_lambda_q10": 0.1413,
+        "bag_prob_complex": 1.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {
+          "1": 0.533,
+          "I": 0.983,
+          "dI/dt": 0.583
+        },
+        "linear_im_lambda": 0.19682,
+        "linear_period_yr": 31.9231,
+        "neff_residual_shared": 22.0,
+        "physical_law_regime": "OVERDAMPED_MARKOV_DRIFT_L0",
+        "selected_bic": 0.0029,
+        "selected_library": "L0_OU1D",
+        "status": "WSINDY_SUBUMBRAL_N"
+      }
+    },
+    {
+      "continuation_1996": {
+        "n_post1995": 5,
+        "n_pre1995": 5,
+        "prospective_evaluated": false,
+        "status": "NOT_APPLICABLE_INSUFFICIENT_SPLIT"
+      },
+      "country_iso3": "VEN",
+      "design_id": "G4_ELECTORAL_16_MOD",
+      "estimated_period_yr": 23.6751,
+      "f1_epistemic_status": "INCONCLUSO_BAJO_FRONTERA",
+      "f1_q_value_bh": null,
+      "f1_uid": "F1::PRIMARY_BLIND::VEN::VEN_VPARTY_CABINET_SUPPLY_RC_S1",
+      "family": "VPARTY_CABINET_SUPPLY",
+      "n_obs": 10,
+      "p_gls_bc": 0.659,
+      "phase_geometry": {
+        "chirality_2d_p_value": 1.0,
+        "jacobian_im_lambda_abs": 0.17438,
+        "lz_trap_observed_xy": 0.0401,
+        "pair_mode": "ideology_kinematic",
+        "winding_turns": 1.2308
+      },
+      "pool": "PRIMARY_BLIND",
+      "span_yr": 42.0082,
+      "tensor_id": "VEN_VPARTY_CABINET_SUPPLY_RC_S1",
+      "wsindy_physics": {
+        "active_esindy_terms": [],
+        "bag_im_lambda_median": 0.0,
+        "bag_im_lambda_q10": 0.0,
+        "bag_prob_complex": 0.0,
+        "identifiable_nonlinear": false,
+        "inclusion_probabilities": {},
+        "linear_im_lambda": 0.0,
+        "linear_period_yr": null,
+        "neff_residual_shared": 9.0,
+        "physical_law_regime": "SUBTHRESHOLD_N",
+        "selected_bic": null,
+        "selected_library": "NONE",
+        "status": "INSUFFICIENT_N"
+      }
+    }
+  ],
+  "stage_id": "STAGE2_GLOBAL_47",
+  "wsindy_law_counts_f1": {
+    "HOOKE_DAMPED_OR_COUPLED_2D": 5,
+    "NONLINEAR_DUFFING_OR_HOPF": 0,
+    "OVERDAMPED_MARKOV_DRIFT_L0": 21,
+    "SUBTHRESHOLD_N": 7
+  }
+}

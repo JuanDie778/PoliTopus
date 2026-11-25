@@ -1,0 +1,116 @@
+{
+  "passed_vectors": 18,
+  "real_s2_oos_files_accessed": 0,
+  "status": "PASS_ZERO_VIOLATIONS",
+  "total_vectors": 18,
+  "vectors": [
+    {
+      "detail": "PreregSealError verificado en prerregistro ausente y borrador '_draft'.",
+      "id": "G3-V2-RT1",
+      "name": "unsealed_or_missing_prereg_blocks_execute_stage2_global",
+      "passed": true
+    },
+    {
+      "detail": "PreregSealError verificado tras adulteración de 1 byte.",
+      "id": "G3-V2-RT2",
+      "name": "tampered_prereg_v2_sha256_blocks_execute_stage2_global",
+      "passed": true
+    },
+    {
+      "detail": "PreregWaveNotReadyError y OracleFPRViolationError verificados.",
+      "id": "G3-V2-RT3",
+      "name": "seal_prereg_v2_blocks_incomplete_wave_v20a_and_oracle_fpr_violation",
+      "passed": true
+    },
+    {
+      "detail": "ZeroRetuningViolationError verificado frente a mutación de Gate2Config / 20 módulos.",
+      "id": "G3-V2-RT4",
+      "name": "frozen_20_engine_modules_or_threshold_retuning_drift_rejected",
+      "passed": true
+    },
+    {
+      "detail": "DerivativeGuardError verificado sobre exec_unsigned_tenure_qtr_sawtooth.",
+      "id": "G3-V2-RT5",
+      "name": "sawtooth_channel_in_wsindy_or_plane_blocked",
+      "passed": true
+    },
+    {
+      "detail": "ParityMismatchError verificado sobre par EVEN x ODD en conjugate_2d.",
+      "id": "G3-V2-RT6",
+      "name": "parity_mismatch_even_x_odd_in_conjugate_2d_blocked",
+      "passed": true
+    },
+    {
+      "detail": "IsolatedHoldoutSliceError e invarianza bit a bit pre1995_fit_sha256 verificados.",
+      "id": "G3-V2-RT7",
+      "name": "continuation_1996_zero_lookahead_and_isolated_holdout_blocked",
+      "passed": true
+    },
+    {
+      "detail": "IrregularGridError y QuarantineViolationError sobre rebanada Gate 2 verificados.",
+      "id": "G3-V2-RT8",
+      "name": "irregular_grid_iaaft_and_gate2_s1dev_slices_excluded_in_gate3",
+      "passed": true
+    },
+    {
+      "detail": "S2OOSQuarantineLeakError verificado antes de abrir bytes en dry_run.",
+      "id": "G3-V2-RT9",
+      "name": "s2_oos_quarantine_leak_blocked_in_gate2_and_dry_run",
+      "passed": true
+    },
+    {
+      "detail": "PostStage1BenchmarkContaminationError verificado ante infiltración de USA.",
+      "id": "G3-V2-RT10",
+      "name": "post_stage1_usa_benchmark_contamination_blocked_in_stage2_fdr",
+      "passed": true
+    },
+    {
+      "detail": "FDRHygieneViolationError (un reloj/país + AutoDowngradeTo3B) y EAD 5ch en Q4 Arm 4B.2 verificados.",
+      "id": "G3-V2-RT11",
+      "name": "auto_downgrade_to_3b_honored_f1_single_clock_and_ead_arm4b2_enabled",
+      "passed": true
+    },
+    {
+      "detail": "ChamberOrderViolationError y Gate3V2IntegrityError verificados.",
+      "id": "G3-V2-RT12",
+      "name": "chamber_diode_3b_before_3a_and_3a_immutability_enforced",
+      "passed": true
+    },
+    {
+      "detail": "ReportProvenanceError verificado en 3C sin columna rival y en decimal inventado Parte I.",
+      "id": "G3-V2-RT13",
+      "name": "chamber_3c_rival_column_doi_url_and_report_provenance_enforced",
+      "passed": true
+    },
+    {
+      "detail": "CausalClassViolationError verificado sobre EAD_DYAD_APPROVAL_QUARTERLY y GBR_POLICY_MOOD_ANNUAL en Q6.",
+      "id": "G3-V2-RT14",
+      "name": "causal_class_violation_blocks_ead_dyad_and_gbr_mood_in_q6",
+      "passed": true
+    },
+    {
+      "detail": "UnempRegimeConcatenationError verificado ante wdi_unemp_ilo_pct finito en 1989 < 1991.",
+      "id": "G3-V2-RT15",
+      "name": "unemp_regime_concatenation_pre1991_ilo_blocked_in_q2",
+      "passed": true
+    },
+    {
+      "detail": "ConstructValidityViolationError verificado en COL 1958–1974 (tensor + panel de episodios).",
+      "id": "G3-V2-RT16",
+      "name": "colombia_1958_1974_frente_nacional_and_caretaker_pact_guard_enforced",
+      "passed": true
+    },
+    {
+      "detail": "Higiene null en Q5, etiqueta CICLO_LOCAL_DETECTADO_NO_SUPERADO_FDR_GLOBAL y null en 3B.2 verificados.",
+      "id": "G3-V2-RT17",
+      "name": "q5_null_symmetry_hygiene_local_cycle_fdr_label_and_3b2_null_honesty",
+      "passed": true
+    },
+    {
+      "detail": "0 violaciones AST en 19 módulos inspeccionados.",
+      "id": "G3-V2-RT18",
+      "name": "ast_single_vault_gateway_zero_pandas_pyarrow_etl_leak_verified",
+      "passed": true
+    }
+  ]
+}
