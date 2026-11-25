@@ -914,7 +914,7 @@ def build_fig09_global_panels_q2_q4_q5_q6(s2_verdicts: dict[str, Any]) -> str:
             canvas.add_text(box_e.sx(0.04), py + 3.6, f"{tau:+.2f} (p={p_c:.3f})", cls="annot-muted", anchor="start", font_size=9.2, fill=col, parent=box_e.layer_annot)
 
     canvas.add_footer(
-        "Fuente: 3a_manifesto_verdicts.json (Stage 2 Global sellado, 47 países vírgenes, 0 USA en BH-FDR). AUROC Q6 no definible con 0 alertas.",
+        "Fuente: 3a_manifesto_verdicts.json (Stage 2 sellado, 47p, 0 USA en FDR). AUROC Q6 no definible (9/9 evaluados con ruptura; 0 controles negativos).",
         "Paleta Okabe-Ito · Cierre Confirmatorio 3A",
     )
     return canvas.to_svg_string()
@@ -953,7 +953,7 @@ def build_fig10_chamber3b_breaks_rotation_shocks(s2_3b: dict[str, Any]) -> str:
     box_a = PlotBox(canvas, 78, 146, 526, 256, 0.0, 5.0, 0.0, 380.0)
     box_a.draw_frame(
         f"A. Olas de Rupturas PELT-BIC (3B.4: {waves['n_series_with_breaks']} Series)",
-        f"Asimetría Tipo B / Tipo A = {ratio_ba:.1f}× (efecto codificación IRT/dyad-ratios)",
+        f"Asimetría bruta B/A = {ratio_ba:.2f}× (cadencia + codificación IRT/dyad-ratios)",
     )
     win_specs = [
         ("pre_1989", "≤1988"),
@@ -1336,7 +1336,7 @@ def build_unified_index_html(
           <thead><tr><th>Módulo 3B</th><th>Métrica Sellada</th><th>Interpretación Descriptiva</th></tr></thead>
           <tbody>
             <tr><td><code>3B.3</code> Rotación Cultural</td><td>23 países MARPOR · 21/23 pendiente positiva · 2/23 &gt;econ. post-2008</td><td>NLD (54.5 %) y MEX (48.1 %) marcados; ascenso secular de GALTAN en Europa Occidental</td></tr>
-            <tr><td><code>3B.4</code> Rupturas PELT-BIC</td><td>{int(waves['n_total_break_events'])} eventos en {int(waves['n_series_with_breaks'])} series (841 Tipo B vs. 20 Tipo A)</td><td>Asimetría 42.1× hacia series latentes/IRT Tipo B frente a registros electorales Tipo A</td></tr>
+            <tr><td><code>3B.4</code> Rupturas PELT-BIC</td><td>{int(waves['n_total_break_events'])} eventos en {int(waves['n_series_with_breaks'])} series (841 Tipo B vs. 20 Tipo A)</td><td>Asimetría bruta 42.05× (cadencia anual + codificación IRT/dyad-ratios Tipo B frente a Tipo A)</td></tr>
             <tr><td><code>3B.5</code> Choques Extremos</td><td>{len(s2_3b['module_3b5_z25_anomalies'])} nivel (|z|&ge;2.5) · {len(s2_3b['module_3b5_velocity_mad_shocks'])} velocidad (|z_MAD|&ge;3.0)</td><td>Máximos históricos en transiciones bélicas/democráticas (1921–1947, ESP 1977, CHE 1972)</td></tr>
             <tr><td><code>3B.6</code> Pares EAD 2D</td><td>23 países · {int(s2_sp['wsindy_law_counts_f1']['HOOKE_DAMPED_OR_COUPLED_2D'])} F1 Hooke · 6 EAD Hooke + 1 Duffing/Hopf (CHE)</td><td>CHE exhibe L_z=+0.612 (p=0.020) bajo ley no lineal L2_QUAD</td></tr>
           </tbody>

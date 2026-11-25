@@ -36,7 +36,7 @@
 | `scripts/analyze_stage2_3b_plus.py` + `chamber_3b/3b_deep_dive_post_seal.{json,md}` | Síntesis determinista `3B+` (`WSINDy`/Hooke, asimetría `Tipo A` vs `B`, `galtan`). | **EMITIDO Y VERIFICADO** (`HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS`). |
 | `docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md` y `APPENDIX_ORACLES_AND_REPLICATION.md` | Manuscrito académico completo y apéndice de replicación (`0` marcadores `{{STAGE2::`). | **ACTUALIZADOS CON RESULTADOS SELLADOS `Stage 2`** (listos para firma humana). |
 | `scripts/figures/` (`build_all_figures.py` + `build_stage2_figures.py`) + `index.html` | Motor vectorial `stdlib` sin dependencias + `10` `.svg` Okabe-Ito offline (`fig01`–`fig10`). | **SINCRONIZADO (`7/7` tests verdes)** (`fig01`–`fig06` intactas + `fig07`–`fig10` nuevas). |
-| `scripts/verify_reproducibility.py` y baterías `Gate 1/2/3 v2.0` | Verificación de `20` módulos congelados, sellos `SHA-256`, `4-way`, `PYTHONHASHSEED`, `RT1–RT18`. | **EN VERDE (Post-C1)** (excluyendo únicamente las 2 aserciones pre-sello `not exists()`). |
+| `scripts/verify_reproducibility.py` y baterías `Gate 1/2/3 v2.0` | Verificación de `20` módulos congelados, sellos `SHA-256`, `4-way`, `PYTHONHASHSEED`, `RT1–RT18`. | **EN VERDE (Post-C1)** (excluyendo únicamente las `7` guardas pre-sello `PREREGISTRO_v2.0_GLOBAL.json == False` detalladas en `APPENDIX` §A.5.2). |
 | `oracles/positives_v2.py` + `run_gate2_power_v20.py` + `run_gate2_sensitivity_v20.py` | Fronteras de potencia (`P5`, `P5b_Hopf`, `P6..P8`) y sensibilidad `S1_DEV`/`N10_v2`. | **CONGELADOS (`v2.0.4`)** (`1,000` réplicas/celda). |
 
 ### Diferido Explícitamente (Fuera de Alcance `v2.0`)

@@ -304,7 +304,7 @@
   </g>
   <g>
     <line x1="28" y1="818" x2="1252" y2="818" stroke="#E2E8F0" stroke-width="1" />
-    <text x="28" y="836" class="footer-text">Fuente: 3a_manifesto_verdicts.json (Stage 2 Global sellado, 47 países vírgenes, 0 USA en BH-FDR). AUROC Q6 no definible con 0 alertas.</text>
+    <text x="28" y="836" class="footer-text">Fuente: 3a_manifesto_verdicts.json (Stage 2 sellado, 47p, 0 USA en FDR). AUROC Q6 no definible (9/9 evaluados con ruptura; 0 controles negativos).</text>
     <text x="1252" y="836" text-anchor="end" class="footer-text">Paleta Okabe-Ito · Cierre Confirmatorio 3A</text>
   </g>
 </svg>

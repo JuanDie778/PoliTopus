@@ -59,7 +59,7 @@
   </g>
   <g>
     <text x="78" y="122" class="panel-title" text-anchor="start">A. Olas de Rupturas PELT-BIC (3B.4: 157 Series)</text>
-    <text x="78" y="138" class="panel-subtitle" text-anchor="start">Asimetría Tipo B / Tipo A = 42.0× (efecto codificación IRT/dyad-ratios)</text>
+    <text x="78" y="138" class="panel-subtitle" text-anchor="start">Asimetría bruta B/A = 42.05× (cadencia + codificación IRT/dyad-ratios)</text>
     <text x="130.6" y="419" class="tick-label" text-anchor="middle">≤1988</text>
     <text x="235.8" y="419" class="tick-label" text-anchor="middle">89–95</text>
     <text x="341" y="419" class="tick-label" text-anchor="middle">96–07</text>
