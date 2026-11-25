@@ -81,6 +81,17 @@
     previewCandidateIdx: null,
     isAnalyzing: false,
     isLoadingSeries: false,
+    workspaceTab: "diagnostic",
+    physicsB: {
+      catalog: null,
+      activeTarget: "ESP",
+      data: null,
+      wearMode: "trajectories",
+      hazMode: "hazard",
+      eraMode: "km",
+      seed: 20261130,
+      isLoading: false,
+    },
   };
 
   function cloneCanonicalOverrides() {
@@ -2139,12 +2150,267 @@
       }
     });
 
+    // Workspace tab switcher: Motor Diagnóstico vs Física B (Sandbox 4P + Oráculos)
+    document.querySelectorAll("[data-workspace-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-workspace-tab") || "diagnostic";
+        switchWorkspaceTab(tab);
+      });
+    });
+
+    // Physics B chart sub-mode toggles
+    document.querySelectorAll("[data-pb-wear-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-pb-wear-mode") || "trajectories";
+        state.physicsB.wearMode = m;
+        document.querySelectorAll("[data-pb-wear-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (state.physicsB.data) {
+          window.PoliTopusCharts?.renderPhysicsBWithinTermWear("chart-pb-wear", state.physicsB.data.within_term_wear, m);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-pb-haz-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-pb-haz-mode") || "hazard";
+        state.physicsB.hazMode = m;
+        document.querySelectorAll("[data-pb-haz-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (state.physicsB.data) {
+          window.PoliTopusCharts?.renderPhysicsBHazardAndVote(
+            "chart-pb-hazard",
+            state.physicsB.data.alternation_hazard,
+            state.physicsB.data.vote_loss,
+            m
+          );
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-pb-era-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-pb-era-mode") || "km";
+        state.physicsB.eraMode = m;
+        document.querySelectorAll("[data-pb-era-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (state.physicsB.data) {
+          window.PoliTopusCharts?.renderPhysicsBPrePost1996("chart-pb-era", state.physicsB.data.pre_post_1996_contrast, m);
+        }
+      });
+    });
+
+    $("pb-btn-reload-oracle")?.addEventListener("click", () => {
+      const sVal = parseInt($("pb-oracle-seed")?.value || "20261130", 10);
+      state.physicsB.seed = Number.isFinite(sVal) ? sVal : 20261130;
+      loadPhysicsBTarget(state.physicsB.activeTarget);
+    });
+
     // Window resize
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => window.PoliTopusCharts?.resizeAllVisible(), 120);
     });
+  }
+
+  /* ==========================================================================
+     FISICA B TAB CONTROLLER (SANDBOX 4P + SYNTHETIC ORACLES)
+     ========================================================================== */
+
+  function switchWorkspaceTab(tab) {
+    state.workspaceTab = tab === "physics-b" ? "physics-b" : "diagnostic";
+    const isPB = state.workspaceTab === "physics-b";
+
+    document.querySelectorAll("[data-workspace-tab]").forEach((b) => {
+      const active = b.getAttribute("data-workspace-tab") === state.workspaceTab;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    $("diagnostic-workspace")?.classList.toggle("hidden", isPB);
+    $("diagnostic-workspace")?.classList.toggle("active", !isPB);
+    $("physics-b-workspace")?.classList.toggle("hidden", !isPB);
+    $("physics-b-workspace")?.classList.toggle("active", isPB);
+    $("pb-global-lock-pill")?.classList.toggle("hidden", !isPB);
+
+    if (isPB) {
+      ensurePhysicsBLoaded();
+    }
+    window.setTimeout(() => window.PoliTopusCharts?.resizeAllVisible(), 60);
+  }
+
+  async function ensurePhysicsBLoaded() {
+    if (!state.physicsB.catalog) {
+      try {
+        const cat = await apiFetchJson("/api/physics-b/catalog");
+        state.physicsB.catalog = cat;
+        renderPhysicsBSelectors(cat);
+        await loadPhysicsBTarget(cat.default_target || "ESP");
+      } catch (err) {
+        setGlobalAlert(`Error al cargar catálogo Física B: ${err.message}`, false);
+      }
+    } else if (!state.physicsB.data) {
+      await loadPhysicsBTarget(state.physicsB.activeTarget || "ESP");
+    } else {
+      window.PoliTopusCharts?.resizeAllVisible();
+    }
+  }
+
+  function renderPhysicsBSelectors(cat) {
+    const sbRow = $("pb-sandbox-buttons");
+    const orRow = $("pb-oracle-buttons");
+    if (sbRow) {
+      sbRow.innerHTML = "";
+      (cat.sandbox_countries || []).forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pb-target-btn";
+        btn.setAttribute("data-pb-target", item.id);
+        btn.textContent = `${item.id} · ${item.name.split(" (")[0]}`;
+        btn.title = item.description || "";
+        btn.addEventListener("click", () => loadPhysicsBTarget(item.id));
+        sbRow.appendChild(btn);
+      });
+    }
+    if (orRow) {
+      orRow.innerHTML = "";
+      (cat.synthetic_oracles || []).forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pb-target-btn pb-oracle-btn";
+        btn.setAttribute("data-pb-target", item.id);
+        btn.textContent = item.name.replace("Oráculo ", "");
+        btn.title = item.description || "";
+        btn.addEventListener("click", () => loadPhysicsBTarget(item.id));
+        orRow.appendChild(btn);
+      });
+    }
+  }
+
+  async function loadPhysicsBTarget(targetId) {
+    if (state.physicsB.isLoading) return;
+    state.physicsB.isLoading = true;
+    state.physicsB.activeTarget = targetId;
+
+    document.querySelectorAll("[data-pb-target]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-pb-target") === targetId);
+    });
+
+    try {
+      const qs = new URLSearchParams({ target: targetId, seed: String(state.physicsB.seed) });
+      const data = await apiFetchJson(`/api/physics-b/inspect?${qs.toString()}`);
+      state.physicsB.data = data;
+      renderPhysicsBView(data);
+    } catch (err) {
+      showToast(`Física B bloqueó o falló en ${targetId}: ${err.message}`, "error");
+    } finally {
+      state.physicsB.isLoading = false;
+    }
+  }
+
+  function renderPhysicsBView(d) {
+    if (!d) return;
+    if ($("pb-target-title")) $("pb-target-title").textContent = d.name || d.target_id;
+    if ($("pb-target-badge")) $("pb-target-badge").textContent = d.badge || d.kind;
+    if ($("pb-stratum-badge")) {
+      $("pb-stratum-badge").textContent = d.term_limit_confounded ? `${d.stratum} (Límite mandato)` : d.stratum;
+    }
+    const fw = d.firewall_audit || {};
+    if ($("pb-firewall-badge")) {
+      $("pb-firewall-badge").textContent = `non_sandbox_opened = ${fw.non_sandbox_files_opened_count ?? 0} · 44 Vírgenes OK`;
+    }
+    if ($("pb-target-desc")) $("pb-target-desc").textContent = d.description || "";
+    $("pb-seed-controls")?.classList.toggle("hidden", d.kind !== "synthetic_oracle");
+
+    // Render KPI Cards
+    const kpiGrid = $("pb-kpi-grid");
+    if (kpiGrid) {
+      const mp = d.marpor_forcing || {};
+      const wr = d.within_term_wear || {};
+      const hz = d.alternation_hazard || {};
+      const vl = d.vote_loss || {};
+      const pp = d.pre_post_1996_contrast || {};
+      const cox = pp.cox_ph_era || {};
+
+      const cards = [
+        {
+          k: "Forzamiento Centrado",
+          v: `${mp.centered_sign_flips ?? "—"} giros`,
+          s: `Crudo: ${mp.raw_pct_negative ?? "—"}% neg → Centrado: ${mp.centered_pct_negative ?? "—"}% neg`,
+          tone: "cyan",
+        },
+        {
+          k: "Desgaste Intraleg. (H_B1a)",
+          v: wr.available && isNum(wr.mean_wear_rate_per_yr) ? `${wr.mean_wear_rate_per_yr >= 0 ? "+" : ""}${wr.mean_wear_rate_per_yr.toFixed(2)} pts/a` : "Sin EAD",
+          s: wr.available ? `p_wild = ${fmtPVal(wr.p_wear_wild)} · Tipo ${wr.causal_class} (cero s·raw)` : "Solo brazos electorales Tipo A",
+          tone: wr.available && isNum(wr.mean_wear_rate_per_yr) && wr.mean_wear_rate_per_yr < 0 ? "emerald" : "slate",
+        },
+        {
+          k: "Aceleración Hooke θ₂ (H_B1b)",
+          v: wr.available && isNum(wr.theta2_hooke) ? `${wr.theta2_hooke >= 0 ? "+" : ""}${wr.theta2_hooke.toFixed(2)}` : "—",
+          s: wr.available ? `p = ${fmtPVal(wr.p_theta2)} · ${wr.n_mandates ?? 0} mandatos` : "Requiere serie trimestral",
+          tone: wr.available && isNum(wr.theta2_hooke) && wr.theta2_hooke > 0 ? "cyan" : "slate",
+        },
+        {
+          k: "Weibull Alternancia k (H_B2)",
+          v: isNum(hz.k_weibull_hat) ? `k = ${hz.k_weibull_hat.toFixed(2)}` : "—",
+          s: `p_Markov = ${fmtPVal(hz.p_markov_sim)} · ${hz.n_alternations ?? 0}/${hz.n_transitions ?? 0} flips`,
+          tone: d.term_limit_confounded ? "amber" : isNum(hz.k_weibull_hat) && hz.k_weibull_hat > 1.2 ? "emerald" : "slate",
+        },
+        {
+          k: "Pérdida Voto ΔV_inc (H_B3)",
+          v: isNum(vl.mean_delta_v_inc) ? `${vl.mean_delta_v_inc >= 0 ? "+" : ""}${vl.mean_delta_v_inc.toFixed(2)} pp` : "—",
+          s: `ψ_ten=${fmtNum(vl.psi_vs_tenure, 2)} (p=${fmtPVal(vl.p_vs_tenure)}) · ψ_|E₄|=${fmtNum(vl.psi_vs_abs_e4, 2)}`,
+          tone: isNum(vl.mean_delta_v_inc) && vl.mean_delta_v_inc < 0 ? "rose" : "slate",
+        },
+        {
+          k: "Cox PH Post-1996 (H_B4)",
+          v: isNum(cox.hr_era_post1996) ? `HR = ${cox.hr_era_post1996.toFixed(2)}` : "—",
+          s: `β_era=${fmtNum(cox.beta_era, 3)} (p=${fmtPVal(cox.p_two_sided)}) · cens post=${((pp.censored_frac_post1996 || 0) * 100).toFixed(0)}%`,
+          tone: "violet",
+        },
+      ];
+
+      kpiGrid.innerHTML = cards
+        .map(
+          (c) => `
+          <div class="kpi-card kpi-${c.tone}">
+            <span class="kpi-label">${escapeHtml(c.k)}</span>
+            <span class="kpi-value mono">${escapeHtml(c.v)}</span>
+            <span class="kpi-sub">${escapeHtml(c.s)}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    // Footnotes
+    const corr = (d.marpor_forcing && d.marpor_forcing.sign_corrections) || [];
+    if ($("pb-sign-corrections-bar")) {
+      $("pb-sign-corrections-bar").textContent = corr.length
+        ? `Signos corregidos (crudo → centrado): ${corr.map((c) => `${c.calendar_year ?? Math.floor(c.year)} (${c.r_cab_raw} → ${c.delta_r_centered > 0 ? "+" : ""}${c.delta_r_centered})`).join(" | ")}`
+        : `Elecciones MARPOR: N=${d.marpor_forcing?.n_elections ?? 0} (${d.marpor_forcing?.year_range?.join("–") || "—"}) · Giros centrados: ${d.marpor_forcing?.centered_sign_flips ?? 0}.`;
+    }
+    if ($("pb-wear-note")) {
+      $("pb-wear-note").textContent = d.within_term_wear?.available
+        ? `Serie: ${d.within_term_wear.series_label} | Prohibido s(t)·raw_net (activo) | Pre-1996: ${fmtNum(d.within_term_wear.wear_pre1996_mean, 2)} vs Post-1996: ${fmtNum(d.within_term_wear.wear_post1996_mean, 2)} pts/año.`
+        : d.within_term_wear?.note || "Sin datos trimestrales de aprobación.";
+    }
+    if ($("pb-hazard-note")) {
+      const hz = d.alternation_hazard || {};
+      const fls = isNum(hz.mean_d_flip_yr) && isNum(hz.mean_d_stay_yr)
+        ? `Duración media Flip=${hz.mean_d_flip_yr}a vs Stay=${hz.mean_d_stay_yr}a | `
+        : "";
+      $("pb-hazard-note").textContent = `${fls}${d.vote_loss?.fix_note || ""}`;
+    }
+    if ($("pb-era-note")) {
+      const pp = d.pre_post_1996_contrast || {};
+      const cox = pp.cox_ph_era || {};
+      $("pb-era-note").textContent = `Fuente: ${pp.survival_source || "—"} | Pre-1996 n=${pp.n_pre1996} (med=${pp.median_dur_pre1996_yr ?? "—"}a, cens=${((pp.censored_frac_pre1996 || 0) * 100).toFixed(0)}%) vs Post-1996 n=${pp.n_post1996} (med=${pp.median_dur_post1996_yr ?? "—"}a, cens=${((pp.censored_frac_post1996 || 0) * 100).toFixed(0)}%) | Cox β_era=${fmtNum(cox.beta_era, 3)}.`;
+    }
+
+    // Render all 4 Plotly charts
+    window.PoliTopusCharts?.renderPhysicsBMarporForcing("chart-pb-marpor", d.marpor_forcing);
+    window.PoliTopusCharts?.renderPhysicsBWithinTermWear("chart-pb-wear", d.within_term_wear, state.physicsB.wearMode);
+    window.PoliTopusCharts?.renderPhysicsBHazardAndVote("chart-pb-hazard", d.alternation_hazard, d.vote_loss, state.physicsB.hazMode);
+    window.PoliTopusCharts?.renderPhysicsBPrePost1996("chart-pb-era", d.pre_post_1996_contrast, state.physicsB.eraMode);
   }
 
   /* ==========================================================================

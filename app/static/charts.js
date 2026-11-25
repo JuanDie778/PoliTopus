@@ -1389,9 +1389,428 @@
     global.Plotly.react(el, traces, layout, PLOTLY_CONFIG);
   }
 
+  /* ==========================================================================
+     7. FISICA B: 4 VISUALIZACIONES SANDBOX + ORACULOS
+     ========================================================================== */
+
+  function renderPhysicsBMarporForcing(elId, mp) {
+    const el = ensurePlotly(elId);
+    if (!el) return;
+    if (!mp || !Array.isArray(mp.t_elec) || !mp.t_elec.length) {
+      renderFallback(elId, "Sin datos MARPOR", "No hay elecciones MARPOR disponibles para este objetivo.");
+      return;
+    }
+
+    const traces = [
+      {
+        type: "scatter",
+        mode: "lines+markers",
+        name: "R_cab crudo (MARPOR)",
+        x: mp.t_elec,
+        y: mp.r_cab_raw,
+        line: { color: PALETTE.amber, width: 1.8, dash: "dot" },
+        marker: { size: 6, color: PALETTE.amber, symbol: "circle-open" },
+        hovertemplate: "Año %{x:.1f}<br>R_cab crudo: %{y:+.2f}<extra></extra>",
+      },
+      {
+        type: "scatter",
+        mode: "lines",
+        name: "R_parl (Centro Parlamentario)",
+        x: mp.t_elec,
+        y: mp.r_parl,
+        line: { color: PALETTE.muted, width: 1.5, dash: "dash" },
+        hovertemplate: "Año %{x:.1f}<br>R_parl: %{y:+.2f}<extra></extra>",
+      },
+      {
+        type: "scatter",
+        mode: "lines+markers",
+        name: "ΔR = R_cab − R_parl (Centrado)",
+        x: mp.t_elec,
+        y: mp.delta_r_centered,
+        line: { color: PALETTE.cyan, width: 2.6, shape: "hv" },
+        marker: { size: 7, color: PALETTE.cyan },
+        hovertemplate: "Año %{x:.1f}<br>ΔR centrado: %{y:+.2f}<extra></extra>",
+      },
+    ];
+
+    const corr = safeArr(mp.sign_corrections);
+    if (corr.length > 0) {
+      traces.push({
+        type: "scatter",
+        mode: "markers",
+        name: "Signo corregido (crudo ≠ centrado)",
+        x: corr.map((c) => c.year),
+        y: corr.map((c) => c.delta_r_centered),
+        marker: { size: 11, color: PALETTE.emerald, symbol: "diamond", line: { color: "#0f172a", width: 1.5 } },
+        hovertemplate: "Corrección %{x:.1f}<br>ΔR centrado: %{y:+.2f}<extra></extra>",
+      });
+    }
+
+    const layout = baseLayout({
+      margin: { l: 54, r: 18, t: 34, b: 42 },
+      xaxis: axisStyle("Año electoral"),
+      yaxis: axisStyle("RILE (Izq < 0 | Der > 0)"),
+      shapes: [
+        {
+          type: "line",
+          xref: "paper",
+          yref: "y",
+          x0: 0,
+          x1: 1,
+          y0: 0,
+          y1: 0,
+          line: { color: "#475569", width: 1.3, dash: "solid" },
+        },
+      ],
+    });
+    global.Plotly.react(el, traces, layout, PLOTLY_CONFIG);
+  }
+
+  function renderPhysicsBWithinTermWear(elId, wear, mode) {
+    const el = ensurePlotly(elId);
+    if (!el) return;
+    if (!wear || !wear.available) {
+      renderFallback(
+        elId,
+        "Sin serie trimestral de aprobación",
+        (wear && wear.note) || "Este país no dispone de serie trimestral de aprobación en la bóveda."
+      );
+      return;
+    }
+
+    const activeMode = mode === "hooke" ? "hooke" : "trajectories";
+    if (activeMode === "trajectories") {
+      const trajs = safeArr(wear.trajectories);
+      if (!trajs.length) {
+        renderFallback(elId, "Sin mandatos válidos", "No hay suficientes pares intralegislatura.");
+        return;
+      }
+      const traces = trajs.map((tr, idx) => {
+        const col = PALETTE.seriesColors[idx % PALETTE.seriesColors.length];
+        return {
+          type: "scatter",
+          mode: "lines+markers",
+          name: tr.label,
+          x: tr.dt_from_start_yr,
+          y: tr.approval_centered_start,
+          line: { color: col, width: 2.0 },
+          marker: { size: 4.5, color: col },
+          hovertemplate: `${tr.label}<br>Δt: %{x:.2f}a<br>ΔAprobación: %{y:+.2f} pts<br>Pendiente: ${tr.wear_rate_per_yr >= 0 ? "+" : ""}${tr.wear_rate_per_yr.toFixed(2)} pts/a<br>|u_rel|: ${tr.abs_u_rel.toFixed(2)}<extra></extra>`,
+        };
+      });
+
+      const layout = baseLayout({
+        margin: { l: 54, r: 18, t: 30, b: 42 },
+        xaxis: axisStyle("Años transcurridos dentro del mandato (cero saltos electorales)"),
+        yaxis: axisStyle("Cambio de aprobación desde inicio del mandato (pts)"),
+        showlegend: trajs.length <= 12,
+        shapes: [
+          {
+            type: "line",
+            xref: "paper",
+            yref: "y",
+            x0: 0,
+            x1: 1,
+            y0: 0,
+            y1: 0,
+            line: { color: "#475569", width: 1.2, dash: "dot" },
+          },
+        ],
+      });
+      global.Plotly.react(el, traces, layout, PLOTLY_CONFIG);
+      return;
+    }
+
+    // Mode === "hooke": scatter (-wear_rate) vs |u_rel| + OLS line
+    const hs = wear.hooke_scatter || {};
+    const ux = safeArr(hs.abs_u_rel);
+    const wy = safeArr(hs.neg_wear_rate);
+    const lbls = safeArr(hs.labels);
+    const eras = safeArr(hs.era_post1996);
+    if (!ux.length) {
+      renderFallback(elId, "Sin dispersión Hooke", "No hay suficientes mandatos con |u_rel|.");
+      return;
+    }
+
+    const traces = [
+      {
+        type: "scatter",
+        mode: "markers+text",
+        name: "Mandatos (pre vs post-1996)",
+        x: ux,
+        y: wy,
+        text: lbls.map((s) => String(s).split(" ")[0]),
+        textposition: "top center",
+        textfont: { size: 9.5, color: PALETTE.muted },
+        marker: {
+          size: 10,
+          color: eras.map((e) => (e ? PALETTE.amber : PALETTE.cyan)),
+          line: { color: "#0f172a", width: 1.2 },
+        },
+        customdata: lbls,
+        hovertemplate: "%{customdata}<br>|u_rel|: %{x:.3f}<br>Tasa desgaste (-w): %{y:+.2f} pts/a<extra></extra>",
+      },
+    ];
+    if (safeArr(hs.fit_line_x).length === 2 && safeArr(hs.fit_line_y).length === 2) {
+      traces.push({
+        type: "scatter",
+        mode: "lines",
+        name: "Pendiente Hooke (θ₂)",
+        x: hs.fit_line_x,
+        y: hs.fit_line_y,
+        line: { color: PALETTE.emerald, width: 2.4, dash: "solid" },
+      });
+    }
+
+    const layout = baseLayout({
+      margin: { l: 56, r: 18, t: 34, b: 44 },
+      xaxis: axisStyle("Intensidad ideológica centrada |u_rel| = |tanh(ΔR/12)|"),
+      yaxis: axisStyle("Desgaste intralegislatura −wear (pts/año, >0 = caída)"),
+      shapes: [
+        {
+          type: "line",
+          xref: "paper",
+          yref: "y",
+          x0: 0,
+          x1: 1,
+          y0: 0,
+          y1: 0,
+          line: { color: "#475569", width: 1.2, dash: "dot" },
+        },
+      ],
+    });
+    global.Plotly.react(el, traces, layout, PLOTLY_CONFIG);
+  }
+
+  function renderPhysicsBHazardAndVote(elId, haz, votes, mode) {
+    const el = ensurePlotly(elId);
+    if (!el) return;
+    const activeMode = mode === "votes" ? "votes" : "hazard";
+
+    if (activeMode === "hazard") {
+      if (!haz || haz.status !== "OK") {
+        renderFallback(elId, "Hazard no disponible", "Transiciones electorales insuficientes.");
+        return;
+      }
+      const bins = safeArr(haz.bins).filter((b) => b.n_transitions > 0 && isNum(b.empirical_prob));
+      const traces = [];
+
+      // Banda IC 95% nulo Markov
+      const bandBins = bins.filter((b) => isNum(b.markov_ci95_lo) && isNum(b.markov_ci95_hi));
+      if (bandBins.length >= 2) {
+        traces.push({
+          type: "scatter",
+          mode: "lines",
+          x: bandBins.map((b) => b.mid_yr).concat(bandBins.map((b) => b.mid_yr).reverse()),
+          y: bandBins.map((b) => b.markov_ci95_hi).concat(bandBins.map((b) => b.markov_ci95_lo).reverse()),
+          fill: "toself",
+          fillcolor: "rgba(148, 163, 184, 0.16)",
+          line: { color: "transparent" },
+          name: "IC 95% Nulo Markov (k=1)",
+          hoverinfo: "skip",
+        });
+      }
+
+      traces.push({
+        type: "scatter",
+        mode: "lines",
+        name: `Nulo Markov plano (p₀=${haz.empirical_turnover_rate.toFixed(2)})`,
+        x: safeArr(haz.smooth_d_yr),
+        y: safeArr(haz.smooth_markov_prob),
+        line: { color: PALETTE.muted, width: 2.0, dash: "dash" },
+      });
+
+      traces.push({
+        type: "scatter",
+        mode: "lines",
+        name: `Ajuste Weibull (k=${haz.k_weibull_hat.toFixed(2)})`,
+        x: safeArr(haz.smooth_d_yr),
+        y: safeArr(haz.smooth_weibull_prob),
+        line: { color: PALETTE.cyan, width: 2.5 },
+      });
+
+      traces.push({
+        type: "scatter",
+        mode: "markers+text",
+        name: "Alternancia empírica por bin",
+        x: bins.map((b) => b.mid_yr),
+        y: bins.map((b) => b.empirical_prob),
+        text: bins.map((b) => `${b.n_flips}/${b.n_transitions}`),
+        textposition: "top center",
+        textfont: { size: 10, color: "#f8fafc" },
+        marker: { size: 11, color: PALETTE.emerald, line: { color: "#0f172a", width: 1.5 } },
+        customdata: bins.map((b) => b.label),
+        hovertemplate: "Bin %{customdata}<br>P(alternancia): %{y:.2f}<br>Flips: %{text}<extra></extra>",
+      });
+
+      const layout = baseLayout({
+        margin: { l: 54, r: 18, t: 34, b: 44 },
+        xaxis: axisStyle("Duración acumulada del bloque antes de la elección (años)"),
+        yaxis: axisStyle("Probabilidad de alternancia P(flip)", { range: [-0.04, 1.08] }),
+      });
+      global.Plotly.react(el, traces, layout, PLOTLY_CONFIG);
+      return;
+    }
+
+    // Mode === "votes": Delta V_inc vs pre_tenure & |E_4|
+    const pts = (votes && votes.points) || {};
+    const tx = safeArr(pts.pre_tenure_yr);
+    const dy = safeArr(pts.delta_v_inc);
+    const e4 = safeArr(pts.pre_abs_e4);
+    const yrs = safeArr(pts.t_elec);
+    if (!tx.length) {
+      renderFallback(elId, "Sin serie ΔV_inc", "No hay suficientes elecciones con cambio de voto incumbente.");
+      return;
+    }
+    const traces = [
+      {
+        type: "scatter",
+        mode: "markers",
+        name: "Elección (color = |E₄|)",
+        x: tx,
+        y: dy,
+        marker: {
+          size: 10,
+          color: e4,
+          colorscale: "Viridis",
+          showscale: true,
+          colorbar: { title: "|E₄|", thickness: 11, len: 0.75, tickfont: { size: 9.5, color: PALETTE.muted } },
+          line: { color: "#0f172a", width: 1.2 },
+        },
+        customdata: yrs,
+        hovertemplate: "Elección %{customdata:.1f}<br>Duración previa: %{x:.1f}a<br>ΔV_inc: %{y:+.2f} pp<extra></extra>",
+      },
+    ];
+    if (tx.length >= 4) {
+      const n = tx.length;
+      const mx = tx.reduce((a, b) => a + b, 0) / n;
+      const my = dy.reduce((a, b) => a + b, 0) / n;
+      let num = 0;
+      let den = 0;
+      for (let i = 0; i < n; i += 1) {
+        num += (tx[i] - mx) * (dy[i] - my);
+        den += (tx[i] - mx) * (tx[i] - mx);
+      }
+      if (den > 1e-6) {
+        const sl = num / den;
+        const ic = my - sl * mx;
+        const x0 = Math.min.apply(null, tx);
+        const x1 = Math.max.apply(null, tx);
+        traces.push({
+          type: "scatter",
+          mode: "lines",
+          name: "Tendencia lineal ΔV_inc",
+          x: [x0, x1],
+          y: [ic + sl * x0, ic + sl * x1],
+          line: { color: PALETTE.rose, width: 2.2 },
+        });
+      }
+    }
+
+    const layout = baseLayout({
+      margin: { l: 54, r: 54, t: 34, b: 44 },
+      xaxis: axisStyle("Duración pre-elección del bloque gobernante (años)"),
+      yaxis: axisStyle("Cambio de voto incumbente ΔV_inc (pp)"),
+      shapes: [
+        {
+          type: "line",
+          xref: "paper",
+          yref: "y",
+          x0: 0,
+          x1: 1,
+          y0: 0,
+          y1: 0,
+          line: { color: "#475569", width: 1.2, dash: "dot" },
+        },
+      ],
+    });
+    global.Plotly.react(el, traces, layout, PLOTLY_CONFIG);
+  }
+
+  function renderPhysicsBPrePost1996(elId, prePost, mode) {
+    const el = ensurePlotly(elId);
+    if (!el) return;
+    if (!prePost) {
+      renderFallback(elId, "Contraste no disponible", "Sin episodios para contraste pre/post-1996.");
+      return;
+    }
+
+    const activeMode = mode === "bars" ? "bars" : "km";
+    if (activeMode === "km") {
+      const kmPre = prePost.kaplan_meier_pre1996 || { t_yr: [], survival: [] };
+      const kmPost = prePost.kaplan_meier_post1996 || { t_yr: [], survival: [] };
+      const traces = [
+        {
+          type: "scatter",
+          mode: "lines",
+          name: `Pre-1996 (n=${prePost.n_pre1996}, cens=${(prePost.censored_frac_pre1996 * 100).toFixed(0)}%)`,
+          x: safeArr(kmPre.t_yr),
+          y: safeArr(kmPre.survival),
+          line: { color: PALETTE.cyan, width: 2.6, shape: "hv" },
+          hovertemplate: "Pre-1996 · t=%{x:.2f}a<br>S(t)=%{y:.3f}<extra></extra>",
+        },
+        {
+          type: "scatter",
+          mode: "lines",
+          name: `Post-1996 (n=${prePost.n_post1996}, cens=${(prePost.censored_frac_post1996 * 100).toFixed(0)}%)`,
+          x: safeArr(kmPost.t_yr),
+          y: safeArr(kmPost.survival),
+          line: { color: PALETTE.amber, width: 2.6, shape: "hv" },
+          hovertemplate: "Post-1996 · t=%{x:.2f}a<br>S(t)=%{y:.3f}<extra></extra>",
+        },
+      ];
+      const layout = baseLayout({
+        margin: { l: 54, r: 18, t: 34, b: 44 },
+        xaxis: axisStyle("Duración del gabinete / mandato (años)"),
+        yaxis: axisStyle("Supervivencia Kaplan-Meier S(t)", { range: [-0.03, 1.05] }),
+      });
+      global.Plotly.react(el, traces, layout, PLOTLY_CONFIG);
+      return;
+    }
+
+    const bars = prePost.era_comparison_bars || {};
+    const metrics = safeArr(bars.metrics);
+    const vPre = safeArr(bars.pre1996);
+    const vPost = safeArr(bars.post1996);
+    const traces = [
+      {
+        type: "bar",
+        name: "Pre-1996",
+        x: metrics,
+        y: vPre,
+        marker: { color: PALETTE.cyan },
+      },
+      {
+        type: "bar",
+        name: "Post-1996",
+        x: metrics,
+        y: vPost,
+        marker: { color: PALETTE.amber },
+      },
+    ];
+    const layout = baseLayout({
+      barmode: "group",
+      margin: { l: 52, r: 18, t: 34, b: 56 },
+      xaxis: axisStyle(""),
+      yaxis: axisStyle("Valor (unidades de cada métrica)"),
+    });
+    global.Plotly.react(el, traces, layout, PLOTLY_CONFIG);
+  }
+
   function resizeAllVisible() {
     if (!global.Plotly || !global.Plotly.Plots) return;
-    const ids = ["chart-timeseries", "chart-phase", "chart-gls", "chart-residuals", "chart-wwz", "chart-horseshoe"];
+    const ids = [
+      "chart-timeseries",
+      "chart-phase",
+      "chart-gls",
+      "chart-residuals",
+      "chart-wwz",
+      "chart-horseshoe",
+      "chart-pb-marpor",
+      "chart-pb-wear",
+      "chart-pb-hazard",
+      "chart-pb-era",
+    ];
     for (let i = 0; i < ids.length; i += 1) {
       const el = document.getElementById(ids[i]);
       if (el && el.offsetParent !== null && el.data) {
@@ -1411,6 +1830,10 @@
     renderResidualsAndVelocity,
     renderWwzSpectrogram,
     renderHorseshoe,
+    renderPhysicsBMarporForcing,
+    renderPhysicsBWithinTermWear,
+    renderPhysicsBHazardAndVote,
+    renderPhysicsBPrePost1996,
     renderFallback,
     resizeAllVisible,
   };

@@ -12,6 +12,8 @@
 - `GET /api/catalog` -> catálogo completo de series canónicas (`585` `.npz`), presets **"Series Óptimas"**, filtros (países, familias, cadencias, clases causales) y presets de **"Oráculos Sintéticos"**
 - `GET /api/series?tensor_id=<ID>` -> datos crudos completos de un tensor `.npz` (o `GET /api/series?oracle_id=<OID>&seed=<INT>&r_cycles=<FLOAT>&zeta=<FLOAT>&n_obs=<INT>&span_yr=<FLOAT>`)
 - `POST /api/analyze` -> ejecuta el motor congelado real `politopus/` sobre el tensor (o oráculo) y el tramo `[t_start, t_end]` seleccionado, en modo **Canónico Exacto** o **Afinación en Vivo**
+- `GET /api/physics-b/catalog` -> catálogo aislado de la pestaña **"Física B"** (estrictamente `{ESP, GBR, NOR, USA}` + `4` oráculos sintéticos `v3.0`, con `virgin_44_locked: true` y `non_sandbox_files_opened_count: 0`)
+- `GET /api/physics-b/inspect?target=<ESP|GBR|NOR|USA|ORACLE_ID>&seed=<INT>` -> devuelve las 4 vistas interactivas de Física B (`marpor_forcing`, `within_term_wear`, `alternation_hazard`, `vote_loss`, `pre_post_1996_contrast`, `firewall_audit`). **Cualquier país fuera de `{ESP, GBR, NOR, USA}` devuelve HTTP `403 Forbidden` (`SANDBOX_FIREWALL_BLOCKED`) con `non_sandbox_files_opened_count == 0`.**
 
 ---
 

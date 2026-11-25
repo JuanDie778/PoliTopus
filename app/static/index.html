@@ -409,9 +409,30 @@
 
     <!-- MAIN ANALYTICAL WORKSPACE -->
     <main class="workspace" id="main-workspace">
+      <!-- WORKSPACE MODE SWITCHER -->
+      <nav class="workspace-mode-bar" role="tablist" aria-label="Laboratorio activo">
+        <button id="tab-workspace-diagnostic" class="ws-mode-tab active" type="button" role="tab" aria-selected="true" data-workspace-tab="diagnostic">
+          <span class="ws-tab-dot ws-dot-cyan"></span>
+          <span>Motor Diagnóstico (v1.2 / v2.0)</span>
+        </button>
+        <button id="tab-workspace-physics-b" class="ws-mode-tab" type="button" role="tab" aria-selected="false" data-workspace-tab="physics-b">
+          <span class="ws-tab-dot ws-dot-emerald"></span>
+          <span>Física B · Termostato Híbrido</span>
+          <span class="mini-badge badge-emerald">Sandbox 4P + Oráculos</span>
+        </button>
+        <div class="ws-mode-spacer"></div>
+        <span id="pb-global-lock-pill" class="pill pill-emerald hidden" title="Cuarentena criptográfica v3.0">
+          44 Países Vírgenes Bloqueados · 0 Fugas
+        </span>
+      </nav>
+
       <!-- GLOBAL ALERT BANNER (Plotly CDN / Backend errors) -->
       <div id="global-alert" class="global-alert hidden" role="alert"></div>
 
+      <!-- ====================================================================
+           WORKSPACE 1: MOTOR DIAGNOSTICO (EXISTENTE 100% INTACTO)
+           ==================================================================== -->
+      <div id="diagnostic-workspace" class="workspace-pane active">
       <!-- SERIES HEADER STRIP -->
       <section class="series-header-strip" aria-label="Metadatos de la serie activa">
         <div class="series-identity">
@@ -709,6 +730,119 @@
           </div>
         </div>
       </section>
+      </div> <!-- /#diagnostic-workspace -->
+
+      <!-- ====================================================================
+           WORKSPACE 2: FISICA B (SANDBOX 4 PAISES + ORACULOS SINTETICOS)
+           ==================================================================== -->
+      <div id="physics-b-workspace" class="workspace-pane hidden" aria-label="Panel visual de Física B">
+        <!-- HEADER & FIREWALL BAR -->
+        <section class="series-header-strip pb-header-strip">
+          <div class="series-identity">
+            <div class="series-id-row">
+              <h2 id="pb-target-title">Física B · Termostato Forzado Híbrido</h2>
+              <span id="pb-target-badge" class="pill pill-cyan">Sandbox 4P</span>
+              <span id="pb-stratum-badge" class="pill pill-violet">—</span>
+              <span id="pb-firewall-badge" class="pill pill-emerald">non_sandbox_opened = 0</span>
+            </div>
+            <div class="series-sub-row">
+              <span id="pb-target-desc" class="muted">
+                Selecciona un país del sandbox {ESP, GBR, NOR, USA} o un oráculo sintético v3.0. Prohibido s(t)·raw_net; 44 países vírgenes bloqueados.
+              </span>
+            </div>
+          </div>
+          <div class="pb-oracle-seed-box hidden" id="pb-seed-controls">
+            <label class="field-label compact">
+              <span>Semilla Oráculo</span>
+              <div class="inline-input-row">
+                <input id="pb-oracle-seed" class="input-field mono" type="number" step="1" value="20261130" />
+                <button id="pb-btn-reload-oracle" class="btn btn-cyan btn-sm" type="button">Regenerar</button>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- TARGET SELECTOR BAR -->
+        <section class="phase-card pb-selector-card">
+          <div class="pb-selector-rows">
+            <div class="pb-selector-group">
+              <span class="pb-group-label">Sandbox 4 Países (Autorizados)</span>
+              <div id="pb-sandbox-buttons" class="pb-btn-row" role="group" aria-label="Países Sandbox Física B"></div>
+            </div>
+            <div class="pb-selector-group">
+              <span class="pb-group-label">Oráculos Sintéticos v3.0 (Panel Calibrado)</span>
+              <div id="pb-oracle-buttons" class="pb-btn-row" role="group" aria-label="Oráculos Sintéticos Física B"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI STRIP -->
+        <div id="pb-kpi-grid" class="kpi-grid pb-kpi-grid" aria-label="Métricas clave Física B"></div>
+
+        <!-- 2x2 VISUALIZATION GRID -->
+        <div class="pb-charts-grid">
+          <!-- CHART 1: R_cab - R_parl vs RAW RILE -->
+          <section class="subpanel pb-chart-card">
+            <div class="subpanel-header wrap">
+              <div>
+                <h4>1. Forzamiento MARPOR Centrado (<code>R_cab − R_parl</code>) vs Crudo</h4>
+                <p id="pb-chart1-sub" class="muted small">Corrección causal cero look-ahead del sesgo estructural izquierdo en RILE.</p>
+              </div>
+              <span id="pb-chart1-badge" class="mini-badge badge-cyan">Tipo A</span>
+            </div>
+            <div id="chart-pb-marpor" class="plotly-box plotly-pb"></div>
+            <div id="pb-sign-corrections-bar" class="pb-footnote mono"></div>
+          </section>
+
+          <!-- CHART 2: WITHIN-TERM APPROVAL WEAR (NO CLIFFS) & HOOKE -->
+          <section class="subpanel pb-chart-card">
+            <div class="subpanel-header wrap">
+              <div>
+                <h4>2. Desgaste Intralegislatura (Sin Saltos) &amp; Hooke <code>|u_rel|</code></h4>
+                <p id="pb-chart2-sub" class="muted small">Pendientes estrictamente dentro de mandato; prohibido <code>s(t)·raw_net</code>.</p>
+              </div>
+              <div class="segmented-tabs compact">
+                <button class="seg-tab active" type="button" data-pb-wear-mode="trajectories">Mandatos</button>
+                <button class="seg-tab" type="button" data-pb-wear-mode="hooke">Hooke θ₂</button>
+              </div>
+            </div>
+            <div id="chart-pb-wear" class="plotly-box plotly-pb"></div>
+            <div id="pb-wear-note" class="pb-footnote mono"></div>
+          </section>
+
+          <!-- CHART 3: ELECTORAL ALTERNATION HAZARD vs MARKOV NULL + DELTA V_INC -->
+          <section class="subpanel pb-chart-card">
+            <div class="subpanel-header wrap">
+              <div>
+                <h4>3. Curva de Hazard Electoral vs Nulo Markov &amp; <code>ΔV_inc</code></h4>
+                <p id="pb-chart3-sub" class="muted small">Weibull discreto-exacto (solo elecciones ejecutivas) vs tasa Markov plana <code>p₀</code>.</p>
+              </div>
+              <div class="segmented-tabs compact">
+                <button class="seg-tab active" type="button" data-pb-haz-mode="hazard">Hazard Weibull</button>
+                <button class="seg-tab" type="button" data-pb-haz-mode="votes">Voto ΔV_inc</button>
+              </div>
+            </div>
+            <div id="chart-pb-hazard" class="plotly-box plotly-pb"></div>
+            <div id="pb-hazard-note" class="pb-footnote mono"></div>
+          </section>
+
+          <!-- CHART 4: PRE-1996 vs POST-1996 CONTRAST (KM / COX PH + BARS) -->
+          <section class="subpanel pb-chart-card">
+            <div class="subpanel-header wrap">
+              <div>
+                <h4>4. Contraste <code>Pre-1996</code> vs <code>Post-1996</code> (Censura Real)</h4>
+                <p id="pb-chart4-sub" class="muted small">Supervivencia Kaplan-Meier + Cox PH con censura por la derecha (corrige Q4 4B.1).</p>
+              </div>
+              <div class="segmented-tabs compact">
+                <button class="seg-tab active" type="button" data-pb-era-mode="km">Kaplan-Meier</button>
+                <button class="seg-tab" type="button" data-pb-era-mode="bars">Resumen Eras</button>
+              </div>
+            </div>
+            <div id="chart-pb-era" class="plotly-box plotly-pb"></div>
+            <div id="pb-era-note" class="pb-footnote mono"></div>
+          </section>
+        </div>
+      </div> <!-- /#physics-b-workspace -->
     </main>
   </div>
 

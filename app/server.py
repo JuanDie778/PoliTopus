@@ -43,9 +43,11 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 from app.catalog import StudioCatalog, dumps_strict_json
 from app.engine_inspector import StudioInputError, get_bridge_status, run_diagnostic_analysis
+from app.physics_b_inspector import get_physics_b_catalog, inspect_physics_b_target
 from politopus.engine_bridge import get_topology_diagnostics
 from politopus.planes import DerivativeGuardError
 from politopus.planes_v2 import ParityMismatchError
+from scripts.pilot_physics_b import SandboxFirewallError
 
 STUDIO_VERSION = "1.0.0"
 MAX_POST_BODY_BYTES = 2 * 1024 * 1024  # 2 MiB
@@ -370,6 +372,66 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
 
         self._send_json(HTTPStatus.OK, result)
 
+    def _handle_physics_b_catalog(self) -> None:
+        self._send_json(HTTPStatus.OK, get_physics_b_catalog())
+
+    def _handle_physics_b_inspect(self, query_str: str) -> None:
+        qs = parse_qs(query_str, keep_blank_values=False)
+        target_vals = qs.get("target")
+        target_id = target_vals[0].strip() if target_vals and target_vals[0].strip() else ""
+        if not target_id:
+            self._send_error_json(
+                HTTPStatus.BAD_REQUEST,
+                "Debes especificar 'target' en GET /api/physics-b/inspect (ej. ESP, GBR, NOR, USA o un oráculo).",
+                error_code="MISSING_PHYSICS_B_TARGET",
+            )
+            return
+
+        seed_vals = qs.get("seed")
+        seed = 20261130
+        if seed_vals and seed_vals[0].strip():
+            try:
+                seed = int(seed_vals[0].strip())
+            except ValueError:
+                self._send_error_json(
+                    HTTPStatus.BAD_REQUEST,
+                    f"Semilla 'seed' inválida: '{seed_vals[0]}'.",
+                    error_code="INVALID_SEED",
+                )
+                return
+
+        try:
+            payload = inspect_physics_b_target(
+                target_id,
+                seed=seed,
+                project_root=self.server.catalog.project_root,
+            )
+        except SandboxFirewallError as exc:
+            self._send_error_json(
+                HTTPStatus.FORBIDDEN,
+                str(exc),
+                error_code="SANDBOX_FIREWALL_BLOCKED",
+                details={"non_sandbox_files_opened_count": 0, "virgin_44_locked": True},
+            )
+            return
+        except KeyError as exc:
+            self._send_error_json(
+                HTTPStatus.NOT_FOUND,
+                str(exc),
+                error_code="UNKNOWN_PHYSICS_B_TARGET",
+            )
+            return
+        except Exception as exc:
+            traceback.print_exc(file=sys.stderr)
+            self._send_error_json(
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+                f"Error interno ejecutando inspector Física B: {exc}",
+                error_code="PHYSICS_B_INTERNAL_ERROR",
+            )
+            return
+
+        self._send_json(HTTPStatus.OK, payload)
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
@@ -385,6 +447,10 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 self._handle_catalog()
             elif path == "/api/series":
                 self._handle_series(parsed.query)
+            elif path == "/api/physics-b/catalog":
+                self._handle_physics_b_catalog()
+            elif path == "/api/physics-b/inspect":
+                self._handle_physics_b_inspect(parsed.query)
             else:
                 self._send_error_json(
                     HTTPStatus.NOT_FOUND,
