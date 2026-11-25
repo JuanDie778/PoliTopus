@@ -288,6 +288,68 @@ def test_compute_bh_fdr_ledger_v3_symmetric_matizada_when_only_hooke_passes() ->
     assert led_all["hypothesis_verdicts"]["H_B3"] == "REFUTADA"
     assert led_all["hypothesis_verdicts"]["H_B4"] == "REFUTADA"
 
+    # Interacción KS_HOOKE cuando solo un brazo Hooke pasa (PB-1, PB-4, PB-2 pasan; PB-5 falla -> KS_HOOKE False)
+    eps_one_hooke = [
+        {"id": "PB-1", "hypothesis": "H_B1a", "p_value": 0.001, "direction_ok": True},
+        {"id": "PB-2", "hypothesis": "H_B1b", "p_value": 0.002, "direction_ok": True},
+        {"id": "PB-3", "hypothesis": "H_B2", "p_value": 0.400, "direction_ok": True},
+        {"id": "PB-4", "hypothesis": "H_B3a", "p_value": 0.003, "direction_ok": True},
+        {"id": "PB-5", "hypothesis": "H_B3b", "p_value": 0.500, "direction_ok": True},
+        {"id": "PB-6", "hypothesis": "H_B4", "p_value": 0.600, "direction_ok": True},
+    ]
+    led_one_h = compute_bh_fdr_ledger_v3(eps_one_hooke, alpha_cal=0.020, q_fdr=0.05)
+    assert led_one_h["hypothesis_verdicts"]["H_B1"] == "CONFIRMADA"
+    assert led_one_h["hypothesis_verdicts"]["H_B3"] == "MATIZADA"
+    assert led_one_h["kill_switches"]["KS_HOOKE_triggered"] is False
+    assert led_one_h["kill_switches"]["KS_TOTAL_triggered"] is False
+
+    # Espejo: PB-1, PB-4, PB-5 pasan; PB-2 falla -> H_B1 MATIZADA, H_B3 CONFIRMADA, KS_HOOKE False
+    eps_one_hooke_mirror = [
+        {"id": "PB-1", "hypothesis": "H_B1a", "p_value": 0.001, "direction_ok": True},
+        {"id": "PB-2", "hypothesis": "H_B1b", "p_value": 0.500, "direction_ok": True},
+        {"id": "PB-3", "hypothesis": "H_B2", "p_value": 0.400, "direction_ok": True},
+        {"id": "PB-4", "hypothesis": "H_B3a", "p_value": 0.003, "direction_ok": True},
+        {"id": "PB-5", "hypothesis": "H_B3b", "p_value": 0.002, "direction_ok": True},
+        {"id": "PB-6", "hypothesis": "H_B4", "p_value": 0.600, "direction_ok": True},
+    ]
+    led_one_hm = compute_bh_fdr_ledger_v3(eps_one_hooke_mirror, alpha_cal=0.020, q_fdr=0.05)
+    assert led_one_hm["hypothesis_verdicts"]["H_B1"] == "MATIZADA"
+    assert led_one_hm["hypothesis_verdicts"]["H_B3"] == "CONFIRMADA"
+    assert led_one_hm["kill_switches"]["KS_HOOKE_triggered"] is False
+
+
+def test_compute_bh_fdr_ledger_v3_fail_closed_invalid_p_and_duplicate_ids() -> None:
+    # NaN, -inf, negativo, +inf y None jamás deben convertirse en p=0.0 ni pasar BH-FDR
+    eps_bad_p = [
+        {"id": "PB-1", "hypothesis": "H_B1a", "p_value": float("nan"), "direction_ok": True},
+        {"id": "PB-2", "hypothesis": "H_B1b", "p_value": float("-inf"), "direction_ok": True},
+        {"id": "PB-3", "hypothesis": "H_B2", "p_value": -0.05, "direction_ok": True},
+        {"id": "PB-4", "hypothesis": "H_B3a", "p_value": None, "direction_ok": True},
+        {"id": "PB-5", "hypothesis": "H_B3b", "p_value": float("inf"), "direction_ok": True},
+        {"id": "PB-6", "hypothesis": "H_B4", "p_value": True, "direction_ok": True},
+    ]
+    led_bad = compute_bh_fdr_ledger_v3(eps_bad_p, alpha_cal=0.020, q_fdr=0.05)
+    assert all(r["p_value"] == 1.0 and r["passed_primary"] is False for r in led_bad["rows"])
+    assert all(v == "REFUTADA" for v in led_bad["hypothesis_verdicts"].values())
+    assert led_bad["kill_switches"]["KS_TOTAL_triggered"] is True
+
+    # Duplicados e IDs vacíos deben abortar explícitamente
+    with pytest.raises(ValueError, match="duplicado"):
+        compute_bh_fdr_ledger_v3(
+            [
+                {"id": "PB-1", "hypothesis": "H_B1a", "p_value": 0.001, "direction_ok": True},
+                {"id": "PB-1", "hypothesis": "H_B1a", "p_value": 0.500, "direction_ok": True},
+            ]
+        )
+    with pytest.raises(ValueError, match="no vacío"):
+        compute_bh_fdr_ledger_v3([{"id": "  ", "hypothesis": "H_B1a", "p_value": 0.01, "direction_ok": True}])
+
+    # Lista vacía mantiene esquema consistente con verdicts y kill_switches
+    led_empty = compute_bh_fdr_ledger_v3([])
+    assert led_empty["m_endpoints"] == 0
+    assert led_empty["hypothesis_verdicts"]["H_B1"] == "REFUTADA"
+    assert led_empty["kill_switches"]["KS_TOTAL_triggered"] is True
+
 
 def test_h_b4_cures_stage2_separation_trap_while_frozen_v2_fails() -> None:
     """Verifica que H_B4 (Cox PH + Weibull FE) es insesgado en la trampa de censura 100%-terminado pre-1996."""

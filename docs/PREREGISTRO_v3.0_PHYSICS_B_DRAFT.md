@@ -103,7 +103,7 @@ El contraste confirmatorio `v3.0` comprende exactamente **`m = 6` endpoints prim
 ### Reglas Simétricas de Veredicto por Hipótesis
 - **`CONFIRMADA`:** El/los endpoints primarios de la hipótesis superan simultáneamente $p_{\text{cal}} \le 0.020$ y $q_{\text{BH}} \le 0.05$ con signo preregistrado, y mantienen estabilidad direccional en la sensibilidad estricta (excluyendo semi-presidenciales / corroboración Weibull FE).
 - **`MATIZADA`:** En `H_B1` o `H_B3`, se confirma exactamente uno de los dos sub-endpoints primarios (típicamente la fricción base no-ideológica `H_B1a` / `H_B3a` sin la aceleración proporcional ideológica Hooke `H_B1b` / `H_B3b`, o viceversa, la proporcionalidad ideológica Hooke sin efecto medio base significativo); o en `H_B4`, cambia la supervivencia en un estrato (ParlGov vs DPI) sin homogeneidad global.
-- **`REFUTADA`:** No se alcanza $q_{\text{BH}} \le 0.05$ ni $p_{\text{cal}} \le 0.020$ pese a potencia calibrada $\ge 85\%$, o el signo observado contradice la dirección física preregistrada.
+- **`REFUTADA`:** No se satisfacen simultáneamente $p_{\text{cal}} \le 0.020$ y $q_{\text{BH}} \le 0.05$ pese a potencia calibrada $\ge 85\%$, o el signo observado contradice la dirección física preregistrada.
 
 ### Brazos Exploratorios Secundarios (STRICTLY EXCLUDED de `BH-FDR` Primario)
 Todo resultado abajo llevará la etiqueta obligatoria `BRAZO_EXPLORATORIO_SECUNDARIO_V3`:

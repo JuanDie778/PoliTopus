@@ -1680,6 +1680,16 @@ def evaluate_h_b4_cabinet_survival_panel(
     }
 
 
+def _sanitize_ledger_p_value(raw_val: Any) -> Tuple[float, bool]:
+    """Sanitiza un p-valor para el libro mayor `BH-FDR` en modo *fail-closed* (`None`/`NaN`/`±inf`/`<0` -> `1.0`, inválido)."""
+    if raw_val is None or isinstance(raw_val, bool):
+        return 1.0, False
+    val = float(raw_val)
+    if not math.isfinite(val) or val < 0.0:
+        return 1.0, False
+    return min(1.0, val), True
+
+
 def compute_bh_fdr_ledger_v3(
     endpoints: Sequence[Mapping[str, Any]],
     *,
@@ -1690,13 +1700,43 @@ def compute_bh_fdr_ledger_v3(
     Aplica el procedimiento step-up Benjamini-Hochberg (`BH-FDR`) exacto sobre los `m = 6`
     endpoints primarios `PB-1..PB-6` y evalúa los criterios *kill-switch* preregistrados
     (`KS-HOOKE`, `KS-MARKOV`, `KS-TOTAL`).
-    Cada entrada de `endpoints` requiere: `id`, `hypothesis`, `p_value`, `direction_ok` (bool).
+    Cada entrada de `endpoints` requiere: `id` (único no vacío), `hypothesis`, `p_value`, `direction_ok` (bool).
     """
     m = len(endpoints)
     if m == 0:
-        return {"m_endpoints": 0, "rows": [], "kill_switches": {}}
+        return {
+            "m_endpoints": 0,
+            "alpha_cal": float(alpha_cal),
+            "q_fdr": float(q_fdr),
+            "rows": [],
+            "hypothesis_verdicts": {
+                "H_B1": "REFUTADA",
+                "H_B2": "REFUTADA",
+                "H_B3": "REFUTADA",
+                "H_B4": "REFUTADA",
+            },
+            "kill_switches": {
+                "KS_HOOKE_triggered": False,
+                "KS_MARKOV_triggered": True,
+                "KS_TOTAL_triggered": True,
+                "n_directional_primary_passed_of_5": 0,
+            },
+        }
 
-    p_raw = [min(1.0, max(0.0, float(e.get("p_value", 1.0)))) for e in endpoints]
+    seen_ids: set[str] = set()
+    p_raw: List[float] = []
+    p_valid: List[bool] = []
+    for e in endpoints:
+        eid = str(e.get("id", "")).strip()
+        if not eid:
+            raise ValueError("Cada entrada del libro mayor BH-FDR debe incluir un 'id' no vacío.")
+        if eid in seen_ids:
+            raise ValueError(f"ID de endpoint duplicado en el libro mayor BH-FDR: '{eid}'.")
+        seen_ids.add(eid)
+        pv, ok_p = _sanitize_ledger_p_value(e.get("p_value", 1.0))
+        p_raw.append(pv)
+        p_valid.append(ok_p)
+
     order = sorted(range(m), key=lambda i: p_raw[i])
     q_vals = [1.0] * m
     running_min = 1.0
@@ -1710,9 +1750,9 @@ def compute_bh_fdr_ledger_v3(
     rows: List[Dict[str, Any]] = []
     passed_by_id: Dict[str, bool] = {}
     for i, e in enumerate(endpoints):
-        eid = str(e["id"])
+        eid = str(e["id"]).strip()
         dir_ok = bool(e.get("direction_ok", True))
-        passed = bool(dir_ok and p_raw[i] <= float(alpha_cal) and q_vals[i] <= float(q_fdr))
+        passed = bool(p_valid[i] and dir_ok and p_raw[i] <= float(alpha_cal) and q_vals[i] <= float(q_fdr))
         passed_by_id[eid] = passed
         rows.append(
             {
