@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="790" viewBox="0 0 1260 790" role="img" aria-label="Stage 2 Global: Leyes Físicas WSINDy/Hooke y Comparativa Espejo USA">
+  <title>Stage 2 Global: Leyes Físicas WSINDy/Hooke y Comparativa Espejo USA</title>
+  <desc>Distribución de leyes WSINDy en 3A F1 (33), 3B.6 EAD 2D (23) y USA (24), sistemas no-L0 y espejo Stage 1 v1.2 vs Stage 2 v2.0.4.</desc>
+  <style>text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1E293B; }
+.fig-kicker { font-size: 11px; font-weight: 700; fill: #0072B2; letter-spacing: 0.6px; }
+.fig-title { font-size: 18px; font-weight: 700; fill: #111827; }
+.fig-subtitle { font-size: 12.5px; font-weight: 400; fill: #475569; }
+.panel-title { font-size: 13.5px; font-weight: 700; fill: #111827; }
+.panel-subtitle { font-size: 11px; font-weight: 400; fill: #64748B; }
+.axis-label { font-size: 12px; font-weight: 600; fill: #1E293B; }
+.tick-label { font-size: 11px; font-weight: 400; fill: #475569; }
+.annot { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+.annot-muted { font-size: 10px; font-weight: 400; fill: #64748B; }
+.legend-text { font-size: 11px; font-weight: 500; fill: #1E293B; }
+.footer-text { font-size: 10px; font-weight: 400; fill: #64748B; }</style>
+  <rect x="0.5" y="0.5" width="1259" height="789" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <g>
+    <text x="28" y="26" class="fig-kicker">STAGE 2 GLOBAL · FÍSICA DIFERENCIAL WSINDy (3A + 3B.6) Y BENCHMARK ESPEJO USA (v1.2 vs. v2.0.4)</text>
+    <text x="28" y="49" class="fig-title">Distribución de Leyes Físicas (Markov L0 vs. Hooke L1 / Duffing L2) y Auditoría USA</text>
+    <text x="28" y="68" class="fig-subtitle">Dominio del régimen sobreamortiguado L0 (64–92 %); 5 relojes F1 y 7 pares 3B.6 (incl. CHE Duffing/Hopf) exhiben estructura 2D</text>
+    <line x1="28" y1="80" x2="1232" y2="80" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+  <g>
+    <rect x="28" y="90" width="1200" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6" />
+    <rect x="40" y="100" width="14" height="11" fill="#475569" rx="2" />
+    <text x="64" y="109.5" class="legend-text" text-anchor="start">OVERDAMPED_MARKOV_DRIFT (L0)</text>
+    <rect x="336" y="100" width="14" height="11" fill="#0072B2" rx="2" />
+    <text x="360" y="109.5" class="legend-text" text-anchor="start">HOOKE_DAMPED_OR_COUPLED_2D (L1)</text>
+    <rect x="632" y="100" width="14" height="11" fill="#D55E00" rx="2" />
+    <text x="656" y="109.5" class="legend-text" text-anchor="start">NONLINEAR_DUFFING_OR_HOPF (L2)</text>
+    <rect x="928" y="100" width="14" height="11" fill="#94A3B8" rx="2" />
+    <text x="952" y="109.5" class="legend-text" text-anchor="start">SUBTHRESHOLD_N (NONE)</text>
+  </g>
+  <g>
+    <rect x="174" y="170" width="426" height="198" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  </g>
+  <g>
+    <line x1="174" y1="368" x2="600" y2="368" stroke="#475569" stroke-width="1.2" />
+    <line x1="174" y1="368" x2="174" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="280.5" y1="170" x2="280.5" y2="368" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="280.5" y1="368" x2="280.5" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="387" y1="170" x2="387" y2="368" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="387" y1="368" x2="387" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="493.5" y1="170" x2="493.5" y2="368" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="493.5" y1="368" x2="493.5" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="600" y1="368" x2="600" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="174" y1="170" x2="174" y2="368" stroke="#475569" stroke-width="1.2" />
+  </g>
+  <g>
+    <rect x="174" y="188" width="271.09" height="30" fill="#475569" stroke="#FFFFFF" stroke-width="1" rx="2" />
+    <rect x="445.09" y="188" width="64.55" height="30" fill="#0072B2" stroke="#FFFFFF" stroke-width="1" rx="2" />
+    <rect x="509.64" y="188" width="90.36" height="30" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1" rx="2" />
+    <rect x="174" y="254" width="296.35" height="30" fill="#475569" stroke="#FFFFFF" stroke-width="1" rx="2" />
+    <rect x="470.35" y="254" width="111.13" height="30" fill="#0072B2" stroke="#FFFFFF" stroke-width="1" rx="2" />
+    <rect x="581.48" y="254" width="18.52" height="30" fill="#D55E00" stroke="#FFFFFF" stroke-width="1" rx="2" />
+    <rect x="174" y="320" width="390.5" height="30" fill="#475569" stroke="#FFFFFF" stroke-width="1" rx="2" />
+    <rect x="564.5" y="320" width="17.75" height="30" fill="#0072B2" stroke="#FFFFFF" stroke-width="1" rx="2" />
+    <rect x="582.25" y="320" width="17.75" height="30" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1" rx="2" />
+  </g>
+  <g>
+    <text x="174" y="146" class="panel-title" text-anchor="start">A1. Distribución de Leyes WSINDy por Dominio (%)</text>
+    <text x="174" y="162" class="panel-subtitle" text-anchor="start">3A F1 Global (33) · 3B.6 EAD 2D (23) · Espejo USA RC (24)</text>
+    <text x="174" y="385" class="tick-label" text-anchor="middle">0%</text>
+    <text x="280.5" y="385" class="tick-label" text-anchor="middle">25%</text>
+    <text x="387" y="385" class="tick-label" text-anchor="middle">50%</text>
+    <text x="493.5" y="385" class="tick-label" text-anchor="middle">75%</text>
+    <text x="600" y="385" class="tick-label" text-anchor="middle">100%</text>
+    <text x="387" y="400" class="axis-label" text-anchor="middle">Proporción de series clasificadas (%)</text>
+    <text x="164" y="207" class="tick-label" text-anchor="end">3A F1 Global (N=33)</text>
+    <text x="309.55" y="206.8" class="annot" text-anchor="middle" style="fill: #FFFFFF; font-size: 9.5px">L0:21 (64%)</text>
+    <text x="477.36" y="206.8" class="annot" text-anchor="middle" style="fill: #FFFFFF; font-size: 9.5px">L1:5 (15%)</text>
+    <text x="554.82" y="206.8" class="annot" text-anchor="middle" style="fill: #111827; font-size: 9.5px">SubN:7 (21%)</text>
+    <text x="164" y="273" class="tick-label" text-anchor="end">3B.6 EAD 2D (N=23)</text>
+    <text x="322.17" y="272.8" class="annot" text-anchor="middle" style="fill: #FFFFFF; font-size: 9.5px">L0:16 (70%)</text>
+    <text x="525.91" y="272.8" class="annot" text-anchor="middle" style="fill: #FFFFFF; font-size: 9.5px">L1:6 (26%)</text>
+    <text x="590.74" y="250" class="annot" text-anchor="middle" style="fill: #D55E00; font-size: 9.2px">L2:1</text>
+    <text x="164" y="339" class="tick-label" text-anchor="end">USA Espejo RC (N=24)</text>
+    <text x="369.25" y="338.8" class="annot" text-anchor="middle" style="fill: #FFFFFF; font-size: 9.5px">L0:22 (92%)</text>
+    <text x="573.38" y="316" class="annot" text-anchor="middle" style="fill: #0072B2; font-size: 9.2px">L1:1</text>
+    <text x="591.12" y="360" class="annot" text-anchor="middle" style="fill: #475569; font-size: 9.2px">SubN:1</text>
+  </g>
+  <g>
+    <rect x="174" y="456" width="426" height="266" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  </g>
+  <g>
+    <line x1="174" y1="722" x2="600" y2="722" stroke="#475569" stroke-width="1.2" />
+    <line x1="227.25" y1="456" x2="227.25" y2="722" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="227.25" y1="722" x2="227.25" y2="727" stroke="#475569" stroke-width="1.1" />
+    <line x1="286.42" y1="456" x2="286.42" y2="722" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="286.42" y1="722" x2="286.42" y2="727" stroke="#475569" stroke-width="1.1" />
+    <line x1="345.58" y1="456" x2="345.58" y2="722" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="345.58" y1="722" x2="345.58" y2="727" stroke="#475569" stroke-width="1.1" />
+    <line x1="404.75" y1="456" x2="404.75" y2="722" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="404.75" y1="722" x2="404.75" y2="727" stroke="#475569" stroke-width="1.1" />
+    <line x1="463.92" y1="456" x2="463.92" y2="722" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="463.92" y1="722" x2="463.92" y2="727" stroke="#475569" stroke-width="1.1" />
+    <line x1="523.08" y1="456" x2="523.08" y2="722" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="523.08" y1="722" x2="523.08" y2="727" stroke="#475569" stroke-width="1.1" />
+    <line x1="174" y1="456" x2="174" y2="722" stroke="#475569" stroke-width="1.2" />
+    <line x1="345.58" y1="456" x2="345.58" y2="722" stroke="#475569" stroke-width="1.1" />
+  </g>
+  <g>
+    <line x1="345.58" y1="475" x2="526.71" y2="475" stroke="#D55E00" stroke-width="3.2" />
+    <polygon points="526.71,468.5 533.21,475 526.71,481.5 520.21,475" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="345.58" y1="513" x2="472.61" y2="513" stroke="#0072B2" stroke-width="2.5" />
+    <circle cx="472.61" cy="513" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="345.58" y1="551" x2="467.99" y2="551" stroke="#0072B2" stroke-width="2.5" />
+    <circle cx="467.99" cy="551" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="345.58" y1="589" x2="466.96" y2="589" stroke="#0072B2" stroke-width="2.5" />
+    <circle cx="466.96" cy="589" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="345.58" y1="627" x2="451.75" y2="627" stroke="#0072B2" stroke-width="2.5" />
+    <circle cx="451.75" cy="627" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="345.58" y1="665" x2="290.6" y2="665" stroke="#0072B2" stroke-width="2.5" />
+    <circle cx="290.6" cy="665" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="345.58" y1="703" x2="241.55" y2="703" stroke="#0072B2" stroke-width="2.5" />
+    <circle cx="241.55" cy="703" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+  </g>
+  <g>
+    <text x="174" y="432" class="panel-title" text-anchor="start">A2. Pares 3B.6 Trimestrales con Ley L1/L2 (7/23)</text>
+    <text x="174" y="448" class="panel-subtitle" text-anchor="start">Momento angular L_z (no suavizado) · Etiqueta: p_chir y ley WSINDy</text>
+    <text x="227.25" y="739" class="tick-label" text-anchor="middle">−0.4</text>
+    <text x="286.42" y="739" class="tick-label" text-anchor="middle">−0.2</text>
+    <text x="345.58" y="739" class="tick-label" text-anchor="middle">0.0</text>
+    <text x="404.75" y="739" class="tick-label" text-anchor="middle">+0.2</text>
+    <text x="463.92" y="739" class="tick-label" text-anchor="middle">+0.4</text>
+    <text x="523.08" y="739" class="tick-label" text-anchor="middle">+0.6</text>
+    <text x="387" y="756" class="axis-label" text-anchor="middle">Momento angular L_z (plano EAD no suavizado × stock d8yr)</text>
+    <text x="164" y="478.8" class="annot" text-anchor="end" style="fill: #D55E00">CHE (L2)</text>
+    <text x="534.71" y="478.6" class="annot" text-anchor="start" style="fill: #D55E00; font-size: 9.5px">+0.612 (p=0.02)</text>
+    <text x="164" y="516.8" class="tick-label" text-anchor="end" style="fill: #1E293B">PRT (L1)</text>
+    <text x="480.61" y="516.6" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.5px">+0.429 (p=0.10)</text>
+    <text x="164" y="554.8" class="tick-label" text-anchor="end" style="fill: #1E293B">URY (L1)</text>
+    <text x="475.99" y="554.6" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.5px">+0.414 (p=0.17)</text>
+    <text x="164" y="592.8" class="tick-label" text-anchor="end" style="fill: #1E293B">SLV (L1)</text>
+    <text x="474.96" y="592.6" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.5px">+0.410 (p=0.23)</text>
+    <text x="164" y="630.8" class="tick-label" text-anchor="end" style="fill: #1E293B">DEU (L1)</text>
+    <text x="459.75" y="630.6" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.5px">+0.359 (p=0.16)</text>
+    <text x="164" y="668.8" class="tick-label" text-anchor="end" style="fill: #1E293B">GBR (L1)</text>
+    <text x="354.46" y="668.6" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.5px">-0.186 (p=0.12)</text>
+    <text x="164" y="706.8" class="tick-label" text-anchor="end" style="fill: #1E293B">ESP (L1)</text>
+    <text x="354.46" y="706.6" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.5px">-0.352 (p=0.10)</text>
+  </g>
+  <g>
+    <rect x="774" y="170" width="450" height="198" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  </g>
+  <g>
+    <line x1="774" y1="368" x2="1224" y2="368" stroke="#475569" stroke-width="1.2" />
+    <line x1="821.37" y1="170" x2="821.37" y2="368" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="821.37" y1="368" x2="821.37" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="916.11" y1="170" x2="916.11" y2="368" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="916.11" y1="368" x2="916.11" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="1010.84" y1="170" x2="1010.84" y2="368" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1010.84" y1="368" x2="1010.84" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="1105.58" y1="170" x2="1105.58" y2="368" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1105.58" y1="368" x2="1105.58" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="1200.32" y1="170" x2="1200.32" y2="368" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1200.32" y1="368" x2="1200.32" y2="373" stroke="#475569" stroke-width="1.1" />
+    <line x1="774" y1="170" x2="774" y2="368" stroke="#475569" stroke-width="1.2" />
+  </g>
+  <g>
+    <line x1="928.56" y1="189.8" x2="1071.13" y2="189.8" stroke="#94A3B8" stroke-width="2.2" />
+    <circle cx="928.56" cy="189.8" r="4.6" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
+    <polygon points="1071.13,183.8 1077.13,189.8 1071.13,195.8 1065.13,189.8" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="869.16" y1="229.4" x2="1079.48" y2="229.4" stroke="#94A3B8" stroke-width="2.2" />
+    <circle cx="869.16" cy="229.4" r="4.6" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <polygon points="1079.48,223.4 1085.48,229.4 1079.48,235.4 1073.48,229.4" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="1023.24" y1="269" x2="1026.74" y2="269" stroke="#94A3B8" stroke-width="2.2" />
+    <circle cx="1023.24" cy="269" r="4.6" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <polygon points="1026.74,263 1032.74,269 1026.74,275 1020.74,269" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="883.98" y1="308.6" x2="937.01" y2="308.6" stroke="#94A3B8" stroke-width="2.2" />
+    <circle cx="883.98" cy="308.6" r="4.6" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <polygon points="937.01,302.6 943.01,308.6 937.01,314.6 931.01,308.6" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="916.2" y1="348.2" x2="956.7" y2="348.2" stroke="#94A3B8" stroke-width="2.2" />
+    <circle cx="916.2" cy="348.2" r="4.6" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <polygon points="956.7,342.2 962.7,348.2 956.7,354.2 950.7,348.2" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+  </g>
+  <g>
+    <text x="774" y="146" class="panel-title" text-anchor="start">B1. Los 5 Relojes F1 en Régimen Hooke (L1_DAMPED_2ND)</text>
+    <text x="774" y="162" class="panel-subtitle" text-anchor="start">Círculo = T_GLS espectral · Diamante = T_ODE lineal WSINDy (años)</text>
+    <text x="821.37" y="385" class="tick-label" text-anchor="middle">12a</text>
+    <text x="916.11" y="385" class="tick-label" text-anchor="middle">16a</text>
+    <text x="1010.84" y="385" class="tick-label" text-anchor="middle">20a</text>
+    <text x="1105.58" y="385" class="tick-label" text-anchor="middle">24a</text>
+    <text x="1200.32" y="385" class="tick-label" text-anchor="middle">28a</text>
+    <text x="999" y="400" class="axis-label" text-anchor="middle">Período estimado T_GLS y T_ODE (años)</text>
+    <text x="764" y="193.6" class="annot" text-anchor="end" style="fill: #009E73">NOR (p=0.003)</text>
+    <text x="1079.13" y="193.4" class="annot-muted" text-anchor="start" style="fill: #009E73; font-size: 9.5px">16.5 → 22.5 a</text>
+    <text x="764" y="233.2" class="tick-label" text-anchor="end" style="fill: #1E293B">IRL (p=0.117)</text>
+    <text x="1087.48" y="233" class="annot-muted" text-anchor="start" style="fill: #475569; font-size: 9.5px">14.0 → 22.9 a</text>
+    <text x="764" y="272.8" class="tick-label" text-anchor="end" style="fill: #1E293B">DOM (p=0.159)</text>
+    <text x="1034.74" y="272.6" class="annot-muted" text-anchor="start" style="fill: #475569; font-size: 9.5px">20.5 → 20.7 a</text>
+    <text x="764" y="312.4" class="tick-label" text-anchor="end" style="fill: #1E293B">NZL (p=0.253)</text>
+    <text x="945.01" y="312.2" class="annot-muted" text-anchor="start" style="fill: #475569; font-size: 9.5px">14.6 → 16.9 a</text>
+    <text x="764" y="352" class="tick-label" text-anchor="end" style="fill: #1E293B">GRC (p=0.840)</text>
+    <text x="964.7" y="351.8" class="annot-muted" text-anchor="start" style="fill: #475569; font-size: 9.5px">16.0 → 17.7 a</text>
+  </g>
+  <g>
+    <text x="646" y="432" class="panel-title" text-anchor="start">B2. Auditoría Espejo USA: Stage 1 (v1.2) vs. Stage 2 (v2.0.4)</text>
+    <text x="646" y="448" class="panel-subtitle" text-anchor="start">USA segregado como BENCHMARK_CALIBRADO_POST_STAGE1 (0 entradas en BH-FDR global)</text>
+    <rect x="646" y="456" width="586" height="266" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="6" />
+    <rect x="646" y="456" width="586" height="30" fill="#1E293B" rx="5" />
+    <text x="656" y="475" class="annot" text-anchor="start" style="fill: #FFFFFF; font-size: 10px">Eje</text>
+    <text x="752" y="475" class="annot" text-anchor="start" style="fill: #FFFFFF; font-size: 10px">Stage 1 USA (v1.2 Sellado)</text>
+    <text x="990" y="475" class="annot" text-anchor="start" style="fill: #FFFFFF; font-size: 10px">Espejo Stage 2 (v2.0.4, 24 RC)</text>
+    <line x1="646" y1="488" x2="1232" y2="488" stroke="#E2E8F0" stroke-width="0.9" />
+    <text x="656" y="511" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.8px">Q1 · F1</text>
+    <text x="752" y="511" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">REFUTADA (0/13); F2b p=0.027</text>
+    <text x="990" y="511" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">MARPOR p=0.656; R=4.56&gt;q99</text>
+    <rect x="647" y="526.5" width="584" height="38" fill="#FFFFFF" />
+    <line x1="646" y1="526.5" x2="1232" y2="526.5" stroke="#E2E8F0" stroke-width="0.9" />
+    <text x="656" y="549.5" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.8px">Q1 · Otros</text>
+    <text x="752" y="549.5" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">F5 Mood p=0.023; q_BH=0.174</text>
+    <text x="990" y="549.5" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">V-Party Cab p=0.015; F2b p=0.050</text>
+    <line x1="646" y1="565" x2="1232" y2="565" stroke="#E2E8F0" stroke-width="0.9" />
+    <text x="656" y="588" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.8px">Q4 · 4B.2</text>
+    <text x="752" y="588" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">REFUTADA (0/5); Δslope=+0.377</text>
+    <text x="990" y="588" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">Δslope=+0.377; ΔIQR=-15.13</text>
+    <rect x="647" y="603.5" width="584" height="38" fill="#FFFFFF" />
+    <line x1="646" y1="603.5" x2="1232" y2="603.5" stroke="#E2E8F0" stroke-width="0.9" />
+    <text x="656" y="626.5" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.8px">Q5 · Curv.</text>
+    <text x="752" y="626.5" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">REFUTADA (0/16); F3b p=0.016</text>
+    <text x="990" y="626.5" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">F3b Sen. p=0.051 (t=2.74); MAR p=1.0</text>
+    <line x1="646" y1="642" x2="1232" y2="642" stroke="#E2E8F0" stroke-width="0.9" />
+    <text x="656" y="665" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.8px">Q6 · CSD</text>
+    <text x="752" y="665" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">0/9 BH; F10b τ=+0.744, p=0.012</text>
+    <text x="990" y="665" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">v2.0.4: 0/4; POL τ=+0.43, p=0.236</text>
+    <rect x="647" y="680.5" width="584" height="38" fill="#FFFFFF" />
+    <line x1="646" y1="680.5" x2="1232" y2="680.5" stroke="#E2E8F0" stroke-width="0.9" />
+    <text x="656" y="703.5" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.8px">WSINDy</text>
+    <text x="752" y="703.5" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">F7&gt;q99=True; F2b T_ODE=18.4a</text>
+    <text x="990" y="703.5" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.5px">22 L0 / 1 L1 (F10b) / 1 SubN</text>
+  </g>
+  <g>
+    <line x1="28" y1="758" x2="1232" y2="758" stroke="#E2E8F0" stroke-width="1" />
+    <text x="28" y="776" class="footer-text">Fuente: 3a_spell_results.json + 3a_usa_post_stage1_benchmark.json + 3b_emergence_scan.json (3B.6) + Stage 1 3A sellado.</text>
+    <text x="1232" y="776" text-anchor="end" class="footer-text">Paleta Okabe-Ito · 0 USA en BH-FDR</text>
+  </g>
+</svg>

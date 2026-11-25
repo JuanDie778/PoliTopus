@@ -29,6 +29,11 @@ from scripts.figures.build_all_figures import (
     REPO_ROOT,
     build_all_figures,
 )
+from scripts.figures.build_stage2_figures import (
+    ALL_SVG_FILENAMES,
+    STAGE2_SVG_FILENAMES,
+    build_stage2_figures,
+)
 from scripts.figures.svg_primitives import OKABE_ITO, check_finite, wilson_ci95
 
 
@@ -91,8 +96,8 @@ def test_wilson_ci95_and_finite_guards() -> None:
         build_all_figures(workers=2)
 
 
-def test_committed_svgs_xml_size_nan_and_layout() -> None:
-    """Validate all 6 committed SVG figures in reports/figures_v2_preview/."""
+def _assert_committed_svgs_valid(filenames: tuple[str, ...]) -> None:
+    """Validate XML structure, size, Okabe-Ito palette, finite tokens, and zero text overlap."""
     ns = {"svg": "http://www.w3.org/2000/svg"}
     cls_fs = {
         "fig-kicker": 11.0,
@@ -109,7 +114,7 @@ def test_committed_svgs_xml_size_nan_and_layout() -> None:
     }
     okabe_hex_values = {c.lower() for c in OKABE_ITO.values()}
 
-    for fname in EXPECTED_SVG_FILENAMES:
+    for fname in filenames:
         svg_path = DEFAULT_OUTPUT_DIR / fname
         assert svg_path.is_file(), f"Missing SVG deliverable: {svg_path}"
         raw = svg_path.read_bytes()
@@ -174,8 +179,18 @@ def test_committed_svgs_xml_size_nan_and_layout() -> None:
                 )
 
 
+def test_committed_svgs_xml_size_nan_and_layout() -> None:
+    """Validate all 6 pre-Stage 2 committed SVG figures in reports/figures_v2_preview/."""
+    _assert_committed_svgs_valid(EXPECTED_SVG_FILENAMES)
+
+
+def test_committed_stage2_svgs_xml_size_nan_and_layout() -> None:
+    """Validate all 4 Stage 2 Global SVG figures (fig07-fig10) in reports/figures_v2_preview/."""
+    _assert_committed_svgs_valid(STAGE2_SVG_FILENAMES)
+
+
 def test_index_html_offline_validity_and_tabs() -> None:
-    """Validate offline readiness, required tabs, embedded SVGs, and tables in index.html."""
+    """Validate offline readiness, required tabs, embedded SVGs (fig01-fig10), and tables in index.html."""
     html_path = DEFAULT_OUTPUT_DIR / "index.html"
     assert html_path.is_file()
     raw = html_path.read_bytes()
@@ -195,20 +210,27 @@ def test_index_html_offline_validity_and_tabs() -> None:
     validator = _OfflineHTMLValidator()
     validator.feed(html_text)
     assert validator.external_urls == []
-    assert validator.svg_count == 6
-    assert validator.table_count >= 5
+    assert validator.svg_count == 10
+    assert validator.table_count >= 7
 
-    for required_tab in ("Stage 1", "Oráculos", "Sensibilidad", "Preparación 47p"):
+    for required_tab in (
+        "Stage 2 Veredictos",
+        "Stage 2 Paneles & 3B",
+        "Stage 1",
+        "Oráculos",
+        "Sensibilidad",
+        "Preparación 47p",
+    ):
         assert required_tab in validator.tab_labels
 
-    for fname in EXPECTED_SVG_FILENAMES:
+    for fname in ALL_SVG_FILENAMES:
         assert f'href="{fname}"' in html_text
 
 
 def test_deterministic_rebuild_and_runtime_input_quarantine(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Verify byte-exact determinism and prove ONLY the 7 allowed JSONs are read."""
+    """Verify byte-exact determinism of fig01-fig06 and prove ONLY the 7 allowed JSONs are read."""
     opened_repo_relpaths: list[str] = []
     orig_read_bytes = Path.read_bytes
     orig_read_text = Path.read_text
@@ -240,13 +262,32 @@ def test_deterministic_rebuild_and_runtime_input_quarantine(
     assert len(allowed_set) == 7
     assert set(opened_repo_relpaths) == allowed_set
 
-    all_names = (*EXPECTED_SVG_FILENAMES, "index.html")
-    for fname in all_names:
+    for fname in EXPECTED_SVG_FILENAMES:
         b1 = orig_read_bytes(out1 / fname)
         b2 = orig_read_bytes(out2 / fname)
         b_committed = orig_read_bytes(DEFAULT_OUTPUT_DIR / fname)
         assert b1 == b2, f"Non-deterministic output in {fname}"
         assert b1 == b_committed, f"Committed {fname} out of sync with generator"
+
+    assert orig_read_bytes(out1 / "index.html") == orig_read_bytes(out2 / "index.html")
+
+
+def test_stage2_deterministic_rebuild_and_index_sync(tmp_path: Path) -> None:
+    """Verify byte-exact determinism of fig07-fig10 and unified index.html."""
+    with pytest.raises(ValueError, match="single-threaded"):
+        build_stage2_figures(workers=2)
+
+    out1 = tmp_path / "s2_run_1"
+    out2 = tmp_path / "s2_run_2"
+    build_stage2_figures(output_dir=out1, workers=1, update_index=True)
+    build_stage2_figures(output_dir=out2, workers=1, update_index=True)
+
+    for fname in (*STAGE2_SVG_FILENAMES, "index.html"):
+        b1 = (out1 / fname).read_bytes()
+        b2 = (out2 / fname).read_bytes()
+        b_committed = (DEFAULT_OUTPUT_DIR / fname).read_bytes()
+        assert b1 == b2, f"Non-deterministic Stage 2 output in {fname}"
+        assert b1 == b_committed, f"Committed {fname} out of sync with build_stage2_figures"
 
 
 def test_source_files_ast_purity_utf8_lf_and_zero_vault_refs() -> None:
@@ -256,6 +297,7 @@ def test_source_files_ast_purity_utf8_lf_and_zero_vault_refs() -> None:
     assert [p.name for p in py_files] == [
         "__init__.py",
         "build_all_figures.py",
+        "build_stage2_figures.py",
         "svg_primitives.py",
     ]
 

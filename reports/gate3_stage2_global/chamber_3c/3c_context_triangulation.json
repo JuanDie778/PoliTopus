@@ -1,0 +1,590 @@
+{
+  "schema": "gate3_3c_context_triangulation_v2.0.3",
+  "chamber": "3C_HISTORICAL_AND_BIBLIOGRAPHIC_TRIANGULATION_GLOBAL",
+  "scope": "global",
+  "stage_id": "STAGE2_GLOBAL_47",
+  "prereg_sha256": "6a2ed2fce314eefa62f66da1b7614afd988671007fbd7d8c8808b60b347f036c",
+  "verified_3a_receipt_sha256": "b385f5da11db9d46482dfcaddf3175cf7a0c95ef9e0ed8e0f4c3d1e7f3ba0f92",
+  "verified_3b_scan_sha256": "a1c52c8a916481fe525cb530c0a86cf0a45e30b79cea5453297269fe429ebf9d",
+  "modifies_3a_or_3b_math": false,
+  "usa_excluded_from_stage2_fdr": true,
+  "board_sources_consolidated": [
+    "#9 (latam-esp-col)",
+    "#10 (cee-panels)",
+    "#11 (west-usa)",
+    "#12 (physics-3b-plus)"
+  ],
+  "entries": [
+    {
+      "target_id": "Q1_GLOBAL_GBR_MOOD_AND_WEST_THERMOSTAT (GBR F2 L_z=+0.13955, p=0.268; 3B.6 CHE L2_QUAD y 4 WEST Hooke)",
+      "question_ref": "Q1_GLOBAL",
+      "claimed_3a_verdict": "MATIZADA",
+      "empirical_summary_immutable": "En F2 CONTINUATION_S1_FULL (m=1), GBR_POLICY_MOOD_ANNUAL arroja quiralidad positiva no significativa (lz_trap_obs=0.13955, p_bc=0.268, q_bh=0.268, INCONCLUSO_NO_ROBUSTO_PESIMISTA; T=40.0 yr, gls_p_descriptive=0.185). En corroboracion secundaria y 3B.6 (9 pares EAD trimestrales WEST), Suiza (CHE) es la unica serie global NONLINEAR_DUFFING_OR_HOPF/L2_QUAD (T_ode=17.5396 yr, bag_p=1.0, lz_unsmoothed=0.61226, p_chirality_unsmoothed=0.02) y 4/6 pares Hooke L1_LINEAR globales son WEST (DEU, ESP, GBR, PRT).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S0007123410000463",
+          "title_or_description": "Bartle, J., Dellepiane-Avellaneda, S., & Stimson, J. A. (2011). The Moving Centre: Preferences for Government Activity in Britain, 1950-2005. British Journal of Political Science, 41(2), 259-285."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/CBO9780511804908",
+          "title_or_description": "Soroka, S. N., & Wlezien, C. (2010). Degrees of Democracy: Politics, Public Opinion, and Policy. Cambridge University Press."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/psrm.2015.3",
+          "title_or_description": "Jennings, W., & Wlezien, C. (2015). Preferences, Problems and Representation. Political Science Research and Methods, 3(3), 659-677."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1177/0759106318761614",
+          "title_or_description": "Stimson, J. A. (2018). The Dyad Ratios Algorithm for Estimating Latent Public Opinion: Estimation, Testing, and Comparison to Other Approaches. Bulletin of Sociological Methodology, 137-138(1), 201-218."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Bartle et al. (2011), Soroka y Wlezien (2010) y Jennings y Wlezien (2015) documentan retroalimentacion termostatica genuina en el humor britanico (coherente con el signo positivo L_z=+0.13955 y la ley L1_LINEAR en GBR EAD), pero un termostato fuertemente amortiguado restaura el equilibrio sin generar una orbita limite autosostenida que supere nulos OU 2D reversibles.",
+        "El algoritmo dyad-ratios de Stimson (2018) aplica agregacion y suavizado retrospectivo bidireccional (Tipo B), capaz de inflar la coherencia de baja frecuencia en EAD/GBR_POLICY_MOOD respecto a series electorales duras; por ello R-G2-V2-1 degrado EAD a 3B.6 y la senal L2_QUAD de CHE (p=0.02) permanece estrictamente exploratoria."
+      ],
+      "board_provenance": "#11 (west-usa)"
+    },
+    {
+      "target_id": "Q1_GLOBAL_WEST_NORWAY_CYCLE (Q1=MATIZADA: NOR 1/9 PRIMARY_BLIND, p_GLS=0.003, q_BH=0.027, T=16.5258 yr)",
+      "question_ref": "Q1_GLOBAL",
+      "claimed_3a_verdict": "MATIZADA",
+      "empirical_summary_immutable": "Los 11 relojes F1 con potencia suficiente (G15) del corpus global de 47 paises pertenecen a WEST (2 CONTINUATION_S1_FULL: DEU, SWE; 9 PRIMARY_BLIND: AUS, AUT, BEL, CHE, FIN, FRA, ISL, NOR, NZL), mientras 10 WEST adicionales (CAN, DNK, ESP, GBR, GRC, IRL, ITA, LUX, NLD, PRT) caen en underpowered_registry. Solo Noruega (NOR_MARPOR_CABINET_SUPPLY_RC_S1, N=20, span=75.9315 yr) confirma ciclo bajo BH-FDR (p_gls_bc=0.003, q_bh=0.027, CONFIRMADO_ROBUSTO_DUAL, T=16.5258 yr, WSINDy L1_DAMPED_2ND T_ode=22.5453 yr, bic=-2.2958), pero presenta ruptura PELT-BIC en 1973.689 (delta_bic=-8.3652) y alineamiento prospectivo post-1995 no significativo (cos=0.06456, p=0.332); solo AUT (cos=0.46485, p=0.0404) y CAN (cos=0.28619, p=0.066) muestran alineamiento prospectivo post-1995.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1057/ap.2009.1",
+          "title_or_description": "Allern, E. H., & Aylott, N. (2009). Overcoming the Fear of Commitment: Pre-Electoral Coalitions in Norway and Sweden. Acta Politica, 44(3), 259-285."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S0007123404000201",
+          "title_or_description": "Adams, J., Clark, M., Ezrow, L., & Glasgow, G. (2004). Understanding Change and Stability in Party Ideologies: Do Parties Respond to Public Opinion or to Past Election Results? British Journal of Political Science, 34(4), 589-610."
+        },
+        {
+          "source_kind": "institutional_primary_url",
+          "identifier_or_url": "https://manifesto-project.wzb.eu",
+          "title_or_description": "Manifesto Project (MARPOR, WZB Berlin Social Science Center) — Official Comparative Party Manifesto Corpus."
+        },
+        {
+          "source_kind": "legislative_record_url",
+          "identifier_or_url": "https://www.stortinget.no",
+          "title_or_description": "Stortinget (Parliament of Norway) — Official Parliamentary and Electoral Archive."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "El terremoto electoral noruego de 1973 tras el referendo de la CEE de 1972 (captado por nuestra ruptura PELT-BIC en 1973.689, delta_bic=-8.3652) y la alternancia institucionalizada entre bloques socialista y no socialista (Allern & Aylott 2009) pueden inducir cuasi-periodicidad local de ~16.5 anos sin implicar un pendulo autonomo universal en las democracias occidentales.",
+        "Aunque 10/11 relojes WEST con potencia G15 caen en deriva markoviana L0_OU1D y NOR no mantiene fase significativa post-1995 (cos=0.06456, p=0.332), otros 10 paises WEST permanecen bajo frontera de potencia SAFEGUARD-3 (G4/G5), por lo que la potencia finita en series electorales cuatrienales no descarta ciclos amortiguados por debajo del umbral G15 (Adams et al. 2004)."
+      ],
+      "board_provenance": "#11 (west-usa)"
+    },
+    {
+      "target_id": "Q2_GLOBAL (Sincronizacion Transnacional Kuramoto + Triple Escudo WDI: REFUTADA, 0/3 cestas)",
+      "question_ref": "Q2_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "empirical_summary_immutable": "0/3 cestas confirman sincronizacion transnacional bajo Triple Escudo WDI + BH-FDR (F2 m=3): CEE_8_POST1990 (m=7, sin HUN, 28 a. comunes, 22 sin mascara) colapsa de R_raw=0.6779 (p_raw=0.001) a R_wdi_masked=0.3701 (q95_null=0.4506, p_bc=0.291, q_bh=0.4365, max_loco_p=0.754, mean_wdi_r2_ch0=0.6425); LATAM_18_BALANCED (m=17, sin GTM, 22 a. comunes, 18 sin mascara) retiene senal nominal (R_raw=0.3326 p_raw=0.0094; R_wdi_masked=0.3211 vs q95_null=0.2957, p_bc=0.0214 en B=4999) pero falla LOCO (max_loco_p=0.0658 en PRY, 0.0514 en NIC) y BH-FDR (q_bh=0.0642 > 0.05); WEST_22_BALANCED (m=19) resulta INSUFFICIENT_COMMON_YEARS (7 < 10 a. exactos sin interpolacion, p_bc=1.0, q_bh=1.0). delta_r_wdi_digital=null en las 3 cestas.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S0003055412000275",
+          "title_or_description": "Kayser, M. A., & Peress, M. (2012). Benchmarking across Borders: Electoral Accountability and the Necessity of Comparison. American Political Science Review, 106(3), 661-684."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1086/684749",
+          "title_or_description": "Campello, D., & Zucco, C., Jr. (2016). Presidential Success and the World Economy. The Journal of Politics, 78(2), 589-602."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1177/2053168018787690",
+          "title_or_description": "Carlin, R. E., Hartlyn, J., Hellwig, T., Love, G. J., Martinez-Gallardo, C., & Singer, M. M. (2018). Public Support for Latin American Presidents: The Cyclical Model in Comparative Perspective. Research & Politics."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "En LATAM_18_BALANCED la sincronizacion residual post-WDI (R_wdi_masked=0.3211, p_bc=0.0214, q_bh=0.0642) roza el umbral confirmatorio; choques externos de materias primas y tasas globales no capturados por PIB/IPC/OIT domesticos (Campello y Zucco 2016) o difusion ideologica genuina ('Marea Rosa' y giro conservador posterior) podrian manifestarse con mayor potencia si se ampliara la ventana comun por encima de 18 anos sin mascara.",
+        "En WEST_22_BALANCED, la politica de cero interpolacion sobre 19 series heterogeneas redujo la interseccion exacta a 7 anos comunes (INSUFFICIENT_COMMON_YEARS), por lo que el veredicto REFUTADA no descarta sincronizacion cultural/partidaria parcial en sub-bloques europeos con malla temporal homogenea, ni invalida el mecanismo de benchmarking economico transfronterizo (Kayser y Peress 2012)."
+      ],
+      "board_provenance": "#10 (cee-panels)"
+    },
+    {
+      "target_id": "Q2_GLOBAL_LATAM18_PINK_TIDE_AND_COMMODITY_SYNC",
+      "question_ref": "Q2_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1086/684749",
+          "title_or_description": "Campello & Zucco (2016), Presidential Success and the World Economy, The Journal of Politics 78(2): 589-602 — demonstrates that exogenous commodity prices and US interest rates systematically drive executive popularity and electoral success across Latin America."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/s0043887110000286",
+          "title_or_description": "Baker & Greene (2011), The Latin American Left's Mandate: Free-Market Policies and Issue Voting in New Democracies, World Politics 63(1): 43-77 — analyzes the ideological breadth and thermostatic moderation of the Latin American Pink Tide."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "LATAM_18_BALANCED (m=17 excl. GTM; 22 common years, 18 unmasked) is the only regional basket retaining nominal Kuramoto phase alignment after WDI macro-residualization and shock masking (r_raw=0.3326 p=0.0094; r_wdi_masked=0.3211 vs q95_null=0.2957, p_bc=0.0214, mean_wdi_r2=0.34), yet fails F2 BH-FDR (q_bh=0.0642 > 0.05) and strict LOCO robustness (max_loco_p=0.0658 without PRY; 0.0514 without NIC).",
+        "Residual unmodeled commodity-terms-of-trade shocks (Campello & Zucco 2016) or sub-regional Andean/Southern Cone contagion not fully captured by annual WDI GDP/inflation/unemployment controls could explain the marginal r_wdi_masked signal without genuine cross-border ideological coupling; conversely, collapsing quarterly EAD series to 22 common annual points reduces power relative to continuous regional wave dynamics."
+      ],
+      "board_provenance": "#9 (latam-esp-col)"
+    },
+    {
+      "target_id": "Q3_GLOBAL_REGIME_INVARIANCE_AND_ESP_COL_DYAD",
+      "question_ref": "Q3_GLOBAL",
+      "claimed_3a_verdict": "MATIZADA",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/CBO9780511813344",
+          "title_or_description": "Cheibub (2007), Presidentialism, Parliamentarism, and Democracy (Cambridge University Press) — comparative evidence challenging purely constitutional explanations of regime instability."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1353/jod.2005.0026",
+          "title_or_description": "Linz (1990), The Perils of Presidentialism, Journal of Democracy 1(1): 51-69 — classical institutionalist argument predicting distinct temporal rigidity in presidential vs parliamentary systems."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1093/oso/9780192871664.003.0002",
+          "title_or_description": "Carlin, Hartlyn, Hellwig, Love, Martinez-Gallardo & Singer (2023), The Executive Approval Database: Conceptual and Empirical Bases (Oxford University Press) — methodological basis for EAD 3.0 quarterly executive approval series used in Q3A ESP-COL exact-grid dyad."
+        },
+        {
+          "source_kind": "institutional_primary_url",
+          "identifier_or_url": "https://www.executiveapproval.org",
+          "title_or_description": "Executive Approval Project (EAP) — official institutional repository documenting EAD 3.0 country coverage and dyad-ratios methodology."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Non-rejection of Kruskal-Wallis regime invariance in Q3B (H=2.55882, p_bc=0.276 across PARL_MAJORITARIAN n=4 median 22.514 yr, PRESIDENTIAL n=7 median 16.941 yr, PARL_PROPORTIONAL n=22 median 16.168 yr) has low statistical power and pools 32/33 unconfirmed red-noise dominant period peaks (all 7 presidential clocks are INCONCLUSO_BAJO_FRONTERA), so invariance of estimated periods does not prove a universal endogenous cycle across constitutional designs.",
+        "In Q3A ESP-COL, absence of MARPOR_CABINET_SUPPLY for Colombia and AutoDowngradeTo3B restricted the exact-grid dyad to EAD_DYAD_APPROVAL_QUARTERLY (n=55 matched quarters, max_abs_ccf=0.26538 vs null_q95=0.64105, p_bc=0.722, MI=0.01163, PLV=0.09149, opposite chirality); dyadic independence could still coexist with slower multi-decade ideological diffusion invisible over a 55-quarter approval overlap."
+      ],
+      "board_provenance": "#9 (latam-esp-col)"
+    },
+    {
+      "target_id": "Q3_GLOBAL_WEST_REGIMES (Q3=MATIZADA: Q3B PARL_MAJ 22.514 yr vs PARL_PROP 16.168 yr, H=2.55882, p=0.276)",
+      "question_ref": "Q3_GLOBAL",
+      "claimed_3a_verdict": "MATIZADA",
+      "empirical_summary_immutable": "En Q3B sobre los 33 relojes F1, los 4 sistemas PARL_MAJORITARIAN (100% WEST: CAN 17.0467, GBR 20.5637, FRA 24.4649, AUS 26.3397) exhiben mediana T=22.514 yr frente a 16.168 yr en PARL_PROPORTIONAL (n=22: 17 WEST + 5 CEE) y 16.941 yr en PRESIDENTIAL (n=7 LATAM); Kruskal-Wallis no rechaza invarianza de regimen (H=2.55882, p_bc=0.276, regime_invariance_not_rejected=True), mientras Q3A ESP-COL es nulo (p_bc=0.722), resultando Q3_GLOBAL=MATIZADA.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/01402382.2012.713752",
+          "title_or_description": "Wlezien, C., & Soroka, S. N. (2012). Political Institutions and the Opinion-Policy Link. West European Politics, 35(6), 1407-1432."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/2111378",
+          "title_or_description": "Powell, G. B., Jr., & Whitten, G. D. (1993). A Cross-National Analysis of Economic Voting: Taking Account of the Political Context. American Journal of Political Science, 37(2), 391-414."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "La teoria de claridad de responsabilidad institucional (Powell & Whitten 1993; Wlezien & Soroka 2012) predice tiempos de respuesta distintos entre sistemas mayoritarios y proporcionales, direccion reflejada descriptivamente en una mediana +6.35 yr mas lenta en WEST mayoritario (22.514 vs 16.168 yr); no rechazar en p=0.276 con solo n=4 casos mayoritarios puede reflejar baja potencia estadistica y no equivalencia institucional real.",
+        "Dado que 32/33 relojes F1 no confirman oscilacion periodica autonoma (predominio L0_OU1D), los periodos pico GLS T_dom incorporan picos espectrales de Slutsky finitos dependientes del span temporal, lo cual atenua cualquier contraste entre regimenes constitucionales."
+      ],
+      "board_provenance": "#11 (west-usa)"
+    },
+    {
+      "target_id": "Q4_GLOBAL (Aceleracion Digital, Supervivencia de Gabinetes y Compresion IQR: REFUTADA, 0/4 brazos)",
+      "question_ref": "Q4_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "empirical_summary_immutable": "0/4 brazos de F1_Q4 confirman aceleracion en la era digital post-1996 (todos q_bh=1.0): Arm 4B.1 (cloglog FE sobre 1,446 episodios competitivos en 47 paises; excluidos 116 caretaker, 3 pacto, 9 USA) arroja beta_era_crude=-3.31959 (p=1.0) y beta_era_net=-3.22493 (z=-0.1062, IC95%=[-2.92549,-1.99598], p_bc=1.0), con signo contrario a aceleracion en ambos estratos (PARLGOV n=1231: beta_era_net=-3.9985, beta_enp=-0.3679; DPI n=215: beta_era_net=-3.1785, beta_enp=+0.1684) y sin efecto mecanico confirmado de fragmentacion (beta_enp=-0.11358, z=-1.5053, IC95%=[-0.32728,+0.10207]). Arm 4B.2a (23 paises EAD_DYAD) obtiene delta_wear_slope=+0.060064 (oriented_t_hac=-0.1508, p_bc=1.0); Arm 4B.2b (23 paises, 124 mandatos) obtiene delta_iqr=+2.29694 (p_bc=0.843, expansion y no compresion); Arm 4A (WWZ sobre unico reloj F1 confirmado NOR) obtiene slope=-0.09998 a/a (p_bc=0.319).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/2111401",
+          "title_or_description": "King, G., Alt, J. E., Burns, N., & Laver, M. (1990). A Unified Model of Cabinet Dissolution in Parliamentary Democracies. American Journal of Political Science, 34(3), 846-871."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/2991817",
+          "title_or_description": "Diermeier, D., & Stevenson, R. T. (1999). Cabinet Survival and Competing Risks. American Journal of Political Science, 43(4), 1051-1068."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1177/00104140241237481",
+          "title_or_description": "Martinez-Gallardo, C., Love, G. J., Hartlyn, J., Carlin, R. E., Hellwig, T., & Singer, M. M. (2024). Executive Approval Dynamics in Presidential and Parliamentary Democratic Regimes. Comparative Political Studies."
+        },
+        {
+          "source_kind": "institutional_primary_url",
+          "identifier_or_url": "https://www.parlgov.org/",
+          "title_or_description": "ParlGov: Parliaments and Governments Database (Doring & Manow), fuente primaria de episodios ministeriales parlamentarios."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "En Arm 4B.1 el signo fuertemente negativo de beta_era_net (-3.22493, IC95%=[-2.92549,-1.99598]) sugiere estabilizacion formal de mandatos o censura administrativa creciente de episodios en curso post-1996, pero modelos de riesgos competitivos (Diermeier y Stevenson 1999) distinguen disoluciones anticipadas de reemplazos rutinarios y muestran que la fragmentacion (ENP) actua de forma heterogenea entre regimenes parlamentarios (PARLGOV beta_enp=-0.3679) y presidenciales/mixtos (DPI beta_enp=+0.1684).",
+        "En Arm 4B.2 la dinamica de aprobacion ejecutiva en EAD 3.0 difiere estructuralmente entre sistemas presidenciales (luna de miel y desgaste marcado) y parlamentarios (Martinez-Gallardo et al. 2024), y la aceleracion mediatica/digital puede operar en escalas semanales o diarias de agenda sin comprimir el rango intercuartilico trimestral (delta_iqr=+2.29694) ni acortar la duracion institucional de los gabinetes."
+      ],
+      "board_provenance": "#10 (cee-panels)"
+    },
+    {
+      "target_id": "Q4_GLOBAL_COL_FRENTE_NACIONAL_AND_LATAM_SURVIVAL",
+      "question_ref": "Q4_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/421928",
+          "title_or_description": "Dix (1980), Consociational Democracy: The Case of Colombia, Comparative Politics 12(3): 303-321 — documents the constitutional alternation pact of Colombia's Frente Nacional (1958-1974), grounding the Anti-Tony-Blair exclusion of pact turnover (n_excluded_pact=3 in Q4 Arm 4B.1)."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/20434009",
+          "title_or_description": "Hochstetler (2006), Rethinking Presidentialism: Challenges and Presidential Falls in South America, Comparative Politics 38(4): 401-418 — analyzes street protests and legislative challenges driving early presidential exits across South America."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/CBO9780511510335",
+          "title_or_description": "Perez-Linan (2007), Presidential Impeachment and the New Political Instability in Latin America (Cambridge University Press) — shows post-1980s Latin American instability shifted from military coups to constitutional impeachments and coalition breakdowns."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Q4 Arm 4B.1 finds no post-1996 acceleration in competitive cabinet/executive termination globally (n=1446 competitive episodes across 47 countries, DPI n=215 beta_era_net=-3.1785 vs PARLGOV n=1231 beta_era_net=-3.9985, pooled beta_era_net=-3.22493, p_bc=1.0), and Arm 4B.2 across 23 EAD countries (13 LATAM + ESP + 9 WEST/CEE) shows neither steeper post-1996 approval wear (delta_wear_slope=0.060064, p_bc=1.0) nor intra-term IQR compression (delta_iqr=2.29694, n_terms=124, p_bc=0.843).",
+        "Fixed presidential constitutional terms in DPI (215 episodes) cap legal termination frequency compared to parliamentary votes of no confidence in ParlGov (1231 episodes), potentially masking increased mid-term street-level presidential crises or anti-incumbent electoral volatility at fixed 4-to-5 year intervals."
+      ],
+      "board_provenance": "#9 (latam-esp-col)"
+    },
+    {
+      "target_id": "Q5_GLOBAL (Curvatura de Herradura, Polarizacion Afectiva y Erosion Institucional Driscoll-Kraay: REFUTADA, 0/87 F3)",
+      "question_ref": "Q5_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "empirical_summary_immutable": "0/87 contrastes en F3 (77 PRIMARY_BLIND + 10 CONTINUATION_S1_FULL) confirman curvatura cuadratica/bisagra en Q5_GLOBAL. Los paneles agrupados Driscoll-Kraay (2 pasos, lags=3, nodos +-0.75 SD) rechazan el Paso 1 en los tres dominios: polarization_affect_panel (45 paises, N=1463, 94 anos: gamma_quad=-0.05484, t_dk_gamma=-0.7343, t_step1=1.5117, p_bc=0.326, q_bh=0.961074), inst_erosion_neg_horacc_panel (40 paises, N=1145, 94 anos: gamma_quad=0.01028, t_dk_gamma=1.331, p_bc=0.311, q_bh=0.95788) y sensibilidad inst_erosion_neg_libdem (gamma_quad=0.01023, t_dk_gamma=0.9952, p_step1=0.455). A nivel pais (85 contrastes: 45 polarizacion + 40 erosion), solo 4 alcanzan p_bc<=0.05 nominal (todos VDEM_IDEOL, todos q_bh=0.607444: ECU 0.0166, PER 0.0274, SVK 0.0326, PAN 0.0446) y 85/85 incluyen 0 en IC95% de asimetria. Por higiene G3-V2-RT17, symmetry_holds=null y symmetry_evaluation_status=NOT_EVALUATED_NO_CONFIRMED_CURVATURE.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1162/003465398557825",
+          "title_or_description": "Driscoll, J. C., & Kraay, A. C. (1998). Consistent Covariance Matrix Estimation with Spatially Dependent Panel Data. The Review of Economics and Statistics, 80(4), 549-560."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1111/j.1468-0084.2009.00569.x",
+          "title_or_description": "Lind, J. T., & Mehlum, H. (2010). With or Without U? The Appropriate Test for a U-Shaped Relationship. Oxford Bulletin of Economics and Statistics, 72(1), 109-118."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1162/rest_a_01160",
+          "title_or_description": "Boxell, L., Gentzkow, M., & Shapiro, J. M. (2024). Cross-Country Trends in Affective Polarization. The Review of Economics and Statistics, 106(2), 557-565."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1353/jod.2019.0039",
+          "title_or_description": "Svolik, M. W. (2019). Polarization versus Democracy. Journal of Democracy, 30(3), 20-32."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Boxell, Gentzkow y Shapiro (2024) muestran que la polarizacion afectiva crecio fuertemente en EE. UU. pero descendio en la mitad de las democracias OCDE analizadas, lo que explica por que un panel global con efectos fijos de pais no exhibe una ley universal en U respecto a la posicion economica izquierda-derecha; la ausencia de curvatura global no refuta mecanismos de erosion asimetrica o monopolar impulsados por polarizacion identitaria/cultural (Svolik 2019).",
+        "El eje unidimensional izquierda-derecha economico/RILE puede mezclar polos populistas que divergen en la dimension cultural/iliberal (GAL-TAN) mas que en la redistributiva, diluyendo la potencia del contraste Lind-Mehlum (2010) y explicando que las unicas 4 senales nominales (ECU, PER, SVK, PAN) aparezcan en VDEM_IDEOL (Tipo B) y desaparezcan tras controlar multiplicidad (m=77, q_bh=0.607444)."
+      ],
+      "board_provenance": "#10 (cee-panels)"
+    },
+    {
+      "target_id": "Q5_GLOBAL_ESP_CIS_AFFECTIVE_POLARIZATION_AND_LATAM_EROSION",
+      "question_ref": "Q5_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/13608746.2021.1911440",
+          "title_or_description": "Orriols & Leon (2021), Looking for Affective Polarisation in Spain: PSOE and Podemos from Conflict to Coalition, South European Society and Politics 25(3-4): 351-379 — traces Spain's transition from bipartisanship to multiparty affective bloc polarization."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/13608746.2022.2044236",
+          "title_or_description": "Torcal & Comellas Bonsfills (2022), Affective Polarisation in Times of Political Instability and Conflict: Spain from a Comparative Perspective, South European Society and Politics 27(1): 1-25 — documents high comparative affective polarization in Spain driven by territorial and ideological bloc conflict."
+        },
+        {
+          "source_kind": "institutional_primary_url",
+          "identifier_or_url": "https://www.cis.es",
+          "title_or_description": "Centro de Investigaciones Sociologicas (CIS) — primary Spanish public survey archive underlying the strict Tipo A quarterly series ESP_CIS_SYMPATHY_QUARTERLY (n=131)."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "ESP_CIS_SYMPATHY_QUARTERLY (n=131, Tipo A) exhibits positive quadratic curvature and passes Lind-Mehlum two-pole conditions (gamma_d2p_di2=0.73717, t_hac=2.4805, LM=True, signed_asymmetry=-0.17725), while PER (gamma=2.01008, p_bc=0.0274) and ECU (gamma=0.6079, p_bc=0.0166) show nominal V-Dem institutional-erosion curvature; however, none survive red-noise/F3 BH-FDR (ESP q_bh=0.705158; PER/ECU q_bh=0.607444) and global Driscoll-Kraay panels confirm zero curvature (erosion p_bc=0.311; polarization p_bc=0.326).",
+        "Affective polarization in Spain (Torcal & Comellas Bonsfills 2022) and executive-legislative polarization in Peru/Ecuador may be driven primarily by territorial cleavages (Catalonia), corruption scandals, or personalist/anti-establishment axes rather than symmetric left-right spatial extremism captured by quadratic horseshoe geometry."
+      ],
+      "board_provenance": "#9 (latam-esp-col)"
+    },
+    {
+      "target_id": "CEE_8_POST1990_TRAJECTORY (Dinamica Post-1990 CEE-8: Colapso Macro Q2, Subpotencia F1 y Divergencia Backsliding Tipo B vs Tipo A en 3B/Q6)",
+      "question_ref": "Q6_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "empirical_summary_immutable": "En los 8 paises virgenes de CEE (CZE, EST, HUN, LTU, LVA, POL, SVK, SVN): (1) Q1/F1: 5 emiten reloj primario (CZE MARPOR N=10 p_gls_bc=0.0392 nominal, LVA PARLGOV N=11 p=0.568, POL PARLGOV N=10 p=0.693, SVK MARPOR N=10 p=0.706, SVN PARLGOV N=10 p=0.359), todos en underpowered_registry (INCONCLUSO_BAJO_FRONTERA, WSINDy SUBTHRESHOLD_N); EST, HUN y LTU carecen de reloj F1. (2) Q2: CEE_8_POST1990 (m=7, sin HUN) exhibe colapso macro-ilusion (R_raw=0.6779 p=0.001 -> R_wdi_masked=0.3701 p_bc=0.291, q_bh=0.4365, mean_wdi_r2_ch0=0.6425). (3) Q6: 5/8 en INSUFFICIENT_PREFIX_N y 3/8 (EST, HUN, LTU) sin sensor Tipo A (0/8 evaluados). (4) 3B exploratorio: 15/15 series con rupturas PELT-BIC (56 eventos multi-ruptura) y 28/28 choques de velocidad MAD en CEE son 100% Tipo B (0 Tipo A), concentrados en la transicion 1989-1993 y episodios de erosion codificados en V-Dem/EAD (HUN 2012.5 delta_bic=-42.5976 y 2018.999; POL EAD 2010.375; SVK 2024 z_vel_mad=-4.6269; SVN 2021.5).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1353/jod.2016.0012",
+          "title_or_description": "Bermeo, N. (2016). On Democratic Backsliding. Journal of Democracy, 27(1), 5-19."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/21599165.2018.1491401",
+          "title_or_description": "Cianetti, L., Dawson, J., & Hanley, S. (2018). Rethinking 'democratic backsliding' in Central and Eastern Europe - looking beyond Hungary and Poland. East European Politics, 34(3), 243-256."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/21599165.2020.1787163",
+          "title_or_description": "Vachudova, M. A. (2020). Ethnopopulism and democratic backsliding in Central Europe. East European Politics, 36(3), 318-340."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S104909652300063X",
+          "title_or_description": "Little, A. T., & Meng, A. (2024). Measuring Democratic Backsliding. PS: Political Science & Politics, 57(2), 149-161."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "La ausencia de rupturas Tipo A en CEE (0/15 series en 3B.4, 0/8 evaluables en Q6 y 5/5 relojes F1 bajo SAFEGUARD-3 por span post-1990 de ~30 anos y N=10-11 elecciones) refleja primariamente truncamiento historico de las democracias poscomunistas y ausencia de cobertura MARPOR/ParlGov elegible en HUN/EST/LTU, mas que ausencia real de transformacion institucional.",
+        "Aunque la brecha entre 15 series Tipo B con rupturas (ej. HUN 2012.5/2018.999, SVK 2024, SVN 2021.5) y 0 en Tipo A es coherente con las cautelas de medicion de Little y Meng (2024), la literatura regional (Bermeo 2016; Cianetti, Dawson y Hanley 2018; Vachudova 2020) documenta que el engrandecimiento ejecutivo etnopopulista en Europa Central se ejecuta mediante reformas constitucionales, judiciales y mediaticas que preservan elecciones formales competitivas mientras vacian los contrapesos horizontales."
+      ],
+      "board_provenance": "#10 (cee-panels)"
+    },
+    {
+      "target_id": "Q6_GLOBAL (Sismografo Causal Walk-Forward Tipo A v2.0.4 y Nulo N11: REFUTADA, 0/9 alertas)",
+      "question_ref": "Q6_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "empirical_summary_immutable": "Bajo bloqueo fisico estricto de 285 tensores Tipo B/inelegibles (ead_dyad_strictly_blocked_in_q6=true), 29 paises virgenes disponen de sensor Tipo A en Q6_GLOBAL: 20 quedan en INSUFFICIENT_PREFIX_N (incluidos los 5 CEE con sensor Tipo A: CZE, LVA, POL, SVK, SVN) y 9 son evaluados prospectivamente (7 PRIMARY_BLIND F4 + 2 CONTINUATION_S1_FULL F4: COL, GRC, IRL, ITA, LUX, NLD, NOR, PRT, SWE). Resultado: 0/9 alertas locales pre-FDR y 0/9 confirmaciones BH-FDR frente al nulo compuesto OU2D/N11 (mayor senal nominal: COL tau_re_lambda_2d=1.0, p_n11=0.074, p_bc_composite=0.117, q_bh=0.8092; seguida por LUX tau=0.4444, p=0.320 y PRT tau=0.3333, p=0.516; 5/9 exhiben tau negativo). walkforward_auroc_vs_erosion_breaks=null al registrar 9/9 paises evaluados ruptura ortogonal previa (0 controles negativos).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1038/nature08227",
+          "title_or_description": "Scheffer, M., Bascompte, J., Brock, W. A., Brovkin, V., Carpenter, S. R., Dakos, V., Held, H., van Nes, E. H., Rietkerk, M., & Sugihara, G. (2009). Early-warning signals for critical transitions. Nature, 461(7260), 53-59."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1098/rspb.2012.2085",
+          "title_or_description": "Boettiger, C., & Hastings, A. (2012). Early warning signals and the prosecutor's fallacy. Proceedings of the Royal Society B: Biological Sciences."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S104909652300063X",
+          "title_or_description": "Little, A. T., & Meng, A. (2024). Measuring Democratic Backsliding. PS: Political Science & Politics, 57(2), 149-161."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S104909652300077X",
+          "title_or_description": "Knutsen, C. H., Marquardt, K. L., Seim, B., Coppedge, M., Edgell, A. B., Medzihorsky, J., Pemstein, D., Teorell, J., Gerring, J., & Lindberg, S. I. (2024). Conceptual and Measurement Issues in Assessing Democratic Backsliding. PS: Political Science & Politics, 57(2), 162-177."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Boettiger y Hastings (2012) advierten que evaluar CSD solo en casos condicionados a transiciones ya ocurridas induce la falacia del fiscal; en sentido inverso, los sensores electorales Tipo A (MARPOR/ParlGov, espaciados cada 3-5 anos) tienen una resolucion muestral muy inferior a la requerida por Scheffer et al. (2009) para detectar perdida de resiliencia (Re(lambda_max) -> 0-) antes de un quiebre institucional, lo que impide descartar CSD en series de alta frecuencia mensual/trimestral.",
+        "La divergencia observada entre 0 alertas confirmadas en Q6 Tipo A (y solo 20/861 eventos PELT-BIC Tipo A en 3B.4) frente a 841/861 eventos Tipo B converge con la critica de Little y Meng (2024) sobre sesgos de codificacion experta, pero Knutsen et al. (2024) replican que el retroceso democratico contemporaneo opera mediante erosion legalista incremental de contrapesos judiciales y mediaticos que los indicadores electorales crudos subdetectan deliberadamente."
+      ],
+      "board_provenance": "#10 (cee-panels)"
+    },
+    {
+      "target_id": "Q6_GLOBAL_COL_ELECTORAL_COMPETITION_PRE_1991_SEISMOGRAPH",
+      "question_ref": "Q6_GLOBAL",
+      "claimed_3a_verdict": "REFUTADA",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1177/1866802X1100300202",
+          "title_or_description": "Dargent & Munoz (2011), Democracy against Parties? Party System Deinstitutionalization in Colombia, Journal of Politics in Latin America 3(2): 43-71 — documents how late-1980s decentralization and the 1991 Constitution accelerated Colombia's shift away from Liberal-Conservative bipartisanship."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1038/nature08227",
+          "title_or_description": "Scheffer et al. (2009), Early-warning signals for critical transitions, Nature 461: 53-59 — theoretical basis for critical slowing down (CSD) and eigenvalue approach toward zero evaluated causally in Q6 v2.0.4."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "COL_ELECTORAL_COMPETITION (enp_votes, top2_concentration; Tipo A, excluded from F1) is the sole LATAM sensor evaluated in Q6 and yields the strongest directional eigenvalue trend globally (tau_re_lambda_2d=1.0, window_obs_used=8, n_prefixes=5 ahead of target_pre_crisis_year=1992.5), yet fails local composite null calibration against secular drift N11/OU2D (p_value_n11_drift=0.074, p_bc_composite=0.117, q_bh=0.8092) while tau_scheffer_1d=-0.3 points opposite.",
+        "ESP_CIS_SYMPATHY_QUARTERLY (n=131), ARG_MARPOR, and MEX_MARPOR all hit INSUFFICIENT_PREFIX_N in Q6 because their orthogonal V-Dem institutional breaks (1984.5, 1989.5, 1994.5) precede or barely overlap the start of strict Tipo A series; furthermore, gradual constitutional reform in Colombia (1986 municipal mayoral elections -> 1991 Constituent Assembly) represents an exogenous institutional redesign rather than an autonomous bifurcation."
+      ],
+      "board_provenance": "#9 (latam-esp-col)"
+    },
+    {
+      "target_id": "USA_STAGE1_VS_STAGE2_BENCHMARK (0 USA en FDR; MARPOR L0 p=0.656; IQR -15.13 vs +2.30 global; Q6 v2.0.4 0/4)",
+      "question_ref": "USA_BENCHMARK_POST_STAGE1",
+      "claimed_3a_verdict": "BENCHMARK_CALIBRADO_POST_STAGE1",
+      "empirical_summary_immutable": "USA mantiene 0/137 entradas en 3a_fdr_ledger.json (y 9 episodios excluidos en Q4 Arm 4B.1). En sus 24 tensores RC espejo (18 Stage 1 + 6 v2.0), primary_f1_mirror (USA_MARPOR_CABINET_SUPPLY_RC_S1, N=23, span=88.0055 yr) da p_gls_bc=0.656, L0_OU1D y ruptura de envolvente q99 post-1995 (radius=4.55987 vs q99=2.252536); Arm 4B.2b exhibe compresion direccional del IQR de aprobacion en USA (delta_iqr=-15.12995, p_bc=0.107, n_terms=11) opuesta al ensanchamiento global (delta_iqr=+2.29694, p_bc=0.843, n_terms=124); Q5 espejo replica la senal nominal del Senado (p_bc=0.051); y Q6 v2.0.4 (signo Jacobiano rezagado + nulo N11, break=1973.5) da 0/4 alertas (USA_EXEC_APPROVAL invierte tau de -0.0554 en Stage 1 a +0.1783, p_comp=0.304; USA_PARTY_POLES_MARPOR tau=+0.4286, p_comp=0.236).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1007/s11109-019-09539-8",
+          "title_or_description": "Donovan, K., Kellstedt, P. M., Key, E. M., & Lebo, M. J. (2020). Motivated Reasoning, Public Opinion, and Presidential Approval. Political Behavior, 42, 1201-1221."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.2307/j.ctv2f9xt08",
+          "title_or_description": "Sides, J., Tausanovitch, C., & Vavreck, L. (2022). The Bitter End: The 2020 Presidential Campaign and the Challenge to American Democracy. Princeton University Press."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1016/j.electstud.2015.11.001",
+          "title_or_description": "Abramowitz, A. I., & Webster, S. (2016). The rise of negative partisanship and the nationalization of U.S. elections in the 21st century. Electoral Studies, 41, 12-22."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1098/rsif.2012.0125",
+          "title_or_description": "Boettiger, C., & Hastings, A. (2012). Quantifying limits to detection of early warning for critical transitions. Journal of the Royal Society Interface, 9(75), 2527-2539."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "La calcificacion partidista y el partidismo negativo (Donovan et al. 2020; Sides et al. 2022; Abramowitz & Webster 2016) explican la compresion direccional del IQR presidencial en USA (-15.12995) frente a la expansion global multipartidista (+2.29694), pero con solo n_terms=11 mandatos (p_bc=0.107) no puede descartarse fluctuacion muestral ni un regimen polarizado transitorio.",
+        "Aunque corregir el signo del Jacobiano causal rezagado en v2.0.4 invierte tau en USA_EXEC_APPROVAL_QUARTERLY de -0.0554 (Stage 1) a +0.1783 (p_comp=0.304) y produce tau=+0.4286 en USA_PARTY_POLES_MARPOR (p_comp=0.236), Boettiger y Hastings (2012) demuestran que la deriva secular de parametros (N11) y prefijos cortos pre-1973 impiden atribuir esas pendientes a una bifurcacion critica."
+      ],
+      "board_provenance": "#11 (west-usa)"
+    },
+    {
+      "target_id": "3B_PLUS_WSINDY_HOOKE_PHYSICAL_LAWS (5 F1 + 6 3B.6 + 1 USA Hooke; 1 CHE Nonlinear L2_QUAD)",
+      "question_ref": "CHAMBER_3B6_WSINDY_HOOKE",
+      "claimed_3a_verdict": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "empirical_summary_immutable": "Weak-SINDy/E-SINDy recovers HOOKE_DAMPED_OR_COUPLED_2D in 5/33 F1 virgin supply clocks (NOR BIC=-2.2958 T_ODE=22.5453 yr [sole Q1 BH-FDR confirmed cycle p=0.003 q=0.027], NZL BIC=-2.1602 T_ODE=16.8826 yr, DOM BIC=-1.1626 T_ODE=20.6713 yr, IRL BIC=-0.6963 T_ODE=22.8979 yr, GRC BIC=-0.5486 T_ODE=17.7138 yr), 6/23 quarterly 3B.6 EAD approval-stock pairs (DEU, ESP, GBR, PRT, SLV, URY; median |L_z|=0.38458, bag_prob_complex=0.8833-1.0000), and 1/24 USA mirror tensors (USA_ANES_PARTY_AFFECT_LIKES L1_DAMPED_2ND T_ODE=12.7398 yr, bit-for-bit match with Stage 1 v1.2), plus 1/23 NONLINEAR_DUFFING_OR_HOPF (CHE L2_QUAD, T_ODE=17.5396 yr, L_z=+0.61226 p=0.02 unsmoothed / +0.60851 p=0.02 smoothed). All 5 overlapping countries (CHE, DEU, ESP, GBR, PRT) are L0_OU1D at electoral cadence yet recover coupled 2D physics at quarterly cadence; L0 Markov drift dominates 21/33 F1, 16/23 3B.6, and 22/24 USA series.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1137/20M1343166",
+          "title_or_description": "Messenger, D. A., & Bortz, D. M. (2021). Weak SINDy: Galerkin-Based Data-Driven Model Selection. Multiscale Modeling & Simulation, 19(3), 1474-1497."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1098/rspa.2021.0904",
+          "title_or_description": "Fasel, U., Kutz, J. N., Brunton, B. W., & Brunton, S. L. (2022). Ensemble-SINDy: Robust sparse model discovery in the low-data, high-noise limit, with active learning and control. Proceedings of the Royal Society A, 478(2260), 20210904."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1177/00104140241237481",
+          "title_or_description": "Martinez-Gallardo, C., Love, G. J., Hartlyn, J., Carlin, R. E., Hellwig, T., & Singer, M. M. (2025). Executive Approval Dynamics in Presidential and Parliamentary Democratic Regimes. Comparative Political Studies, 58(3), 526-561."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1093/oso/9780192871664.003.0002",
+          "title_or_description": "Carlin, R. E., Hartlyn, J., Hellwig, T., Love, G. J., Martinez-Gallardo, C., & Singer, M. M. (2023). The Executive Approval Database: Conceptual and Empirical Bases. In Economics and Politics Revisited (pp. 32-53). Oxford University Press."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "All 7 quarterly Hooke/Nonlinear recoveries in 3B.6 rely on Tipo B dyad-ratio Executive Approval Database series (EAD 3.0) auto-downgraded from confirmatory 3A under R-G2-V2-1 (N10_v2 FPR=0.052 > 0.050); bilateral forward-backward dyad-ratio estimation and zero-order-hold sign switching of executive stock D_8yr can artificially sharpen apparent 2D restoring loops and chirality.",
+        "The sole nonlinear L2_QUAD detection (CHE) occurs in Switzerland's permanent Magic Formula (Zauberformel) four-party grand coalition, where minimal variance in executive ideological stock can inflate standardized quadratic cross-terms without an authentic limit cycle or Hopf bifurcation; meanwhile, in 1D scalar F1 clocks, 4 of 5 Hooke detections (NZL, IRL, GRC, DOM) fail global BH-FDR spectral confirmation under overdamped CAR(2) nulls."
+      ],
+      "board_provenance": "#12 (physics-3b-plus)"
+    },
+    {
+      "target_id": "3B_PLUS_BREAK_ASYMMETRY_TIPO_A_VS_TIPO_B (20 Tipo A vs 841 Tipo B Breaks; 2024-2025 100% Tipo B Tail)",
+      "question_ref": "CHAMBER_3B4_3B5_BREAK_ASYMMETRY",
+      "claimed_3a_verdict": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "empirical_summary_immutable": "Across 345 virgin 47-country RC series (83 Tipo A, 262 Tipo B), PELT-BIC detects 157 breaking series (6/83 = 7.23% Tipo A vs 151/262 = 57.63% Tipo B, 7.97x prevalence ratio) and 861 break events (20 Tipo A = 0.2410/series vs 841 Tipo B = 3.2099/series, 13.32x normalized rate ratio; 11 of 20 Tipo A events come from single quarterly series ESP_CIS_SYMPATHY_QUARTERLY). Controlling for cadence, electoral Tipo B V-Party (5/87 = 5.75%, 0.057/series) matches electoral Tipo A (5/82 = 6.10%, 0.110/series), while 666/861 (77.35%) of events arise in 151 annual V-Dem series (N~100-126). Yet in 2016-2026, Tipo B records 116 breaks (2020 is peak year globally with 38 breaks, 32 V-Dem) and 33/33 (100%) of virgin 2024-2025 level anomalies (|z|>=2.5), versus 0 breaks across all 82 electoral Tipo A series.",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S104909652300063X",
+          "title_or_description": "Little, A. T., & Meng, A. (2024). Measuring Democratic Backsliding. PS: Political Science & Politics, 57(2), 149-161."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S104909652300077X",
+          "title_or_description": "Knutsen, C. H., Marquardt, K. L., Seim, B., Coppedge, M., Edgell, A. B., Medzihorsky, J., Pemstein, D., Teorell, J., Gerring, J., & Lindberg, S. I. (2024). Conceptual and Measurement Issues in Assessing Democratic Backsliding. PS: Political Science & Politics, 57(2), 162-177."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/01621459.2012.737745",
+          "title_or_description": "Killick, R., Fearnhead, P., & Eckley, I. A. (2012). Optimal Detection of Changepoints With a Linear Computational Cost. Journal of the American Statistical Association, 107(500), 1590-1598."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Cadence and sample-size mechanical confounder (Killick et al. 2012): PELT-BIC with min_seg=6 and penalty 3*ln(N) has vastly higher changepoint detection capacity on annual 126-year V-Dem panels than on 10-30 observation electoral manifesto series; when cadence is held constant at electoral frequency, Tipo B V-Party breaks at the same ~6% rate as Tipo A MARPOR/ParlGov.",
+        "Substantive defense of expert-coded indicators (Knutsen et al. 2024): institutional backsliding via judicial capture, media pressure, or executive aggrandizement (v2x_horacc, v2x_libdem) occurs continuously between elections and can erode checks and balances years before electoral vote shares or party manifestos register an abrupt discontinuous jump."
+      ],
+      "board_provenance": "#12 (physics-3b-plus)"
+    },
+    {
+      "target_id": "3B_PLUS_SUBSPACE_ROTATION_RILE_VS_GALTAN (21/23 Positive Cultural Slope; NLD/MEX Post-2008; South Europe Anchor)",
+      "question_ref": "CHAMBER_3B3_SUBSPACE_ROTATION",
+      "claimed_3a_verdict": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "empirical_summary_immutable": "Across 23 virgin PARTY_POLES_MARPOR countries plus USA (24 total), 21/23 virgin (91.3%) and 22/24 overall (91.7%) display positive secular galtan cultural share slopes (median +0.002944/yr, median share rising from 0.30907 full-history to 0.40266 post-2008). Steepest cultural rotations cluster in NZL (+0.006645/yr), AUT (+0.006181/yr, post-2008 0.49113), NLD (+0.005157/yr, post-2008 0.54517, sole unambiguous cultural majority), and Nordic/Anglosphere democracies (SWE, NOR, ISL, AUS, IRL, DEU, FIN). MEX also triggers cultural_exceeds_economic_post_2008=True via mean spread ratio despite mean share 0.48128 and slope -0.000582/yr. Southern Europe remains economically anchored (GRC -0.001364/yr to 0.22678; ESP +0.000491/yr; PRT +0.000725/yr); USA shows steady rise (+0.002106/yr, 0.23347 -> 0.35080).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1177/001041402236310",
+          "title_or_description": "Hooghe, L., Marks, G., & Wilson, C. J. (2002). Does Left/Right Structure Party Positions on European Integration? Comparative Political Studies, 35(8), 965-989."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/13501763.2017.1310279",
+          "title_or_description": "Hooghe, L., & Marks, G. (2018). Cleavage theory meets Europe's crises: Lipset, Rokkan, and the transnational cleavage. Journal of European Public Policy, 25(1), 109-135."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1177/1354068817694503",
+          "title_or_description": "Hutter, S., Kriesi, H., & Vidal, G. (2018). Old versus new politics: The political spaces in Southern Europe in times of crises. Party Politics, 24(1), 10-22."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Manifesto salience-composition artifact: MARPOR scales measure quasi-sentence salience rather than pure voter policy intensity; the historical rise in galtan_share partly reflects long-run expansion of manifesto length and post-materialist issue categories (environment, multiculturalism, EU) entering party platforms rather than replacement of economic redistribution conflicts.",
+        "Persistence of economic dominance: despite 91.3% positive slopes, economic rile spread still exceeds cultural galtan spread post-2008 in 21/23 virgin countries (and USA), and in MEX the post-2008 flag reflects a Jensen's-inequality ratio-of-means artifact over only 4 elections rather than a monotonic secular cultural takeover."
+      ],
+      "board_provenance": "#12 (physics-3b-plus)"
+    },
+    {
+      "target_id": "WEST_3B_STRUCTURAL_BREAKS_AND_ROTATION (NLD galtan=0.54517; 20/21 WEST +slope; GRC 2012 z_vel=-4.0069; Tipo B:A 509:18)",
+      "question_ref": "CHAMBER_3B_WEST",
+      "claimed_3a_verdict": "HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS",
+      "empirical_summary_immutable": "En 3B.3, 20/21 series PARTY_POLES_MARPOR de WEST exhiben pendiente secular positiva en proporcion cultural GAL-TAN (maximas: NZL +0.006645/yr, AUT +0.006181/yr, NLD +0.005157/yr), siendo NLD (post_2008_mean_galtan_share=0.54517) 1/2 paises globales con dominio cultural post-2008 y GRC (-0.001364/yr) el unico WEST negativo. En 3B.4, WEST concentra 82/157 series con ruptura y 527/861 eventos multi-ruptura (509 Tipo B vs 18 Tipo A, ratio 28.3:1), destacando en Tipo A ESP_CIS (-134.4094), ISL_PARLGOV (-9.2313) y NOR_MARPOR (-8.3652 en 1973.689), y en 3B.5 el colapso bipartidista griego de 2012 (GRC_PARLGOV z_vel=-4.0069) junto a outliers Tipo B de 2025 en USA (z=-7.6718) y LUX (z=-6.0231).",
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1111/j.1475-6765.2006.00644.x",
+          "title_or_description": "Kriesi, H., Grande, E., Lachat, R., Dolezal, M., Bornschier, S., & Frey, T. (2006). Globalization and the transformation of the national political space: Six European countries compared. European Journal of Political Research, 45(6), 921-956."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1177/001041402236310",
+          "title_or_description": "Hooghe, L., Marks, G., & Wilson, C. J. (2002). Does Left/Right Structure Party Positions on European Integration? Comparative Political Studies, 35(8), 965-989."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/gov.2016.20",
+          "title_or_description": "Pellikaan, H., de Lange, S. L., & van der Meer, T. W. G. (2018). The Centre Does Not Hold: Coalition Politics and Party System Change in the Netherlands, 2002-12. Government and Opposition, 53(2), 231-255."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/17457289.2014.892495",
+          "title_or_description": "Teperoglou, E., & Tsatsanis, E. (2014). Dealignment, De-legitimation and the Implosion of the Two-Party System in Greece: The Earthquake Election of 6 May 2012. Journal of Elections, Public Opinion and Parties, 24(2), 222-242."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1017/S104909652300063X",
+          "title_or_description": "Little, A. T., & Meng, A. (2024). Measuring Democratic Backsliding. PS: Political Science & Politics, 57(2), 149-161."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "Aunque Kriesi et al. (2006), Hooghe et al. (2002) y Pellikaan et al. (2018) explican el ascenso secular cultural en 20/21 sistemas WEST y el cruce holandes (0.54517), la dispersion economica rile sigue superando a galtan en 20/21 paises WEST y la crisis griega de 2012 (Teperoglou & Tsatsanis 2014, z_vel=-4.0069, pendiente cultural -0.001364) refuta una sustitucion universal del eje economico por el cultural.",
+        "La asimetria 509:18 entre eventos de ruptura Tipo B y Tipo A en WEST y los outliers V-Dem de 2025 (USA z=-7.6718, LUX z=-6.0231) reflejan parcialmente cambios en umbrales de codificacion experta y mayor longitud anual de V-Dem frente a series electorales Tipo A (Little & Meng 2024), mas que una aceleracion uniforme de rupturas conductuales."
+      ],
+      "board_provenance": "#11 (west-usa)"
+    },
+    {
+      "target_id": "CHAMBER_3B_LATAM_STRUCTURAL_BREAKS_VEN_NIC_SLV_PER_CHL",
+      "question_ref": null,
+      "claimed_3a_verdict": null,
+      "convergent_or_contextual_sources": [
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1353/jod.2015.0031",
+          "title_or_description": "Corrales (2015), The Authoritarian Resurgence: Autocratic Legalism in Venezuela, Journal of Democracy 26(2): 37-51 — contextualizes Venezuela's 1999-2005 institutional erosion breaks in Chamber 3B (VEN_INST_EROSION break=2003.5, multi=[1964,1981,1989,1999,2005], 1999 z_vel=-3.8159)."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1353/jod.2021.0031",
+          "title_or_description": "Melendez-Sanchez (2021), Latin America Erupts: Millennial Authoritarianism in El Salvador, Journal of Democracy 32(3): 19-32 — contextualizes El Salvador's 2020-2021 institutional break and approval shock (SLV_INST_EROSION break=2021.5, z_vel=-4.6459; EAD@2020 z_vel=6.2033)."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1111/j.1548-2456.2003.tb00248.x",
+          "title_or_description": "Levitsky & Cameron (2003), Democracy without Parties? Political Parties and Regime Change in Fujimori's Peru, Latin American Politics and Society 45(3): 1-33 — contextualizes Peru's 2000-2001 institutional regime break (PER_INST_EROSION break=2000.5, multi=[2001,2016]; VDEM_IDEOL@2000 z_vel=-5.123)."
+        },
+        {
+          "source_kind": "academic_doi",
+          "identifier_or_url": "10.1080/14742837.2020.1727737",
+          "title_or_description": "Somma, Bargsted, Disi Pavlic & Medel (2020), No water in the oasis: the Chilean Spring of 2019-2020, Social Movement Studies 20(4): 495-502 — contextualizes Chile's 2019-2020 multi-series breaks (CHL_VDEM_INST break=2019.999, CHL_VDEM_IDEOL break=2020.999, EAD multi includes 2019)."
+        }
+      ],
+      "rival_explanations_and_contradictions": [
+        "All Chamber 3B.4/3B.5 breaks carry mandatory HALLAZGO_EMERGENTE_GENERADOR_DE_HIPOTESIS status and 59 of 60 LATAM-18 breaks occur in Tipo B series (V-Dem expert-coded IRT or EAD dyad-ratios), where retrospective coder updating during high-salience regime crises can sharpen apparent step-changes relative to contemporaneous Tipo A observations (only COL_ELECTORAL_COMPETITION in LATAM-18 and ESP_CIS_SYMPATHY_QUARTERLY in ESP are Tipo A).",
+        "High-magnitude velocity shocks in 2019-2021 (CHL, SLV, MEX, ECU, BOL, URY) overlap with the COVID-19 pandemic and regional fiscal contraction, confounding purely endogenous political-cycle or autocratization dynamics with exogenous macroeconomic and public-health shocks."
+      ],
+      "board_provenance": "#9 (latam-esp-col)"
+    }
+  ]
+}

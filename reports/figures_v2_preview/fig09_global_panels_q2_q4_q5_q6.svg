@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="850" viewBox="0 0 1280 850" role="img" aria-label="Stage 2 Global: Síntesis Empírica de Paneles Q2, Q3, Q4, Q5 y Q6 v2.0.4">
+  <title>Stage 2 Global: Síntesis Empírica de Paneles Q2, Q3, Q4, Q5 y Q6 v2.0.4</title>
+  <desc>Resultados confirmatorios de Kuramoto+WDI (Q2), regímenes y ESP-COL (Q3), gabinetes e IQR (Q4), Driscoll-Kraay (Q5) y sismógrafo Tipo A (Q6).</desc>
+  <style>text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1E293B; }
+.fig-kicker { font-size: 11px; font-weight: 700; fill: #0072B2; letter-spacing: 0.6px; }
+.fig-title { font-size: 18px; font-weight: 700; fill: #111827; }
+.fig-subtitle { font-size: 12.5px; font-weight: 400; fill: #475569; }
+.panel-title { font-size: 13.5px; font-weight: 700; fill: #111827; }
+.panel-subtitle { font-size: 11px; font-weight: 400; fill: #64748B; }
+.axis-label { font-size: 12px; font-weight: 600; fill: #1E293B; }
+.tick-label { font-size: 11px; font-weight: 400; fill: #475569; }
+.annot { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+.annot-muted { font-size: 10px; font-weight: 400; fill: #64748B; }
+.legend-text { font-size: 11px; font-weight: 500; fill: #1E293B; }
+.footer-text { font-size: 10px; font-weight: 400; fill: #64748B; }</style>
+  <rect x="0.5" y="0.5" width="1279" height="849" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <g>
+    <text x="28" y="26" class="fig-kicker">STAGE 2 GLOBAL (47 PAÍSES VÍRGENES) · PANELES CONFIRMATORIOS Q2, Q3, Q4, Q5 Y Q6 v2.0.4</text>
+    <text x="28" y="49" class="fig-title">Evidencia Global: Escudo WDI, Regímenes Constitucionales, Gabinetes, Extremos y Sismógrafo</text>
+    <text x="28" y="68" class="fig-subtitle">Q3=MATIZADA (invarianza constitucional no rechazada); Q2, Q4, Q5 y Q6=REFUTADA (0 confirmaciones BH-FDR, 285 Tipo B bloqueados en Q6)</text>
+    <line x1="28" y1="80" x2="1252" y2="80" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+  <g>
+    <rect x="74" y="144" width="342" height="244" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  </g>
+  <g>
+    <line x1="74" y1="388" x2="416" y2="388" stroke="#475569" stroke-width="1.2" />
+    <line x1="131" y1="144" x2="131" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="131" y1="388" x2="131" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="245" y1="144" x2="245" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="245" y1="388" x2="245" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="359" y1="144" x2="359" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="359" y1="388" x2="359" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="74" y1="144" x2="74" y2="388" stroke="#475569" stroke-width="1.2" />
+    <line x1="69" y1="388" x2="74" y2="388" stroke="#475569" stroke-width="1.1" />
+    <line x1="74" y1="330.59" x2="416" y2="330.59" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="69" y1="330.59" x2="74" y2="330.59" stroke="#475569" stroke-width="1.1" />
+    <line x1="74" y1="273.18" x2="416" y2="273.18" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="69" y1="273.18" x2="74" y2="273.18" stroke="#475569" stroke-width="1.1" />
+    <line x1="74" y1="215.76" x2="416" y2="215.76" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="69" y1="215.76" x2="74" y2="215.76" stroke="#475569" stroke-width="1.1" />
+    <line x1="74" y1="158.35" x2="416" y2="158.35" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="69" y1="158.35" x2="74" y2="158.35" stroke="#475569" stroke-width="1.1" />
+  </g>
+  <g>
+    <rect x="96" y="193.4" width="32" height="194.6" fill="#D55E00" rx="2.5" />
+    <rect x="134" y="281.76" width="32" height="106.24" fill="#0072B2" rx="2.5" />
+    <line x1="132" y1="258.65" x2="168" y2="258.65" stroke="#111827" stroke-width="2" stroke-dasharray="3,2" />
+    <rect x="210" y="292.52" width="32" height="95.48" fill="#D55E00" rx="2.5" />
+    <rect x="248" y="295.83" width="32" height="92.17" fill="#0072B2" rx="2.5" />
+    <line x1="246" y1="303.12" x2="282" y2="303.12" stroke="#111827" stroke-width="2" stroke-dasharray="3,2" />
+  </g>
+  <g>
+    <text x="74" y="120" class="panel-title" text-anchor="start">A. Q2: Kuramoto Crudo vs. Escudo WDI</text>
+    <text x="74" y="136" class="panel-subtitle" text-anchor="start">CEE colapsa; LATAM q_BH=0.064 (LOCO=0.066)</text>
+    <text x="131" y="405" class="tick-label" text-anchor="middle">CEE_8 (7p)</text>
+    <text x="245" y="405" class="tick-label" text-anchor="middle">LATAM_18 (17p)</text>
+    <text x="359" y="405" class="tick-label" text-anchor="middle">WEST_22 (19p)</text>
+    <text x="65" y="391.8" class="tick-label" text-anchor="end">0.0</text>
+    <text x="65" y="334.39" class="tick-label" text-anchor="end">0.2</text>
+    <text x="65" y="276.98" class="tick-label" text-anchor="end">0.4</text>
+    <text x="65" y="219.56" class="tick-label" text-anchor="end">0.6</text>
+    <text x="65" y="162.15" class="tick-label" text-anchor="end">0.8</text>
+    <text x="30" y="266" class="axis-label" text-anchor="middle" transform="rotate(-90 30 266)">Sincronía R(t)</text>
+    <text x="112" y="187.4" class="annot" text-anchor="middle" style="fill: #D55E00; font-size: 9.5px">0.68</text>
+    <text x="150" y="252.65" class="annot" text-anchor="middle" style="fill: #0072B2; font-size: 9.5px">0.37</text>
+    <text x="226" y="286.52" class="annot" text-anchor="middle" style="fill: #D55E00; font-size: 9.5px">0.33</text>
+    <text x="264" y="289.83" class="annot" text-anchor="middle" style="fill: #0072B2; font-size: 9.5px">0.32</text>
+    <rect x="317" y="284.66" width="84" height="56" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="4" />
+    <text x="359" y="304.75" class="annot" text-anchor="middle" style="fill: #475569; font-size: 9.8px">7 años</text>
+    <text x="359" y="327.72" class="annot-muted" text-anchor="middle" style="font-size: 9.2px">comunes</text>
+    <text x="359" y="347.81" class="annot-muted" text-anchor="middle" style="font-size: 9px">(insuf.)</text>
+    <rect x="262.1" y="152" width="10" height="10" fill="#D55E00" rx="2" />
+    <text x="276.1" y="161" class="annot-muted" text-anchor="start" style="font-size: 9.2px">R crudo</text>
+    <rect x="262.1" y="168" width="10" height="10" fill="#0072B2" rx="2" />
+    <text x="276.1" y="177" class="annot-muted" text-anchor="start" style="font-size: 9.2px">R WDI (— q95 nulo)</text>
+  </g>
+  <g>
+    <rect x="496" y="144" width="324" height="244" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  </g>
+  <g>
+    <line x1="496" y1="388" x2="820" y2="388" stroke="#475569" stroke-width="1.2" />
+    <line x1="550" y1="144" x2="550" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="550" y1="388" x2="550" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="658" y1="144" x2="658" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="658" y1="388" x2="658" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="766" y1="144" x2="766" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="766" y1="388" x2="766" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="496" y1="144" x2="496" y2="388" stroke="#475569" stroke-width="1.2" />
+    <line x1="491" y1="388" x2="496" y2="388" stroke="#475569" stroke-width="1.1" />
+    <line x1="496" y1="306.67" x2="820" y2="306.67" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="491" y1="306.67" x2="496" y2="306.67" stroke="#475569" stroke-width="1.1" />
+    <line x1="496" y1="225.33" x2="820" y2="225.33" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="491" y1="225.33" x2="496" y2="225.33" stroke="#475569" stroke-width="1.1" />
+    <line x1="491" y1="144" x2="496" y2="144" stroke="#475569" stroke-width="1.1" />
+  </g>
+  <g>
+    <rect x="522" y="204.89" width="56" height="183.11" fill="#0072B2" rx="3" />
+    <rect x="630" y="250.21" width="56" height="137.79" fill="#E69F00" rx="3" />
+    <rect x="738" y="256.5" width="56" height="131.5" fill="#009E73" rx="3" />
+  </g>
+  <g>
+    <text x="496" y="120" class="panel-title" text-anchor="start">B. Q3: Regímenes (Q3B) y ESP–COL (Q3A)</text>
+    <text x="496" y="136" class="panel-subtitle" text-anchor="start">KW H=2.56, p=0.276 → MATIZADA</text>
+    <text x="550" y="405" class="tick-label" text-anchor="middle">Mayorit. (4)</text>
+    <text x="658" y="405" class="tick-label" text-anchor="middle">Presid. (7)</text>
+    <text x="766" y="405" class="tick-label" text-anchor="middle">Proporc. (22)</text>
+    <text x="487" y="391.8" class="tick-label" text-anchor="end">0</text>
+    <text x="487" y="310.47" class="tick-label" text-anchor="end">10</text>
+    <text x="487" y="229.13" class="tick-label" text-anchor="end">20</text>
+    <text x="487" y="147.8" class="tick-label" text-anchor="end">30</text>
+    <text x="454" y="266" class="axis-label" text-anchor="middle" transform="rotate(-90 454 266)">Mediana T_GLS (a)</text>
+    <text x="550" y="198.89" class="annot" text-anchor="middle" style="fill: #0072B2; font-size: 9.8px">22.51 a</text>
+    <text x="658" y="244.21" class="annot" text-anchor="middle" style="fill: #E69F00; font-size: 9.8px">16.94 a</text>
+    <text x="766" y="250.5" class="annot" text-anchor="middle" style="fill: #009E73; font-size: 9.8px">16.17 a</text>
+    <rect x="610" y="152" width="202" height="56" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="5" />
+    <text x="618" y="167" class="annot" text-anchor="start" style="font-size: 9.3px">Q3A Díada ESP–COL (EAD, n=55):</text>
+    <text x="618" y="183" class="annot-muted" text-anchor="start" style="font-size: 9.1px">|CCF|=0.265 &lt; q95=0.641</text>
+    <text x="618" y="198" class="annot-muted" text-anchor="start" style="font-size: 9.1px">p=0.722 · MI=0.012 · PLV=0.091</text>
+  </g>
+  <g>
+    <rect x="924" y="144" width="326" height="244" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  </g>
+  <g>
+    <line x1="924" y1="388" x2="1250" y2="388" stroke="#475569" stroke-width="1.2" />
+    <line x1="957.72" y1="144" x2="957.72" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="957.72" y1="388" x2="957.72" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="1070.14" y1="144" x2="1070.14" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1070.14" y1="388" x2="1070.14" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="1182.55" y1="144" x2="1182.55" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1182.55" y1="388" x2="1182.55" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="1238.76" y1="144" x2="1238.76" y2="388" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1238.76" y1="388" x2="1238.76" y2="393" stroke="#475569" stroke-width="1.1" />
+    <line x1="924" y1="144" x2="924" y2="388" stroke="#475569" stroke-width="1.2" />
+    <line x1="1182.55" y1="144" x2="1182.55" y2="388" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,3" />
+  </g>
+  <g>
+    <line x1="1182.55" y1="170.84" x2="1001.29" y2="170.84" stroke="#0072B2" stroke-width="2.6" />
+    <line x1="1018.12" y1="170.84" x2="1070.36" y2="170.84" stroke="#111827" stroke-width="1.2" />
+    <line x1="1018.12" y1="167.84" x2="1018.12" y2="173.84" stroke="#111827" stroke-width="1.2" />
+    <line x1="1070.36" y1="167.84" x2="1070.36" y2="173.84" stroke="#111827" stroke-width="1.2" />
+    <circle cx="1001.29" cy="170.84" r="4.4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="1182.55" y1="215.74" x2="957.81" y2="215.74" stroke="#56B4E9" stroke-width="2.6" />
+    <circle cx="957.81" cy="215.74" r="4.4" fill="#56B4E9" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="1182.55" y1="260.63" x2="1003.9" y2="260.63" stroke="#56B4E9" stroke-width="2.6" />
+    <circle cx="1003.9" cy="260.63" r="4.4" fill="#56B4E9" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="1182.55" y1="305.53" x2="1176.17" y2="305.53" stroke="#E69F00" stroke-width="2.6" />
+    <line x1="1164.16" y1="305.53" x2="1188.29" y2="305.53" stroke="#111827" stroke-width="1.2" />
+    <line x1="1164.16" y1="302.53" x2="1164.16" y2="308.53" stroke="#111827" stroke-width="1.2" />
+    <line x1="1188.29" y1="302.53" x2="1188.29" y2="308.53" stroke="#111827" stroke-width="1.2" />
+    <circle cx="1176.17" cy="305.53" r="4.4" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+  </g>
+  <g>
+    <text x="924" y="120" class="panel-title" text-anchor="start">C. Q4: Gabinetes (4B.1) y Desgaste (4B.2)</text>
+    <text x="924" y="136" class="panel-subtitle" text-anchor="start">1,446 ep. competitivos (47p) · 0 brazos confirmados</text>
+    <text x="957.72" y="405" class="tick-label" text-anchor="middle">−4</text>
+    <text x="1070.14" y="405" class="tick-label" text-anchor="middle">−2</text>
+    <text x="1182.55" y="405" class="tick-label" text-anchor="middle">0</text>
+    <text x="1238.76" y="405" class="tick-label" text-anchor="middle">+1</text>
+    <text x="1087" y="418" class="axis-label" text-anchor="middle">Coeficiente β (cloglog 4B.1)</text>
+    <text x="916" y="174.44" class="annot-muted" text-anchor="end" style="fill: #1E293B; font-size: 9.5px">β_era Neto (47p)</text>
+    <text x="1190.42" y="174.44" class="annot" text-anchor="start" style="fill: #0072B2; font-size: 9.3px">-3.22</text>
+    <text x="916" y="219.34" class="annot-muted" text-anchor="end" style="fill: #1E293B; font-size: 9.5px">β_era ParlGov</text>
+    <text x="1190.42" y="219.34" class="annot" text-anchor="start" style="fill: #56B4E9; font-size: 9.3px">-4.00</text>
+    <text x="916" y="264.23" class="annot-muted" text-anchor="end" style="fill: #1E293B; font-size: 9.5px">β_era DPI (215)</text>
+    <text x="1190.42" y="264.23" class="annot" text-anchor="start" style="fill: #56B4E9; font-size: 9.3px">-3.18</text>
+    <text x="916" y="309.13" class="annot-muted" text-anchor="end" style="fill: #1E293B; font-size: 9.5px">β_ENP (47p)</text>
+    <text x="1190.42" y="309.13" class="annot" text-anchor="start" style="fill: #E69F00; font-size: 9.3px">-0.11</text>
+    <rect x="932" y="332" width="310" height="48" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="5" />
+    <text x="940" y="350" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.4px">4B.2a Pendiente (23p): Δ=+0.060 (p=1.00)</text>
+    <text x="940" y="369" class="annot-muted" text-anchor="start" style="fill: #1E293B; font-size: 9.4px">4B.2b IQR (124 mand.): Δ=+2.30 (p=0.843, USA −15.13)</text>
+  </g>
+  <g>
+    <rect x="186" y="488" width="424" height="294" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  </g>
+  <g>
+    <line x1="186" y1="782" x2="610" y2="782" stroke="#475569" stroke-width="1.2" />
+    <line x1="223.41" y1="488" x2="223.41" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="223.41" y1="782" x2="223.41" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="285.76" y1="488" x2="285.76" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="285.76" y1="782" x2="285.76" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="348.12" y1="488" x2="348.12" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="348.12" y1="782" x2="348.12" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="410.47" y1="488" x2="410.47" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="410.47" y1="782" x2="410.47" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="472.82" y1="488" x2="472.82" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="472.82" y1="782" x2="472.82" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="535.18" y1="488" x2="535.18" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="535.18" y1="782" x2="535.18" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="186" y1="488" x2="186" y2="782" stroke="#475569" stroke-width="1.2" />
+    <line x1="285.76" y1="488" x2="285.76" y2="782" stroke="#475569" stroke-width="1.1" />
+    <line x1="186" y1="614" x2="610" y2="614" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3" />
+  </g>
+  <g>
+    <line x1="285.76" y1="509" x2="368.76" y2="509" stroke="#0072B2" stroke-width="2.8" />
+    <polygon points="368.76,503 374.76,509 368.76,515 362.76,509" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="285.76" y1="551" x2="347.82" y2="551" stroke="#0072B2" stroke-width="2.8" />
+    <polygon points="347.82,545 353.82,551 347.82,557 341.82,551" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="285.76" y1="593" x2="239.98" y2="593" stroke="#0072B2" stroke-width="2.8" />
+    <polygon points="239.98,587 245.98,593 239.98,599 233.98,593" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="285.76" y1="635" x2="438.83" y2="635" stroke="#E69F00" stroke-width="2.8" />
+    <circle cx="438.83" cy="635" r="4.8" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="285.76" y1="677" x2="508.6" y2="677" stroke="#E69F00" stroke-width="2.8" />
+    <circle cx="508.6" cy="677" r="4.8" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="285.76" y1="719" x2="469.66" y2="719" stroke="#E69F00" stroke-width="2.8" />
+    <circle cx="469.66" cy="719" r="4.8" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="285.76" y1="761" x2="478.67" y2="761" stroke="#E69F00" stroke-width="2.8" />
+    <circle cx="478.67" cy="761" r="4.8" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.3" />
+  </g>
+  <g>
+    <text x="186" y="464" class="panel-title" text-anchor="start">D. Q5: Paneles Driscoll-Kraay y Top 4 Países (p≤0.05)</text>
+    <text x="186" y="480" class="panel-subtitle" text-anchor="start">0/85 países y 0/2 paneles confirman herradura tras BH-FDR (q=0.607)</text>
+    <text x="223.41" y="799" class="tick-label" text-anchor="middle">−1</text>
+    <text x="285.76" y="799" class="tick-label" text-anchor="middle">0</text>
+    <text x="348.12" y="799" class="tick-label" text-anchor="middle">+1</text>
+    <text x="410.47" y="799" class="tick-label" text-anchor="middle">+2</text>
+    <text x="472.82" y="799" class="tick-label" text-anchor="middle">+3</text>
+    <text x="535.18" y="799" class="tick-label" text-anchor="middle">+4</text>
+    <text x="398" y="816" class="axis-label" text-anchor="middle">Estadístico t (DK en paneles / HAC en países)</text>
+    <text x="176" y="512.8" class="annot" text-anchor="end" style="fill: #1E293B; font-size: 9.8px">DK Panel: −horacc (40p)</text>
+    <text x="376.76" y="512.6" class="annot-muted" text-anchor="start" style="fill: #0072B2; font-size: 9.4px">p=0.311</text>
+    <text x="176" y="554.8" class="annot" text-anchor="end" style="fill: #1E293B; font-size: 9.8px">DK Panel: −libdem (40p)</text>
+    <text x="355.82" y="554.6" class="annot-muted" text-anchor="start" style="fill: #0072B2; font-size: 9.4px">p=0.455</text>
+    <text x="176" y="596.8" class="annot" text-anchor="end" style="fill: #1E293B; font-size: 9.8px">DK Panel: Polariz. (45p)</text>
+    <text x="293.76" y="596.6" class="annot-muted" text-anchor="start" style="fill: #0072B2; font-size: 9.4px">p=0.326</text>
+    <text x="176" y="638.8" class="tick-label" text-anchor="end" style="fill: #1E293B; font-size: 9.8px">ECU · Eros. (VDE)</text>
+    <text x="446.83" y="638.6" class="annot-muted" text-anchor="start" style="fill: #E69F00; font-size: 9.4px">p=0.017 (q=0.61)</text>
+    <text x="176" y="680.8" class="tick-label" text-anchor="end" style="fill: #1E293B; font-size: 9.8px">PER · Eros. (VDE)</text>
+    <text x="516.6" y="680.6" class="annot-muted" text-anchor="start" style="fill: #E69F00; font-size: 9.4px">p=0.027 (q=0.61)</text>
+    <text x="176" y="722.8" class="tick-label" text-anchor="end" style="fill: #1E293B; font-size: 9.8px">SVK · Pol. (VDE)</text>
+    <text x="477.66" y="722.6" class="annot-muted" text-anchor="start" style="fill: #E69F00; font-size: 9.4px">p=0.033 (q=0.61)</text>
+    <text x="176" y="764.8" class="tick-label" text-anchor="end" style="fill: #1E293B; font-size: 9.8px">PAN · Pol. (VDE)</text>
+    <text x="486.67" y="764.6" class="annot-muted" text-anchor="start" style="fill: #E69F00; font-size: 9.4px">p=0.045 (q=0.61)</text>
+  </g>
+  <g>
+    <rect x="780" y="488" width="470" height="294" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  </g>
+  <g>
+    <line x1="780" y1="782" x2="1250" y2="782" stroke="#475569" stroke-width="1.2" />
+    <line x1="819.5" y1="488" x2="819.5" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="819.5" y1="782" x2="819.5" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="898.49" y1="488" x2="898.49" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="898.49" y1="782" x2="898.49" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="977.48" y1="488" x2="977.48" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="977.48" y1="782" x2="977.48" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="1056.47" y1="488" x2="1056.47" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1056.47" y1="782" x2="1056.47" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="1135.46" y1="488" x2="1135.46" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1135.46" y1="782" x2="1135.46" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="1174.96" y1="488" x2="1174.96" y2="782" stroke="#E2E8F0" stroke-width="1" />
+    <line x1="1174.96" y1="782" x2="1174.96" y2="787" stroke="#475569" stroke-width="1.1" />
+    <line x1="780" y1="488" x2="780" y2="782" stroke="#475569" stroke-width="1.2" />
+    <line x1="977.48" y1="488" x2="977.48" y2="782" stroke="#475569" stroke-width="1.1" />
+  </g>
+  <g>
+    <line x1="977.48" y1="504.33" x2="1174.96" y2="504.33" stroke="#009E73" stroke-width="2.6" />
+    <circle cx="1174.96" cy="504.33" r="4.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="977.48" y1="537" x2="1065.24" y2="537" stroke="#009E73" stroke-width="2.6" />
+    <circle cx="1065.24" cy="537" r="4.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="977.48" y1="569.67" x2="1043.3" y2="569.67" stroke="#009E73" stroke-width="2.6" />
+    <circle cx="1043.3" cy="569.67" r="4.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="977.48" y1="602.33" x2="977.48" y2="602.33" stroke="#475569" stroke-width="2.6" />
+    <circle cx="977.48" cy="602.33" r="4.5" fill="#475569" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="977.48" y1="635" x2="972.42" y2="635" stroke="#475569" stroke-width="2.6" />
+    <circle cx="972.42" cy="635" r="4.5" fill="#475569" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="977.48" y1="667.67" x2="930.79" y2="667.67" stroke="#D55E00" stroke-width="2.6" />
+    <circle cx="930.79" cy="667.67" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="977.48" y1="700.33" x2="910.2" y2="700.33" stroke="#D55E00" stroke-width="2.6" />
+    <circle cx="910.2" cy="700.33" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="977.48" y1="733" x2="892.84" y2="733" stroke="#D55E00" stroke-width="2.6" />
+    <circle cx="892.84" cy="733" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.3" />
+    <line x1="977.48" y1="765.67" x2="822.32" y2="765.67" stroke="#D55E00" stroke-width="2.6" />
+    <circle cx="822.32" cy="765.67" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.3" />
+  </g>
+  <g>
+    <text x="780" y="464" class="panel-title" text-anchor="start">E. Q6 v2.0.4: Sismógrafo Estricto Tipo A (9/29 Evaluados)</text>
+    <text x="780" y="480" class="panel-subtitle" text-anchor="start">0 alertas CSD · 20 prefijos insuficientes · 285 Tipo B bloqueados · AUROC = N/A</text>
+    <text x="819.5" y="799" class="tick-label" text-anchor="middle">−0.8</text>
+    <text x="898.49" y="799" class="tick-label" text-anchor="middle">−0.4</text>
+    <text x="977.48" y="799" class="tick-label" text-anchor="middle">0.0</text>
+    <text x="1056.47" y="799" class="tick-label" text-anchor="middle">+0.4</text>
+    <text x="1135.46" y="799" class="tick-label" text-anchor="middle">+0.8</text>
+    <text x="1174.96" y="799" class="tick-label" text-anchor="middle">+1.0</text>
+    <text x="1015" y="816" class="axis-label" text-anchor="middle">Tendencia Kendall τ_Re(λ_max, 2D) previa a ruptura</text>
+    <text x="770" y="507.93" class="tick-label" text-anchor="end" style="font-size: 9.8px">COL (COL)</text>
+    <text x="1182.96" y="507.93" class="annot-muted" text-anchor="start" style="fill: #009E73; font-size: 9.2px">+1.00 (p=0.117)</text>
+    <text x="770" y="540.6" class="tick-label" text-anchor="end" style="font-size: 9.8px">LUX (MAR)</text>
+    <text x="1073.24" y="540.6" class="annot-muted" text-anchor="start" style="fill: #009E73; font-size: 9.2px">+0.44 (p=0.320)</text>
+    <text x="770" y="573.27" class="tick-label" text-anchor="end" style="font-size: 9.8px">PRT (MAR)</text>
+    <text x="1051.3" y="573.27" class="annot-muted" text-anchor="start" style="fill: #009E73; font-size: 9.2px">+0.33 (p=0.516)</text>
+    <text x="770" y="605.93" class="tick-label" text-anchor="end" style="font-size: 9.8px">NOR (MAR)</text>
+    <text x="985.48" y="605.93" class="annot-muted" text-anchor="start" style="fill: #475569; font-size: 9.2px">+0.00 (p=0.578)</text>
+    <text x="770" y="638.6" class="tick-label" text-anchor="end" style="font-size: 9.8px">SWE (MAR)</text>
+    <text x="985.38" y="638.6" class="annot-muted" text-anchor="start" style="fill: #475569; font-size: 9.2px">-0.03 (p=0.582)</text>
+    <text x="770" y="671.27" class="tick-label" text-anchor="end" style="font-size: 9.8px">ITA (MAR)</text>
+    <text x="985.38" y="671.27" class="annot-muted" text-anchor="start" style="fill: #D55E00; font-size: 9.2px">-0.24 (p=0.546)</text>
+    <text x="770" y="703.93" class="tick-label" text-anchor="end" style="font-size: 9.8px">NLD (MAR)</text>
+    <text x="985.38" y="703.93" class="annot-muted" text-anchor="start" style="fill: #D55E00; font-size: 9.2px">-0.34 (p=0.863)</text>
+    <text x="770" y="736.6" class="tick-label" text-anchor="end" style="font-size: 9.8px">GRC (MAR)</text>
+    <text x="985.38" y="736.6" class="annot-muted" text-anchor="start" style="fill: #D55E00; font-size: 9.2px">-0.43 (p=0.778)</text>
+    <text x="770" y="769.27" class="tick-label" text-anchor="end" style="font-size: 9.8px">IRL (MAR)</text>
+    <text x="985.38" y="769.27" class="annot-muted" text-anchor="start" style="fill: #D55E00; font-size: 9.2px">-0.79 (p=0.974)</text>
+  </g>
+  <g>
+    <line x1="28" y1="818" x2="1252" y2="818" stroke="#E2E8F0" stroke-width="1" />
+    <text x="28" y="836" class="footer-text">Fuente: 3a_manifesto_verdicts.json (Stage 2 Global sellado, 47 países vírgenes, 0 USA en BH-FDR). AUROC Q6 no definible con 0 alertas.</text>
+    <text x="1252" y="836" text-anchor="end" class="footer-text">Paleta Okabe-Ito · Cierre Confirmatorio 3A</text>
+  </g>
+</svg>
