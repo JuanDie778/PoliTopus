@@ -1,0 +1,297 @@
+{
+  "schema_version": "physics_b_v3.0.0",
+  "epistemic_label": "BRAZO_EXPLORATORIO_SECUNDARIO_V3",
+  "included_in_bh_fdr": false,
+  "primary_fdr_m_endpoints": 6,
+  "vparty_h_b1b_sensitivity": {
+    "transform_mode": "raw_unsigned_only",
+    "s_times_raw_net_banned": true,
+    "h_qtr": 4,
+    "arm_H_B1a_base_wear": {
+      "status": "OK",
+      "n_countries": 14,
+      "mean_wear_rate_per_yr": -2.766,
+      "se_cluster": 0.9136,
+      "t_wear": 3.0275,
+      "p_t": 0.00486,
+      "p_wild": 0.004,
+      "p_combined": 0.00486,
+      "ci95_wear_rate": [
+        -4.7398,
+        -0.7922
+      ],
+      "detected": true
+    },
+    "arm_H_B1b_hooke_theta2": {
+      "status": "OK",
+      "n_obs": 73,
+      "n_clusters": 14,
+      "coef": 4.77725,
+      "se_cr1": 3.67485,
+      "t_cr1": 1.3,
+      "p_t_cr1": 0.10809,
+      "p_wild": 0.079,
+      "p_combined": 0.10809,
+      "ci95_cr1": [
+        -3.16179,
+        12.71628
+      ],
+      "detected": false,
+      "theta2_hooke": 4.77725
+    },
+    "era_post1996_wear_contrast": {
+      "status": "OK",
+      "n_obs": 29,
+      "n_clusters": 5,
+      "coef": 3.98512,
+      "se_cr1": 2.11425,
+      "t_cr1": 1.8849,
+      "p_t_cr1": 0.13253,
+      "p_wild": 0.037,
+      "p_combined": 0.13253,
+      "ci95_cr1": [
+        -1.88499,
+        9.85522
+      ],
+      "detected": false
+    },
+    "countries_included": [
+      "ARG",
+      "AUS",
+      "CAN",
+      "CHE",
+      "COL",
+      "CRI",
+      "DEU",
+      "DNK",
+      "ECU",
+      "FRA",
+      "MEX",
+      "POL",
+      "PRT",
+      "VEN"
+    ]
+  },
+  "h_b2_strict_pure_parl_sensitivity": {
+    "status": "OK",
+    "required_stratum": "PARL_NO_TERM_LIMIT",
+    "term_limit_confounded": false,
+    "n_countries": 15,
+    "n_transitions_total": 276,
+    "n_alternations_total": 121,
+    "empirical_turnover_rate": 0.4384,
+    "k_weibull_hat": 1.0288,
+    "k_weibull_bc": 0.8711,
+    "k_weibull_ci95": [
+      null,
+      null
+    ],
+    "lrt_2dll_vs_k1": 0.0885,
+    "t_score_cluster": 0.2225,
+    "p_t_score": 0.41357,
+    "p_markov_sim": 0.837,
+    "p_combined": 0.837,
+    "detected": false,
+    "empirical_hazard_bins": [
+      {
+        "label": "0–4.5 yr",
+        "n_transitions": 109,
+        "n_flips": 43,
+        "empirical_flip_prob": 0.3945
+      },
+      {
+        "label": "4.5–8.5 yr",
+        "n_transitions": 80,
+        "n_flips": 32,
+        "empirical_flip_prob": 0.4
+      },
+      {
+        "label": "8.5–12.5 yr",
+        "n_transitions": 44,
+        "n_flips": 25,
+        "empirical_flip_prob": 0.5682
+      },
+      {
+        "label": ">12.5 yr",
+        "n_transitions": 43,
+        "n_flips": 21,
+        "empirical_flip_prob": 0.4884
+      }
+    ],
+    "era_post1996_hazard_contrast": {
+      "status": "OK",
+      "n_obs": 276,
+      "n_clusters": 15,
+      "coef": 0.02381,
+      "se_cr1": 0.08737,
+      "t_cr1": 0.2725,
+      "p_t_cr1": 0.78918,
+      "p_wild": 0.786,
+      "p_combined": 0.78918,
+      "ci95_cr1": [
+        -0.16357,
+        0.2112
+      ],
+      "detected": false
+    },
+    "countries_included": [
+      "AUS",
+      "AUT",
+      "BEL",
+      "CAN",
+      "DEU",
+      "DNK",
+      "GRC",
+      "IRL",
+      "ISL",
+      "ITA",
+      "LUX",
+      "NLD",
+      "NZL",
+      "SVK",
+      "SWE"
+    ]
+  },
+  "h_b2_pres_term_limited_comparison": {
+    "status": "INSUFFICIENT_COUNTRIES",
+    "required_stratum": "PRES_TERM_LIMITED",
+    "n_countries": 2,
+    "k_weibull_hat": 1.0,
+    "k_weibull_bc": 1.0,
+    "detected": false,
+    "era_post1996_hazard_contrast": {
+      "status": "INSUFFICIENT_COUNTRIES",
+      "n_clusters": 1,
+      "detected": false
+    },
+    "countries_included": [
+      "ARG",
+      "MEX"
+    ]
+  },
+  "h_b2_special_cases_che_fra": [
+    {
+      "country_iso3": "CHE",
+      "stratum": "DIRECTORIAL_MAGIC_FORMULA",
+      "has_exec_term_limit": false,
+      "n_elections": 19,
+      "n_nonzero_transitions": 4,
+      "n_sign_flips": 2,
+      "excluded_from_h_b2_primary": true
+    },
+    {
+      "country_iso3": "FRA",
+      "stratum": "SEMI_PRES_EXEC_LIMIT",
+      "has_exec_term_limit": true,
+      "n_elections": 18,
+      "n_nonzero_transitions": 16,
+      "n_sign_flips": 10,
+      "excluded_from_h_b2_primary": true
+    }
+  ],
+  "h_b3_incl_che_fra_sensitivity": {
+    "status": "OK",
+    "n_countries": 20,
+    "n_elections_total": 393,
+    "unconditional_cost_of_ruling": {
+      "mean_delta_v_inc_pp": -5.0897,
+      "se_cluster": 0.9507,
+      "t_stat": 5.3537,
+      "p_t": 2e-05
+    },
+    "arm_H_B3a_cost_of_ruling_tenure": {
+      "status": "OK",
+      "n_obs": 393,
+      "n_clusters": 20,
+      "coef": -0.12244,
+      "se_cr1": 0.10634,
+      "t_cr1": -1.1514,
+      "p_t_cr1": 0.86807,
+      "p_wild": 1.0,
+      "p_combined": 1.0,
+      "ci95_cr1": [
+        -0.34501,
+        0.10013
+      ],
+      "detected": false,
+      "psi_tenure": -0.12244
+    },
+    "arm_H_B3b_hooke_vote_loss": {
+      "status": "OK",
+      "n_obs": 393,
+      "n_clusters": 20,
+      "coef": -1.00425,
+      "se_cr1": 2.3452,
+      "t_cr1": -0.4282,
+      "p_t_cr1": 0.66335,
+      "p_wild": 1.0,
+      "p_combined": 1.0,
+      "ci95_cr1": [
+        -5.91281,
+        3.90431
+      ],
+      "detected": false,
+      "psi_hooke_e4": -1.00425
+    },
+    "arm_H_B3_marginal_abs_e4": {
+      "status": "OK",
+      "n_obs": 393,
+      "n_clusters": 20,
+      "coef": -1.99293,
+      "se_cr1": 1.72069,
+      "t_cr1": -1.1582,
+      "p_t_cr1": 0.86944,
+      "p_wild": 1.0,
+      "p_combined": 1.0,
+      "ci95_cr1": [
+        -5.59437,
+        1.60851
+      ],
+      "detected": false,
+      "psi_e4_marginal": -1.99293
+    },
+    "era_post1996_vote_contrast": {
+      "status": "OK",
+      "n_obs": 384,
+      "n_clusters": 19,
+      "coef": -2.06946,
+      "se_cr1": 0.85085,
+      "t_cr1": -2.4322,
+      "p_t_cr1": 0.02567,
+      "p_wild": 0.015,
+      "p_combined": 0.02567,
+      "ci95_cr1": [
+        -3.85703,
+        -0.28188
+      ],
+      "detected": false
+    },
+    "countries_included": [
+      "AUS",
+      "AUT",
+      "BEL",
+      "CAN",
+      "CHE",
+      "CZE",
+      "DEU",
+      "DNK",
+      "FIN",
+      "FRA",
+      "GRC",
+      "IRL",
+      "ISL",
+      "ITA",
+      "LUX",
+      "NLD",
+      "NZL",
+      "PRT",
+      "SVK",
+      "SWE"
+    ]
+  },
+  "native_p_odd_mood_skill_oos": {
+    "status": "NO_NATIVE_P_ODD_MOOD_IN_VIRGIN_44",
+    "n_series": 0,
+    "series": []
+  }
+}
