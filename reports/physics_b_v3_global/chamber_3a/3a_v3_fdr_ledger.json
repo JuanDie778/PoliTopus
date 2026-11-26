@@ -1,0 +1,72 @@
+{
+  "schema_version": "physics_b_v3.0.0",
+  "stage_id": "STAGE3_PHYSICS_B_GLOBAL_44",
+  "prereg_sha256": "0a5242b32440d92fdad9073b77c3ee7a68a2e5ae59f9600f8e1eb09303c2d499",
+  "h_b4_verdict_mode": "DICHOTOMOUS_GLOBAL_BILATERAL_PB6",
+  "secondary_exploratory_excluded_from_fdr": true,
+  "m_endpoints": 6,
+  "alpha_cal": 0.02,
+  "q_fdr": 0.05,
+  "rows": [
+    {
+      "id": "PB-1",
+      "hypothesis": "H_B1a",
+      "p_value": 0.001,
+      "q_bh": 0.003,
+      "direction_ok": true,
+      "passed_primary": true
+    },
+    {
+      "id": "PB-2",
+      "hypothesis": "H_B1b",
+      "p_value": 0.06635,
+      "q_bh": 0.1327,
+      "direction_ok": true,
+      "passed_primary": false
+    },
+    {
+      "id": "PB-3",
+      "hypothesis": "H_B2",
+      "p_value": 0.824,
+      "q_bh": 1.0,
+      "direction_ok": true,
+      "passed_primary": false
+    },
+    {
+      "id": "PB-4",
+      "hypothesis": "H_B3a",
+      "p_value": 1.0,
+      "q_bh": 1.0,
+      "direction_ok": false,
+      "passed_primary": false
+    },
+    {
+      "id": "PB-5",
+      "hypothesis": "H_B3b",
+      "p_value": 1.0,
+      "q_bh": 1.0,
+      "direction_ok": false,
+      "passed_primary": false
+    },
+    {
+      "id": "PB-6",
+      "hypothesis": "H_B4",
+      "p_value": 0.001,
+      "q_bh": 0.003,
+      "direction_ok": true,
+      "passed_primary": true
+    }
+  ],
+  "hypothesis_verdicts": {
+    "H_B1": "MATIZADA",
+    "H_B2": "REFUTADA",
+    "H_B3": "REFUTADA",
+    "H_B4": "CONFIRMADA"
+  },
+  "kill_switches": {
+    "KS_HOOKE_triggered": false,
+    "KS_MARKOV_triggered": true,
+    "KS_TOTAL_triggered": true,
+    "n_directional_primary_passed_of_5": 1
+  }
+}

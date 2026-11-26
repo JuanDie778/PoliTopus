@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoliTopus Studio · Panel Visual y de Mando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+  <script src="/static/charts.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <!-- TOP COMMAND BAR -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button id="btn-toggle-sidebar" class="icon-btn mobile-only" type="button" title="Mostrar u ocultar panel de control" aria-label="Alternar barra lateral">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <circle cx="16" cy="16" r="13.5" stroke="#233044" stroke-width="1.5" />
+            <path d="M16 4.5 C22.5 4.5, 27.5 9.5, 27.5 16 C27.5 21.8, 22.8 26.2, 16.5 26.2 C11.2 26.2, 7.2 22.2, 7.2 17 C7.2 12.6, 10.6 9.4, 15 9.4 C18.5 9.4, 21.2 12, 21.2 15.2 C21.2 17.8, 19.1 19.7, 16.4 19.7" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+            <circle cx="16" cy="15.5" r="2.3" fill="#10b981" />
+            <circle cx="16" cy="4.5" r="2" fill="#f59e0b" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>PoliTopus Studio</h1>
+          <p class="brand-subtitle">Laboratorio de Diagnóstico Empírico &amp; Motor Físico Real</p>
+        </div>
+      </div>
+      <span id="health-pill" class="health-pill health-loading" title="Estado del servidor local y motor">
+        <span class="dot"></span>
+        <span id="health-text">Conectando...</span>
+      </span>
+    </div>
+
+    <div class="topbar-center">
+      <div id="mode-badge" class="mode-badge mode-canonical" title="Modo operativo actual del motor PoliTopus">
+        <span class="mode-dot"></span>
+        <span id="mode-badge-text">CANÓNICO EXACTO</span>
+      </div>
+      <span id="runtime-badge" class="runtime-badge hidden" title="Tiempo de ejecución del último análisis real"></span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-analyze" class="btn btn-primary" type="button" title="Ejecutar motor físico real PoliTopus (Ctrl+Enter)">
+        <span class="btn-spinner hidden" id="analyze-spinner" aria-hidden="true"></span>
+        <svg class="btn-icon" id="analyze-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none" />
+        </svg>
+        <span id="btn-analyze-label">Aplicar Motor PoliTopus</span>
+      </button>
+      <button id="btn-reset-canonical" class="btn btn-ghost" type="button" title="Restaurar tramo completo y parámetros canónicos exactos">
+        Reset a Canónico
+      </button>
+      <div class="btn-group">
+        <button id="btn-export-md" class="btn btn-secondary" type="button" disabled title="Exportar informe completo en Markdown">
+          Exportar Diagnóstico (MD)
+        </button>
+        <button id="btn-export-json" class="btn btn-secondary" type="button" disabled title="Exportar snapshot JSON del análisis">
+          Exportar JSON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SHELL -->
+  <div class="workspace-shell">
+    <!-- LEFT CONTROL SIDEBAR -->
+    <aside id="sidebar" class="sidebar" aria-label="Controles del laboratorio">
+      <!-- PASO 1: SELECCIONAR SERIE -->
+      <section class="control-section" data-section="step1">
+        <button class="section-toggle" type="button" aria-expanded="true" data-target="step1-body">
+          <span class="step-index">01</span>
+          <span class="section-title">Paso 1 · Seleccionar Serie</span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="step1-body" class="section-body">
+          <div class="segmented-tabs" role="tablist" aria-label="Fuente de serie">
+            <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-source-tab="presets">
+              Series Óptimas
+            </button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-source-tab="catalog">
+              Catálogo 48 Países
+            </button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-source-tab="oracles">
+              Oráculos Sintéticos
+            </button>
+          </div>
+
+          <!-- SUBTAB 1A: PRESETS -->
+          <div id="source-pane-presets" class="source-pane active">
+            <div class="preset-search-row">
+              <input id="preset-filter-input" class="input-field" type="search" placeholder="Filtrar presets por país, tipo o hallazgo..." autocomplete="off" />
+            </div>
+            <div id="presets-container" class="presets-container">
+              <div class="skeleton-loader">Cargando catálogo de series óptimas...</div>
+            </div>
+          </div>
+
+          <!-- SUBTAB 1B: CATALOGO 48 PAISES -->
+          <div id="source-pane-catalog" class="source-pane">
+            <div class="form-grid-2">
+              <label class="field-label">
+                <span>País (ISO3)</span>
+                <select id="cat-country" class="select-field">
+                  <option value="">Todos los países</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span>Cadencia</span>
+                <select id="cat-clock" class="select-field">
+                  <option value="">Todas</option>
+                </select>
+              </label>
+            </div>
+            <label class="field-label">
+              <span>Familia</span>
+              <select id="cat-family" class="select-field">
+                <option value="">Todas las familias</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span>Buscar tensor (<span id="cat-count">0</span> / <span id="cat-total">585</span>)</span>
+              <input id="cat-search" class="input-field" type="search" placeholder="Ej. ESP, GALLUP, MARPOR, L1_LINEAR..." autocomplete="off" />
+            </label>
+            <label class="field-label">
+              <span>Selector de Tensor</span>
+              <select id="cat-tensor-select" class="select-field mono" size="8" aria-label="Lista de tensores filtrados"></select>
+            </label>
+            <button id="btn-load-selected-tensor" class="btn btn-secondary btn-block" type="button">
+              Cargar Tensor Seleccionado
+            </button>
+          </div>
+
+          <!-- SUBTAB 1C: ORACULOS SINTETICOS -->
+          <div id="source-pane-oracles" class="source-pane">
+            <label class="field-label">
+              <span>Oráculo Físico (Verdad Conocida)</span>
+              <select id="oracle-select" class="select-field"></select>
+            </label>
+            <p id="oracle-description" class="helper-note"></p>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <label for="oracle-r-cycles">Ciclos en el tramo (<code>r_cycles</code>)</label>
+                <span id="oracle-r-cycles-val" class="mono-val">3.2</span>
+              </div>
+              <input id="oracle-r-cycles" type="range" min="1.0" max="8.0" step="0.1" value="3.2" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <label for="oracle-zeta">Amortiguamiento (<code>zeta</code>)</label>
+                <span id="oracle-zeta-val" class="mono-val">0.08</span>
+              </div>
+              <input id="oracle-zeta" type="range" min="0.00" max="1.00" step="0.01" value="0.08" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <label for="oracle-n-obs">Observaciones (<code>n_obs</code>)</label>
+                <span id="oracle-n-obs-val" class="mono-val">120</span>
+              </div>
+              <input id="oracle-n-obs" type="range" min="20" max="360" step="4" value="120" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <label for="oracle-span-yr">Duración en años (<code>span_yr</code>)</label>
+                <span id="oracle-span-yr-val" class="mono-val">60</span>
+              </div>
+              <input id="oracle-span-yr" type="range" min="15" max="150" step="5" value="60" />
+            </div>
+
+            <div class="field-label">
+              <span>Semilla RNG (<code>seed</code>)</span>
+              <div class="inline-input-row">
+                <input id="oracle-seed" class="input-field mono" type="number" step="1" value="20261120" />
+                <button id="btn-random-seed" class="btn btn-ghost btn-sm" type="button" title="Generar nueva semilla aleatoria">
+                  Aleatoria
+                </button>
+              </div>
+            </div>
+
+            <button id="btn-generate-oracle" class="btn btn-cyan btn-block" type="button">
+              Generar Oráculo
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 2: TRAMO OPTIMO -->
+      <section class="control-section" data-section="step2">
+        <button class="section-toggle" type="button" aria-expanded="true" data-target="step2-body">
+          <span class="step-index">02</span>
+          <span class="section-title">Paso 2 · Tramo Óptimo [t_inicio, t_fin]</span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="step2-body" class="section-body">
+          <div class="dual-range-wrapper">
+            <div class="dual-range-track">
+              <div id="dual-range-fill" class="dual-range-fill"></div>
+            </div>
+            <input id="range-t-start" class="dual-range-input" type="range" min="1900" max="2025" step="0.25" value="1945" aria-label="Año de inicio del tramo" />
+            <input id="range-t-end" class="dual-range-input" type="range" min="1900" max="2025" step="0.25" value="2025" aria-label="Año de fin del tramo" />
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field-label">
+              <span>t_inicio (año)</span>
+              <input id="input-t-start" class="input-field mono" type="number" step="0.25" />
+            </label>
+            <label class="field-label">
+              <span>t_fin (año)</span>
+              <input id="input-t-end" class="input-field mono" type="number" step="0.25" />
+            </label>
+          </div>
+
+          <div class="chip-button-row" aria-label="Atajos de tramo temporal">
+            <button class="chip-btn" type="button" data-window-preset="full">Tramo Completo</button>
+            <button class="chip-btn" type="button" data-window-preset="post1945">Post-1945</button>
+            <button class="chip-btn" type="button" data-window-preset="post1980">Post-1980</button>
+            <button class="chip-btn" type="button" data-window-preset="pre1996">Pre-1996 (S1_DEV)</button>
+          </div>
+
+          <div class="crop-stats-bar">
+            <div class="crop-stat">
+              <span class="stat-k">N selec.</span>
+              <span id="crop-stat-n" class="stat-v mono">—</span>
+            </div>
+            <div class="crop-stat">
+              <span class="stat-k">Span</span>
+              <span id="crop-stat-span" class="stat-v mono">—</span>
+            </div>
+            <div class="crop-stat">
+              <span class="stat-k">Cadencia</span>
+              <span id="crop-stat-clock" class="stat-v mono">—</span>
+            </div>
+          </div>
+
+          <div id="crop-warning-chip" class="warning-chip hidden" role="status"></div>
+
+          <div class="divider-label">Capas Visuales (Fase 1)</div>
+          <div class="checkbox-stack">
+            <label class="check-row">
+              <input id="opt-show-se" type="checkbox" checked />
+              <span>Mostrar Banda SE (±1 SE)</span>
+            </label>
+            <label class="check-row">
+              <input id="opt-show-cabinets" type="checkbox" checked />
+              <span>Mostrar Episodios de Gobierno (Izq/Der)</span>
+            </label>
+            <label class="check-row">
+              <input id="opt-show-pelt" type="checkbox" checked />
+              <span>Mostrar Rupturas PELT Stage 2</span>
+            </label>
+            <label class="check-row">
+              <input id="opt-zscore" type="checkbox" />
+              <span>Estandarizar canales (Z-score)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 3: AFINACION EN VIVO (COLLAPSIBLE DRAWER) -->
+      <section class="control-section" data-section="step3">
+        <button class="section-toggle" type="button" aria-expanded="false" data-target="step3-body">
+          <span class="step-index">03</span>
+          <span class="section-title">Paso 3 · Afinación en Vivo</span>
+          <span id="tuning-dirty-badge" class="mini-badge badge-amber hidden">Ajustado</span>
+          <span class="chevron" aria-hidden="true">▸</span>
+        </button>
+        <div id="step3-body" class="section-body collapsed">
+          <div class="field-label">
+            <span>Velocidad de Subrogados</span>
+            <div class="segmented-tabs compact" role="radiogroup" aria-label="Velocidad de subrogados">
+              <button class="seg-tab active" type="button" data-surrogate-speed="canonical">
+                Canónico Exacto (199/249)
+              </button>
+              <button class="seg-tab" type="button" data-surrogate-speed="fast">
+                Rápido (49 subrogados)
+              </button>
+            </div>
+          </div>
+
+          <div class="divider-label">Proyección de Canales</div>
+          <label class="field-label">
+            <span>Eje X / Canal 0</span>
+            <select id="knob-ch0" class="select-field mono"></select>
+          </label>
+          <label class="field-label">
+            <span>Eje Y / Canal 1</span>
+            <select id="knob-ch1" class="select-field mono"></select>
+          </label>
+          <div id="channel-lock-warning" class="warning-chip hidden"></div>
+
+          <label class="check-row">
+            <input id="knob-use-raw" type="checkbox" />
+            <span>Usar <code>state_raw</code> en lugar de <code>state_unbounded</code> (M6)</span>
+          </label>
+
+          <div class="form-grid-2">
+            <label class="field-label">
+              <span><code>pair_mode</code></span>
+              <select id="knob-pair-mode" class="select-field mono">
+                <option value="">Automático del plano</option>
+                <option value="conjugate_2d">conjugate_2d</option>
+                <option value="ideology_kinematic">ideology_kinematic</option>
+                <option value="ideology_polarization">ideology_polarization</option>
+                <option value="institutional_polarization">institutional_polarization</option>
+                <option value="competition_2d">competition_2d</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span><code>noise_regime</code></span>
+              <select id="knob-noise-regime" class="select-field mono">
+                <option value="GSJS">GSJS</option>
+                <option value="MEAN_SE2">MEAN_SE2</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="divider-label">Perillas Reales <code>Gate2Config</code></div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <label for="knob-spline-lambda"><code>spline_lambda_scale</code></label>
+              <span id="knob-spline-lambda-val" class="mono-val">1.0</span>
+            </div>
+            <input id="knob-spline-lambda" type="range" min="0.1" max="10.0" step="0.1" value="1.0" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <label for="knob-wsindy-ntest"><code>wsindy_n_test_funcs</code></label>
+              <span id="knob-wsindy-ntest-val" class="mono-val">28</span>
+            </div>
+            <input id="knob-wsindy-ntest" type="range" min="10" max="48" step="1" value="28" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <label for="knob-wsindy-support"><code>wsindy_support_frac</code></label>
+              <span id="knob-wsindy-support-val" class="mono-val">0.16</span>
+            </div>
+            <input id="knob-wsindy-support" type="range" min="0.08" max="0.35" step="0.01" value="0.16" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <label for="knob-wsindy-min-nobs"><code>wsindy_min_nobs</code></label>
+              <span id="knob-wsindy-min-nobs-val" class="mono-val">28</span>
+            </div>
+            <input id="knob-wsindy-min-nobs" type="range" min="12" max="40" step="1" value="28" />
+          </div>
+
+          <div class="field-label">
+            <span><code>wsindy_stlsq_thresholds</code></span>
+            <input id="knob-stlsq-thresholds" class="input-field mono" type="text" value="0.05, 0.14, 0.28" />
+            <div class="chip-button-row compact">
+              <button class="chip-btn" type="button" data-stlsq-preset="0.05, 0.14, 0.28">Canónico</button>
+              <button class="chip-btn" type="button" data-stlsq-preset="0.02, 0.08, 0.16">Sensible</button>
+              <button class="chip-btn" type="button" data-stlsq-preset="0.10, 0.22, 0.40">Estricto</button>
+            </div>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <label for="knob-gls-min-cycles"><code>gls_min_cycles_in_span</code></label>
+              <span id="knob-gls-min-cycles-val" class="mono-val">1.75</span>
+            </div>
+            <input id="knob-gls-min-cycles" type="range" min="1.0" max="3.0" step="0.05" value="1.75" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <label for="knob-gls-nyquist"><code>gls_nyquist_factor</code></label>
+              <span id="knob-gls-nyquist-val" class="mono-val">0.55</span>
+            </div>
+            <input id="knob-gls-nyquist" type="range" min="0.30" max="0.80" step="0.05" value="0.55" />
+          </div>
+
+          <div class="divider-label">Módulos Opcionales</div>
+          <div class="checkbox-stack">
+            <label class="check-row">
+              <input id="knob-compute-wwz" type="checkbox" checked />
+              <span>Calcular WWZ Morlet</span>
+            </label>
+            <label class="check-row">
+              <input id="knob-eval-horseshoe" type="checkbox" checked />
+              <span>Evaluar Herradura H1c</span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- MAIN ANALYTICAL WORKSPACE -->
+    <main class="workspace" id="main-workspace">
+      <!-- WORKSPACE MODE SWITCHER -->
+      <nav class="workspace-mode-bar" role="tablist" aria-label="Laboratorio activo">
+        <button id="tab-workspace-diagnostic" class="ws-mode-tab active" type="button" role="tab" aria-selected="true" data-workspace-tab="diagnostic">
+          <span class="ws-tab-dot ws-dot-cyan"></span>
+          <span>Motor Diagnóstico (v1.2 / v2.0)</span>
+        </button>
+        <button id="tab-workspace-physics-b" class="ws-mode-tab" type="button" role="tab" aria-selected="false" data-workspace-tab="physics-b">
+          <span class="ws-tab-dot ws-dot-emerald"></span>
+          <span>Física B · Termostato Híbrido</span>
+          <span class="mini-badge badge-emerald">Sandbox 4P + Oráculos</span>
+        </button>
+        <div class="ws-mode-spacer"></div>
+        <span id="pb-global-lock-pill" class="pill pill-emerald hidden" title="Cuarentena criptográfica v3.0">
+          44 Países Vírgenes Bloqueados · 0 Fugas
+        </span>
+      </nav>
+
+      <!-- GLOBAL ALERT BANNER (Plotly CDN / Backend errors) -->
+      <div id="global-alert" class="global-alert hidden" role="alert"></div>
+
+      <!-- ====================================================================
+           WORKSPACE 1: MOTOR DIAGNOSTICO (EXISTENTE 100% INTACTO)
+           ==================================================================== -->
+      <div id="diagnostic-workspace" class="workspace-pane active">
+      <!-- SERIES HEADER STRIP -->
+      <section class="series-header-strip" aria-label="Metadatos de la serie activa">
+        <div class="series-identity">
+          <div class="series-id-row">
+            <h2 id="hdr-tensor-id" class="mono">Cargando serie...</h2>
+            <span id="hdr-country" class="pill pill-slate">—</span>
+            <span id="hdr-causal-class" class="pill pill-emerald">Tipo —</span>
+            <span id="hdr-verdict" class="pill pill-cyan">—</span>
+            <span id="hdr-sealed-pill" class="pill pill-violet hidden"></span>
+          </div>
+          <div class="series-sub-row">
+            <span id="hdr-family" class="mono muted">—</span>
+            <span class="sep">·</span>
+            <span id="hdr-plane" class="muted">Plano: —</span>
+          </div>
+        </div>
+        <div class="series-metrics-strip">
+          <div class="mini-metric">
+            <span class="k">Span</span>
+            <span id="hdr-span" class="v mono">—</span>
+          </div>
+          <div class="mini-metric">
+            <span class="k">N total</span>
+            <span id="hdr-nobs" class="v mono">—</span>
+          </div>
+          <div class="mini-metric">
+            <span class="k">SNR mín</span>
+            <span id="hdr-snr" class="v mono">—</span>
+          </div>
+          <div class="mini-metric">
+            <span class="k">Max Gap</span>
+            <span id="hdr-maxgap" class="v mono">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FASE 1: INSPECCION VISUAL DE SERIES TEMPORALES -->
+      <section id="phase1-section" class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-group">
+            <span class="phase-tag phase-tag-1">FASE 1</span>
+            <h3>Inspección Visual de Series Temporales</h3>
+          </div>
+          <div class="phase-toolbar">
+            <button id="btn-use-zoom" class="btn btn-ghost btn-sm hidden" type="button" title="Aplicar el rango horizontal del zoom actual en Plotly como tramo activo">
+              Usar zoom actual como tramo
+            </button>
+            <div id="post-run-overlay-toggles" class="overlay-toggles hidden">
+              <label class="toggle-pill">
+                <input id="opt-overlay-spline" type="checkbox" checked />
+                <span class="swatch swatch-cyan"></span>
+                <span>Spline Suavizado PoliTopus</span>
+              </label>
+              <label class="toggle-pill">
+                <input id="opt-overlay-ode" type="checkbox" checked />
+                <span class="swatch swatch-amber"></span>
+                <span>Predicción 1-Paso ODE WSINDy</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-frame">
+          <div id="chart-timeseries" class="plotly-box plotly-timeseries"></div>
+        </div>
+
+        <div id="channel-meta-strip" class="channel-meta-strip" aria-label="Metadatos por canal"></div>
+      </section>
+
+      <!-- FASE 2: PANEL DE RESULTADOS POLITOPUS -->
+      <section id="phase2-section" class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-group">
+            <span class="phase-tag phase-tag-2">FASE 2</span>
+            <h3>Panel de Resultados PoliTopus</h3>
+            <span id="phase2-run-subtitle" class="muted mono small"></span>
+          </div>
+          <div id="phase2-bridge-badge" class="pill pill-slate hidden"></div>
+        </div>
+
+        <!-- PRE-RUN INVITE BANNER -->
+        <div id="phase2-empty" class="invite-banner">
+          <div class="invite-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+              <circle cx="24" cy="24" r="21" stroke="#233044" stroke-width="1.5" stroke-dasharray="3 3" />
+              <path d="M24 8 C33 8, 40 15, 40 24 C40 32.5, 33 38.5, 24.5 38.5 C16.5 38.5, 11 32.8, 11 25 C11 18.2, 16.2 13.5, 22.8 13.5 C28 13.5, 31.8 17.4, 31.8 22.5 C31.8 26.5, 28.5 29.5, 24.5 29.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="24.5" cy="23.5" r="3" fill="#10b981" />
+            </svg>
+          </div>
+          <div class="invite-copy">
+            <h4>Motor físico listo para diagnóstico</h4>
+            <p>
+              Inspecciona primero si la serie coincide con tu intuición, ajusta el tramo óptimo y pulsa
+              <strong>Aplicar Motor PoliTopus</strong> para ver la ecuación, el atractor de fase y las métricas reales.
+            </p>
+          </div>
+          <button id="btn-invite-run" class="btn btn-primary" type="button">
+            Aplicar Motor PoliTopus
+          </button>
+        </div>
+
+        <!-- POST-RUN RESULTS CONTAINER -->
+        <div id="phase2-results" class="phase2-results hidden">
+          <!-- ENGINE WARNINGS -->
+          <div id="analysis-warnings" class="analysis-warnings hidden"></div>
+
+          <!-- DIAGNOSTIC HINTS & SEALED / ORACLE COMPARISON -->
+          <div class="hints-comparison-grid">
+            <div class="subpanel">
+              <div class="subpanel-header">
+                <h4>Pistas Físicas de Diagnóstico</h4>
+                <span id="hints-count-badge" class="mini-badge badge-cyan">0</span>
+              </div>
+              <ul id="diagnostic-hints-list" class="hints-list"></ul>
+            </div>
+
+            <div class="subpanel">
+              <div class="subpanel-header">
+                <h4 id="comparison-card-title">Comparación Referencia Sellada</h4>
+                <span id="comparison-source-badge" class="mini-badge badge-violet">—</span>
+              </div>
+              <div id="comparison-card-body" class="comparison-body"></div>
+            </div>
+          </div>
+
+          <!-- 8 KPI TELEMETRY CARDS -->
+          <div id="kpi-grid" class="kpi-grid" aria-label="Indicadores clave de telemetría física"></div>
+
+          <!-- 2-COLUMN CORE PHYSICS GRID -->
+          <div class="core-physics-grid">
+            <!-- LEFT: 2D PHASE PORTRAIT -->
+            <div class="subpanel physics-panel">
+              <div class="subpanel-header wrap">
+                <h4>Atractor / Retrato de Fase 2D</h4>
+                <div class="inline-toggles">
+                  <label class="mini-toggle">
+                    <input id="phase-opt-vf" type="checkbox" checked />
+                    <span>Campo</span>
+                  </label>
+                  <label class="mini-toggle">
+                    <input id="phase-opt-conic" type="checkbox" checked />
+                    <span>Cónica</span>
+                  </label>
+                  <label class="mini-toggle">
+                    <input id="phase-opt-raw" type="checkbox" checked />
+                    <span>Crudo</span>
+                  </label>
+                  <label class="mini-toggle">
+                    <input id="phase-opt-arrows" type="checkbox" checked />
+                    <span>Flechas</span>
+                  </label>
+                </div>
+              </div>
+              <div id="chart-phase" class="plotly-box plotly-phase"></div>
+              <div id="eigenvalues-bar" class="eigenvalues-bar"></div>
+            </div>
+
+            <!-- RIGHT: SYMBOLIC WSINDY ODE & BIC TABLE -->
+            <div class="subpanel physics-panel">
+              <div class="subpanel-header wrap">
+                <h4>Ecuación Simbólica WSINDy &amp; Selección BIC</h4>
+                <div class="ode-header-controls">
+                  <span id="ode-preview-badge" class="mini-badge badge-emerald">Modelo Seleccionado</span>
+                  <button id="btn-ode-reset-selected" class="btn btn-ghost btn-xs hidden" type="button">
+                    Volver al óptimo
+                  </button>
+                </div>
+              </div>
+
+              <div class="ode-card">
+                <div id="ode-equation-display" class="ode-math-display"></div>
+                <div id="ode-equation-meta" class="ode-meta-line mono"></div>
+              </div>
+
+              <div class="subblock-title">
+                <span>Modelos Candidatos (<code>L0–L3</code>)</span>
+                <span class="muted small">Haz clic en cualquier fila para inspeccionar su ecuación</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table" id="bic-candidates-table">
+                  <thead>
+                    <tr>
+                      <th>Biblioteca</th>
+                      <th>Umbral</th>
+                      <th>k</th>
+                      <th>RSS</th>
+                      <th>BIC</th>
+                      <th>ΔBIC</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bic-candidates-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="subblock-title">
+                <span>Probabilidades de Inclusión E-SINDy</span>
+                <span class="muted small mono">Umbral activo = 0.60</span>
+              </div>
+              <div id="esindy-bars" class="esindy-bars"></div>
+            </div>
+          </div>
+
+          <!-- TABBED DEEP-DIAGNOSTICS DOCK -->
+          <div class="diagnostics-dock">
+            <div class="dock-tabs" role="tablist" aria-label="Diagnósticos profundos">
+              <button class="dock-tab active" type="button" role="tab" aria-selected="true" data-dock-tab="gls">
+                Espectro GLS vs Nulo Rojo
+              </button>
+              <button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-tab="residuals">
+                Residuos y Velocidad
+              </button>
+              <button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-tab="wwz">
+                Espectrograma WWZ Morlet
+              </button>
+              <button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-tab="horseshoe">
+                Curvatura Herradura H1c
+              </button>
+              <button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-tab="raw">
+                Veredicto Sellado &amp; JSON Crudo
+              </button>
+            </div>
+
+            <div class="dock-content">
+              <!-- TAB 1: GLS -->
+              <div id="dock-pane-gls" class="dock-pane active">
+                <div class="dock-pane-toolbar">
+                  <div id="gls-summary-pills" class="inline-pills"></div>
+                  <div class="segmented-tabs compact">
+                    <button class="seg-tab active" type="button" data-gls-axis="period">Período (años)</button>
+                    <button class="seg-tab" type="button" data-gls-axis="freq">Frecuencia (cpy)</button>
+                  </div>
+                </div>
+                <div id="chart-gls" class="plotly-box plotly-dock"></div>
+              </div>
+
+              <!-- TAB 2: RESIDUALS & VELOCITY -->
+              <div id="dock-pane-residuals" class="dock-pane">
+                <div class="dock-pane-toolbar">
+                  <div id="residuals-summary-pills" class="inline-pills"></div>
+                </div>
+                <div id="chart-residuals" class="plotly-box plotly-dock-tall"></div>
+              </div>
+
+              <!-- TAB 3: WWZ -->
+              <div id="dock-pane-wwz" class="dock-pane">
+                <div class="dock-pane-toolbar">
+                  <div id="wwz-summary-pills" class="inline-pills"></div>
+                </div>
+                <div id="chart-wwz" class="plotly-box plotly-dock"></div>
+              </div>
+
+              <!-- TAB 4: HORSESHOE H1c -->
+              <div id="dock-pane-horseshoe" class="dock-pane">
+                <div class="dock-pane-toolbar">
+                  <div id="horseshoe-summary-pills" class="inline-pills"></div>
+                </div>
+                <div id="chart-horseshoe" class="plotly-box plotly-dock"></div>
+              </div>
+
+              <!-- TAB 5: SEALED VERDICT & RAW JSON -->
+              <div id="dock-pane-raw" class="dock-pane">
+                <div class="raw-dock-grid">
+                  <div class="subpanel">
+                    <div class="subpanel-header">
+                      <h4>Tabla Comparativa · Vivo vs Sellado</h4>
+                      <span id="raw-sealed-source" class="mini-badge badge-violet">—</span>
+                    </div>
+                    <div class="table-scroll">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th>Métrica</th>
+                            <th>Ejecución Viva</th>
+                            <th>Referencia Sellada</th>
+                            <th>Estado</th>
+                          </tr>
+                        </thead>
+                        <tbody id="sealed-diff-tbody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="subpanel">
+                    <div class="subpanel-header">
+                      <h4>Inspección JSON Crudo del Motor</h4>
+                      <button id="btn-copy-raw-json" class="btn btn-ghost btn-xs" type="button">
+                        Copiar JSON
+                      </button>
+                    </div>
+                    <div id="raw-json-accordions" class="raw-json-accordions"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div> <!-- /#diagnostic-workspace -->
+
+      <!-- ====================================================================
+           WORKSPACE 2: FISICA B (SANDBOX 4 PAISES + ORACULOS SINTETICOS)
+           ==================================================================== -->
+      <div id="physics-b-workspace" class="workspace-pane hidden" aria-label="Panel visual de Física B">
+        <!-- HEADER & FIREWALL BAR -->
+        <section class="series-header-strip pb-header-strip">
+          <div class="series-identity">
+            <div class="series-id-row">
+              <h2 id="pb-target-title">Física B · Termostato Forzado Híbrido</h2>
+              <span id="pb-target-badge" class="pill pill-cyan">Sandbox 4P</span>
+              <span id="pb-stratum-badge" class="pill pill-violet">—</span>
+              <span id="pb-firewall-badge" class="pill pill-emerald">non_sandbox_opened = 0</span>
+            </div>
+            <div class="series-sub-row">
+              <span id="pb-target-desc" class="muted">
+                Selecciona un país del sandbox {ESP, GBR, NOR, USA} o un oráculo sintético v3.0. Prohibido s(t)·raw_net; 44 países vírgenes bloqueados.
+              </span>
+            </div>
+          </div>
+          <div class="pb-oracle-seed-box hidden" id="pb-seed-controls">
+            <label class="field-label compact">
+              <span>Semilla Oráculo</span>
+              <div class="inline-input-row">
+                <input id="pb-oracle-seed" class="input-field mono" type="number" step="1" value="20261130" />
+                <button id="pb-btn-reload-oracle" class="btn btn-cyan btn-sm" type="button">Regenerar</button>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- TARGET SELECTOR BAR -->
+        <section class="phase-card pb-selector-card">
+          <div class="pb-selector-rows">
+            <div class="pb-selector-group">
+              <span class="pb-group-label">Sandbox 4 Países (Autorizados)</span>
+              <div id="pb-sandbox-buttons" class="pb-btn-row" role="group" aria-label="Países Sandbox Física B"></div>
+            </div>
+            <div class="pb-selector-group">
+              <span class="pb-group-label">Oráculos Sintéticos v3.0 (Panel Calibrado)</span>
+              <div id="pb-oracle-buttons" class="pb-btn-row" role="group" aria-label="Oráculos Sintéticos Física B"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI STRIP -->
+        <div id="pb-kpi-grid" class="kpi-grid pb-kpi-grid" aria-label="Métricas clave Física B"></div>
+
+        <!-- 2x2 VISUALIZATION GRID -->
+        <div class="pb-charts-grid">
+          <!-- CHART 1: R_cab - R_parl vs RAW RILE -->
+          <section class="subpanel pb-chart-card">
+            <div class="subpanel-header wrap">
+              <div>
+                <h4>1. Forzamiento MARPOR Centrado (<code>R_cab − R_parl</code>) vs Crudo</h4>
+                <p id="pb-chart1-sub" class="muted small">Corrección causal cero look-ahead del sesgo estructural izquierdo en RILE.</p>
+              </div>
+              <span id="pb-chart1-badge" class="mini-badge badge-cyan">Tipo A</span>
+            </div>
+            <div id="chart-pb-marpor" class="plotly-box plotly-pb"></div>
+            <div id="pb-sign-corrections-bar" class="pb-footnote mono"></div>
+          </section>
+
+          <!-- CHART 2: WITHIN-TERM APPROVAL WEAR (NO CLIFFS) & HOOKE -->
+          <section class="subpanel pb-chart-card">
+            <div class="subpanel-header wrap">
+              <div>
+                <h4>2. Desgaste Intralegislatura (Sin Saltos) &amp; Hooke <code>|u_rel|</code></h4>
+                <p id="pb-chart2-sub" class="muted small">Pendientes estrictamente dentro de mandato; prohibido <code>s(t)·raw_net</code>.</p>
+              </div>
+              <div class="segmented-tabs compact">
+                <button class="seg-tab active" type="button" data-pb-wear-mode="trajectories">Mandatos</button>
+                <button class="seg-tab" type="button" data-pb-wear-mode="hooke">Hooke θ₂</button>
+              </div>
+            </div>
+            <div id="chart-pb-wear" class="plotly-box plotly-pb"></div>
+            <div id="pb-wear-note" class="pb-footnote mono"></div>
+          </section>
+
+          <!-- CHART 3: ELECTORAL ALTERNATION HAZARD vs MARKOV NULL + DELTA V_INC -->
+          <section class="subpanel pb-chart-card">
+            <div class="subpanel-header wrap">
+              <div>
+                <h4>3. Curva de Hazard Electoral vs Nulo Markov &amp; <code>ΔV_inc</code></h4>
+                <p id="pb-chart3-sub" class="muted small">Weibull discreto-exacto (solo elecciones ejecutivas) vs tasa Markov plana <code>p₀</code>.</p>
+              </div>
+              <div class="segmented-tabs compact">
+                <button class="seg-tab active" type="button" data-pb-haz-mode="hazard">Hazard Weibull</button>
+                <button class="seg-tab" type="button" data-pb-haz-mode="votes">Voto ΔV_inc</button>
+              </div>
+            </div>
+            <div id="chart-pb-hazard" class="plotly-box plotly-pb"></div>
+            <div id="pb-hazard-note" class="pb-footnote mono"></div>
+          </section>
+
+          <!-- CHART 4: PRE-1996 vs POST-1996 CONTRAST (KM / COX PH + BARS) -->
+          <section class="subpanel pb-chart-card">
+            <div class="subpanel-header wrap">
+              <div>
+                <h4>4. Contraste <code>Pre-1996</code> vs <code>Post-1996</code> (Censura Real)</h4>
+                <p id="pb-chart4-sub" class="muted small">Supervivencia Kaplan-Meier + Cox PH con censura por la derecha (corrige Q4 4B.1).</p>
+              </div>
+              <div class="segmented-tabs compact">
+                <button class="seg-tab active" type="button" data-pb-era-mode="km">Kaplan-Meier</button>
+                <button class="seg-tab" type="button" data-pb-era-mode="bars">Resumen Eras</button>
+              </div>
+            </div>
+            <div id="chart-pb-era" class="plotly-box plotly-pb"></div>
+            <div id="pb-era-note" class="pb-footnote mono"></div>
+          </section>
+        </div>
+      </div> <!-- /#physics-b-workspace -->
+    </main>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+{
+  "prereg_version": "PREREGISTRO_v3.0_PHYSICS_B",
+  "schema_version": "physics_b_v3.0.0",
+  "blindness_attestation": {
+    "non_sandbox_files_opened_count": 0,
+    "s2_oos_files_opened_count": 0,
+    "npz_files_opened_count": 0,
+    "parquet_files_opened_count": 0,
+    "raw_data_files_opened_count": 0
+  },
+  "stage_contract": {
+    "stage_id": "STAGE3_PHYSICS_B_GLOBAL_44",
+    "active_wave": "v2.0b_marpor",
+    "virgin_44_count": 44,
+    "virgin_44_iso3": [
+      "ARG",
+      "AUS",
+      "AUT",
+      "BEL",
+      "BOL",
+      "BRA",
+      "CAN",
+      "CHE",
+      "CHL",
+      "COL",
+      "CRI",
+      "CZE",
+      "DEU",
+      "DNK",
+      "DOM",
+      "ECU",
+      "EST",
+      "FIN",
+      "FRA",
+      "GRC",
+      "GTM",
+      "HND",
+      "HUN",
+      "IRL",
+      "ISL",
+      "ITA",
+      "LTU",
+      "LUX",
+      "LVA",
+      "MEX",
+      "NIC",
+      "NLD",
+      "NZL",
+      "PAN",
+      "PER",
+      "POL",
+      "PRT",
+      "PRY",
+      "SLV",
+      "SVK",
+      "SVN",
+      "SWE",
+      "URY",
+      "VEN"
+    ],
+    "sandbox_4_excluded": [
+      "ESP",
+      "GBR",
+      "NOR",
+      "USA"
+    ],
+    "constitutional_strata": {
+      "DIRECTORIAL_MAGIC_FORMULA": [
+        "CHE"
+      ],
+      "PARL_NO_TERM_LIMIT": [
+        "AUS",
+        "AUT",
+        "BEL",
+        "CAN",
+        "CZE",
+        "DEU",
+        "DNK",
+        "EST",
+        "FIN",
+        "GRC",
+        "HUN",
+        "IRL",
+        "ISL",
+        "ITA",
+        "LTU",
+        "LUX",
+        "LVA",
+        "NLD",
+        "NZL",
+        "POL",
+        "PRT",
+        "SVK",
+        "SVN",
+        "SWE"
+      ],
+      "PRES_TERM_LIMITED": [
+        "ARG",
+        "BOL",
+        "BRA",
+        "CHL",
+        "COL",
+        "CRI",
+        "DOM",
+        "ECU",
+        "GTM",
+        "HND",
+        "MEX",
+        "NIC",
+        "PAN",
+        "PER",
+        "PRY",
+        "SLV",
+        "URY",
+        "VEN"
+      ],
+      "SEMI_PRES_EXEC_LIMIT": [
+        "FRA"
+      ]
+    },
+    "semi_pres_dual_exec_parl_cab": [
+      "CZE",
+      "FIN",
+      "LTU",
+      "POL",
+      "PRT"
+    ],
+    "h_b4_verdict_mode": "DICHOTOMOUS_GLOBAL_BILATERAL_PB6",
+    "s_times_raw_net_banned": true,
+    "parlgov_static_ideology_banned": true,
+    "unconditional_anti_blair_windows": [
+      "COL:1958-1974",
+      "GBR:<=1944",
+      "USA:<=1932"
+    ],
+    "fail_closed_guards": {
+      "h_b2_require_is_executive_contest_100pct_true": true,
+      "h_b3_require_is_vote_change_diff_true": true,
+      "fdr_require_canonical_6_endpoints": true,
+      "secondary_exploratory_excluded_from_bh_fdr": true
+    }
+  },
+  "frozen_parameters": {
+    "alpha_calibrated": 0.02,
+    "b_ci_confirmatory_default": 199,
+    "b_confirmatory_default": 999,
+    "deadzone_rile": 2.0,
+    "h_qtr_wear": 4,
+    "m_primary_endpoints": 6,
+    "master_seed_v3": 20261130,
+    "q_fdr": 0.05,
+    "tanh_scale_rel": 12.0,
+    "tau_half_yr": 4.0
+  },
+  "primary_endpoints_pb1_to_pb6": [
+    {
+      "id": "PB-1",
+      "hypothesis": "H_B1a",
+      "endpoint": "mean_wear_rate_per_yr",
+      "stratum": "GLOBAL_EAD_GE4_MANDATES",
+      "causal_class": "B_UNSIGNED_WITHIN_TERM",
+      "direction_h1": "wear_rate < 0",
+      "sidedness": "one_sided_negative"
+    },
+    {
+      "id": "PB-2",
+      "hypothesis": "H_B1b",
+      "endpoint": "theta2_hooke",
+      "stratum": "EAD_GE4_X_MARPOR",
+      "causal_class": "B_X_A",
+      "direction_h1": "theta2 > 0",
+      "sidedness": "one_sided_positive"
+    },
+    {
+      "id": "PB-3",
+      "hypothesis": "H_B2",
+      "endpoint": "k_weibull_hat_and_rao_score",
+      "stratum": "PARL_NO_TERM_LIMIT",
+      "causal_class": "A",
+      "direction_h1": "k > 1 and t_score > 0",
+      "sidedness": "one_sided_positive"
+    },
+    {
+      "id": "PB-4",
+      "hypothesis": "H_B3a",
+      "endpoint": "psi_tenure",
+      "stratum": "PARL_NO_TERM_LIMIT",
+      "causal_class": "A",
+      "direction_h1": "psi_tenure > 0",
+      "sidedness": "one_sided_positive"
+    },
+    {
+      "id": "PB-5",
+      "hypothesis": "H_B3b",
+      "endpoint": "psi_hooke_e4",
+      "stratum": "PARL_NO_TERM_LIMIT",
+      "causal_class": "A",
+      "direction_h1": "psi_hooke_e4 > 0",
+      "sidedness": "one_sided_positive"
+    },
+    {
+      "id": "PB-6",
+      "hypothesis": "H_B4",
+      "endpoint": "cox_ph_stratified_beta_era_net",
+      "stratum": "VIRGIN_44_COMPETITIVE_CABINETS",
+      "causal_class": "A",
+      "direction_h1": "beta_era != 0 (bilateral)",
+      "sidedness": "two_sided",
+      "verdict_mode": "DICHOTOMOUS_GLOBAL_BILATERAL"
+    }
+  ],
+  "kill_switches": {
+    "KS-HOOKE": "Disparado si PB-1 (H_B1a) y PB-4 (H_B3a) se confirman pero tanto PB-2 (H_B1b) como PB-5 (H_B3b) fallan -> falsación del componente ideológico Hooke (solo fricción no-ideológica).",
+    "KS-MARKOV": "Disparado si PB-3 (H_B2) falla en PARL_NO_TERM_LIMIT -> rechazo de envejecimiento no-markoviano universal de alternancia electoral.",
+    "KS-TOTAL": "Disparado si <= 1 de los 5 endpoints direccionales primarios (PB-1..PB-5) supera BH-FDR (q <= 0.05, p <= 0.020) -> colapso global de la línea Física B en esta escala temporal."
+  },
+  "calibration_certification": {
+    "n_mc_per_oracle": 1000,
+    "alpha_calibrated": 0.02,
+    "max_null_fpr_observed": 0.027,
+    "min_positive_power_observed": 0.976,
+    "non_sandbox_files_opened_count": 0,
+    "s2_oos_files_opened_count": 0,
+    "overall_gate_passed": true
+  },
+  "anchors": {
+    "level1_manifests_sha256": {
+      "data/canonical/gate1_canonical_manifest_v2_0.json": "5b6e2959990d08b1d61909fda6f14b28f7e62ffc3b09c9c8d9a1fd60e121a247",
+      "data/canonical/splits_manifest_v2_0.json": "666e4b1c7b90389193b27d9b703295b9a9155e2fe9b291e9dd76db8c49fba546",
+      "reports/data_steward/artifacts/audit_gate1_v2_0b_certification.json": "1eea979eef20b503fae078b8e82a968e58c296a622189898e1367665b60291d0",
+      "reports/data_steward/artifacts/gate1_v2_0_family_contracts_and_sources.json": "52f035e16076c81e3369fc75eb6890fa83a43a4ad454af26b566c09b10b4f834",
+      "reports/gate1_audit/v2_0/gate1_v2_0_audit.json": "4ff629236c70fd4dd6307b3aaaa612e4a43fa1f7ecfd3327ca3a560d04d99ecc",
+      "reports/gate3_design/v2_0/gate3_contracts_v2_0.json": "12ba26dbf7dc4c7a459b49e6a89bb47eff0be340f17869745a04f5915b535c8b"
+    },
+    "level1_readiness_44_virgin_relpath": "reports/physics_b_v3_prep/level1_readiness_44_virgin.json",
+    "level1_readiness_44_virgin_sha256": "43ee6f9c289ee8a4369d3cc0918a7a091ca01c97845f1f24d30f3b6947b26c9f",
+    "calibration_1000mc_relpath": "reports/physics_b_v3_prep/physics_b_v3_calibration_1000mc.json",
+    "calibration_1000mc_sha256": "3cb599fef98b49bb91a6b170e5146bd3596a68e81e19cd8f37d840828fdf35e5",
+    "frozen_v3_code_sha256": {
+      "scripts/physics_b_v3/__init__.py": "a56fe2dea190c13c6d4677236fbab83d9022556f324d63ae41f27e9a1084e2db",
+      "scripts/physics_b_v3/chamber_3a_v3.py": "230847736b99b3041785db010101b776c9f54c233afa7ed2798938ead7ad406b",
+      "scripts/physics_b_v3/exceptions_v3.py": "3d27f318df6fbae7c6bb0addcfa6c010954d3cb8b98206aab860d261d8b30306",
+      "scripts/physics_b_v3/redteam_v3.py": "498395c6103cf0ba26d11171528cbaf30e7c038641d3078d27b6915059808d88",
+      "scripts/physics_b_v3/report_builder_v3.py": "ae791e855fa26bd86898f41dc1782a5c2a57c90d00f552bb62035950673e1fb3",
+      "scripts/physics_b_v3/seal_prereg_v3.py": "d8212d80fbef26bd169fc03ff4ab4861a36f8c6e93a4029c2e9b58f7ee6f3e72",
+      "scripts/physics_b_v3/vault_loader_v3.py": "53fd754d5ff6b5ea598770d5e0a293353fbfa303007083586c1ed124f02add43",
+      "scripts/physics_b_v3_panel.py": "e1964ccd300a6c4908eb8332fd001d7ed9b88f26f4adff92b65ed63714bb2c2a",
+      "scripts/run_physics_b_v3.py": "fb94fe34055115b1102fbf00836ed3a2168f676b10714ff5225b02d69762e705"
+    }
+  }
+}
