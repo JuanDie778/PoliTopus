@@ -29,6 +29,11 @@ Para no autoengañarnos con narrativas a posteriori, sometimos esas intuiciones 
 - **La herradura real no se probó:** `Q5` únicamente contrastó una parábola **1D económica** en democracias modernas; nunca midió un plano **2D** (eje económico × eje autoritario/iliberal) ni episodios históricos de ruptura democrática.
 - **Agregados sin microdatos en España:** sin microdatos individuales del CIS no es posible separar cambio genuino de etiqueta ideológica (`b4 ↔ b7–10`) de no-respuesta diferencial.
 
+### 4. Reflexión Final: Límites de Medición y Visión a Futuro
+Aunque en esta etapa no se lograron demostrar todas las intuiciones iniciales, el límite principal radica en la **naturaleza y resolución de los datos disponibles**. Intentar responder y formalizar fenómenos sociales, políticos e ideológicos con una metodología lógico-matemática y física resulta sumamente difícil cuando las series son agregadas, relativas en su medición, espaciadas por años entre dato y dato, y no siempre miden de forma directa el fenómeno subyacente que se busca capturar.
+
+Por el momento, este archivo cierra con el rigor de no forzar conclusiones donde el instrumento no alcanza. El proyecto queda limpio, transparente y preservado para retomarlo en el futuro cuando existan mediciones más directas, continuas y de mayor resolución temporal (ver [`docs/RETOMADA_V4_GUIA.md`](docs/RETOMADA_V4_GUIA.md)), con el objetivo de volver a poner a prueba estas ideas y comprobar si entonces permiten alcanzar conclusiones verdaderamente sobresalientes.
+
 ---
 
 ## Lección Clave de Ingeniería Científica
