@@ -1,93 +1,87 @@
-# PoliTopus — Dinámica de Fases, Fricción Institucional y Umbrales en Tendencias Políticas e Ideológicas
+# PoliTopus — Balance Científico y Archivo Reproducible (`v1.2` – `v3.0`)
 
-[![Stage 1 USA](https://img.shields.io/badge/Stage%201%20USA-Sellado%20(v1.2)-2ea44f)](#estado-actual-del-proyecto)
-[![Stage 2 Global](https://img.shields.io/badge/Stage%202%20(47%20Pa%C3%ADses)-Sellado%20(v2.0)-2ea44f)](#estado-actual-del-proyecto)
-[![Stage 3 Physics B](https://img.shields.io/badge/Stage%203%20(44%20Pa%C3%ADses)-Sellado%20%26%20Cerrado%20(v3.0)-2ea44f)](#estado-actual-del-proyecto)
-[![Estado](https://img.shields.io/badge/Proyecto-Cierre%20Cient%C3%ADfico%20Definitivo-0969da)](#estado-actual-del-proyecto)
+[![Estado](https://img.shields.io/badge/Etapas%201%E2%80%933-Cerradas%20y%20Selladas-2ea44f)](#resumen-honesto-qu%C3%A9-se-confirm%C3%B3-qu%C3%A9-cay%C3%B3-y-qu%C3%A9-no-pudo-medirse)
+[![Archivo Forense](https://img.shields.io/badge/C%C3%A1psula%20Forense-archive--v3.0--full--forensics-0969da)](#c%C3%A1psula-forense-y-estructura-del-repositorio)
 
-**PoliTopus** es una plataforma de investigación empírica reproducible en ciencia política cuantitativa, física estadística y sistemas dinámicos. Sometió a contraste confirmatorio ciego en **3 Etapas** sobre **48 democracias** (`WEST_22`, `LATAM_18`, `CEE_8`) la hipótesis de ciclos termostáticos amortiguados, fuerzas restauradoras tipo ley de Hooke, sincronización macroeconómica, desgaste ejecutivo frente a calcificación, asimetría institucional y señales tempranas causales (*Critical Slowing Down*).
+**PoliTopus** nació de cuatro intuiciones políticas concretas: (1) si la opinión pública y la alternancia oscilan como un **péndulo o ciclo** con memoria, (2) si gobernar produce un **desgaste acumulativo** proporcional al tiempo o a la intensidad ideológica (un **termostato** tipo ley de Hooke), (3) si la era digital post-1996 **aceleró** la caída de gobiernos, y (4) si los extremos ideológicos convergen en erosión democrática (**teoría de la herradura**).
 
-Su diseño constitucional siguió el principio **"Ciencia antes que Dogma"**: separación estricta `Tipo A` (causal/contemporáneo) vs. `Tipo B` (retro-codificado/latente), cero interpolación, calibración contra oráculos adversarios (`1,000` réplicas MC/celda, `FPR <= 0.05` / `<= 0.035`), sellos criptográficos `SHA-256` contra *p-hacking*/*HARKing* y disparo confirmatorio único con *kill-switches* automáticos.
+Para no autoengañarnos con narrativas a posteriori, sometimos esas intuiciones a **3 rondas preregistradas y selladas con `SHA-256`** sobre **48 democracias** (`Stage 1` EE. UU., `Stage 2` 47 países globales y `Stage 3 Física B v3.0` sobre 44 países vírgenes). **El experimento está cerrado y archivado.**
 
 ---
 
-## Conclusión Científica Consolidada (Archivo Definitivo)
+## Resumen Honesto: Qué Se Confirmó, Qué Cayó y Qué No Pudo Medirse
 
-1. **`Stage 1 (USA Pilot)` + `Stage 2 Global (47 Países Vírgenes)`:** Refutaron la existencia universal de péndulos autónomos periódicos en cadencia electoral (`Q1_GLOBAL = MATIZADA` con solo `NOR` confirmado en `BH-FDR`; `Q2`, `Q4`, `Q5`, `Q6` = `REFUTADA`; `Q3 = MATIZADA`).
-2. **`Stage 3 (Física B v3.0, 44 Países Vírgenes fuera del Sandbox {ESP, GBR, NOR, USA})`:** Tras reparar los bugs descubiertos en el diagnóstico visual ([PoliTopus Studio](app/server.py)) y recalibrar a `1,000` MC (`FPR máx. <= 0.0270`, `alpha_cal = 0.020`), el disparo único sellado activó **`KS-MARKOV = True`** y **`KS-TOTAL = True`** (`1/5` mecanismos direccionales confirmados):
-   - **Invariante universal confirmado:** fricción continua de aprobación intralegislatura (**`-3.0770 pts/año`**, `M=21`, `p=0.001, q=0.003` en `H_B1a`) y coste electoral plano de gobernar (**`-5.3527 pp`**, `M=18`, `p=3e-5`).
-   - **Fuerza acumulativa / envejecimiento / Hooke refutados:** la alternancia parlamentaria es markoviana sin memoria (`H_B2`: `k_bc = 0.8987, p = 0.824`), el voto incumbente no cae con la duración ni con la exposición ideológica (`H_B3a/b`: `p = 1.000`) y `θ₂` de desgaste Hooke no alcanza el umbral confirmatorio (`p = 0.0664, q = 0.1327` en `M=9`).
-   - **`H_B4` (`PB-6`) confirmada en sentido inverso y descompuesta post-hoc:** `Cox PH` da `HR = 0.6635 (p = 0.001)`, refutando la aceleración digital post-1996 (`p = 1.000`); la auditoría post-hoc ([`POSTHOC_H_B4_DECOMPOSITION_V3.md`](docs/POSTHOC_H_B4_DECOMPOSITION_V3.md)) demostró además que la aparente paradoja post-1996 (`H_B3 -2.08 pp` vs `H_B4 HR = 0.6635`) desaparece en `1975–2024` y se explica por línea base histórica + artefactos de datos (`E1–E12`) + supervivencia temprana de gabinetes en minoría.
+### 1. Qué SÍ quedó confirmado
+- **Desgaste continuo de aprobación dentro de cada mandato (`Stage 3`, ciego):** los gobiernos pierden en promedio **`-3.08 pts/año`** (`-3.0770`, `IC95% [-4.46, -1.70]`, `M = 21` países vírgenes, `p = 0.001`, `q_BH = 0.003`).
+- **Coste electoral fijo de gobernar (`Stage 3`, ciego):** los partidos incumbentes pierden en promedio **`-5.35 pp`** de voto por el mero hecho de haber gobernado (`-5.3527 pp`, `M = 18`, `p = 3×10⁻⁵`), pero **sin memoria**: gobernar más años no aumenta el castigo adicional por elección.
+- **Cadena causal verificada en España (análisis exploratorio post-cierre sobre sandbox `ESP`, `1985–2026`):** al corregir los saltos de reponderación `MARPOR` (`Errata E13`), tanto el voto (`PP − PSOE`) como la autoubicación ideológica ciudadana `CIS 1–10` se mueven **`5/5`** contra el gobierno. Sin embargo, cuatro pruebas decisivas muestran que el motor causal es el **desgaste ejecutivo → voto y etiqueta `1–10`**, no un péndulo ideológico autónomo: cuando la aprobación sube (`Δapp > 0`), `CIS 1–10` se mueve *a favor* del gobierno; en `2SLS-IV`, la aprobación gubernamental absorbe el `107–112 %` del efecto sobre `CIS 1–10`; y la confianza en el presidente (`5.0×`) y el voto (`3.1×`) caen primero en el Año 1 mientras `CIS 1–10` no tiene pico de luna de miel (`p = 0.775`).
 
----
+### 2. Qué quedó REFUTADO
+- **Péndulos periódicos autónomos en cadencia electoral (`Stage 1–2`):** solo `1/33` relojes (`NOR`) pasó `BH-FDR` en `Stage 2`; `21/33` se comportaron como ruido rojo amortiguado sin oscilación (`OU-1D`).
+- **Envejecimiento acumulativo y alternancia con memoria (`Stage 3`):** la probabilidad de perder el poder no crece con la antigüedad (`H_B2`: `k_bc = 0.90`, `p = 0.824`, régimen markoviano sin memoria; *kill-switches* `KS-MARKOV` y `KS-TOTAL` activados), y la pérdida de voto no escala ni con la duración (`H_B3a`, `p = 1.000`) ni con la exposición ideológica acumulada (`H_B3b`, `p = 1.000`).
+- **Aceleración digital post-1996 (`Stage 2–3`):** refutada (`H_B4`: `HR = 0.6635`, dirección contraria, `p_accel = 1.000`). La descomposición post-hoc ([`POSTHOC_H_B4_DECOMPOSITION_V3.md`](docs/POSTHOC_H_B4_DECOMPOSITION_V3.md)) mostró además que la aparente paradoja post-1996 desaparece en `1975–2024` y procedía de línea base histórica (`1900–1944`), anomalías de codificación (`E10–E12`) y mayor aguante temprano (`1–2.5` años) de gobiernos en minoría.
+- **Inercia predictiva en la primera derivada (`dI/dt`):** `dI/dt` univariada no mejora a `OU-1D` en ninguna serie `Tipo A` (`ESP_CIS`, `USA_GALLUP`, `USA_ANES`, `USA_HOUSE`); el aparente *momentum* de `USA_MOOD` (`Tipo B`) es idéntico hacia delante y hacia atrás en el tiempo (`+0.027` vs. `+0.027`, puro suavizado bilateral); `73–86 %` de `Var(dI/dt)` es ruido `< 2` años; y `V-Dem` tiene `SNR(dI/dt) = 0.00` en `1–4` años.
 
-## Estado Actual del Proyecto
-
-| Etapa / Compuerta | Estado Real Verificado | Referencia / Sello `SHA-256` |
-| :--- | :--- | :--- |
-| **`Stage 1: USA Pilot` (`v1.2`)** | **COMPLETADO, SELLADO E INMUTABLE** (`3A`, `3B`, `3C`, `INFORME_STAGE1_USA.md`) | `tag: stage1-usa-v1.2-complete` (`adbf587`), prereg `ebc38cda…`, **`0` no-USA** |
-| **Constitución y Pliegos `v2.0.3`** | **CONVERGIDOS AL 100 % (`0` discrepancias)** (`20` módulos congelados: `16 v1.2 + 4 v2.0`) | `Manifiesto.md` (`v2.0`), `plane_registry_v20_sha256 = fc253ff7…` |
-| **`Gate 1 v2.0b` (`wave = v2.0b_marpor`)** | **CERTIFICADO (`20/20 PASS_ZERO_LEAKS`)** (`585` `.npz`: `375` `v1.2b` + `210` `v2.0`) | `splits_manifest_v2_0.json` (`666e4b1c…`), `AUDIT_GATE1_V2_0B_CERTIFICATION.md` |
-| **`Stage 2 Global` (`v2.0`, `47` Países)** | **SELLADO Y COMPILADO (`3A/3B/3B+/3C`, `0` `USA` en `BH-FDR`):** `Q1=MATIZADA`, `Q2=REFUTADA`, `Q3=MATIZADA`, `Q4=REFUTADA`, `Q5=REFUTADA`, `Q6=REFUTADA` | `docs/PREREGISTRO_v2.0_GLOBAL.json` (`6a2ed2fc…`), `INFORME_STAGE2_GLOBAL.md` (`a807bf61…`) |
-| **PoliTopus Diagnostic Studio** | **COMPLETADO Y VERIFICADO** (`app/`, pestañas `Motor Diagnóstico` + `Física B` sobre motor congelado + sandbox `4P`) | `app/server.py`, `app/physics_b_inspector.py` |
-| **Calibración & Auditoría `Física B v3.0`** | **CERTIFICADA (`1,000` MC, `57` celdas nulas `FPR <= 0.0270`, `0` vírgenes abiertos pre-sello)** | `LEVEL1_READINESS_44_VIRGIN.md`, `physics_b_v3_calibration_1000mc.json` (`3cb599fe…`) |
-| **`Stage 3: Física B v3.0` (`44` Vírgenes)** | **SELLADO, EJECUTADO Y CERRADO:** `H_B1=MATIZADA` (`PB-1 p=0.001, PB-2 p=0.066`), `H_B2=REFUTADA` (`p=0.824`), `H_B3=REFUTADA` (`p=1.0`), `H_B4=CONFIRMADA` (`HR=0.6635, p=0.001`); **`KS-MARKOV=True`, `KS-TOTAL=True`** | `docs/PREREGISTRO_v3.0_PHYSICS_B.json` (`0a5242b3…`), `INFORME_STAGE3_PHYSICS_B.md` (`43b08a56…`) |
-| **Postmortem & Cierre Definitivo (`master`)** | **CONSOLIDADO (`E1–E12` + descomposición post-hoc `H_B4`)** | [`docs/POSTMORTEM_AND_ERRATA.md`](docs/POSTMORTEM_AND_ERRATA.md), [`docs/POSTHOC_H_B4_DECOMPOSITION_V3.md`](docs/POSTHOC_H_B4_DECOMPOSITION_V3.md) |
+### 3. Qué NO pudieron medir los datos disponibles
+- **Escasez de muestras macro-electorales:** la mayoría de series electorales por país solo tienen `N = 10–25` elecciones, insuficientes para distinguir dinámicas de segundo orden por país aislado.
+- **Potencia insuficiente en el término Hooke del desgaste (`θ₂`):** `PB-2` (`+8.08 pts/año`, `p = 0.066`, `q = 0.133`) solo reunió **`M = 9`** países vírgenes con cruce `EAD × MARPOR`.
+- **Ausencia de *Policy Mood* fuera de EE. UU./RU:** en los `44` países vírgenes hubo **`0` series** de preferencias sustantivas de política pública (solo aprobación ejecutiva y voto/manifiestos).
+- **La herradura real no se probó:** `Q5` únicamente contrastó una parábola **1D económica** en democracias modernas; nunca midió un plano **2D** (eje económico × eje autoritario/iliberal) ni episodios históricos de ruptura democrática.
+- **Agregados sin microdatos en España:** sin microdatos individuales del CIS no es posible separar cambio genuino de etiqueta ideológica (`b4 ↔ b7–10`) de no-respuesta diferencial.
 
 ---
 
-## Arquitectura del Repositorio
+## Lección Clave de Ingeniería Científica
 
-- **`etl/`** — Ingesta reproducible, conectores (`vdem.py`, `vparty.py`, `parlgov.py`, `dpi.py`, `wdi.py`, `marpor.py`, `ead_approval.py`, `garzia_ap.py`, `gbr_mood.py`, `col_kit.py`, `esp_cis.py`, `voteview.py`, `stimson.py`, `anes.py`, `ucsb_app.py`), cascada de signo (`etl/core/bloc_sign.py`) y paneles Parquet.
-- **`oracles/`** — Generadores sintéticos (`v1.2` + `v2.0`).
-- **`politopus/`** — Motor matemático congelado (`16` módulos `v1.2` + `politopus/gate3/` + `4` módulos aditivos `v2.0` + `politopus/gate3_v2/`). **Inmutable.**
-- **`scripts/physics_b_v3/` & `scripts/physics_b_v3_panel.py`** — Motor de panel `Física B v3.0`, sellador, cargador de gateway único (`vault_loader_v3.py`), Cámara `3A` (`chamber_3a_v3.py`), Red Team (`RT-V3-01..RT-V3-14`) y CLI (`scripts/run_physics_b_v3.py`).
-- **`app/`** — **PoliTopus Diagnostic Studio** (servidor stdlib + UI Plotly/KaTeX con pestañas `Motor Diagnóstico` y `Física B`).
-- **`docs/` y `reports/`** — Especificaciones, prerregistros sellados (`v1.2`, `v2.0`, `v3.0`), informes confirmatorios (`Stage 1/2/3`), figuras vectoriales (`fig01`–`fig10`) y postmortem consolidado (`E1–E12`).
-- **`tests/`** — Suites de regresión `v1.2`, `v2.0`, `v3.0` (`RT-V3-01..RT-V3-14`), `Studio`, `Piloto`, `AST` y `Anti-Blair`.
+> **Empieza siempre por la prueba estadística simple y el visor visual antes de construir el motor complejo.**
+
+Los dos únicos hallazgos robustos y confirmados a ciegas de todo el proyecto (**`-3.08 pts/año`** de desgaste intralegislatura y **`-5.35 pp`** de coste electoral fijo) salieron del **análisis estadístico de panel (`Stage 3`)**, no del pesado motor de sistemas dinámicos (`Weak-SINDy`, cónicas de Fitzgibbon, wavelets, surrogates `CAR(2)` y Kuramoto de `Stage 1–2`). Construir primero `PoliTopus Studio` y un contraste simple de panel habría ahorrado meses de complejidad y revelado al instante las 13 erratas de datos y estimación catalogadas en [`docs/POSTMORTEM_AND_ERRATA.md`](docs/POSTMORTEM_AND_ERRATA.md).
 
 ---
 
-## Mapa de Documentación Principal
+## Arranque Rápido (`Studio` y Tests)
 
-### Cierre Científico y `Stage 3 (Física B v3.0)`
-- **[`docs/POSTMORTEM_AND_ERRATA.md`](docs/POSTMORTEM_AND_ERRATA.md)** — Cierre científico consolidado de las 3 Etapas y catálogo de erratas verificadas **`E1–E12`**.
-- **[`docs/POSTHOC_H_B4_DECOMPOSITION_V3.md`](docs/POSTHOC_H_B4_DECOMPOSITION_V3.md)** — Descomposición post-hoc exploratoria de `H_B4` (`HR=0.6635`) y refutación de la paradoja post-1996.
-- **[`docs/PREREGISTRO_v3.0_PHYSICS_B.json`](docs/PREREGISTRO_v3.0_PHYSICS_B.json)** + `.sha256` (`0a5242b3…`) — Prerregistro criptográfico sellado de `Stage 3`.
-- **[`reports/physics_b_v3_global/INFORME_STAGE3_PHYSICS_B.md`](reports/physics_b_v3_global/INFORME_STAGE3_PHYSICS_B.md)** + `.sha256` (`43b08a56…`) — Informe confirmatorio sellado sobre los `44` países vírgenes.
-- **[`reports/physics_b_v3_prep/LEVEL1_READINESS_44_VIRGIN.md`](reports/physics_b_v3_prep/LEVEL1_READINESS_44_VIRGIN.md)** y **[`PHYSICS_B_V3_CALIBRATION_REPORT.md`](reports/physics_b_v3_prep/PHYSICS_B_V3_CALIBRATION_REPORT.md)** — Auditoría ciega Nivel 1 y calibración `1,000` MC.
-
-### `Stage 1 (v1.2)` y `Stage 2 Global (v2.0)`
-- **[`AGENTS.md`](AGENTS.md)** & **[`Manifiesto.md`](Manifiesto.md)** (`v2.0`) & **[`docs/ROADMAP.md`](docs/ROADMAP.md)**
-- **[`docs/PREREGISTRO_v1.2_USA.json`](docs/PREREGISTRO_v1.2_USA.json)** + **[`reports/gate3_stage1_usa/INFORME_STAGE1_USA.md`](reports/gate3_stage1_usa/INFORME_STAGE1_USA.md)**
-- **[`docs/PREREGISTRO_v2.0_GLOBAL.json`](docs/PREREGISTRO_v2.0_GLOBAL.json)** + **[`reports/gate3_stage2_global/INFORME_STAGE2_GLOBAL.md`](reports/gate3_stage2_global/INFORME_STAGE2_GLOBAL.md)** + [`3b_deep_dive_post_seal.md`](reports/gate3_stage2_global/chamber_3b/3b_deep_dive_post_seal.md)
-- **[`docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md`](docs/paper/MANUSCRIPT_DRAFT_PRE_STAGE2.md)**, [`APPENDIX_ORACLES_AND_REPLICATION.md`](docs/paper/APPENDIX_ORACLES_AND_REPLICATION.md) y [`reports/figures_v2_preview/index.html`](reports/figures_v2_preview/index.html)
-
----
-
-## Instalación, Studio y Re-verificación Post-Cierre
-
-Entorno gestionado con `uv` (`Python >= 3.11, < 3.14`, `.venv`):
+Entorno Python `3.12` gestionado con `uv` (`.venv`):
 
 ```powershell
-# 1. Instalar / sincronizar entorno
+# 1. Instalar / sincronizar dependencias
 uv sync
 
-# 2. Abrir PoliTopus Diagnostic Studio (motor v1.2/v2.0 + pestaña Física B sandbox)
+# 2. Abrir PoliTopus Diagnostic Studio en 1 comando
 .venv\Scripts\python.exe app/server.py --open
 
-# 3. Verificar suite completa v3.0 + Red Team v3 + Studio + Piloto + AST + Anti-Blair
-.venv\Scripts\pytest.exe tests/test_physics_b_v3_panel.py tests/test_physics_b_v3_redteam.py tests/test_physics_b_studio.py tests/test_pilot_physics_b.py tests/test_studio_fidelity.py tests/test_gate2_ast_quarantine.py tests/test_gate3_ast_io_isolation.py tests/test_anti_blair.py -q
+# 3. Ejecutar la suite completa de tests activos (100 % PASS)
+.venv\Scripts\pytest.exe -q
 
-# 4. Verificación en seco + 14/14 Red Team v3.0 (0 archivos reales abiertos)
+# 4. Verificar sellos criptográficos Stage 3 en disco (0 archivos de datos abiertos)
 .venv\Scripts\python.exe scripts/run_physics_b_v3.py --dry-run
-
-# 5. Verificar sellos criptográficos Stage 3 en disco
-.venv\Scripts\python.exe -c "from pathlib import Path; from scripts.physics_b_v3.seal_prereg_v3 import verify_preregistro_v30_seal; from scripts.physics_b_v3.report_builder_v3 import verify_chamber_3a_v3_seals; r=Path('.'); print(verify_preregistro_v30_seal(r)['verified'], len(verify_chamber_3a_v3_seals(r/'reports/physics_b_v3_global')['payloads']))"
 ```
 
 ---
 
-## Licencias y Atribución
+## Cápsula Forense y Estructura del Repositorio
 
-Los datos crudos manuales y con términos de uso restringidos (`ANES`, `CIS España`, `MARPOR/MPDS`, `EAD 3.0`, `DPI2023`, `Stimson Mood`) permanecen excluidos de git vía `.gitignore`. Cualquier producto derivado que integre series de **V-Dem / V-Party** o **ParlGov** hereda la cláusula **CC BY-SA 4.0** con atribución completa según [`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md).
+Este `master` conserva el núcleo reproducible, el visor, los 3 prerregistros e informes sellados y la documentación limpia. **El 100 % de los `419` archivos rastreados originales** (auditorías `Gate 1/2`, calibraciones intermedias, borradores de paper, figuras preliminares y tests pre-sello) está congelado de forma permanente en el tag git `archive-v3.0-full-forensics`:
+
+```powershell
+# Inspeccionar el archivo forense completo sin alterar master
+git checkout archive-v3.0-full-forensics
+```
+
+*(Nota: los `10` ficheros mínimos retenidos en `reports/{data_steward,gate1_audit,gate2_v2_0,gate3_design,physics_b_v3_prep}/` y `scripts/audit_level1_physics_b_44p.py` permanecen estrictamente porque están anclados por `SHA-256` en los prerregistros sellados `v2.0`/`v3.0` o importados por la suite activa de `pytest`.)*
+
+### Mapa del Repositorio Limpio
+- **[`docs/POSTMORTEM_AND_ERRATA.md`](docs/POSTMORTEM_AND_ERRATA.md)** — Balance técnico definitivo, erratas `E1–E13` y análisis causal de España (`CIS 1–10` + `dI/dt`).
+- **[`docs/POSTHOC_H_B4_DECOMPOSITION_V3.md`](docs/POSTHOC_H_B4_DECOMPOSITION_V3.md)** — Descomposición post-hoc de `H_B4` (`HR = 0.6635`) y cierre de la paradoja post-1996.
+- **[`docs/RETOMADA_V4_GUIA.md`](docs/RETOMADA_V4_GUIA.md)** — Hoja práctica de 1 página: qué nuevos datos desbloquearían una futura `v4.0`.
+- **[`AGENTS.md`](AGENTS.md)** y **[`.agent/rules/protocolo_cientifico.md`](.agent/rules/protocolo_cientifico.md)** — Constitución compacta para humanos y agentes en futuras retomadas.
+- **`docs/PREREGISTRO_v{1.2_USA,2.0_GLOBAL,3.0_PHYSICS_B}.json` (+ `.sha256`)** y **`reports/{gate3_stage1_usa,gate3_stage2_global,physics_b_v3_global}/`** — Artefactos confirmatorios sellados e inmutables.
+- **`politopus/`** y **`scripts/physics_b_v3/`** — Motores sellados `v1.2/v2.0` y `Física B v3.0` (inmutables bit a bit).
+- **`app/`** — **PoliTopus Diagnostic Studio** (visor interactivo local con cortafuegos sandbox).
+- **`etl/`** y **`oracles/`** — Conectores de datos, normas de calidad ([`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md)) y oráculos sintéticos.
+
+---
+
+## Licencias y Datos Crudos
+
+Los ficheros crudos con términos de uso restringidos (`ANES`, `CIS España`, `MARPOR/MPDS`, `EAD 3.0`, `DPI2023`, `Stimson Mood`) permanecen excluidos de git vía `.gitignore`. Cualquier producto derivado que integre series de **V-Dem / V-Party** o **ParlGov** hereda **CC BY-SA 4.0** según [`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md).

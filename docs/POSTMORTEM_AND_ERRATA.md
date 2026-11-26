@@ -1,8 +1,10 @@
 # Postmortem Técnico y Errata Verificada de PoliTopus (`Stage 1` · `Stage 2` · `Stage 3 Física B v3.0`)
 
 > [!IMPORTANT]
-> **Cierre Científico Consolidado e Inmutabilidad Criptográfica (`0` bytes modificados en artefactos sellados):**  
-> Este documento consolida el postmortem técnico definitivo del experimento **PoliTopus** tras completar sus tres etapas confirmatorias (`Stage 1 USA Pilot`, `Stage 2 Global 47 Países`, y `Stage 3 Física B v3.0` sobre los `44` países vírgenes), integrando todas las erratas forenses verificadas (**`E1–E12`**) sin alterar un solo byte de los módulos congelados ni de los recibos sellados con `.sha256`.  
+> **Cierre Científico Consolidado e Inmutabilidad Criptográfica (`0` bytes modificados en artefactos sellados):**
+>
+> Este documento consolida el postmortem técnico definitivo del experimento **PoliTopus** tras completar sus tres etapas confirmatorias (`Stage 1 USA Pilot`, `Stage 2 Global 47 Países`, y `Stage 3 Física B v3.0` sobre los `44` países vírgenes), integrando todas las erratas forenses verificadas (**`E1–E13`**) y el diagnóstico exploratorio post-cierre sobre `dI/dt` y España (`CIS 1–10` vs. voto y desgaste ejecutivo), sin alterar un solo byte de los módulos congelados ni de los recibos sellados con `.sha256`.
+>
 > **Anclas selladas preservadas intactas:**
 > - **`Stage 1 USA (v1.2)` (`tag: stage1-usa-v1.2-complete`):** `PREREGISTRO_v1.2_USA.json` (`SHA-256 = ebc38cda8c043daa...`)
 > - **`Stage 2 Global (v2.0)`:** `PREREGISTRO_v2.0_GLOBAL.json` (`6a2ed2fce314eefa62f66da1b7614afd988671007fbd7d8c8808b60b347f036c`) · `3a_execution_receipt.json` (`b385f5da11db9d46482dfcaddf3175cf7a0c95ef9e0ed8e0f4c3d1e7f3ba0f92`) · `3b_emergence_scan.json` (`a1c52c8a916481fe525cb530c0a86cf0a45e30b79cea5453297269fe429ebf9d`) · `INFORME_STAGE2_GLOBAL.md` (`a807bf61...`)
@@ -46,7 +48,7 @@ PoliTopus sometió a tres rondas de falsación preregistrada ciega (`48` democra
 
 ---
 
-## 3. Catálogo Completo de Erratas Forenses Verificadas (`E1` – `E12`)
+## 3. Catálogo Completo de Erratas Forenses Verificadas (`E1` – `E13`)
 
 ### Errata `E1` (CRÍTICA — Bug de Separación Completa en `Stage 2 Q4 Arm 4B.1`)
 - **Ubicación:** [`politopus/panel_fe_v2.py`](../politopus/panel_fe_v2.py) líneas `97–116` (`_build_cloglog_design` / `fit_cloglog_panel_fe_enp`).
@@ -96,3 +98,38 @@ Documentadas en detalle en [`docs/POSTHOC_H_B4_DECOMPOSITION_V3.md`](POSTHOC_H_B
 - **`E10` (`ParlGov 1900–1944`):** [`etl/connectors/parlgov.py`](../etl/connectors/parlgov.py) carece de filtro `>= 1945`; `314 / 785` episodios pre-1996 (`40.0 %`, `med = 1.017 yr`) corresponden a `1900–1944` (y explican la mitad electoral `H_B3 = -2.08 pp`, que cae a `-0.575 pp, p = 0.533` en `>= 1975`).
 - **`E11` (`DPI_18` Dictaduras `enp_NaN` y Segmentación `BOL 2006–2023`):** [`etl/connectors/dpi.py`](../etl/connectors/dpi.py) L299–317 asigna `minority=False, coalition=False` sobre `26` dictaduras/golpes con congreso cerrado (`enp = NaN` imputado en `physics_b_v3_panel.py` L1599–1600), invirtiendo el signo de `coalition` (`-0.462, p = 0.001`), mientras `BOL 2006–2023` (`dur = 18 yr, ev = 0`) no parte `2019–2020`. En `>= 1985` sin `{BOL, NIC, VEN}`, `DPI_18` da **`HR = 1.0005 (p = 0.998)`**. *(No se inspeccionó `DPI2023.csv` crudo.)*
 - **`E12` (`FRA` `quinquennat` post-2002):** codifica `5` gabinetes interinos de `0.08–0.11 yr` (mayo→junio entre elección presidencial y legislativa en `2002–2022`) con `caretaker_flag = False`. Excluida ya correctamente de `H_B2`/`WEST_PARL_16` por estrato `SEMI_PRES_EXEC_LIMIT`.
+
+### Errata `E13` (SIGNIFICATIVA — Reponderación `MARPOR` y Constructo en `ESP_CIS_SYMPATHY_QUARTERLY`)
+- **Ubicación:** [`etl/connectors/esp_cis.py`](../etl/connectors/esp_cis.py) (`ch0 = net_bloc_sympathy_right_minus_left`, `ch2 = exec_exp_stock_qtr_d3yr`).
+- **Mecanismo:**
+  1. `ch0` utiliza exclusivamente `vote_intention` (no `party_sympathy`, que en el cuestionario del CIS solo se formula a indecisos y resulta nulo: `p = 0.705`) ponderado dinámicamente por `tanh(MARPOR_rile(t_e <= t) / 25)`.
+  2. Cada vez que entra un nuevo manifiesto electoral `MARPOR`, los pesos saltan de golpe: los `10` pasos trimestrales que cruzan una elección (`1993–2019`) exhiben `mean|dy| = 15.89` (**`10.7×`** los pasos intra-legislatura, `1.48`), concentran el **`91.8 %`** (`87.2 %` en las `8` elecciones no-*caretaker*) de `sum(dy²)` y correlacionan **`r = +0.980`** con `ΔMARPOR`. Este artefacto de reponderación explica íntegramente las `11` rupturas `PELT-BIC` de `ESP_CIS` (**`55 %`** de todas las rupturas `Tipo A` de `Stage 2`).
+  3. Además, `ch2` (`exec_exp_stock_qtr_d3yr`) hereda `cab_rile_weighted < 0` para Rajoy (`2011: -3.45`, `2016: -4.25`), replicando la misma `Errata E2` del `RILE` sin centrar.
+
+---
+
+## 4. Hallazgo Exploratorio Post-Cierre: Diagnóstico de `dI/dt` y Cadena Causal en España (`CIS 1–10` vs. Voto `ch0` y Desgaste Ejecutivo, `1985–2026`, Sandbox `ESP`)
+
+> [!NOTE]
+> **Etiqueta Epistémica: `NOTA_EXPLORATORIA_POSTCIERRE_SANDBOX_ESP`**
+>
+> Análisis diagnóstico realizado tras el cierre de `Stage 3` exclusivamente sobre el sandbox ya abierto (`ESP` y series `USA` de `Stage 1`). **No** altera ningún veredicto confirmatorio sellado ni reabre los `44` países vírgenes.
+
+### 4.1 Diagnóstico de Primera Derivada (`dI/dt`): Cero Inercia Predictiva en `Tipo A`
+- **`dI/dt` univariada no aporta inercia predictiva fuera de muestra en ninguna serie `Tipo A`:** `OU-1D` vence a `CAR(2)` en `ESP_CIS` (`+0.009`), `USA_GALLUP` (`-0.127`), `USA_ANES` (`-1.49`) y `USA_HOUSE` (`-0.36`).
+- **Artefacto de suavizado bilateral en `Tipo B`:** el *momentum* aparente de `USA_MOOD` (`Tipo B`) es exactamente simétrico bajo inversión temporal (`forward = +0.027` vs. `reversed = +0.027`), confirmando que procede del filtro *dyad-ratios* bilateral y no de una flecha causal física.
+- **Ruido de alta frecuencia y ceguera de `V-Dem`:** entre el **`73 %` y el `86 %`** de `Var(dI/dt)` es ruido de período `< 2` años; en `V-Dem`, `SNR(dI/dt) = 0.00` en horizontes de `1–4` años.
+- **1.º momento vs. 2.º momento (`USA_VOTEVIEW`):** el centroide ideológico es sub-difusivo (`VR(16) = 0.09–0.20`), mientras que la **polarización legislativa (2.º momento)** deriva de forma super-difusiva (`VR(16) = 1.52`).
+
+### 4.2 España (`1989Q4–2023Q1`): Movimiento `5/5` Contra el Gobierno en Voto y Autoubicación `CIS 1–10`
+Al enmascarar los `10` saltos electorales de reponderación `MARPOR` (`E13`), **tanto el balance partidista (`ch0` / `PP − PSOE`) como la autoubicación ideológica ciudadana pura `CIS 1–10`** (media y `R(7–10) − L(1–4)`) se desplazan **`5/5` veces en sentido contrario al signo del gobierno**, con magnitud estandarizada comparable:
+- Pendiente estandarizada: **`b/SD = -0.097`** en `CIS 1–10`, **`-0.101`** en `R(7–10) − L(1–4)` y **`-0.100`** en `PP − PSOE`.
+- Desplazamientos acumulados por mandato (entre `1.2` y `3.2 SD`): **González** `+2.19 SD`, **Aznar** `-1.24 SD`, **Zapatero** `+2.74 SD`, **Rajoy** `-3.21 SD`, **Sánchez (`<= 2023Q1`)** `+1.88 SD`.
+
+### 4.3 Cuatro Pruebas Decisivas: El Motor Causal Es el Desgaste Ejecutivo, No un Péndulo Ideológico Autónomo
+1. **Condicionamiento por aprobación en barómetros CIS independientes (`h = 8`):** cuando la aprobación gubernamental sube (`Δapp > 0`), `CIS 1–10` **deja de oponerse y se mueve a favor del gobierno** (`-0.0608` con `GovApp`, `-0.0435` con `PM_conf`, `-0.0398` con `EAD`), mientras que el intercepto en `Δapp = 0` es estadísticamente indistinguible de cero (`+0.003` a `+0.010`, `p = 0.42–0.84`).
+2. **Variables instrumentales `2SLS-IV` sin error de medición compartido (`F = 46–51`):** `GovApp` absorbe el **`107–112 %`** (`p = 0.84–0.87`) y `PM_conf` el **`67–84 %`** (`p = 0.40–0.72`) del efecto aparente sobre `CIS 1–10`; en sentido inverso, el desgaste ejecutivo **sobrevive al `66–76 %`** tras desatenuar y controlar por `CIS 1–10` (`p = 0.0004–0.001`).
+3. **Secuencia temporal en luna de miel (Año 1):** `PM_conf` (`5.0×`) y `PP − PSOE` (`3.1×`) colapsan primero durante el primer año de mandato, mientras que `CIS 1–10` exhibe **cero pico de luna de miel** (`p = 0.775`).
+4. **Kalman State-Space MLE exacto:** bajo modelado explícito del ruido de observación y la dinámica latente, `CIS 1–10` no rechaza `b = 0` (`1989–2023: p = 0.148`; `1985–2026: p = 0.629`).
+
+- **Límite empírico honesto:** con series agregadas del CIS (sin microdatos individuales de panel), no es posible descomponer si el desplazamiento agregado de `CIS 1–10` refleja un cambio real de etiqueta entre votantes moderados (`b4 ↔ b7–10`) o no-respuesta diferencial asociada al desencanto con el partido en el poder.
