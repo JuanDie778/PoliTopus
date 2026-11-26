@@ -103,13 +103,14 @@ def test_ast_isolation_v3_scans_all_frozen_modules_zero_violations() -> None:
 
 
 def test_cli_dry_run_and_redteam_only_leave_stage3_unsealed_and_blind() -> None:
+    """Tras el sellado y ejecución única de Stage 3, --dry-run y --redteam-only operan 100 % en seco y verifican sellos intactos."""
     dry = execute_cli_v3(["--project-root", str(ROOT), "--dry-run"])
     assert dry["mode"] == "DRY_RUN_CERTIFIED"
     assert dry["non_sandbox_files_opened_count"] == 0
     assert dry["s2_oos_files_opened_count"] == 0
     assert dry["stage3_v3_opened"] is False
     assert dry["preflight"]["status"] == "PREFLIGHT_V3_READY"
-    assert dry["preflight"]["prereg_v3_sealed_on_disk"] is False
+    assert dry["preflight"]["prereg_v3_sealed_on_disk"] is True
     assert dry["redteam"]["all_passed"] is True
     assert dry["redteam"]["passed_vectors"] == 14
 
@@ -130,9 +131,12 @@ def test_cli_dry_run_and_redteam_only_leave_stage3_unsealed_and_blind() -> None:
     parsed = json.loads(proc.stdout)
     assert parsed["passed_vectors"] == 14 and parsed["non_sandbox_files_opened_count"] == 0
 
-    # Garantizar que el repositorio real sigue 100% sin sellar ni abrir Stage 3
-    assert not (ROOT / DEFAULT_PREREG_V3_RELPATH).exists()
-    assert not (ROOT / DEFAULT_OUTPUT_V3_RELPATH).exists()
+    # Garantizar integridad criptográfica post-sello de Stage 3 v3.0 en el repositorio
+    assert (ROOT / DEFAULT_PREREG_V3_RELPATH).is_file()
+    assert (ROOT / DEFAULT_OUTPUT_V3_RELPATH / "INFORME_STAGE3_PHYSICS_B.md").is_file()
+    assert verify_preregistro_v30_seal(ROOT)["verified"] is True
+    seals_v3 = verify_chamber_3a_v3_seals(ROOT / DEFAULT_OUTPUT_V3_RELPATH)
+    assert len(seals_v3["payloads"]) == 4
 
 
 def test_seal_rejects_draft_overwrite_and_missing_human_confirmation(tmp_path: Path) -> None:
